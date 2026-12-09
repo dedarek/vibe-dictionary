@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
-import { assetStatus, countDimensions, queryAssets } from './catalog-query.mjs'
+import { assetFields, assetStatus, countDimensions, queryAssets } from './catalog-query.mjs'
 import { createCatalogSearch } from './catalog-search.mjs'
 import { createCurationStore } from './curation.mjs'
 import { batchInput } from './curation-batch.mjs'
@@ -32,15 +32,11 @@ const inputSchema = (properties = {}, required = []) => ({
 const slugInput = inputSchema({ slug: describeString('Exact catalog slug, such as bento-grid.') }, ['slug'])
 const isObject = (value) => value !== null && typeof value === 'object' && !Array.isArray(value)
 
-function assetSummary(asset, library) {
-  const { id, slug, name, description, category, brands = [], tags = [] } = asset
-  return { id, slug, name, description, category, brands, tags, status: assetStatus(asset, library) }
-}
-
+const summaryFields = ['id', 'slug', 'name', 'description', 'category', 'brands', 'tags', 'status']
 function findAssets(filters) {
   const library = libraryStore.read()
-  const result = queryAssets(effects, library, filters, searchAssets)
-  return filters.countBy === undefined ? result.map(asset => assetSummary(asset, library)) : result
+  const options = filters.countBy === undefined ? { fields: summaryFields, ...filters } : filters
+  return queryAssets(effects, library, options, searchAssets)
 }
 
 function designSystemPrompt({ format = 'full' }) {
@@ -192,6 +188,8 @@ const pagination = {
 }
 const statusFilter = { type: 'string', enum: statuses, description: 'Defaults to all. Allowed includes favorites and excludes banned assets.' }
 const catalogFilters = {
+  fields: { type: 'array', minItems: 1, uniqueItems: true, items: { type: 'string', enum: assetFields },
+    description: 'Return only these fields for each match, in order. Request slug for a shortlist, or add vibePrompt and dependencies to plan implementation. Use with asset rows only (omit countBy).' },
   category: describeString('Exact category ID, such as animation or boardui-ai-blocks.'),
   brand: describeString('Exact brand tag, such as apple or google.'),
   tag: describeString('Exact catalog tag, such as 视觉风格 or 表单.'),

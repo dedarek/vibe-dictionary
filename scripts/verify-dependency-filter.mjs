@@ -16,6 +16,8 @@ export function checkDependencyFilter({ effects, installedSnippets, nested, cliL
   const parked = installedSnippets + '.parked'
   fs.renameSync(installedSnippets, parked)
   try {
+    assert.deepEqual(cliList('--fields', 'slug,dependencies'), rows)
+    assert.deepEqual(mcpRows('list_assets', { fields: ['slug', 'dependencies'] }), rows)
     for (const stack of stacks) {
       const names = JSON.parse(stack)
       const manifest = {}

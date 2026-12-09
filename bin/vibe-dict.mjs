@@ -2,7 +2,7 @@
 import fs from 'node:fs'
 import { addComponent } from './add-component.mjs'
 import { auditComponents, printAudit } from './audit-components.mjs'
-import { assetStatus, queryAssets } from './catalog-query.mjs'
+import { assetFields, assetStatus, queryAssets } from './catalog-query.mjs'
 import { createCatalogSearch } from './catalog-search.mjs'
 import { createCurationStore, normalizeSelection } from './curation.mjs'
 import { selectionChanges } from './curation-batch.mjs'
@@ -109,6 +109,7 @@ function printHelp() {
   vibe-dict list [--favorites] [--brand <name>] [--tag <tag>] [--category <id>] [--search <q>] [--offset <n>] [--limit <n>] [--json]
                 [--count-by brand|category|tag] 统计匹配资产的筛选值，按数量排序后分页
                 [--package-json <file>] 仅列出所需包名均已在该清单中声明的组件
+                [--fields <字段,...>] 以 JSON 返回所选字段，可选 ${assetFields.join(',')}
   vibe-dict prompt [--favorites | --compact]   输出设计规范，--compact 与画廊导出的规则一致
   vibe-dict sync-rules <file> [--check] [--json]  同步 Markdown 或 .cursorrules 中的设计规则段落
   vibe-dict export-skill [output-file] 导出可挂载到任意 Agent 的 SKILL.md 约束文件
@@ -358,6 +359,12 @@ function main(args) {
       return value
     }
     const countBy = hasFlag('--count-by') ? getOpt('--count-by') : undefined
+    let fields
+    if (hasFlag('--fields')) {
+      const value = getOpt('--fields')
+      if (!value || value.startsWith('--')) throw new Error('--fields 需要逗号分隔的字段名')
+      fields = value.split(',').map(field => field.trim())
+    }
     let availableDependencies
     if (hasFlag('--package-json')) {
       const file = getOpt('--package-json')
@@ -372,6 +379,7 @@ function main(args) {
       query: getOpt('--search') ?? '',
       availableDependencies,
       countBy,
+      fields,
       offset: pageOption('--offset', 0),
       limit: pageOption('--limit', 1),
     }, createCatalogSearch(catalog.categories))
@@ -382,6 +390,8 @@ function main(args) {
         for (const { value, count } of items.values) console.log(`${value}\t${count}`)
         console.log(`共 ${items.totalAssets} 项资产 · ${items.totalValues} 个筛选值 · ${items.withoutValue} 项未标注`)
       }
+    } else if (fields) {
+      console.log(JSON.stringify(items, null, 2))
     } else if (hasFlag('--json')) {
       console.log(
         JSON.stringify(

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- CLI `list --fields` and MCP `list_assets` and `search_assets` return selected fields. A query can retrieve slugs, design prompts and dependency names together without opening any component source.
+
 - `vibe-dict export-shadcn --check` verifies a local block or static registry against current project favorites and reports stale item files that remain installable by URL.
 
 - `vibe-dict audit --package-json <file>` checks the dependencies of installed catalog components. Its CI report groups missing package declarations by name and lists the affected slugs and dictionary version ranges.

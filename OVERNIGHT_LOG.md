@@ -145,3 +145,6 @@ All 404 snippets, offline CLI/MCP, TypeScript, production and Pages checks passe
 Iteration 50 — `vibe-dict export-shadcn --check` verifies a local block or static registry against current project favorites before publication.
 Both formats matched byte-for-byte with all 404 favorites. After a ban, the check identified the leftover Apple Control Center item even with an up-to-date index.
 All 404 snippets, offline CLI/MCP, TypeScript, production and Pages checks passed. Stats: 404 allowed, 0 favorites, 0 banned.
+Iteration 51 — CLI `list --fields` and MCP list/search can return just the requested fields, including design prompts and dependency names from the offline index.
+For all 404 assets, requesting only slugs reduced MCP response text from 104,851 to 11,352 bytes (89.2%). Both tools returned the exact dependency lists with the snippet directory unavailable.
+All 404 snippets, offline CLI/MCP, TypeScript, production and Pages checks passed. Stats: 404 allowed, 0 favorites, 0 banned.

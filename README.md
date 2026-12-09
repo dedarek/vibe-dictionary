@@ -172,6 +172,14 @@ Run `vibe-dict audit --package-json ./package.json --json` to check whether the 
 
 For a full machine-readable list of allowed assets, pipe `vibe-dict list --json` to your reader. To page through it, start with `--offset 0 --limit 20` and increase the offset by 20 until a page has fewer than 20 items. Unsearched lists follow catalog order. Text searches rank exact slugs, names and aliases first, then matches in those fields, then tags and category or brand labels. Matches found only in descriptions, interaction hints or prompts follow. Ties retain catalog order. Pagination applies after filtering and ranking. `--search` uses the same search as the gallery filter, jump palette, and MCP. Each space-separated term must match the asset, in any order. Terms can match different fields, including interaction hints, category titles and translated tags. Try `vibe-dict list --search "苹果 滑块"` or use `"#403"` for the exact catalog ID. The gallery filter stays within the selected section. The jump palette searches all allowed assets. Press ↑ or ↓ to choose a result and Enter to jump to its card.
 
+Use `vibe-dict list --fields slug` for a JSON shortlist. To compare implementation prompts and required packages for your top three matches, run:
+
+```sh
+vibe-dict list --search "apple slider" --limit 3 --fields slug,vibePrompt,dependencies
+```
+
+For the same result with MCP `search_assets`, pass `{"query":"apple slider","status":"allowed","limit":3,"fields":["slug","vibePrompt","dependencies"]}`. Both MCP search and list accept the field names shown in `vibe-dict --help`. Selection applies to each result after filtering, ranking and pagination. Package names come from the offline index. Use `--count-by` in a separate query for aggregate counts.
+
 To find components that use packages your app already declares, run `vibe-dict list --package-json ./package.json`. For example, add `--brand apple --search slider` to narrow the results. The filter matches each snippet’s required package names against dependencies, devDependencies, peerDependencies and optionalDependencies in the specified manifest. It compares names only. Check version ranges and optional package availability before installing.
 
 To see which brands have authentic cases, run `vibe-dict list --category big-tech-authentic --count-by brand`. Pass a returned value to `--brand` to list its components. Use `--count-by category` or `--count-by tag` to discover those filters. Counts cover all matching assets after search and curation filters. Each asset counts once per distinct value and can belong to several brands or tags. The JSON includes `totalAssets`, `withoutValue` (assets missing this field), and `totalValues`. Offset and limit page the filter values in descending count order, with alphabetical ties.

@@ -1,4 +1,4 @@
-import { matchingDependencySlugs } from './dependency-filter.mjs'
+import { dependenciesForSlug, matchingDependencySlugs } from './dependency-filter.mjs'
 
 export function assetStatus(asset, library) {
   if (library.deleted.has(asset.id)) return 'deleted'
@@ -7,8 +7,34 @@ export function assetStatus(asset, library) {
 
 const normalize = text => text?.trim().toLowerCase()
 export const countDimensions = ['brand', 'category', 'tag']
+export const assetFields = [
+  'id', 'slug', 'name', 'description', 'category', 'brands', 'tags', 'aliases',
+  'interactionHint', 'vibePrompt', 'status', 'favorite', 'dependencies',
+]
 
-export function queryAssets(effects, library, { category, brand, tag, status = 'all', query, offset = 0, limit, countBy, availableDependencies }, searchAssets) {
+function projectAsset(asset, library, fields) {
+  const row = {}
+  for (const field of fields) {
+    switch (field) {
+      case 'status': row.status = assetStatus(asset, library); break
+      case 'favorite': row.favorite = assetStatus(asset, library) === 'favorite'; break
+      case 'dependencies': row.dependencies = dependenciesForSlug(asset.slug); break
+      case 'aliases':
+      case 'brands':
+      case 'tags': row[field] = asset[field] ?? []; break
+      default: row[field] = asset[field]
+    }
+  }
+  return row
+}
+
+export function queryAssets(effects, library, { category, brand, tag, status = 'all', query, offset = 0, limit, countBy, fields, availableDependencies }, searchAssets) {
+  if (fields !== undefined) {
+    if (countBy !== undefined) throw new Error('Select either fields or countBy for a query.')
+    if (!Array.isArray(fields) || !fields.length || !fields.every(field => assetFields.includes(field)) || new Set(fields).size !== fields.length) {
+      throw new Error('Select one or more distinct fields from: ' + assetFields.join(', '))
+    }
+  }
   const categoryKey = normalize(category)
   const brandKey = normalize(brand)
   const tagKey = normalize(tag)
@@ -26,7 +52,10 @@ export function queryAssets(effects, library, { category, brand, tag, status = '
   })
   const matches = searchAssets(filtered, query)
   const end = limit === undefined ? undefined : offset + limit
-  if (countBy === undefined) return matches.slice(offset, end)
+  if (countBy === undefined) {
+    const page = matches.slice(offset, end)
+    return fields ? page.map(asset => projectAsset(asset, library, fields)) : page
+  }
   if (!countDimensions.includes(countBy)) throw new Error('--count-by 需要指定 brand、category 或 tag')
 
   const counts = new Map()

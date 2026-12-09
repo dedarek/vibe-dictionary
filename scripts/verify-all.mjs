@@ -814,6 +814,19 @@ async function checkTools(temp, { rules: galleryRules, backup }) {
   assert.deepEqual(ids(cliList('--offset', '3')), ids(effects.slice(3)))
   const buttons = cliList('--search', 'button')
   assert.equal(buttons[0].slug, 'button')
+  const fields = ['vibePrompt', 'slug', 'aliases']
+  const projected = buttons.slice(2, 7).map(({ vibePrompt, slug, aliases = [] }) => ({ vibePrompt, slug, aliases }))
+  assert.deepEqual(JSON.parse(cli('list', '--search', 'button', '--offset', '2', '--limit', '5', '--fields', fields.join(', '))), projected)
+  const found = mcpRows('search_assets', { query: 'button', ...page, fields })
+  assert.deepEqual(found, projected)
+  assert.deepEqual(Object.keys(found[0]), fields)
+  for (const invalid of [null, [], 'slug', ['slug', 'slug'], ['code'], ['__proto__']]) {
+    assert.equal(mcp('list_assets', { fields: invalid, offset: effects.length }).isError, true)
+  }
+  assert.throws(() => cliList('--fields', 'slug,'), /distinct fields/)
+  assert.throws(() => cliList('--fields'), /--fields/)
+  assert.throws(() => cliList('--count-by', 'tag', '--fields', 'slug'), /countBy/)
+  assert.equal(mcp('list_assets', { countBy: 'tag', fields }).isError, true)
   assert.deepEqual(ids(mcpRows('search_assets', { query: 'ＢＵＴＴＯＮ', ...page })), ids(buttons.slice(2, 7)))
   assert.equal(cliList('--search', 'button', '--brand', 'linear', '--limit', '1')[0].slug, 'magnetic-button')
   const searchIds = ids(cliList('--search', 'case-apple-'))
@@ -895,6 +908,7 @@ async function checkTools(temp, { rules: galleryRules, backup }) {
   assert.equal(JSON.parse(cli('show', slug)).favorite, true, 'CLI did not see the MCP favorite')
   assert.deepEqual(cliList('--count-by', 'brand', '--favorites'), mcpRows('list_assets', { countBy: 'brand', status: 'favorite' }))
   assert.equal(cliList('--count-by', 'brand', '--favorites').totalAssets, 1)
+  assert.deepEqual(cliList('--favorites', '--fields', 'slug,status,favorite'), [{ slug, status: 'favorite', favorite: true }])
   const id = effects.find(asset => asset.slug === slug).id
   const imported = JSON.stringify({ version: 1, favorites: [id], deleted: [slug], label: 'Studio' })
   fs.writeFileSync(projectFile, imported)
@@ -903,6 +917,8 @@ async function checkTools(temp, { rules: galleryRules, backup }) {
   assert.equal(JSON.parse(cli('show', slug)).favorite, false)
   assert.equal(JSON.parse(cli('show', slug)).deleted, true)
   assert.deepEqual(cliList('--search', slug), [])
+  assert.deepEqual(cliList('--search', slug, '--fields', 'slug'), [])
+  assert.deepEqual(mcpRows('search_assets', { query: slug, fields: ['favorite', 'status'] }), [{ favorite: false, status: 'deleted' }])
   const appleDependencies = readJson(path.join(installedSnippets, fixture)).dependencies
   assert.deepEqual(mcpRows('search_assets', { query: slug, status: 'allowed', availableDependencies: appleDependencies }), [])
   assert.equal(mcpRows('search_assets', { query: slug, status: 'deleted', availableDependencies: appleDependencies })[0].slug, slug)
