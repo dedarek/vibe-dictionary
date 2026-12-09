@@ -144,6 +144,8 @@ Vite 客户端项目可运行 `vibe-dict export-kit ./design-kit --shared-media`
 
 CI 可运行 `vibe-dict audit --json`。每个已识别组件分别报告源码比对结果 `source`（`identical`、`different`、`unavailable`）和策展状态 `status`。发现禁用组件、源码差异或读取失败时退出码为 1。未识别的文件名仅作提示。整个检查只读，源码差异可能来自项目修改或词典升级。
 
+运行 `vibe-dict audit --package-json ./package.json --json` 可检查业务项目是否声明了已复制组件所需的包。例如，Apple Control Center 和 Bento Grid 都用到 `lucide-react`。若项目漏写这个包，命令以 1 退出，`missingDependencies` 只列一次该包，并给出词典使用的版本范围以及 `requiredBy` 中的两个组件 slug。检查按原版组件所需的包名核对 dependencies、devDependencies、peerDependencies 和 optionalDependencies。实际安装版本及本地改写新增的导入需另行核对。
+
 `init` 保留已有偏好。`delete` 拉黑，`restore` 恢复，`unfavorite` 取消收藏。`stats` 会打印实际读取的偏好文件路径。显式设置的 `VIBE_LIBRARY_PATH` 优先，其次是从工作目录向上找到的最近偏好文件，再其次是词典仓库已有的偏好文件。离线包以空偏好开始，首次编辑时写入最近的 `package.json` 所在目录。没有项目清单时写入工作目录。分页读取时，给 `list` 传入 `--offset` 和 `--limit`。
 
 在业务项目中运行 `vibe-dict doctor` 可检查当前偏好文件、资产 ID 与 slug，以及各组件源码包的内容和元数据。命令只读，通过时退出码为 0。失败时退出码为 1，用 `doctor --json` 可在 `issues` 中读取每个问题的文件路径和原因。源码包损坏时，在词典仓库运行 `node scripts/generate-snippets.mjs` 重新生成，再用 `npm run verify` 核对文件并编译导出组件。

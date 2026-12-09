@@ -123,7 +123,7 @@ function printHelp() {
   vibe-dict preset preview <id> [--json] 查看当前项目将发生的状态变化
   vibe-dict preset apply <id> [--expect <revision>] [--json] 用预设替换当前词典的收藏和黑名单
   vibe-dict doctor [--json]             检查资产目录、源码包与当前项目偏好
-  vibe-dict audit [--out <dir>] [--json] 检查已安装组件的源码差异和禁用状态
+  vibe-dict audit [--out <dir>] [--package-json <file>] [--json] 检查已安装组件的源码差异、禁用状态和缺失的包声明
   vibe-dict diff <library.json|-> [--json]  对比项目与目标策展，生成可应用的变更清单
   vibe-dict curate <file|-> [--json]    从 JSON 文件或标准输入一次设置多个资产的状态
   vibe-dict favorite <id-or-slug>       收藏效果

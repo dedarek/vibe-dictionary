@@ -64,6 +64,16 @@ function checkInstalledAudit({ checkout, project, nested, run, mcp }) {
   const ban = mcp('ban_asset', { slug: apple }, prefs)
   assert.ok(!ban.isError)
   assert.throws(() => cli('audit'), error => error.status === 1 && /源码一致 · 已拉黑/.test(error.stdout))
+  const manifest = path.join(nested, 'audit consumer.json')
+  fs.writeFileSync(manifest, JSON.stringify({ dependencies: { react: '*' }, devDependencies: { tailwindcss: '*' } }))
+  assert.throws(() => cli('audit', '--package-json', path.basename(manifest)), error =>
+    error.status === 1 && error.stdout.includes('已拉黑') && error.stdout.includes('缺少声明 lucide-react@')
+    && error.stdout.includes('bento-grid, ' + apple))
+  assert.throws(() => cli('audit', '--package-json', '--json'), error =>
+    error.status === 1 && JSON.parse(error.stdout).error.includes('--package-json'))
+  fs.writeFileSync(manifest, '{"dependencies":[]}')
+  assert.throws(() => cli('audit', '--package-json', manifest, '--json'), error =>
+    error.status === 1 && /dependencies.*object/.test(JSON.parse(error.stdout).error))
   cli('restore', apple)
   fs.writeFileSync(file, '// consumer copy\n')
   fs.utimesSync(file, 1, 1)
@@ -1191,6 +1201,32 @@ async function checkExportKit({ project, nested, run, installedSnippets, gallery
   const audit = JSON.parse(run('vibe-dict.mjs', ['audit', '--out', 'components', '--json'], undefined, kit('All')))
   assert.equal(audit.components.length, effects.length)
   assert.ok(audit.ok && audit.components.every(item => item.status === 'favorite'))
+  const consumer = path.join(project, 'audit package.json')
+  const auditPackages = () => JSON.parse(run('vibe-dict.mjs',
+    ['audit', '--out', 'components', '--package-json', consumer, '--json'], undefined, kit('All')))
+  const catalogRanges = readJson(path.join(root, 'package.json')).devDependencies
+  fs.writeFileSync(consumer, '{"dependencies":{"react":"*","tailwindcss":"*"}}')
+  assert.throws(auditPackages, error => {
+    assert.equal(error.status, 1)
+    const report = JSON.parse(error.stdout)
+    const missing = manifest.dependencies.filter(name => !['react', 'tailwindcss'].includes(name))
+    assert.deepEqual(report, { ...audit, ok: false, packageJson: consumer, missingDependencies: missing.map(name => ({
+      name, catalogRange: catalogRanges[name],
+      requiredBy: manifest.components.filter(component => component.dependencies.includes(name)).map(component => component.slug),
+    })) })
+    return true
+  })
+  const declared = {}
+  const fields = ['dependencies', 'devDependencies', 'peerDependencies', 'optionalDependencies']
+  manifest.dependencies.forEach((name, index) => {
+    const field = fields[index % fields.length]
+    declared[field] ??= {}
+    declared[field][name] = '*'
+  })
+  fs.writeFileSync(consumer, JSON.stringify(declared))
+  assert.deepEqual(auditPackages(), { ...audit, packageJson: consumer, missingDependencies: [] })
+  assert.equal(read(consumer), JSON.stringify(declared))
+  console.log(`Dependency audit checked ${manifest.dependencies.length} package names across ${audit.components.length} installed components.`)
   for (const [target, source] of [
     ['LICENSE', 'LICENSE'], ['licenses/BoardUI-MIT.txt', 'src/boardui/LICENSE'],
     ['licenses/token-input-Apache-2.0.txt', 'src/boardui/components/base/token-input/LICENSE'],

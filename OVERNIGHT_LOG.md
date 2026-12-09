@@ -139,3 +139,6 @@ Desktop light and mobile dark interactions, 404 snippets, offline CLI/MCP, TypeS
 Iteration 48 — CLI list --package-json and MCP list_assets/search_assets now filter components by the package names a project declares.
 React and Tailwind CSS matched 127 components. Adding lucide-react matched 241. Both offline tools matched snippet metadata for all 20 dependency combinations without reading TSX.
 All 404 snippets, offline CLI/MCP, TypeScript, production and Pages checks passed. Stats: 404 allowed, 0 favorites, 0 banned.
+Iteration 49 — `vibe-dict audit --package-json <file>` reports missing package declarations with their catalog version ranges and the installed components that require them.
+A project containing all 404 components and declaring React and Tailwind CSS was missing 10 packages across 277 components. Declaring all 12 packages made the audit exit 0.
+All 404 snippets, offline CLI/MCP, TypeScript, production and Pages checks passed. Stats: 404 allowed, 0 favorites, 0 banned.

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- `vibe-dict audit --package-json <file>` checks the dependencies of installed catalog components. Its CI report groups missing package declarations by name and lists the affected slugs and dictionary version ranges.
+
 - CLI `list --package-json <file>` and MCP `availableDependencies` on list and search find components by the package names a project already declares. The offline index is generated from the standalone snippets and checked by `doctor`.
 
 - Production builds load single-consumer Lucide icons with their components. The gallery and preview packs share icons used by multiple modules.
