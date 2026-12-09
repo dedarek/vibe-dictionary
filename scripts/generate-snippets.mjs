@@ -1,6 +1,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { embeddedAsset } from './embedded-asset.mjs'
+import { groupSnippetDependencies } from '../bin/dependency-filter.mjs'
 import { fileURLToPath } from 'node:url'
 import ts from 'typescript'
 import postcss from 'postcss'
@@ -523,6 +524,13 @@ for (const snippet of Object.values(snippets)) {
   if (exists && fs.readFileSync(file).equals(json)) continue
   if (checkOnly) differences.push(`${exists ? 'Stale' : 'Missing'} snippet: ${snippet.slug}.json`)
   else fs.writeFileSync(file, json)
+}
+const dependencyFile = path.join(root, 'src/data/snippet-dependencies.json')
+const dependencyGroups = groupSnippetDependencies(catalog.effects.map(({ slug }) => snippets[slug]))
+const dependencyJson = JSON.stringify(dependencyGroups, null, 2) + '\n'
+if (!fs.existsSync(dependencyFile) || fs.readFileSync(dependencyFile, 'utf8') !== dependencyJson) {
+  if (checkOnly) differences.push('Missing or stale snippet dependency index.')
+  else fs.writeFileSync(dependencyFile, dependencyJson)
 }
 for (const file of fs.existsSync(outputDir) ? fs.readdirSync(outputDir, { withFileTypes: true }) : []) {
   if (file.isFile() && file.name.endsWith('.json') && !Object.hasOwn(snippets, file.name.slice(0, -5))) {

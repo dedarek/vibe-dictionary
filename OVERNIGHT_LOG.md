@@ -136,3 +136,6 @@ All 404 snippets, offline CLI/MCP, TypeScript, production and Pages checks passe
 Iteration 47 — Production builds keep single-consumer Lucide glyphs with their components and pool reused icons across the gallery and demo packs.
 Gallery startup JS fell from 692,643 to 665,977 bytes (7 files). Apple Control Center fell from 375,468 to 349,351 bytes (8 files). All 41 measured preview packs kept their JS request counts.
 Desktop light and mobile dark interactions, 404 snippets, offline CLI/MCP, TypeScript, production and Pages checks passed. Stats: 404 allowed, 0 favorites, 0 banned.
+Iteration 48 — CLI list --package-json and MCP list_assets/search_assets now filter components by the package names a project declares.
+React and Tailwind CSS matched 127 components. Adding lucide-react matched 241. Both offline tools matched snippet metadata for all 20 dependency combinations without reading TSX.
+All 404 snippets, offline CLI/MCP, TypeScript, production and Pages checks passed. Stats: 404 allowed, 0 favorites, 0 banned.

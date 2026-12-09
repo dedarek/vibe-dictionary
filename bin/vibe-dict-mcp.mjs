@@ -196,6 +196,8 @@ const catalogFilters = {
   brand: describeString('Exact brand tag, such as apple or google.'),
   tag: describeString('Exact catalog tag, such as 视觉风格 or 表单.'),
   status: statusFilter,
+  availableDependencies: { type: 'array', items: { type: 'string', minLength: 1 },
+    description: 'Only match components whose required packages are all in this list. Include host packages such as react and tailwindcss. Compares package names only.' },
   countBy: { type: 'string', enum: countDimensions, description: 'Discover available filter values. Returns totalAssets, withoutValue, totalValues and a page of {value,count} ordered by count. Offset and limit page the values.' },
   ...pagination,
 }

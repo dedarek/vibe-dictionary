@@ -8,6 +8,7 @@ import { createCurationStore, normalizeSelection } from './curation.mjs'
 import { selectionChanges } from './curation-batch.mjs'
 import { compactRules, selectedAssets } from './curation-rules.mjs'
 import { diagnose } from './doctor.mjs'
+import { manifestDependencies } from './dependency-filter.mjs'
 import { checkKit, exportKit } from './export-kit.mjs'
 import { exportShadcn } from './export-shadcn.mjs'
 import { listPresets, usePreset } from './presets.mjs'
@@ -107,6 +108,7 @@ function printHelp() {
   vibe-dict init                       在当前项目创建 vibe-library.json（保留已有偏好）
   vibe-dict list [--favorites] [--brand <name>] [--tag <tag>] [--category <id>] [--search <q>] [--offset <n>] [--limit <n>] [--json]
                 [--count-by brand|category|tag] 统计匹配资产的筛选值，按数量排序后分页
+                [--package-json <file>] 仅列出所需包名均已在该清单中声明的组件
   vibe-dict prompt [--favorites | --compact]   输出设计规范，--compact 与画廊导出的规则一致
   vibe-dict sync-rules <file> [--check] [--json]  同步 Markdown 或 .cursorrules 中的设计规则段落
   vibe-dict export-skill [output-file] 导出可挂载到任意 Agent 的 SKILL.md 约束文件
@@ -348,12 +350,19 @@ function main(args) {
       return value
     }
     const countBy = hasFlag('--count-by') ? getOpt('--count-by') : undefined
+    let availableDependencies
+    if (hasFlag('--package-json')) {
+      const file = getOpt('--package-json')
+      if (!file || file.startsWith('--')) throw new Error('--package-json 需要指定清单路径')
+      availableDependencies = manifestDependencies(file)
+    }
     const items = queryAssets(catalog.effects, library, {
       status: hasFlag('--favorites') ? 'favorite' : 'allowed',
       brand: getOpt('--brand'),
       tag: getOpt('--tag'),
       category: getOpt('--category'),
       query: getOpt('--search') ?? '',
+      availableDependencies,
       countBy,
       offset: pageOption('--offset', 0),
       limit: pageOption('--limit', 1),

@@ -1,5 +1,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
+import { isDeepStrictEqual } from 'node:util'
+import { groupSnippetDependencies } from './dependency-filter.mjs'
 import { snippetIssue } from './component-source.mjs'
 import { createCurationStore } from './curation.mjs'
 
@@ -29,6 +31,7 @@ export function diagnose(root) {
   const snippetsDir = path.join(root, 'public/snippets')
   const issues = []
   const report = { catalogFile, assets: null, snippetsDir, validSnippets: null, preferencesFile: null, usingEmptyDefaults: false, issues }
+  const requirements = new Map()
   let bySlug
   try {
     const catalog = JSON.parse(fs.readFileSync(catalogFile, 'utf8'))
@@ -54,9 +57,13 @@ export function diagnose(root) {
         continue
       }
       try {
-        const message = snippetIssue(JSON.parse(fs.readFileSync(file, 'utf8')), slug)
+        const snippet = JSON.parse(fs.readFileSync(file, 'utf8'))
+        const message = snippetIssue(snippet, slug)
         if (message) issues.push({ area: 'snippets', path: file, message })
-        else report.validSnippets++
+        else {
+          report.validSnippets++
+          requirements.set(slug, { slug, dependencies: snippet.dependencies })
+        }
       } catch (error) {
         issues.push({ area: 'snippets', path: file, message: error.message })
       }
@@ -66,6 +73,17 @@ export function diagnose(root) {
     }
   } catch (error) {
     issues.push({ area: 'snippets', path: snippetsDir, message: error.message })
+  }
+
+  if (bySlug && requirements.size === bySlug.size) {
+    const file = path.join(root, 'src/data/snippet-dependencies.json')
+    try {
+      const index = JSON.parse(fs.readFileSync(file, 'utf8'))
+      const expected = groupSnippetDependencies(Array.from(bySlug.keys(), slug => requirements.get(slug)))
+      if (!isDeepStrictEqual(index, expected)) throw new Error('Stale snippet dependency index.')
+    } catch (error) {
+      issues.push({ area: 'snippets', path: file, message: error.message })
+    }
   }
 
   try {

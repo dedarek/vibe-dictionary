@@ -16,6 +16,7 @@ import { checkMcpResources } from './verify-mcp-resources.mjs'
 import { checkRenderParity, renderExport } from './verify-rendered-exports.mjs'
 import { checkSharedMedia } from './verify-shared-media.mjs'
 import { checkPackageInstall } from './verify-package-kit.mjs'
+import { checkDependencyFilter } from './verify-dependency-filter.mjs'
 import { componentBasename } from '../bin/add-component.mjs'
 import { catalogIssues } from '../bin/doctor.mjs'
 
@@ -325,7 +326,7 @@ function installTools(temp, project, env) {
   }
   const [archive] = JSON.parse(npm(['pack', '--json', '--ignore-scripts', '--pack-destination', temp], root))
   const expected = [
-    'package.json', 'src/data/catalog.json', 'src/data/design-presets.json', 'LICENSE', 'src/boardui/LICENSE',
+    'package.json', 'src/data/catalog.json', 'src/data/design-presets.json', 'src/data/snippet-dependencies.json', 'LICENSE', 'src/boardui/LICENSE',
     'src/boardui/components/base/token-input/LICENSE', 'README.md', 'README.zh-CN.md', 'CHANGELOG.md', 'CONTRIBUTING.md',
     ...fs.readdirSync(path.join(root, 'bin')).filter(name => name.endsWith('.mjs')).map(name => 'bin/' + name),
     ...effects.map(({ slug }) => `public/snippets/${slug}.json`),
@@ -764,6 +765,7 @@ async function checkTools(temp, { rules: galleryRules, backup }) {
     return JSON.parse(reply.content[0].text)
   }
   // Read the full pipe, including the final record and closing JSON delimiters.
+  checkDependencyFilter({ effects, installedSnippets, nested, cliList, mcpRows, mcp })
   assert.deepEqual(cliList(), effects.map((asset) => ({ ...asset, favorite: false })))
   const ids = (rows) => rows.map(({ id }) => id)
   for (const dimension of ['brand', 'category', 'tag']) {
@@ -891,6 +893,9 @@ async function checkTools(temp, { rules: galleryRules, backup }) {
   assert.equal(JSON.parse(cli('show', slug)).favorite, false)
   assert.equal(JSON.parse(cli('show', slug)).deleted, true)
   assert.deepEqual(cliList('--search', slug), [])
+  const appleDependencies = readJson(path.join(installedSnippets, fixture)).dependencies
+  assert.deepEqual(mcpRows('search_assets', { query: slug, status: 'allowed', availableDependencies: appleDependencies }), [])
+  assert.equal(mcpRows('search_assets', { query: slug, status: 'deleted', availableDependencies: appleDependencies })[0].slug, slug)
   assert.equal(cliList('--search', slug, '--count-by', 'brand').totalAssets, 0)
   assert.deepEqual(mcpRows('search_assets', { query: slug, status: 'deleted', countBy: 'brand' }).values, [{ value: 'apple', count: 1 }])
   assert.deepEqual(cliList('--search', 'apple #403'), [])
@@ -953,6 +958,11 @@ async function checkTools(temp, { rules: galleryRules, backup }) {
     assert.fail('doctor accepted a damaged installation')
   }
   const foreignLibrary = JSON.stringify({ favorites: ['retired-demo'], deleted: [999999] })
+  const indexFile = path.join(checkout, 'src/data/snippet-dependencies.json')
+  const originalIndex = read(indexFile)
+  fs.writeFileSync(indexFile, '[]')
+  assert.deepEqual(failedDoctor().issues.map(issue => issue.path), [indexFile])
+  fs.writeFileSync(indexFile, originalIndex)
   fs.writeFileSync(projectFile, foreignLibrary)
   const foreign = failedDoctor()
   assert.deepEqual(foreign.issues.map(issue => issue.message), [

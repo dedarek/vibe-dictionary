@@ -98,6 +98,7 @@ npx vibe-dict doctor
 vibe-dict init
 vibe-dict list --brand apple --limit 5 --json
 vibe-dict list --category big-tech-authentic --count-by brand --json
+vibe-dict list --package-json ./package.json --brand apple --search slider
 vibe-dict show case-apple-control-center
 vibe-dict favorite case-apple-control-center
 vibe-dict prompt --favorites
@@ -181,6 +182,8 @@ CI 可运行 `vibe-dict audit --json`。每个已识别组件分别报告源码�
 ```
 
 用 `list_assets` 按品牌列出资产，或用 `search_assets` 搜索文本。两个工具都可传入 `status: "allowed"`，仅在项目可用的组件中分页。`get_asset_details` 按 slug 读取词条、交互说明、实现提示词和当前策展状态，无需加载源码。`get_asset_code` 读取完整源码或单页源码，每次调用都会检查项目黑名单。组件被拉黑后，用已有游标继续读取也会返回工具错误。
+
+要找只使用项目已声明依赖的组件，运行 `vibe-dict list --package-json ./package.json`。CLI 从指定清单的 dependencies、devDependencies、peerDependencies 和 optionalDependencies 读取包名。MCP 的 `list_assets` 和 `search_assets` 接受同样的筛选，例如传入 `"availableDependencies":["react","tailwindcss"]`。筛选按包名匹配，版本范围和可选包的安装状态需另行核对。
 
 要查有哪些品牌、分类或标签，CLI 使用 `--count-by brand|category|tag`，MCP 在上述两个查询工具中使用 `countBy`。例如给 `search_assets` 传入 `{"query":"滑块","status":"allowed","countBy":"brand"}`，即可查看各品牌有多少可用滑块，再把返回的品牌值传给 `brand` 查看组件。结果中的 `totalAssets` 是匹配资产数，`withoutValue` 是缺少该字段的资产数，`totalValues` 是筛选值总数。一项资产可归入多个品牌或标签，每个值只计一次。`offset` 和 `limit` 对按数量降序排列的筛选值分页。
 

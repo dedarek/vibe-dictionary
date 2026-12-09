@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- CLI `list --package-json <file>` and MCP `availableDependencies` on list and search find components by the package names a project already declares. The offline index is generated from the standalone snippets and checked by `doctor`.
+
 - Production builds load single-consumer Lucide icons with their components. The gallery and preview packs share icons used by multiple modules.
 
 - CLI `list --count-by` and MCP `list_assets` and `search_assets` can return brand, category or tag counts for a filtered selection. MCP search also accepts exact brand, category and tag filters.

@@ -1,3 +1,5 @@
+import { matchingDependencySlugs } from './dependency-filter.mjs'
+
 export function assetStatus(asset, library) {
   if (library.deleted.has(asset.id)) return 'deleted'
   return library.favorites.has(asset.id) ? 'favorite' : 'allowed'
@@ -6,12 +8,14 @@ export function assetStatus(asset, library) {
 const normalize = text => text?.trim().toLowerCase()
 export const countDimensions = ['brand', 'category', 'tag']
 
-export function queryAssets(effects, library, { category, brand, tag, status = 'all', query, offset = 0, limit, countBy }, searchAssets) {
+export function queryAssets(effects, library, { category, brand, tag, status = 'all', query, offset = 0, limit, countBy, availableDependencies }, searchAssets) {
   const categoryKey = normalize(category)
   const brandKey = normalize(brand)
   const tagKey = normalize(tag)
+  const compatible = availableDependencies === undefined ? null : matchingDependencySlugs(availableDependencies)
 
   const filtered = effects.filter((asset) => {
+    if (compatible && !compatible.has(asset.slug)) return false
     const state = assetStatus(asset, library)
     const matchesStatus = status === 'all' || status === state || (status === 'allowed' && state === 'favorite')
     if (!matchesStatus) return false

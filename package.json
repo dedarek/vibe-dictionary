@@ -38,6 +38,7 @@
     "bin/*.mjs",
     "src/data/catalog.json",
     "src/data/design-presets.json",
+    "src/data/snippet-dependencies.json",
     "public/snippets/*.json",
     "src/boardui/LICENSE",
     "src/boardui/components/base/token-input/LICENSE",
