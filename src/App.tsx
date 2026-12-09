@@ -66,11 +66,69 @@ const UX_SECTIONS: Array<{ key: FilterKey; label: string; subtitle: string }> = 
 ]
 
 const PACK_SECTIONS: Array<{ key: FilterKey; label: string; subtitle: string }> = [
-  { key: 'pack:origin', label: 'Origin UI 精选', subtitle: 'Forms, Steppers & Inputs (25)' },
-  { key: 'pack:magic', label: 'Magic UI 动效', subtitle: 'Beams, Shimmer & Dock (25)' },
-  { key: 'pack:bits', label: 'React Bits 交互', subtitle: 'Text, Tilt & Kinetic UI (25)' },
-  { key: 'pack:bigtech', label: '大厂级设计模式', subtitle: 'Modern Product Patterns (25)' },
+  { key: 'pack:origin', label: '精选表单与输入', subtitle: 'Forms, Steppers & Inputs (25)' },
+  { key: 'pack:magic', label: '光影与微动效组件', subtitle: 'Beams, Shimmer & Dock (25)' },
+  { key: 'pack:bits', label: '高交互动效组件', subtitle: 'Text, Tilt & Kinetic UI (25)' },
+  { key: 'pack:bigtech', label: '现代产品交互模式', subtitle: 'Modern Product Patterns (25)' },
 ]
+
+const TAG_SYNONYMS: Record<string, string> = {
+  forms: '表单',
+  form: '表单',
+  input: '表单',
+  inputs: '表单',
+  motion: '动效',
+  animation: '动效',
+  spring: '动效',
+  navigation: '导航',
+  nav: '导航',
+  cards: '卡片',
+  card: '卡片',
+  bento: '布局',
+  layout: '布局',
+  grid: '布局',
+  glass: '玻璃质感',
+  translucency: '玻璃质感',
+  slider: '滑块',
+  sliders: '滑块',
+  range: '滑块',
+  text: '排版',
+  typography: '排版',
+  charts: '数据图表',
+  chart: '数据图表',
+  ai: 'AI 智能体',
+  agent: 'AI 智能体',
+  chat: 'AI 智能体',
+  feedback: '反馈',
+  toast: '反馈',
+  alert: '反馈',
+  alerts: '反馈',
+  switch: '控件',
+  toggle: '控件',
+  button: '控件',
+  buttons: '控件',
+  table: '表格筛选',
+  filter: '表格筛选',
+  filters: '表格筛选',
+  status: '状态',
+  badge: '状态',
+  badges: '状态',
+  code: '代码/CLI',
+  cli: '代码/CLI',
+  image: '图片媒体',
+  media: '图片媒体',
+  '交互手感': '交互手感',
+  '视觉风格': '视觉风格',
+  '光影质感': '光影质感',
+  '鼠标交互': '鼠标交互',
+  'UX 原理': 'UX 原理',
+  '原版源码': '原版源码',
+}
+
+function normalizeTag(raw: string): string {
+  const key = raw.trim().toLowerCase()
+  return TAG_SYNONYMS[key] || TAG_SYNONYMS[raw.trim()] || raw.trim()
+}
 
 function matchesFilter(e: EffectItem, key: FilterKey): boolean {
   if (key === 'all') return true
@@ -105,6 +163,7 @@ export function App() {
     ux: false,
   })
   const [searchQuery, setSearchQuery] = useState('')
+  const [tagsExpanded, setTagsExpanded] = useState(false)
   const [paletteOpen, setPaletteOpen] = useState(false)
   const [presetModalOpen, setPresetModalOpen] = useState(false)
   const [mobileNavOpen, setMobileNavOpen] = useState(false)
@@ -264,6 +323,7 @@ export function App() {
   const selectFilter = useCallback((key: FilterKey) => {
     setSelectedFilter(key)
     setActiveTag(null)
+    setTagsExpanded(false)
     setMobileNavOpen(false)
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }, [])
@@ -287,8 +347,12 @@ export function App() {
   const availableTags = useMemo(() => {
     const counts = new Map<string, number>()
     for (const e of sectionBaseEffects) {
-      for (const t of e.tags || []) {
-        counts.set(t, (counts.get(t) || 0) + 1)
+      const seen = new Set<string>()
+      for (const raw of e.tags || []) {
+        const tag = normalizeTag(raw)
+        if (seen.has(tag)) continue
+        seen.add(tag)
+        counts.set(tag, (counts.get(tag) || 0) + 1)
       }
     }
     return Array.from(counts.entries())
@@ -299,20 +363,54 @@ export function App() {
   const filteredEffects = useMemo(() => {
     const q = searchQuery.trim().toLowerCase()
     return sectionBaseEffects.filter((e) => {
-      if (activeTag && !(e.tags || []).includes(activeTag)) return false
+      if (activeTag && !(e.tags || []).some((t) => normalizeTag(t) === activeTag)) return false
       if (!q) return true
       return (
         e.name.toLowerCase().includes(q) ||
         e.description.toLowerCase().includes(q) ||
         (e.aliases && e.aliases.some((a) => a.toLowerCase().includes(q))) ||
-        (e.tags && e.tags.some((t) => t.toLowerCase().includes(q))) ||
+        (e.tags && e.tags.some((t) => t.toLowerCase().includes(q) || normalizeTag(t).toLowerCase().includes(q))) ||
         (e.brands && e.brands.some((b) => b.toLowerCase().includes(q))) ||
         String(e.id) === q
       )
     })
   }, [sectionBaseEffects, activeTag, searchQuery])
 
+  const activeHeader = useMemo(() => {
+    if (selectedFilter === 'all') return { title: '全部可用资产', subtitle: 'All Curated Assets' }
+    if (selectedFilter === 'favorites') return { title: '★ 已收藏资产', subtitle: 'Prioritized for AI Agents' }
+    if (selectedFilter === 'banned') return { title: '已删除黑名单', subtitle: 'NEVER USE' }
+    const found =
+      BRAND_SECTIONS.find((x) => x.key === selectedFilter) ||
+      BASE_SECTIONS.find((x) => x.key === selectedFilter) ||
+      PACK_SECTIONS.find((x) => x.key === selectedFilter) ||
+      UX_SECTIONS.find((x) => x.key === selectedFilter)
+    return found ? { title: found.label, subtitle: found.subtitle } : { title: '设计资产', subtitle: '' }
+  }, [selectedFilter])
+
   const groupedSections = useMemo(() => {
+    if (selectedFilter !== 'all' && selectedFilter !== 'favorites') {
+      const authentic = filteredEffects.filter((e) => e.category === 'big-tech-authentic')
+      const others = filteredEffects.filter((e) => e.category !== 'big-tech-authentic')
+      const result: Array<{ category: { id: string; title: string; subtitle: string }; items: EffectItem[] }> = []
+      if (authentic.length > 0) {
+        result.push({
+          category: { id: 'big-tech-authentic', title: '大厂原版设计 Case', subtitle: 'Official Design Systems' },
+          items: authentic,
+        })
+      }
+      if (others.length > 0) {
+        result.push({
+          category: {
+            id: 'unified-gallery',
+            title: authentic.length > 0 ? '相关扩展组件与原理' : activeHeader.title,
+            subtitle: authentic.length > 0 ? 'Related Components & Patterns' : activeHeader.subtitle,
+          },
+          items: others,
+        })
+      }
+      return result
+    }
     const groups = CATEGORIES.map((cat) => ({
       category: cat,
       items: filteredEffects.filter((e) => e.category === cat.id),
@@ -322,7 +420,7 @@ export function App() {
       if (b.category.id === 'big-tech-authentic') return 1
       return 0
     })
-  }, [filteredEffects])
+  }, [filteredEffects, selectedFilter, activeHeader])
 
   const counts = useMemo(() => {
     const map: Record<string, number> = {
@@ -336,18 +434,6 @@ export function App() {
     for (const u of UX_SECTIONS) map[u.key] = allowedEffects.filter((e) => matchesFilter(e, u.key)).length
     return map
   }, [allowedEffects, bannedEffects.length, favoriteIds])
-
-  const activeHeader = useMemo(() => {
-    if (selectedFilter === 'all') return { title: '全部可用资产', subtitle: 'All Curated Assets' }
-    if (selectedFilter === 'favorites') return { title: '★ 已收藏资产', subtitle: 'Prioritized for AI Agents' }
-    if (selectedFilter === 'banned') return { title: '已删除黑名单', subtitle: 'NEVER USE' }
-    const found =
-      BRAND_SECTIONS.find((x) => x.key === selectedFilter) ||
-      BASE_SECTIONS.find((x) => x.key === selectedFilter) ||
-      PACK_SECTIONS.find((x) => x.key === selectedFilter) ||
-      UX_SECTIONS.find((x) => x.key === selectedFilter)
-    return found ? { title: found.label, subtitle: found.subtitle } : { title: '设计资产', subtitle: '' }
-  }, [selectedFilter])
 
   const renderSidebarGroup = (
     groupKey: string,
@@ -626,7 +712,7 @@ export function App() {
                   >
                     全部 ({sectionBaseEffects.length})
                   </button>
-                  {availableTags.map(({ tag, count }) => (
+                  {(tagsExpanded ? availableTags : availableTags.slice(0, 8)).map(({ tag, count }) => (
                     <button
                       key={tag}
                       onClick={() => setActiveTag(activeTag === tag ? null : tag)}
@@ -639,6 +725,14 @@ export function App() {
                       {tag} ({count})
                     </button>
                   ))}
+                  {availableTags.length > 8 && (
+                    <button
+                      onClick={() => setTagsExpanded((v) => !v)}
+                      className="px-2.5 py-1 rounded-full text-[11px] font-medium text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-white/[0.06] cursor-pointer"
+                    >
+                      {tagsExpanded ? '收起' : `+${availableTags.length - 8} 更多`}
+                    </button>
+                  )}
                 </div>
               )}
             </div>
@@ -715,14 +809,14 @@ export function App() {
                   <div className="flex items-baseline justify-between">
                     <div className="flex items-baseline gap-2.5">
                       <h3 className="text-sm font-bold text-zinc-800 dark:text-zinc-200 tracking-tight">
-                        {category.number}、{category.title}
+                        {category.title}
                       </h3>
                       <span className="text-[11px] font-mono text-zinc-400">{category.subtitle}</span>
                     </div>
                     <span className="text-[11px] font-mono text-zinc-400">{items.length} 项</span>
                   </div>
 
-                  <div className="grid grid-cols-1 xl:grid-cols-2 2xl:grid-cols-3 gap-6">
+                  <div className="columns-1 md:columns-2 2xl:columns-3 gap-5">
                     {items.map((effect) => (
                       <EffectCard
                         key={effect.id}
@@ -730,7 +824,10 @@ export function App() {
                         highlighted={highlightedId === effect.id}
                         isFavorite={favoriteIds.has(effect.id)}
                         activeTag={activeTag}
-                        onSelectTag={(t) => setActiveTag((prev) => (prev === t ? null : t))}
+                        onSelectTag={(t) => {
+                          const norm = normalizeTag(t)
+                          setActiveTag((prev) => (prev === norm ? null : norm))
+                        }}
                         onToggleFavorite={handleToggleFavorite}
                         onDelete={handleDelete}
                         onCopy={handleCopy}

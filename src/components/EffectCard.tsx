@@ -61,6 +61,17 @@ export const EffectCard: React.FC<EffectCardProps> = React.memo(
       : [effect.name, null]
 
     const isRealSource = REAL_SOURCE_IDS.has(effect.id)
+    const needsFixedStage =
+      effect.category === 'boardui-charts' ||
+      effect.category === 'boardui-templates' ||
+      effect.category === 'scroll-effect' ||
+      effect.id <= 42
+    const stageLayoutClass =
+      effect.category === 'boardui-templates'
+        ? 'h-72 overflow-hidden'
+        : needsFixedStage
+          ? 'h-56 overflow-hidden'
+          : 'min-h-[124px] max-h-[440px] py-5 px-4 flex items-center justify-center overflow-x-hidden overflow-y-auto [&>div]:h-auto'
 
     const handleCopy = () => {
       const payload = `${effect.name} (${effect.description}): ${effect.vibePrompt}`
@@ -73,7 +84,7 @@ export const EffectCard: React.FC<EffectCardProps> = React.memo(
       <article
         id={effect.slug}
         data-effect-id={effect.id}
-        className={`group rounded-2xl bg-white dark:bg-[#111114] border transition-all duration-200 flex flex-col overflow-hidden ${
+        className={`group break-inside-avoid mb-5 rounded-2xl bg-white dark:bg-[#111114] border transition-all duration-200 flex flex-col overflow-hidden ${
           highlighted
             ? 'border-zinc-900 dark:border-zinc-200 ring-2 ring-zinc-900/15 dark:ring-white/20 shadow-lg'
             : isFavorite
@@ -81,31 +92,11 @@ export const EffectCard: React.FC<EffectCardProps> = React.memo(
               : 'border-zinc-200/90 dark:border-white/[0.08] hover:border-zinc-300 dark:hover:border-white/[0.16] shadow-[0_1px_2px_rgba(0,0,0,0.03)] hover:shadow-[0_8px_24px_rgba(0,0,0,0.06)]'
         }`}
       >
-        {/* Interactive Stage */}
-        <div className="relative h-64 w-full overflow-hidden border-b border-zinc-200/80 dark:border-white/[0.07] bg-zinc-50 dark:bg-[#0b0b0e]">
-          <EffectDemoStage effectId={effect.id} />
-
-          {/* Top-left badges */}
-          <div className="pointer-events-none absolute top-2.5 left-2.5 flex items-center gap-1.5 z-20">
-            <span className="px-2 py-0.5 rounded-md bg-white/85 dark:bg-black/70 backdrop-blur-md border border-zinc-200 dark:border-white/10 text-[10px] font-mono text-zinc-600 dark:text-zinc-400 shadow-2xs">
-              #{String(effect.id).padStart(3, '0')}
-            </span>
-            {isRealSource && (
-              <span className="px-1.5 py-0.5 rounded-md bg-zinc-900/85 dark:bg-white/10 backdrop-blur-md text-[10px] font-mono text-white dark:text-zinc-200">
-                源码
-              </span>
-            )}
-            {effect.category === 'big-tech-authentic' && (
-              <span className="px-1.5 py-0.5 rounded-md bg-blue-600/90 dark:bg-blue-500/30 backdrop-blur-md text-[10px] font-semibold text-white dark:text-blue-200">
-                原版 Case
-              </span>
-            )}
-            {isFavorite && (
-              <span className="px-2 py-0.5 rounded-md bg-amber-400/90 dark:bg-amber-500/25 backdrop-blur-md border border-amber-500/50 text-[10px] font-semibold text-zinc-950 dark:text-amber-200">
-                ★ 已收藏
-              </span>
-            )}
-          </div>
+        {/* Interactive Stage (Dynamic height for UI components, fixed for canvas/charts/templates) */}
+        <div
+          className={`relative w-full border-b border-zinc-100 dark:border-white/[0.06] bg-zinc-50/45 dark:bg-white/[0.015] ${stageLayoutClass}`}
+        >
+          <EffectDemoStage effectId={effect.id} dynamicHeight={!needsFixedStage} />
 
           {/* Expand button */}
           <button
@@ -184,6 +175,26 @@ export const EffectCard: React.FC<EffectCardProps> = React.memo(
         {/* Metadata, Clickable Tags & Curation Footer */}
         <div className="p-4 flex-1 flex flex-col justify-between gap-3">
           <div>
+            <div className="flex items-center flex-wrap gap-1.5 mb-1.5">
+              <span className="text-[10px] font-mono text-zinc-400 dark:text-zinc-500">
+                #{String(effect.id).padStart(3, '0')}
+              </span>
+              {effect.category === 'big-tech-authentic' && (
+                <span className="px-1.5 py-0.5 rounded bg-blue-50 dark:bg-blue-500/20 text-[10px] font-semibold text-blue-700 dark:text-blue-300">
+                  原版 Case
+                </span>
+              )}
+              {isRealSource && (
+                <span className="px-1.5 py-0.5 rounded bg-zinc-100 dark:bg-white/10 text-[10px] font-mono text-zinc-700 dark:text-zinc-300">
+                  源码
+                </span>
+              )}
+              {isFavorite && (
+                <span className="px-1.5 py-0.5 rounded bg-amber-100 dark:bg-amber-500/20 text-[10px] font-semibold text-amber-800 dark:text-amber-200">
+                  ★ 已收藏
+                </span>
+              )}
+            </div>
             <div className="min-w-0">
               <h3 className="text-[14px] font-semibold text-zinc-900 [.dark_&]:text-zinc-100 tracking-tight leading-snug truncate">
                 {primaryTitle}

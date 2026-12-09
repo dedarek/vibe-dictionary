@@ -295,7 +295,7 @@ for (const item of EFFECTS) {
   }
 }
 
-export const EffectDemoStage: React.FC<{ effectId: number }> = React.memo(({ effectId }) => {
+export const EffectDemoStage: React.FC<{ effectId: number; dynamicHeight?: boolean }> = React.memo(({ effectId, dynamicHeight = false }) => {
   const ref = useRef<HTMLDivElement>(null)
   const [mounted, setMounted] = useState(effectId <= 18)
 
@@ -328,8 +328,18 @@ export const EffectDemoStage: React.FC<{ effectId: number }> = React.memo(({ eff
     )
   }
   return (
-    <div ref={ref} className="h-full w-full">
-      {mounted ? <Component /> : <div className="h-full w-full bg-zinc-100/70 dark:bg-zinc-950" />}
+    <div ref={ref} className={dynamicHeight ? 'w-full' : 'h-full w-full'}>
+      {mounted ? (
+        <Component />
+      ) : (
+        <div
+          className={
+            dynamicHeight
+              ? 'min-h-[120px] w-full bg-zinc-100/60 dark:bg-zinc-900/40'
+              : 'h-full w-full bg-zinc-100/70 dark:bg-zinc-950'
+          }
+        />
+      )}
     </div>
   )
 })
