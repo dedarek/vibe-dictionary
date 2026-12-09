@@ -256,3 +256,6 @@ All 404 snippets, offline CLI/MCP, TypeScript, production and Pages checks passe
 Iteration 87 — Recipients can run `vibe-dict verify-kit <kit> --from shortlist.json` to check the exact component selection and order against a reviewed list.
 Directory, ZIP and tarball checks matched all 404 slugs in reverse catalog order. Reordered, missing and extra components reported the first differing position.
 All 404 snippets, offline CLI/MCP, TypeScript, production build and Pages checks passed. Stats: 404 allowed, 0 favorites, 0 banned.
+Iteration 88 — `vibe-dict add --kit` installs components from a verified gallery ZIP, CLI ZIP, tarball or kit directory into an existing app.
+A gallery ZIP installed all 404 components, 21 shared images and 3 license notices and passed byte-for-byte audit. Directory and tarball tests covered dry runs, replay, local conflicts, tampering, bans and shortlist order.
+All 404 snippets, offline CLI/MCP, TypeScript, production build and Pages checks passed. Stats: 404 allowed, 0 favorites, 0 banned.

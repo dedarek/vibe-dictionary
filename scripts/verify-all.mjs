@@ -254,8 +254,33 @@ function checkShortlistKit({ project, nested, run }) {
   assert.equal(kit(empty, '-', '[]').components, 0)
   assert.deepEqual(readJson(path.join(empty, 'vibe-library.json')), { version: 1, favorites: [], deleted: [id('button')] })
   assert.ok(kit(empty, '-', '[]', '--check').ok)
+  const out = path.join(project, 'received components')
+  const install = (source, ...flags) => JSON.parse(run('vibe-dict.mjs',
+    ['add', '--kit', source, '--out', out, '--json', ...flags], undefined, nested, prefs))
+  const rejectsInstall = (source, flags, check) => assert.throws(() => install(source, ...flags), error =>
+    error.status === 1 && check(JSON.parse(error.stdout)))
+  const tarball = destination + '.tgz'
+  kit(tarball, file, undefined, '--tarball', '--shared-media', '--lazy', '--component-styles')
+  assert.deepEqual(install(empty).components, [])
+  const plan = install(destination, '--shared-media', '--dry-run')
+  assert.deepEqual(plan.components.map(c => c.slug), slugs)
+  assert.ok(plan.media.length)
+  assert.equal(fs.existsSync(out), false)
+  assert.deepEqual(install(tarball, '--shared-media', '--from', file), { ...plan, dryRun: false })
+  assert.ok(install(destination, '--shared-media').components.every(c => c.action === 'skip'))
+  const local = plan.components[0].destination
+  fs.writeFileSync(local, 'local edit')
+  rejectsInstall(tarball, [], report => report.components[0].action === 'conflict')
+  const wrongOrder = path.join(project, 'reviewed.json')
+  fs.writeFileSync(wrongOrder, JSON.stringify([...rows].reverse()))
+  rejectsInstall(tarball, ['--from', wrongOrder, '--force'], report => report.selectionMismatch.position === 1)
+  fs.appendFileSync(path.join(destination, 'AGENTS.md'), 'changed')
+  rejectsInstall(destination, ['--force'], report => report.issues.some(i => i.file === 'AGENTS.md'))
+  assert.equal(read(local), 'local edit')
   assert.equal(read(prefs), original)
   fs.writeFileSync(prefs, JSON.stringify({ favorites: [], deleted: [slugs[1]] }))
+  rejectsInstall(tarball, ['--force'], report => report.bannedSlugs.includes(slugs[1]))
+  assert.equal(read(local), 'local edit')
   const absent = path.join(project, 'Rejected ranked kit')
   for (const action of [() => kit(absent, file), () => kit(destination, file, undefined, '--check', ...flags)]) {
     assert.throws(action, error => error.status === 1 && JSON.parse(error.stdout).error.includes(slugs[1]))

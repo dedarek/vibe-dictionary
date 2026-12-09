@@ -10,7 +10,7 @@ import { selectionChanges } from './curation-batch.mjs'
 import { compactRules, selectedAssets, selectedProjectAssets } from './curation-rules.mjs'
 import { diagnose } from './doctor.mjs'
 import { manifestDependencies } from './dependency-filter.mjs'
-import { checkKit, exportKit, exportKitArchive, verifyKit } from './export-kit.mjs'
+import { checkKit, exportKit, exportKitArchive, inspectKit, verifyKit } from './export-kit.mjs'
 import { exportShadcn } from './export-shadcn.mjs'
 import { listPresets, usePreset } from './presets.mjs'
 import { syncRules } from './sync-rules.mjs'
@@ -119,7 +119,7 @@ function printHelp() {
   vibe-dict verify-kit <dir|file.zip|file.tgz> [--from <file|->] [--json]   在接收项目核对设计包内容、禁用项及所选组件顺序
   vibe-dict export-shadcn <file.json> [--from <file|->] [--check] [--json] 导出或核对所选组件的 shadcn 安装文件
   vibe-dict export-shadcn <dir> --registry [--from <file|->] [--check] [--json] 导出或核对可按组件安装的静态 shadcn 注册表
-  vibe-dict add <id-or-slug... | --favorites | --from <file|->> [--out <dir>] [--shared-media] [--dry-run] [--force] [--json]
+  vibe-dict add <id-or-slug... | --favorites | --from <file|-> | --kit <dir|file.zip|file.tgz> [--from <file|->]> [--out <dir>] [--shared-media] [--dry-run] [--force] [--json]
                                        安装组件并列出导入语句和依赖（默认 ./src/components/vibe）
   vibe-dict show <id-or-slug>           查看单个资产详情与 Prompt
   vibe-dict stats [--json]              查看总数 / 允许数 / 收藏数 / 黑名单数
@@ -141,6 +141,19 @@ function printHelp() {
 function printExportIssues(issues) {
   const labels = { missing: '缺失', different: '内容有差异', unexpected: '多余', 'wrong-type': '类型不符' }
   for (const { file, issue } of issues) console.log(`${labels[issue]} · ${file}`)
+}
+
+function printKitVerification(report, json) {
+  if (json) console.log(JSON.stringify(report, null, 2))
+  else {
+    printExportIssues(report.issues)
+    if (report.selectionMismatch) {
+      const { position, expected, actual } = report.selectionMismatch
+      console.log(`清单第 ${position} 项不同 · 预期 ${expected ?? '（清单结束）'} · 实际 ${actual ?? '（清单结束）'}`)
+    }
+    for (const slug of report.bannedSlugs) console.log(`接收项目已禁用: ${slug}`)
+    console.log(`${report.components} 个组件 · ${report.ok ? '核对通过' : '核对失败'} · ${report.archive ?? report.directory}`)
+  }
 }
 
 function shortlistArgument(values) {
@@ -312,16 +325,7 @@ function main(args) {
     const from = shortlistArgument(values.from)
     const shortlist = from && readShortlist(from, bySlug)
     const report = verifyKit(ROOT, catalog.effects, store.read(), positionals[0], shortlist)
-    if (values.json) console.log(JSON.stringify(report, null, 2))
-    else {
-      printExportIssues(report.issues)
-      if (report.selectionMismatch) {
-        const { position, expected, actual } = report.selectionMismatch
-        console.log(`清单第 ${position} 项不同 · 预期 ${expected ?? '（清单结束）'} · 实际 ${actual ?? '（清单结束）'}`)
-      }
-      for (const slug of report.bannedSlugs) console.log(`接收项目已禁用: ${slug}`)
-      console.log(`${report.components} 个组件 · ${report.ok ? '核对通过' : '核对失败'} · ${report.archive ?? report.directory}`)
-    }
+    printKitVerification(report, values.json)
     return report.ok ? 0 : 1
   }
   // Finish reading a piped shortlist before looking up current project bans.
@@ -531,7 +535,16 @@ Before writing any frontend/UI code, you MUST query the user's curated design li
 
   if (cmd === 'add') {
     const options = addOptions
-    const assets = options.favorites ? selectedProjectAssets(catalog.effects, library).preferred : shortlist ?? options.targets.map(target => {
+    let selection = shortlist
+    if (options.kit) {
+      const { report, assets } = inspectKit(ROOT, catalog.effects, library, options.kit, shortlist)
+      if (!report.ok) {
+        printKitVerification(report, hasFlag('--json'))
+        return 1
+      }
+      selection = assets
+    }
+    const assets = options.favorites ? selectedProjectAssets(catalog.effects, library).preferred : selection ?? options.targets.map(target => {
       const eff = resolveEffect(catalog, target)
       if (!eff) throw new Error(`未找到词条: ${target}`)
       return eff
@@ -539,7 +552,7 @@ Before writing any frontend/UI code, you MUST query the user's curated design li
     for (const eff of assets) {
       if (delSet.has(eff.id)) throw new Error(`拒绝安装: #${eff.id} ${eff.name} 已被用户拉黑删除`)
     }
-    const batch = options.favorites || Boolean(options.from) || options.targets.length > 1
+    const batch = options.favorites || selection !== undefined || options.targets.length > 1
     const report = batch ? addComponents(ROOT, [...new Set(assets)], options) : addComponent(ROOT, assets[0], options)
     const ok = batch ? report.ok : report.action !== 'conflict'
     if (hasFlag('--json')) {

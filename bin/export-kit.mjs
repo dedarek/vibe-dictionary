@@ -164,6 +164,10 @@ export function checkKit(root, effects, library, output, options = {}) {
 // Regenerate both representations from trusted catalog assets and compare them
 // with the received files using the selection and format declared by the kit.
 export function verifyKit(root, effects, library, output, shortlist) {
+  return inspectKit(root, effects, library, output, shortlist).report
+}
+
+export function inspectKit(root, effects, library, output, shortlist) {
   const location = path.resolve(output)
   const stat = fs.lstatSync(location, { throwIfNoEntry: false })
   const extension = path.extname(location).toLowerCase()
@@ -221,7 +225,7 @@ export function verifyKit(root, effects, library, output, shortlist) {
       }
     }
   }
-  return result
+  return { report: result, assets: result.ok ? chosen.preferred : [] }
 }
 
 export function exportKit(root, effects, library, output, options = {}) {

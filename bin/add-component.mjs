@@ -23,6 +23,10 @@ export function parseAddArgs(args) {
   const options = { out: defaultComponentDirectory, dryRun: false, force: false, targets: [] }
   for (let i = 0; i < args.length; i++) {
     switch (args[i]) {
+      case '--kit':
+        if (options.kit || !args[i + 1] || args[i + 1].startsWith('--')) throw new Error('--kit 需要一个设计包目录、.zip 或 .tgz 路径')
+        options.kit = args[++i]
+        break
       case '--from':
         if (options.from || !args[i + 1] || args[i + 1].startsWith('--')) throw new Error('--from 需要一个 JSON 文件路径或 -')
         options.from = args[++i]
@@ -41,11 +45,13 @@ export function parseAddArgs(args) {
         options.targets.push(args[i])
     }
   }
-  if (options.from) {
+  if (options.kit) {
+    if (options.favorites || options.targets.length) throw new Error('--kit 与 --favorites 或位置参数不能同时使用')
+  } else if (options.from) {
     if (options.favorites || options.targets.length) throw new Error('--from 与 --favorites 或位置参数不能同时使用')
   } else {
     if (options.favorites && options.targets.length) throw new Error('--favorites 与指定组件不能同时使用')
-    if (!options.favorites && !options.targets.length) throw new Error('请指定要安装的组件 ID、slug、--from 或 --favorites')
+    if (!options.favorites && !options.targets.length) throw new Error('请指定要安装的组件 ID、slug、--from、--kit 或 --favorites')
   }
   return options
 }

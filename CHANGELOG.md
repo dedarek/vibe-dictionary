@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- `vibe-dict add --kit` installs components directly from a verified gallery ZIP, CLI tarball, ZIP or kit directory. It honors receiving-project bans and supports dry runs, shared images and reviewed shortlists.
+
 - Recipients can pass `--from shortlist.json` to `verify-kit` to check a directory, ZIP or tarball against their reviewed component order. The command reports the first differing position and accepts a shortlist on stdin.
 
 - Run `vibe-dict verify-kit ./vibe-design-kit.zip` to check a gallery download or CLI ZIP against the local dictionary and receiving project’s bans before extraction.

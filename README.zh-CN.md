@@ -223,6 +223,15 @@ Vite 客户端项目可运行 `vibe-dict export-kit ./design-kit --shared-media`
 
 收到设计包后，在**接收项目**中使用与导出方相同版本的词典，运行 `vibe-dict verify-kit ./vibe-design-kit.zip --json`，可直接核对从画廊下载或由 `export-kit --zip` 导出的设计包。对于 `export-kit --tarball` 生成的包，运行 `vibe-dict verify-kit ./design-kit.tgz --json`。命令在内存中读取归档，压缩前后大小上限均为 128 MiB。也可传入导出目录、解压后的 ZIP 目录或 tarball 的 `package/` 目录。较大或重新打包的归档可用目录方式核对。命令按包内清单的顺序和格式重新生成预期内容，逐文件核对字节，再检查接收项目的禁用项。全部匹配时退出码为 0。失败时退出码为 1，`issues` 列出文件差异，`bannedSlugs` 列出命中的禁用项。元数据无法读取时，`error` 给出原因。
 
+要把收到的设计包装进现有应用，在接收项目中用与导出方相同版本的词典运行以下命令。
+
+```sh
+vibe-dict add --kit ./vibe-design-kit.zip --shared-media --dry-run
+vibe-dict add --kit ./vibe-design-kit.zip --shared-media
+```
+
+`--kit` 接受画廊 ZIP、CLI ZIP、tarball 和导出目录。命令先核对整包内容和接收项目的禁用项，再按清单顺序把组件 TSX、所需许可和共享图片安装到 `src/components/vibe`。省略 `--shared-media` 时图片内嵌在 TSX 中。项目沿用自己的偏好和 Agent 规则。可用 `--out <目录>` 更改安装位置，也可加 `--from shortlist.json` 指定已审阅的组件与顺序。目标文件有冲突时整批停止，核对本地修改后可用 `--force` 覆盖冲突文件。
+
 要核对收到的组件及其顺序，在接收项目中运行 `vibe-dict verify-kit ./vibe-design-kit.zip --from shortlist.json --json`。目录和 tarball 同样支持 `--from`。清单为含 `slug` 字段的 JSON 数组，可用 `--from -` 从标准输入读取。重复 slug 以首次出现的位置为准，空清单要求包内组件数为零。匹配时 `selectionMismatch` 为 `null`。有差异时退出码为 1，该字段给出首个差异的位置（从 1 开始）、预期 slug 和实际 slug。某一侧为 `null` 表示该清单已结束。
 
 运行 `vibe-dict audit --out ./design-kit/components --json` 可核对导出的源码和图片字节。若图片缺失或被改动，受影响组件的 `mediaIssues` 会列出文件及原因，命令退出码为 1。

@@ -254,6 +254,15 @@ Direct archive verification reads entries in memory (128 MiB limit for both the 
 
 The command takes the ordered selection and format from the kit, regenerates the expected files locally, and compares every file byte for byte. Exit status 0 means the kit matches its enclosed selection and every included component is allowed in the receiving project. On failure, `issues` lists file differences, `bannedSlugs` lists project bans found in the selection, and unreadable metadata produces an `error`.
 
+To install the components from a received kit into your app, run these commands from the receiving project with the same dictionary revision used to export it.
+
+```sh
+vibe-dict add --kit ./vibe-design-kit.zip --shared-media --dry-run
+vibe-dict add --kit ./vibe-design-kit.zip --shared-media
+```
+
+`--kit` accepts a gallery ZIP, CLI ZIP, tarball or exported directory. It verifies the entire kit and checks project bans before installing the selected components in manifest order under `src/components/vibe`. The installer writes the TSX and required license notices, plus local images with `--shared-media`. It keeps the receiving project's preferences and agent instructions. Use `--out <dir>` for a different destination or add `--from shortlist.json` to require a reviewed selection and order. A file conflict stops the batch. After inspecting local edits, use `--force` to replace conflicting files in a verified install.
+
 To require the exact components you reviewed, run `vibe-dict verify-kit ./vibe-design-kit.zip --from shortlist.json --json` in the receiving project. Directories and tarballs accept the same option. Supply ranked JSON rows with a `slug` field, or use `--from -` for stdin. As in `export-kit`, repeated slugs count once, in first-seen order. An empty list requires an empty kit. With `--from`, `selectionMismatch` is `null` on a match. Otherwise the command exits with status 1 and reports the first differing position (starting at 1), the expected slug and the actual slug. A `null` slug marks the end of that list.
 
 Both `export-kit` and `export-shadcn` verify each selected snippet and each license they include against the packaged SHA-256 manifest. This also applies to `--check`. A damaged input stops the command with exit status 1 before it publishes the export. With `--json`, the `error` field names the affected path.

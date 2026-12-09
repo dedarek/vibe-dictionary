@@ -52,6 +52,24 @@ export async function checkGalleryKit(vite, root, temp, effects) {
       assert.equal(report.ok, true)
       assert.equal(report.components, requested.length)
       assert.deepEqual(checkKit(root, effects, library, directory).issues, [])
+      if (name === 'all') {
+        const out = path.join(temp, 'installed gallery ZIP')
+        const prefs = path.join(temp, 'gallery-recipient.json')
+        const original = JSON.stringify({ favorites: ['case-apple-control-center'], deleted: [] })
+        fs.writeFileSync(prefs, original)
+        const cli = (...args) => JSON.parse(execFileSync(process.execPath,
+          [path.join(root, 'bin/vibe-dict.mjs'), ...args, '--out', out, '--json'], {
+            cwd: temp, encoding: 'utf8', env: { ...process.env, VIBE_LIBRARY_PATH: prefs },
+          }))
+        const installed = cli('add', '--kit', zip, '--shared-media')
+        assert.deepEqual(installed.components.map(c => c.slug), requested)
+        const audit = cli('audit', '--require-notices')
+        assert.ok(audit.ok && audit.components.length === requested.length)
+        assert.deepEqual(audit.unrecognized, [])
+        assert.equal(fs.readFileSync(prefs, 'utf8'), original)
+        assert.deepEqual(fs.readdirSync(out).filter(name => !name.endsWith('.tsx')).sort(), ['licenses', 'media'])
+        console.log(`Installed ${installed.components.length} components, ${installed.media.length} images and ${installed.notices.length} notices directly from the gallery ZIP and audited their bytes.`)
+      }
     }
     assert.ok(sizes.all < sizes.stored / 2, 'Expected native compression to at least halve the full design kit')
     console.log(`All ${effects.length} favorites: ${sizes.stored} bytes stored, ${sizes.all} bytes compressed. Both archives matched the CLI export.`)
