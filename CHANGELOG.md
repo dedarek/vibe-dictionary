@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- The Pages artifact ships 8,977,872 fewer bytes of image files. Eight retired images remain available in the source checkout under `scripts/media-archive/`.
+
 - The gallery's portrait, abstract artwork and watch photos now use full-resolution progressive JPEGs. Loading all three transfers 836 KB, down from 2.44 MB.
 
 - The MCP prompt picker offers current project rules and a component implementation brief. Slug completion searches the permitted catalog and respects changes to project bans.

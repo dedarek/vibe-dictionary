@@ -271,3 +271,6 @@ All 404 snippets, offline CLI/MCP regressions, TypeScript, production build and 
 Iteration 92 — The gallery now serves the three studio photos as 1200 × 896 progressive JPEGs, reducing their combined transfer from 2,440,591 to 835,775 bytes (65.8%).
 The visionOS Library and Explore views loaded all three at their original dimensions; desktop light and mobile dark previews fit their viewports. All three photos scored at least 0.9865 SSIM against their masters.
 All 404 snippets, TypeScript, production build and Pages checks passed. Restoring the original watch photo tripped the new 900 KiB budget. Stats: 404 allowed, 0 favorites, 0 banned.
+Iteration 93 — Archived eight unused images outside public/, shrinking the production build from 25,861,949 to 16,884,077 bytes (34.7%).
+All 24 gallery images matched their previous bytes. The Pages check detected the restored settings artwork master at its former public path.
+All 404 snippets, TypeScript, production build and Pages checks passed. Stats: 404 allowed, 0 favorites, 0 banned.

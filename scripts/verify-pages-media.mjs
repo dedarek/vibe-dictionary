@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import path from 'node:path'
+import { fileURLToPath } from 'node:url'
 
 const [dist = 'dist', base = '/vibe-dictionary/'] = process.argv.slice(2)
 assert.ok(base.startsWith('/') && base.endsWith('/'), 'Expected the build base, including its trailing slash')
@@ -34,3 +35,17 @@ for (const name of ['portrait', 'abstract-art', 'macro-watch']) {
 }
 assert.ok(studioBytes <= 900 * 1024, `Studio photos exceed 900 KiB combined: ${studioBytes} bytes`)
 console.log(`Studio photo payload: ${studioBytes} bytes.`)
+
+// The archive mirrors former public paths. A smaller derivative can reuse a path.
+const archive = fileURLToPath(new URL('./media-archive/', import.meta.url))
+const publishedOriginals = []
+for (const name of fs.readdirSync(archive, { recursive: true })) {
+  const original = path.join(archive, name)
+  const source = fs.statSync(original)
+  if (!source.isFile()) continue
+  const published = path.join(dist, name)
+  const stat = fs.statSync(published, { throwIfNoEntry: false })
+  if (!stat?.isFile() || stat.size !== source.size) continue
+  if (fs.readFileSync(published).equals(fs.readFileSync(original))) publishedOriginals.push(name)
+}
+assert.deepEqual(publishedOriginals, [], 'Pages includes archived media at its former public path')

@@ -19,6 +19,8 @@ photo=portrait.jpg
 djpeg -rgb "scripts/studio-originals/$photo" | cjpeg -quality 90 -sample 1x1 -optimize -progressive > "public/images/$photo"
 ```
 
+Vite copies the entire `public/` directory into the Pages artifact. Retired gallery images live in `scripts/media-archive/`, organized by their former public paths. The Pages check catches archived originals copied back to those paths.
+
 ## Run the pull request checks
 
 ```sh
