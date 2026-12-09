@@ -23,6 +23,9 @@ type FilterKey =
   | 'brand:aws'
   | 'brand:tencent'
   | 'brand:linear'
+  | 'brand:figma'
+  | 'brand:notion'
+  | 'brand:stripe'
   | 'base:form'
   | 'base:nav'
   | 'base:data'
@@ -40,13 +43,16 @@ type FilterKey =
   | 'pack:bigtech'
 
 const BRAND_SECTIONS: Array<{ key: FilterKey; brand: string; label: string; subtitle: string }> = [
-  { key: 'pack:authentic', brand: 'authentic', label: '★ 大厂原版 Case', subtitle: 'Official Design Systems (30)' },
+  { key: 'pack:authentic', brand: 'authentic', label: '★ 大厂原版 Case', subtitle: 'Big Tech Design Systems' },
   { key: 'brand:apple', brand: 'apple', label: 'Apple · 苹果风格', subtitle: 'Apple HIG · Liquid Glass & Spring' },
   { key: 'brand:google', brand: 'google', label: 'Google · Material 3', subtitle: 'Material 3 · Gemini & Elevation' },
   { key: 'brand:openai', brand: 'openai', label: 'OpenAI · AI 原生', subtitle: 'ChatGPT · Agents & Composers' },
   { key: 'brand:aws', brand: 'aws', label: 'AWS · 云控制台', subtitle: 'Cloudscape · Tables & Reliability' },
   { key: 'brand:tencent', brand: 'tencent', label: '腾讯 · TDesign / 微信', subtitle: 'TDesign · Mobile & Enterprise' },
   { key: 'brand:linear', brand: 'linear', label: 'Linear / Vercel · 极简开发', subtitle: 'Linear / Vercel · Command & Speed' },
+  { key: 'brand:figma', brand: 'figma', label: 'Figma · 设计面板', subtitle: 'Layers, Layout & Properties' },
+  { key: 'brand:notion', brand: 'notion', label: 'Notion · 文档与数据库', subtitle: 'Blocks, Views & Properties' },
+  { key: 'brand:stripe', brand: 'stripe', label: 'Stripe · 支付与账单', subtitle: 'Payments, Billing & Workbench' },
 ]
 
 const BASE_SECTIONS: Array<{ key: FilterKey; label: string; subtitle: string }> = [
@@ -556,7 +562,7 @@ export function App() {
       {/* Compact Sticky Top Bar */}
       <header className="sticky top-0 z-40 h-[57px] border-b border-zinc-200 dark:border-white/[0.08] bg-white/90 dark:bg-[#09090b]/90 backdrop-blur-xl">
         <div className="h-full px-4 sm:px-6 flex items-center justify-between gap-3">
-          <div className="flex items-center gap-2.5 min-w-0">
+          <div className="flex items-center gap-2.5 shrink-0">
             <button
               onClick={() => setMobileNavOpen(true)}
               aria-label="打开分类侧边栏"
@@ -564,13 +570,13 @@ export function App() {
             >
               <Menu className="w-4 h-4" />
             </button>
-            <div className="w-8 h-8 rounded-xl bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-950 flex items-center justify-center shrink-0">
+            <div className="w-8 h-8 rounded-xl bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-950 hidden lg:flex items-center justify-center shrink-0">
               <Sparkles className="w-4 h-4" />
             </div>
             <div className="min-w-0">
               <div className="flex items-center gap-2">
                 <h1 className="text-base font-black tracking-tight text-zinc-900 dark:text-white">VIBE.DICT</h1>
-                <span className="px-2 py-0.5 rounded-full bg-zinc-100 dark:bg-white/[0.06] border border-zinc-200 dark:border-white/10 text-[11px] font-mono text-zinc-600 dark:text-zinc-300 whitespace-nowrap shrink-0">
+                <span className="hidden lg:inline px-2 py-0.5 rounded-full bg-zinc-100 dark:bg-white/[0.06] border border-zinc-200 dark:border-white/10 text-[11px] font-mono text-zinc-600 dark:text-zinc-300 whitespace-nowrap shrink-0">
                   {allowedEffects.length} / {EFFECTS.length}
                 </span>
               </div>
@@ -580,7 +586,7 @@ export function App() {
             </div>
           </div>
 
-          <div className="flex items-center gap-2 flex-1 sm:flex-initial justify-end">
+          <div className="flex items-center gap-1.5 sm:gap-2 min-w-0 flex-1 lg:flex-initial justify-end">
             {/* Gallery Grid / Focus Curation Deck Switcher */}
             <div className="hidden sm:flex items-center p-0.5 rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-white/[0.08]">
               <button
@@ -607,7 +613,7 @@ export function App() {
               </button>
             </div>
 
-            <div className="relative flex-1 sm:w-52">
+            <div className="relative min-w-0 flex-1 lg:w-52">
               <Search className="w-3.5 h-3.5 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 value={searchQuery}
@@ -648,11 +654,12 @@ export function App() {
 
             <button
               onClick={() => setPaletteOpen(true)}
+              aria-label="跳转到素材"
               className="shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-900 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-white/[0.08] text-xs text-zinc-700 dark:text-zinc-300 cursor-pointer"
             >
               <Command className="w-3.5 h-3.5 text-zinc-500 dark:text-zinc-400" />
               <span className="hidden md:inline">跳转</span>
-              <kbd className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-white dark:bg-white/10 text-zinc-600 dark:text-zinc-300 border border-zinc-200 dark:border-transparent">
+              <kbd className="hidden sm:inline text-[10px] font-mono px-1.5 py-0.5 rounded bg-white dark:bg-white/10 text-zinc-600 dark:text-zinc-300 border border-zinc-200 dark:border-transparent">
                 ⌘K
               </kbd>
             </button>
@@ -905,8 +912,8 @@ export function App() {
                   <X className="w-4 h-4" />
                 </button>
               </div>
-              <div className="h-80 w-full bg-zinc-50 dark:bg-[#0b0b0e] border-b border-zinc-200 dark:border-white/10">
-                <EffectDemoStage effectId={expandedEffect.id} />
+              <div className={`w-full bg-zinc-50 dark:bg-[#0b0b0e] border-b border-zinc-200 dark:border-white/10 ${expandedEffect.category === 'big-tech-authentic' ? 'p-4' : 'h-80'}`}>
+                <EffectDemoStage effectId={expandedEffect.id} dynamicHeight={expandedEffect.category === 'big-tech-authentic'} />
               </div>
               <div className="p-4 space-y-3">
                 <p className="text-sm text-zinc-600 dark:text-zinc-300">{expandedEffect.description}</p>

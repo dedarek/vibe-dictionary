@@ -66,11 +66,13 @@ export const EffectCard: React.FC<EffectCardProps> = React.memo(
       effect.category === 'boardui-templates' ||
       effect.category === 'scroll-effect' ||
       effect.id <= 42
+    const isAuthentic = effect.category === 'big-tech-authentic'
     const stageLayoutClass =
       effect.category === 'boardui-templates'
         ? 'h-72 overflow-hidden'
         : needsFixedStage
           ? 'h-56 overflow-hidden'
+          : isAuthentic ? 'py-5 px-4'
           : 'min-h-[124px] max-h-[440px] py-5 px-4 flex items-center justify-center overflow-x-hidden overflow-y-auto [&>div]:h-auto'
 
     const handleCopy = () => {
@@ -143,8 +145,8 @@ export const EffectCard: React.FC<EffectCardProps> = React.memo(
               </header>
               <div hidden={view !== 'Preview'}>
                 <UNSAFE_PortalProvider getContainer={() => dialog.current!}>
-                  <div className="h-80 w-full border-b border-zinc-200 bg-zinc-50 [.dark_&]:border-white/10 [.dark_&]:bg-[#0b0b0e]">
-                    <EffectDemoStage effectId={effect.id} />
+                  <div className={`w-full border-b border-zinc-200 bg-zinc-50 [.dark_&]:border-white/10 [.dark_&]:bg-[#0b0b0e] ${isAuthentic ? 'p-4' : 'h-80'}`}>
+                    <EffectDemoStage effectId={effect.id} dynamicHeight={isAuthentic} />
                   </div>
                 </UNSAFE_PortalProvider>
                 <div className="space-y-3 p-4">

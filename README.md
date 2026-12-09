@@ -4,7 +4,7 @@ Vibe Dictionary is a React gallery of interactive UI components, motion effects,
 
 ## Light-First Gallery
 
-The gallery opens in a light theme and includes a dark mode switch. Browse the Big Tech style zones for Apple, Google Material, OpenAI, AWS, Tencent, and Linear / Vercel, or filter by asset category and tag. Favorites are preferred assets. Removing an asset adds it to your ban list and marks it **NEVER USE** in the agent prompt.
+The gallery opens in a light theme and includes a dark mode switch. Browse the Big Tech style zones for Apple, Google Material, OpenAI, AWS, Tencent, Linear / Vercel, Figma, Notion, and Stripe, or filter by asset category and tag. Favorites are preferred assets. Removing an asset adds it to your ban list and marks it **NEVER USE** in the agent prompt.
 
 ```bash
 npm ci
@@ -12,6 +12,12 @@ npm run dev
 ```
 
 The local Vite development server saves curation to `vibe-library.json`. The static GitHub Pages gallery saves curation in the current browser.
+
+Three studies to try from the brand sidebar:
+
+- **Figma Auto Layout Inspector** — switch the frame to vertical flow and change the gap between its children. [Figma auto layout guide](https://help.figma.com/hc/en-us/articles/360040451373-Guide-to-auto-layout-in-Figma)
+- **Notion Synced Block** — edit the handbook or the planning page to update both copies. [Notion synced blocks](https://www.notion.com/help/synced-blocks)
+- **Stripe Payout Reconciliation** — select a sample payout and trace its net amount to charges, refunds, and fees. [Stripe payout reconciliation](https://docs.stripe.com/reports/payout-reconciliation)
 
 ## Style Presets
 

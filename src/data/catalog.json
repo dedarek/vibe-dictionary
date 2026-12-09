@@ -6754,6 +6754,261 @@
         "clipboard"
       ],
       "vibePrompt": "Use Geist Mono-style inline code, a compact package-manager switch and a subtle status toast after copying to the clipboard."
+    },
+    {
+      "id": 431,
+      "slug": "case-figma-auto-layout",
+      "name": "Figma Auto Layout Inspector",
+      "description": "选择横向或纵向排列，画布同步反映子图层之间的距离。",
+      "category": "big-tech-authentic",
+      "interactionHint": "切换 Flow，再调整 Gap。",
+      "brands": [
+        "figma"
+      ],
+      "tags": [
+        "auto-layout",
+        "spacing",
+        "inspector"
+      ],
+      "vibePrompt": "Draw a blue selection boundary around a padded flex frame. Switch its axis and update the pixel gap without resizing its children."
+    },
+    {
+      "id": 432,
+      "slug": "case-figma-fill",
+      "name": "Figma Fill & Opacity",
+      "description": "同一形状的填充色和透明度可分别编辑，底层点阵透出。",
+      "category": "big-tech-authentic",
+      "interactionHint": "点色块选颜色，拖动透明度滑杆。",
+      "brands": [
+        "figma"
+      ],
+      "tags": [
+        "fill",
+        "color",
+        "opacity"
+      ],
+      "vibePrompt": "Keep color and opacity independent. Pair a hex readout with a native swatch and expose the canvas grid through translucent fills."
+    },
+    {
+      "id": 433,
+      "slug": "case-figma-layers",
+      "name": "Figma Layers Panel",
+      "description": "图层树可折叠，表面与文字各有独立的可见状态。",
+      "category": "big-tech-authentic",
+      "interactionHint": "选择图层，点眼睛查看画布变化，再折叠父节点。",
+      "brands": [
+        "figma"
+      ],
+      "tags": [
+        "layers",
+        "tree",
+        "visibility"
+      ],
+      "vibePrompt": "Indent the frame children, tint the selected row blue and keep visibility independent of selection or disclosure."
+    },
+    {
+      "id": 434,
+      "slug": "case-figma-constraints",
+      "name": "Figma Horizontal Constraints",
+      "description": "改变父框宽度时，色块依照左、中、右约束保持对齐。",
+      "category": "big-tech-authentic",
+      "interactionHint": "选择水平约束，再拖动父框宽度。",
+      "brands": [
+        "figma"
+      ],
+      "tags": [
+        "constraints",
+        "layout",
+        "alignment"
+      ],
+      "vibePrompt": "Use a resizable blue-outlined frame. Preserve the fixed inset or center position of the child as the frame width changes."
+    },
+    {
+      "id": 435,
+      "slug": "case-figma-variants",
+      "name": "Figma Instance Properties",
+      "description": "按钮实例接受样式变体和图标可见性两个独立覆盖项。",
+      "category": "big-tech-authentic",
+      "interactionHint": "切换 Variant 或勾选 Show icon。",
+      "brands": [
+        "figma"
+      ],
+      "tags": [
+        "variants",
+        "instance",
+        "properties"
+      ],
+      "vibePrompt": "Use purple component outlines and compact property rows. Apply the variant and boolean icon override independently to the same instance."
+    },
+    {
+      "id": 436,
+      "slug": "case-notion-slash-menu",
+      "name": "Notion Slash Command Menu",
+      "description": "斜杠后输入块名称即可插入标题、引用或待办。",
+      "category": "big-tech-authentic",
+      "interactionHint": "输入 /todo 并按回车，或从菜单选择块。",
+      "brands": [
+        "notion"
+      ],
+      "tags": [
+        "slash-command",
+        "blocks",
+        "editor"
+      ],
+      "vibePrompt": "Filter block types inline after a slash. Insert a real heading, quote or checkbox in document order and return focus to the insertion point."
+    },
+    {
+      "id": 437,
+      "slug": "case-notion-database-filter",
+      "name": "Notion Database Status Filter",
+      "description": "数据库按状态属性筛选，保留页面标题和状态标签。",
+      "category": "big-tech-authentic",
+      "interactionHint": "选择过滤条件，再切回 All statuses。",
+      "brands": [
+        "notion"
+      ],
+      "tags": [
+        "database",
+        "filter",
+        "table"
+      ],
+      "vibePrompt": "Use warm hairline dividers and muted status property pills. Filter rows before rendering the table while keeping its headers stable."
+    },
+    {
+      "id": 438,
+      "slug": "case-notion-toggle-list",
+      "name": "Notion Callout & Toggle List",
+      "description": "提示块下的折叠清单保留每项勾选状态。",
+      "category": "big-tech-authentic",
+      "interactionHint": "勾选校对项，收起清单查看完成数。",
+      "brands": [
+        "notion"
+      ],
+      "tags": [
+        "callout",
+        "disclosure",
+        "checklist"
+      ],
+      "vibePrompt": "Set a warm callout above a native disclosure. Retain checked tasks and show their count beside the toggle title."
+    },
+    {
+      "id": 439,
+      "slug": "case-notion-synced-block",
+      "name": "Notion Synced Block",
+      "description": "两个页面的同步块双向共享同一段正文。",
+      "category": "big-tech-authentic",
+      "interactionHint": "在任一页面编辑文字，查看另一处同步。",
+      "brands": [
+        "notion"
+      ],
+      "tags": [
+        "synced-block",
+        "editor",
+        "collaboration"
+      ],
+      "vibePrompt": "Outline the original and its copy in muted red. Bind both editable blocks to one value and keep the page context visible."
+    },
+    {
+      "id": 440,
+      "slug": "case-notion-status-board",
+      "name": "Notion Board Status Groups",
+      "description": "数据库卡按状态归组，修改卡片属性会同时更新两列计数。",
+      "category": "big-tech-authentic",
+      "interactionHint": "改变卡片状态，把它移到另一组。",
+      "brands": [
+        "notion"
+      ],
+      "tags": [
+        "board",
+        "status",
+        "database"
+      ],
+      "vibePrompt": "Group page cards in two fluid columns. Drive group membership and counts from the same editable status property."
+    },
+    {
+      "id": 441,
+      "slug": "case-stripe-payments",
+      "name": "Stripe Payments Ledger",
+      "description": "支付金额与客户对齐展示，页签按支付结果筛选。",
+      "category": "big-tech-authentic",
+      "interactionHint": "选择 Failed，查看失败的支付记录。",
+      "brands": [
+        "stripe"
+      ],
+      "tags": [
+        "payments",
+        "ledger",
+        "filter"
+      ],
+      "vibePrompt": "Use compact dashboard rows, tabular currency and text-labeled status pills. Underline the active status filter in indigo."
+    },
+    {
+      "id": 442,
+      "slug": "case-stripe-invoice",
+      "name": "Stripe Invoice Line Items",
+      "description": "已付发票可展开查看数量、单价与各项小计。",
+      "category": "big-tech-authentic",
+      "interactionHint": "展开 Line items，对照付款总额。",
+      "brands": [
+        "stripe"
+      ],
+      "tags": [
+        "invoice",
+        "billing",
+        "disclosure"
+      ],
+      "vibePrompt": "Pair invoice number and paid status with a prominent total. Derive extended amounts and the total from integer-cent line items."
+    },
+    {
+      "id": 443,
+      "slug": "case-stripe-subscription-quantity",
+      "name": "Stripe Subscription Quantity",
+      "description": "席位数量与计费周期共同决定订阅的经常性金额。",
+      "category": "big-tech-authentic",
+      "interactionHint": "增减席位，切换月付和年付。",
+      "brands": [
+        "stripe"
+      ],
+      "tags": [
+        "subscription",
+        "quantity",
+        "pricing"
+      ],
+      "vibePrompt": "Keep the unit price and interval beside the stepper. Multiply the selected recurring price by seat count and enforce a minimum of one."
+    },
+    {
+      "id": 444,
+      "slug": "case-stripe-payout",
+      "name": "Stripe Payout Reconciliation",
+      "description": "每次打款展示该批收款、退款、手续费与净额。",
+      "category": "big-tech-authentic",
+      "interactionHint": "切换批次日期，对照净打款金额。",
+      "brands": [
+        "stripe"
+      ],
+      "tags": [
+        "payout",
+        "reconciliation",
+        "balance"
+      ],
+      "vibePrompt": "Select a settlement batch and reconcile gross charges less refunds and fees to one net bank payout in integer cents."
+    },
+    {
+      "id": 445,
+      "slug": "case-stripe-event-deliveries",
+      "name": "Stripe Webhook Event Deliveries",
+      "description": "事件投递列表将 HTTP 响应与本次事件的标识符关联。",
+      "category": "big-tech-authentic",
+      "interactionHint": "选择一条投递记录，查看响应和事件摘要。",
+      "brands": [
+        "stripe"
+      ],
+      "tags": [
+        "webhook",
+        "events",
+        "workbench"
+      ],
+      "vibePrompt": "Render selectable endpoint deliveries with HTTP response codes and timestamps. Bind the detail status and JSON event summary to the selected attempt."
     }
   ]
 }

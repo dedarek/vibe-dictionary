@@ -8,6 +8,10 @@ const aws = demoPack(() => import('./authentic/AWS'))
 const tencent = demoPack(() => import('./authentic/Tencent'))
 const linear = demoPack(() => import('./authentic/LinearVercel'))
 
+const figma = demoPack(() => import('./authentic/Figma'))
+const notion = demoPack(() => import('./authentic/Notion'))
+const stripe = demoPack(() => import('./authentic/Stripe'))
+
 type CaseSlug = (typeof BIGTECH_AUTHENTIC_EFFECTS)[number]['slug']
 
 const demos = {
@@ -41,6 +45,21 @@ const demos = {
   'case-vercel-deployment-card': linear(m => m.VercelDeploymentCard),
   'case-vercel-edge-regions': linear(m => m.VercelEdgeRegions),
   'case-vercel-geist-cli': linear(m => m.VercelGeistCli),
+  'case-figma-auto-layout': figma(m => m.FigmaAutoLayout),
+  'case-figma-fill': figma(m => m.FigmaFill),
+  'case-figma-layers': figma(m => m.FigmaLayers),
+  'case-figma-constraints': figma(m => m.FigmaConstraints),
+  'case-figma-variants': figma(m => m.FigmaVariants),
+  'case-notion-slash-menu': notion(m => m.NotionSlashMenu),
+  'case-notion-database-filter': notion(m => m.NotionDatabaseFilter),
+  'case-notion-toggle-list': notion(m => m.NotionToggleList),
+  'case-notion-synced-block': notion(m => m.NotionSyncedBlock),
+  'case-notion-status-board': notion(m => m.NotionStatusBoard),
+  'case-stripe-payments': stripe(m => m.StripePayments),
+  'case-stripe-invoice': stripe(m => m.StripeInvoice),
+  'case-stripe-subscription-quantity': stripe(m => m.StripeSubscriptionQuantity),
+  'case-stripe-payout': stripe(m => m.StripePayout),
+  'case-stripe-event-deliveries': stripe(m => m.StripeEventDeliveries),
 } satisfies Record<CaseSlug, DemoEntry>
 
 export const BIGTECH_AUTHENTIC_DEMO_MAP: Record<string, DemoEntry> = demos
