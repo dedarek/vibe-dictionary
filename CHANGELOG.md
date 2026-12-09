@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Recipients can pass `--from shortlist.json` to `verify-kit` to check a directory, ZIP or tarball against their reviewed component order. The command reports the first differing position and accepts a shortlist on stdin.
+
 - Run `vibe-dict verify-kit ./vibe-design-kit.zip` to check a gallery download or CLI ZIP against the local dictionary and receiving project’s bans before extraction.
 
 - Recipients can run `vibe-dict verify-kit ./design-kit.tgz` before installing a tarball from `export-kit`. It compares the enclosed files in memory and reports project bans.

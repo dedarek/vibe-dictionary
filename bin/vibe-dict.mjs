@@ -116,7 +116,7 @@ function printHelp() {
   vibe-dict sync-rules <file> [--check] [--json]  同步 Markdown 或 .cursorrules 中的设计规则段落
   vibe-dict export-skill [output-file] 导出可挂载到任意 Agent 的 SKILL.md 约束文件
   vibe-dict export-kit <dir|file.zip|file.tgz> [--zip|--tarball] [--from <file|->] [--package] [--package-name <name>] [--lazy] [--component-styles] [--shared-media] [--check] [--json] 导出所选组件、生成本地 npm 包或核对设计包
-  vibe-dict verify-kit <dir|file.zip|file.tgz> [--json]   在接收项目核对设计包内容和本项目禁用项
+  vibe-dict verify-kit <dir|file.zip|file.tgz> [--from <file|->] [--json]   在接收项目核对设计包内容、禁用项及所选组件顺序
   vibe-dict export-shadcn <file.json> [--from <file|->] [--check] [--json] 导出或核对所选组件的 shadcn 安装文件
   vibe-dict export-shadcn <dir> --registry [--from <file|->] [--check] [--json] 导出或核对可按组件安装的静态 shadcn 注册表
   vibe-dict add <id-or-slug... | --favorites | --from <file|->> [--out <dir>] [--shared-media] [--dry-run] [--force] [--json]
@@ -143,6 +143,11 @@ function printExportIssues(issues) {
   for (const { file, issue } of issues) console.log(`${labels[issue]} · ${file}`)
 }
 
+function shortlistArgument(values) {
+  if (values && (values.length !== 1 || !values[0])) throw new Error('--from 需要一份 JSON 清单或 -')
+  return values?.[0]
+}
+
 function parseExportArgs([command, output, ...args]) {
   const kit = command === 'export-kit'
   if (!output || output.startsWith('--')) {
@@ -160,8 +165,7 @@ function parseExportArgs([command, output, ...args]) {
   if (values.zip && values.tarball) throw new Error('--zip 与 --tarball 只能选择一种')
   const names = values['package-name']
   if (names && names.length !== 1) throw new Error('--package-name 只接受一个 npm 包名')
-  if (values.from && (values.from.length !== 1 || !values.from[0])) throw new Error('--from 需要一份 JSON 清单或 -')
-  return { ...values, output, from: values.from?.[0], packageName: names?.[0] }
+  return { ...values, output, from: shortlistArgument(values.from), packageName: names?.[0] }
 }
 
 function main(args) {
@@ -301,6 +305,25 @@ function main(args) {
     return report.check && report.action !== 'unchanged' ? 1 : 0
   }
 
+  if (cmd === 'verify-kit') {
+    const { positionals, values } = parseArgs({ args: args.slice(1), allowPositionals: true,
+      options: { from: { type: 'string', multiple: true }, json: { type: 'boolean' } } })
+    if (positionals.length !== 1) throw new Error('用法: vibe-dict verify-kit <dir|file.zip|file.tgz> [--from <file|->] [--json]')
+    const from = shortlistArgument(values.from)
+    const shortlist = from && readShortlist(from, bySlug)
+    const report = verifyKit(ROOT, catalog.effects, store.read(), positionals[0], shortlist)
+    if (values.json) console.log(JSON.stringify(report, null, 2))
+    else {
+      printExportIssues(report.issues)
+      if (report.selectionMismatch) {
+        const { position, expected, actual } = report.selectionMismatch
+        console.log(`清单第 ${position} 项不同 · 预期 ${expected ?? '（清单结束）'} · 实际 ${actual ?? '（清单结束）'}`)
+      }
+      for (const slug of report.bannedSlugs) console.log(`接收项目已禁用: ${slug}`)
+      console.log(`${report.components} 个组件 · ${report.ok ? '核对通过' : '核对失败'} · ${report.archive ?? report.directory}`)
+    }
+    return report.ok ? 0 : 1
+  }
   // Finish reading a piped shortlist before looking up current project bans.
   const addOptions = cmd === 'add' ? parseAddArgs(args.slice(1)) : undefined
   const auditOptions = cmd === 'audit' ? parseAuditArgs(args.slice(1)) : undefined
@@ -308,18 +331,6 @@ function main(args) {
   const from = addOptions?.from ?? auditOptions?.from ?? exportOptions?.from
   const shortlist = from && readShortlist(from, bySlug)
   const library = store.read()
-  if (cmd === 'verify-kit') {
-    const { positionals, values } = parseArgs({ args: args.slice(1), allowPositionals: true, options: { json: { type: 'boolean' } } })
-    if (positionals.length !== 1) throw new Error('用法: vibe-dict verify-kit <dir|file.zip|file.tgz> [--json]')
-    const report = verifyKit(ROOT, catalog.effects, library, positionals[0])
-    if (values.json) console.log(JSON.stringify(report, null, 2))
-    else {
-      printExportIssues(report.issues)
-      for (const slug of report.bannedSlugs) console.log(`接收项目已禁用: ${slug}`)
-      console.log(`${report.components} 个组件 · ${report.ok ? '核对通过' : '核对失败'} · ${report.archive ?? report.directory}`)
-    }
-    return report.ok ? 0 : 1
-  }
   if (cmd === 'export-kit') {
     const { output, check } = exportOptions
     const operation = exportOptions.zip || exportOptions.tarball ? exportKitArchive : check ? checkKit : exportKit

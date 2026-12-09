@@ -163,7 +163,7 @@ export function checkKit(root, effects, library, output, options = {}) {
 
 // Regenerate both representations from trusted catalog assets and compare them
 // with the received files using the selection and format declared by the kit.
-export function verifyKit(root, effects, library, output) {
+export function verifyKit(root, effects, library, output, shortlist) {
   const location = path.resolve(output)
   const stat = fs.lstatSync(location, { throwIfNoEntry: false })
   const extension = path.extname(location).toLowerCase()
@@ -208,7 +208,20 @@ export function verifyKit(root, effects, library, output) {
   const emit = target => emitKit(root, chosen, options, target)
   const report = entries ? checkArchiveEntries(entries, emit) : checkExportDirectory(location, emit)
   const bannedSlugs = chosen.preferred.filter(asset => library.deleted.has(asset.id)).map(asset => asset.slug)
-  return { ...(entries ? { archive: location } : { directory: location }), preferencesFile: library.preferencesFile, ...report, bannedSlugs, ok: report.ok && !bannedSlugs.length }
+  const result = { ...(entries ? { archive: location } : { directory: location }), preferencesFile: library.preferencesFile, ...report, bannedSlugs, ok: report.ok && !bannedSlugs.length }
+  if (shortlist) {
+    result.selectionMismatch = null
+    for (let i = 0; i < Math.max(shortlist.length, chosen.preferred.length); i++) {
+      const expected = shortlist[i]?.slug ?? null
+      const actual = chosen.preferred[i]?.slug ?? null
+      if (expected !== actual) {
+        result.selectionMismatch = { position: i + 1, expected, actual }
+        result.ok = false
+        break
+      }
+    }
+  }
+  return result
 }
 
 export function exportKit(root, effects, library, output, options = {}) {

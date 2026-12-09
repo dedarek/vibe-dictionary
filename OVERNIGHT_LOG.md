@@ -253,3 +253,6 @@ All 404 snippets, offline CLI/MCP, TypeScript, production build and Pages checks
 Iteration 86 — Recipients can run `vibe-dict verify-kit ./vibe-design-kit.zip` on gallery downloads and CLI exports before extraction.
 An iteration 85 ZIP matched all 859 files across 404 components and 21 shared images. Tests detected changed contents, corrupt ZIP headers and a receiving-project ban.
 All 404 snippets, offline CLI/MCP, TypeScript, production and Pages checks passed. Stats: 404 allowed, 0 favorites, 0 banned.
+Iteration 87 — Recipients can run `vibe-dict verify-kit <kit> --from shortlist.json` to check the exact component selection and order against a reviewed list.
+Directory, ZIP and tarball checks matched all 404 slugs in reverse catalog order. Reordered, missing and extra components reported the first differing position.
+All 404 snippets, offline CLI/MCP, TypeScript, production build and Pages checks passed. Stats: 404 allowed, 0 favorites, 0 banned.

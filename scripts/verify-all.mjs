@@ -1691,7 +1691,7 @@ async function checkExportKit({ project, nested, run, installedSnippets, gallery
   const kit = name => path.join(output, name)
   const exportTo = (name, ...flags) => JSON.parse(run('vibe-dict.mjs', ['export-kit', kit(name), ...flags, '--json'], undefined, nested, prefs))
   const check = (name, ...flags) => exportTo(name, '--check', ...flags)
-  const verifyReceived = name => JSON.parse(run('vibe-dict.mjs', ['verify-kit', kit(name), '--json'], undefined, nested, prefs))
+  const verifyReceived = (name, flags = [], input) => JSON.parse(run('vibe-dict.mjs', ['verify-kit', kit(name), '--json', ...flags], input, nested, prefs))
   function drift(name, flags = []) {
     let issues
     assert.throws(() => check(name, ...flags), error => {
@@ -1912,6 +1912,7 @@ async function checkExportKit({ project, nested, run, installedSnippets, gallery
   assert.deepEqual(empty.peerDependencies, {})
   exportTo('Empty lazy package', '--lazy')
   assert.equal(verifyReceived('Empty lazy package').ok, true)
+  assert.equal(verifyReceived('Empty lazy package', ['--from', '-'], '[]').selectionMismatch, null)
   assert.equal(read(kit('Empty lazy package/lazy.ts')), 'export const componentLoaders = {\n} as const\n')
   // A recipient can unpack the archive with a standard ZIP reader and run the
   // ordinary directory check, including binary media and npm package metadata.
@@ -1946,6 +1947,24 @@ async function checkExportKit({ project, nested, run, installedSnippets, gallery
   const beforeArchiveCheck = fs.readdirSync(output)
   assert.deepEqual(verifyReceived('Catalog.zip'), { archive: zip.archive, ...directoryReport })
   assert.deepEqual(verifyReceived('Catalog.tgz'), { archive: fullTar.archive, ...directoryReport })
+  for (const name of ['Catalog.zip', 'Catalog.tgz', 'Extracted tarball/package']) {
+    assert.equal(verifyReceived(name, ['--from', shortlist]).selectionMismatch, null)
+  }
+  const [first, second] = ordered
+  for (const [name, rows, mismatch] of [
+    ['Catalog.zip', [second, first, ...ordered.slice(2)], { position: 1, expected: second.slug, actual: first.slug }],
+    ['Catalog.tgz', ordered.slice(0, -1), { position: ordered.length, expected: null, actual: ordered.at(-1).slug }],
+    ['Empty lazy package', [first], { position: 1, expected: first.slug, actual: null }],
+  ]) {
+    assert.throws(() => verifyReceived(name, ['--from', '-'], JSON.stringify(rows)), error => {
+      const report = JSON.parse(error.stdout)
+      assert.equal(error.status, 1)
+      assert.equal(report.ok, false)
+      assert.deepEqual(report.selectionMismatch, mismatch)
+      assert.deepEqual(report.issues, [])
+      return true
+    })
+  }
   assert.deepEqual(fs.readdirSync(output), beforeArchiveCheck)
   assert.equal(verifyReceived('Layout.tgz').packageName, '@studio/layout')
   setSelection([], ['case-apple-control-center'])
