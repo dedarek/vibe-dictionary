@@ -193,3 +193,6 @@ All 404 snippets, offline CLI/MCP, TypeScript, production and Pages checks passe
 Iteration 66 — Offline `vibe-dict audit` verifies each packaged snippet against the SHA-256 manifest before comparing installed source or dependencies. `--require-notices` also verifies the packaged licenses.
 Matching edits to packaged and installed TSX and license files failed audit, as did altered dependency metadata and a malformed manifest. Restoring the originals cleared the report.
 All 404 snippets, offline CLI/MCP, TypeScript, production and Pages checks passed. Stats: 404 allowed, 0 favorites, 0 banned.
+Iteration 67 — `vibe-dict add --from` installs ranked JSON search results from a file or stdin, keeping the first occurrence of each slug.
+A full-catalog pipe planned 404 components, 21 shared images and three notices. A ban added after the search blocked the saved shortlist before any files were written.
+All 404 snippets, offline CLI/MCP, TypeScript, production and Pages checks passed. Stats: 404 allowed, 0 favorites, 0 banned.

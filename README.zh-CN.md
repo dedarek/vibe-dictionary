@@ -122,6 +122,14 @@ vibe-dict stats
 
 一次安装多个组件可运行 `vibe-dict add case-apple-control-center masonry-layout token-input`。ID 和 slug 可以混用，同一组件按首次出现的顺序安装一次，项目偏好保持原样。加上 `--dry-run --shared-media --json` 可预览组件、整批依赖、共用图片和许可声明。选中未知或已拉黑的组件，或遇到已有文件冲突，整批会在写入前停止。
 
+用 `vibe-dict list --search "苹果 滑块" --limit 3 --fields slug > shortlist.json` 保存搜索结果，核对后运行 `vibe-dict add --from shortlist.json` 安装。也可直接预览整批安装：
+
+```sh
+vibe-dict list --brand apple --fields slug | vibe-dict add --from - --dry-run --json
+```
+
+安装器按 JSON 数组里各项的 `slug` 顺序读取，重复项取首次出现的位置，也接受完整的 `list --json` 输出。安装时重新核对当前项目的黑名单。单条结果也返回批量报告，空数组不会创建文件。
+
 运行 `vibe-dict add --favorites --dry-run --json` 可预览当前项目的全部收藏，查看每个组件的目标路径、导入语句和整批所需的依赖。加上 `--shared-media` 后，每张共用图片只列一次。去掉 `--dry-run` 即可安装到已有组件目录。CLI 会在写入前检查所有目标文件，发现已有文件冲突时整批停止，退出码为 1。用 `--force` 可替换本次安装中有冲突的文件。重复安装会跳过相同文件，取消收藏会保留已安装的副本。
 
 `add` 写入前会按离线包内的 SHA-256 清单核对所选源码和随附的许可文件，`--dry-run` 和 `--force` 同样执行校验。缺少校验值或内容不符时，命令会指出文件路径，整批以状态码 1 退出。运行 `vibe-dict doctor` 可检查整个离线包。

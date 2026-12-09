@@ -23,6 +23,10 @@ export function parseAddArgs(args) {
   const options = { out: defaultComponentDirectory, dryRun: false, force: false, targets: [] }
   for (let i = 0; i < args.length; i++) {
     switch (args[i]) {
+      case '--from':
+        if (options.from || !args[i + 1] || args[i + 1].startsWith('--')) throw new Error('--from 需要一个 JSON 文件路径或 -')
+        options.from = args[++i]
+        break
       case '--out':
         if (!args[i + 1] || args[i + 1].startsWith('--')) throw new Error('--out 需要指定目录')
         options.out = args[++i]
@@ -37,8 +41,18 @@ export function parseAddArgs(args) {
         options.targets.push(args[i])
     }
   }
-  if (options.favorites && options.targets.length) throw new Error('--favorites 与指定组件不能同时使用')
-  if (!options.favorites && !options.targets.length) throw new Error('请指定要安装的组件 ID、slug 或 --favorites')
+  if (options.from) {
+    if (options.favorites || options.targets.length) throw new Error('--from 与 --favorites 或位置参数不能同时使用')
+    const rows = JSON.parse(fs.readFileSync(options.from === '-' ? 0 : options.from, 'utf8'))
+    if (!Array.isArray(rows)) throw new Error('--from 需要 list --fields slug 输出的 JSON 数组')
+    options.targets = rows.map((row, index) => {
+      if (typeof row?.slug !== 'string' || !row.slug.trim()) throw new Error(`--from: 第 ${index + 1} 项缺少有效 slug`)
+      return row.slug
+    })
+  } else {
+    if (options.favorites && options.targets.length) throw new Error('--favorites 与指定组件不能同时使用')
+    if (!options.favorites && !options.targets.length) throw new Error('请指定要安装的组件 ID、slug、--from 或 --favorites')
+  }
   return options
 }
 

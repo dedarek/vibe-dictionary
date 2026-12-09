@@ -116,7 +116,7 @@ function printHelp() {
   vibe-dict export-kit <dir> [--package] [--shared-media] [--check] [--json] 导出收藏组件、生成本地 npm 包或核对设计包
   vibe-dict export-shadcn <file.json> [--check] [--json] 导出或核对收藏组件的 shadcn 安装文件
   vibe-dict export-shadcn <dir> --registry [--check] [--json] 导出或核对可按组件安装的静态 shadcn 注册表
-  vibe-dict add <id-or-slug... | --favorites> [--out <dir>] [--shared-media] [--dry-run] [--force] [--json]
+  vibe-dict add <id-or-slug... | --favorites | --from <file|->> [--out <dir>] [--shared-media] [--dry-run] [--force] [--json]
                                        安装组件并列出导入语句和依赖（默认 ./src/components/vibe）
   vibe-dict show <id-or-slug>           查看单个资产详情与 Prompt
   vibe-dict stats [--json]              查看总数 / 允许数 / 收藏数 / 黑名单数
@@ -277,6 +277,8 @@ function main(args) {
     return report.check && report.action !== 'unchanged' ? 1 : 0
   }
 
+  // Finish reading a piped shortlist before looking up current project bans.
+  const addOptions = cmd === 'add' ? parseAddArgs(args.slice(1)) : undefined
   const library = store.read()
   if (cmd === 'export-kit') {
     const [, output, ...flags] = args
@@ -483,14 +485,14 @@ Before writing any frontend/UI code, you MUST query the user's curated design li
   }
 
   if (cmd === 'add') {
-    const options = parseAddArgs(args.slice(1))
+    const options = addOptions
     const assets = options.favorites ? selectedProjectAssets(catalog.effects, library).preferred : options.targets.map(target => {
-      const eff = resolveEffect(catalog, target)
+      const eff = options.from ? bySlug.get(target) : resolveEffect(catalog, target)
       if (!eff) throw new Error(`未找到词条: ${target}`)
       if (delSet.has(eff.id)) throw new Error(`拒绝安装: #${eff.id} ${eff.name} 已被用户拉黑删除`)
       return eff
     })
-    const batch = options.favorites || options.targets.length > 1
+    const batch = options.favorites || Boolean(options.from) || options.targets.length > 1
     const report = batch ? addComponents(ROOT, [...new Set(assets)], options) : addComponent(ROOT, assets[0], options)
     const ok = batch ? report.ok : report.action !== 'conflict'
     if (hasFlag('--json')) {

@@ -115,6 +115,45 @@ function checkSelectedInstall({ checkout, project, nested, run }) {
   console.log('Offline multi-component install passed five package integrity checks, mixed ID/slug selection, deduplication, bans, conflicts, repair and replay.')
 }
 
+function checkShortlistInstall({ project, nested, run }) {
+  const directory = path.join(project, 'shortlist components')
+  const prefs = path.join(project, 'shortlist-prefs.json')
+  fs.writeFileSync(prefs, '{"favorites":[],"deleted":[]}')
+  const cli = (args, input) => run('vibe-dict.mjs', args, input, nested, prefs)
+  const add = (args, input) => JSON.parse(cli(['add', '--out', directory, '--shared-media', '--json', ...args], input))
+  const piped = (rows, ...args) => add(['--from', '-', ...args], JSON.stringify(rows))
+  const fails = (call, message) => assert.throws(call, err => err.status === 1 && message.test(JSON.parse(err.stdout).error))
+
+  const catalogList = cli(['list', '--fields', 'slug'])
+  const wholePlan = add(['--from', '-', '--dry-run'], catalogList)
+  assert.deepEqual(wholePlan.components.map(c => c.slug), effects.map(e => e.slug))
+  assert.deepEqual(piped([]).components, [])
+  const ranked = JSON.parse(cli(['list', '--search', 'apple slider', '--limit', '2', '--json']))
+  assert.equal(ranked.length, 2)
+  const expected = ranked.map(row => row.slug)
+  const file = 'ranked picks.json'
+  fs.writeFileSync(path.join(nested, file), JSON.stringify([...ranked, ranked[0]]))
+  cli(['delete', expected[1]])
+  fails(() => add(['--from', file, '--force']), /拉黑/)
+  cli(['restore', expected[1]])
+  const preferences = read(prefs)
+  fails(() => piped([...ranked, {}]), /slug/)
+  fails(() => piped([...ranked, { slug: 'unknown-asset' }]), /未找到/)
+  fails(() => piped({ changes: [] }), /数组/)
+  fails(() => add(['--from', '-'], '{'), /JSON/i)
+  for (const flags of [['--favorites'], [expected[0]], ['--from', file]]) {
+    fails(() => add(['--from', file, ...flags]), /--from/)
+  }
+  assert.ok(!fs.existsSync(directory))
+  const report = add(['--from', file])
+  assert.ok(report.ok)
+  assert.deepEqual(report.components.map(c => c.slug), expected)
+  assert.deepEqual(piped([ranked[0]]).components.map(c => c.action), ['skip'])
+  assert.ok(JSON.parse(cli(['audit', '--out', directory, '--require-notices', '--json'])).ok)
+  assert.equal(read(prefs), preferences)
+  console.log(`Offline add planned ${effects.length} list results from stdin and installed a ranked file shortlist with deduplication, current bans and replay checks.`)
+}
+
 function checkFavoriteInstall({ project, nested, run }) {
   const directory = path.join(project, 'favorite components')
   const prefs = path.join(project, 'favorite-install.json')
@@ -983,6 +1022,7 @@ async function checkTools(temp, { rules: galleryRules, backup }) {
   await checkExportKit({ project, nested, run, installedSnippets, galleryRules })
   checkShadcnExport({ project, nested, run, installedSnippets })
   checkSelectedInstall({ checkout, project, nested, run })
+  checkShortlistInstall({ project, nested, run })
   checkFavoriteInstall({ project, nested, run })
   checkInstalledAudit({ checkout, project, nested, run, mcp })
   checkBatchCuration({ project, nested, run, mcp })

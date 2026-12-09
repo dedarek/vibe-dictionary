@@ -140,6 +140,16 @@ Run the same command without `--dry-run` to install. The JSON report’s `action
 
 To install a shortlist in one pass, run `vibe-dict add case-apple-control-center masonry-layout token-input`. You can mix catalog IDs and slugs. The CLI installs each distinct component once, in first-requested order, and preserves your project preferences. Add `--dry-run --shared-media --json` to see the components, combined dependencies, images and license notices. An unknown or banned selection or a pre-existing file conflict stops the batch before it writes any files.
 
+To install a ranked search result, save it for review or pipe it directly into a dry run.
+
+```sh
+vibe-dict list --search "apple slider" --limit 3 --fields slug > shortlist.json
+vibe-dict add --from shortlist.json
+vibe-dict list --brand apple --fields slug | vibe-dict add --from - --dry-run --json
+```
+
+`--from` reads a JSON array of objects and uses only each row’s `slug`. Full `list --json` results also work. The installer checks current project bans, keeps the first occurrence of each slug, and returns a batch report even for one result. An empty list creates no files.
+
 Before writing, `add` checks the selected snippets and required license files against the offline package’s SHA-256 manifest. This also applies to `--dry-run` and `--force`. A missing or mismatched digest stops the batch with exit status 1 and identifies the affected path. Run `vibe-dict doctor` to check the entire installation.
 
 `vibe-dict add` includes the dictionary MIT notice in the output directory’s `licenses/` folder. BoardUI components also include the BoardUI MIT notice, and `token-input` includes its Apache 2.0 notice. Keep these files with the components you redistribute. Repeating an install restores missing notices, including for components installed with an older CLI. Use `--dry-run --json` to see the paths and actions in `notices`.
