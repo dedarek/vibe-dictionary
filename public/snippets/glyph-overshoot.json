@@ -1,0 +1,10 @@
+{
+  "slug": "glyph-overshoot",
+  "componentName": "GlyphOvershootDemo",
+  "sourceType": "demo",
+  "dependencies": [
+    "react",
+    "tailwindcss"
+  ],
+  "code": "\"use client\";\n\nimport React2 from \"react\";\n\n// 141. Glyph Overshoot · 字形超调\nexport const GlyphOvershootDemo = React2.memo(() => {\n  return (\n    <div className=\"h-full w-full bg-zinc-50 dark:bg-zinc-950 [html:not(.dark)_&]:bg-zinc-50 [html.dark_&]:bg-zinc-950 text-zinc-900 in-[html.dark]:text-zinc-100 p-4 flex flex-col items-center justify-center gap-2\">\n      <div className=\"relative px-4 py-1 border-y border-rose-500/70\">\n        <div className=\"text-5xl font-black leading-none tracking-tight text-zinc-900 in-[html.dark]:text-zinc-100 select-none\">HO</div>\n      </div>\n      <span className=\"text-[10px] text-zinc-600 in-[html.dark]:text-zinc-400 text-center\">\n        圆形 O 略微超出红色顶线/基线，视觉上才与方形 H 等高\n      </span>\n    </div>\n  )\n})\n"
+}

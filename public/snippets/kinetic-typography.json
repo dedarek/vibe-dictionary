@@ -1,0 +1,11 @@
+{
+  "slug": "kinetic-typography",
+  "componentName": "KineticTypographyDemo",
+  "sourceType": "demo",
+  "dependencies": [
+    "framer-motion",
+    "react",
+    "tailwindcss"
+  ],
+  "code": "\"use client\";\n\nimport { motion } from \"framer-motion\";\nimport React2 from \"react\";\n\n// 53. Kinetic Typography\nexport const KineticTypographyDemo = React2.memo(() => {\n  return (\n    <div className=\"h-full w-full bg-zinc-50 dark:bg-zinc-950 [html:not(.dark)_&]:bg-zinc-50 [html.dark_&]:bg-zinc-950 text-zinc-900 in-[html.dark]:text-zinc-100 flex flex-col items-center justify-center overflow-hidden select-none gap-1\">\n      <motion.div\n        animate={{ x: [-14, 14, -14], skewX: [-8, 8, -8] }}\n        transition={{ duration: 2.6, repeat: Infinity, ease: 'easeInOut' }}\n        className=\"text-2xl font-black tracking-tighter text-zinc-900 in-[html.dark]:text-zinc-100\"\n      >\n        MOTION IS\n      </motion.div>\n      <motion.div\n        animate={{ scaleX: [1, 1.25, 1], letterSpacing: ['0.02em', '0.18em', '0.02em'] }}\n        transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}\n        className=\"text-xl font-black text-indigo-700 in-[html.dark]:text-indigo-400\"\n      >\n        MEANING\n      </motion.div>\n    </div>\n  )\n})\n"
+}

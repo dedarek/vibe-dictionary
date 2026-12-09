@@ -1,0 +1,11 @@
+{
+  "slug": "cognitive-offloading",
+  "componentName": "CognitiveOffloadingDemo",
+  "sourceType": "demo",
+  "dependencies": [
+    "lucide-react",
+    "react",
+    "tailwindcss"
+  ],
+  "code": "\"use client\";\n\nimport { Check } from \"lucide-react\";\nimport React2, { useState } from \"react\";\n\n// 121. Cognitive Offloading · 认知卸载\nexport const CognitiveOffloadingDemo = React2.memo(() => {\n  const [pw, setPw] = useState('Vibe2026')\n  const rules = [\n    { label: '8+ chars', ok: pw.length >= 8 },\n    { label: 'Number', ok: /\\d/.test(pw) },\n    { label: 'Uppercase', ok: /[A-Z]/.test(pw) },\n  ]\n  return (\n    <div className=\"h-full w-full bg-zinc-50 dark:bg-zinc-950 [html:not(.dark)_&]:bg-zinc-50 [html.dark_&]:bg-zinc-950 text-zinc-900 in-[html.dark]:text-zinc-100 p-3 flex flex-col justify-center gap-2\">\n      <input\n        value={pw}\n        onChange={(e) => setPw(e.target.value)}\n        placeholder=\"输入密码...\"\n        className=\"w-full px-3 py-1.5 rounded-lg bg-white in-[html.dark]:bg-zinc-900 border border-zinc-200 in-[html.dark]:border-white/15 text-xs text-zinc-900 in-[html.dark]:text-zinc-100 outline-none\"\n      />\n      <div className=\"flex gap-1.5\">\n        {rules.map((r) => (\n          <span\n            key={r.label}\n            className={`flex-1 py-1 rounded-lg text-[10px] font-medium flex items-center justify-center gap-1 border ${\n              r.ok\n                ? 'bg-emerald-500/15 border-emerald-400/40 text-emerald-700 in-[html.dark]:text-emerald-300'\n                : 'bg-white in-[html.dark]:bg-zinc-900 border-zinc-200 in-[html.dark]:border-white/10 text-zinc-600 in-[html.dark]:text-zinc-400'\n            }`}\n          >\n            <Check className=\"w-2.5 h-2.5\" /> {r.label}\n          </span>\n        ))}\n      </div>\n    </div>\n  )\n})\n"
+}

@@ -1,0 +1,11 @@
+{
+  "slug": "origin-toggle-settings",
+  "componentName": "OriginToggleSettings",
+  "sourceType": "demo",
+  "dependencies": [
+    "lucide-react",
+    "react",
+    "tailwindcss"
+  ],
+  "code": "\"use client\";\n\nimport { Bell } from \"lucide-react\";\nimport { useState } from \"react\";\n\nconst focus2 = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400/65 dark:focus-visible:ring-zinc-500'\n\nconst border = 'border-zinc-200 dark:border-zinc-700'\n\nconst surface = 'bg-white dark:bg-zinc-900'\n\nconst layout = 'w-full min-w-0 py-1 text-sm leading-relaxed text-zinc-950 dark:text-zinc-100'\n\nexport function OriginToggleSettings() {\n  const [enabled, setEnabled] = useState(false)\n  return <div className={layout}>\n    <div className=\"flex items-center justify-between gap-2\">\n      <span className=\"flex items-center gap-3 font-medium\"><span className={`grid size-9 place-items-center rounded-lg border ${border} ${surface}`}><Bell size={16} /></span>Reminders</span>\n      <button type=\"button\" role=\"switch\" aria-label=\"Reminders\" aria-checked={enabled} onClick={() => setEnabled(!enabled)}\n        className={`flex h-6 w-11 shrink-0 items-center rounded-full p-1 shadow-inner ${focus2} ${enabled ? 'bg-zinc-900 dark:bg-zinc-100' : 'bg-zinc-300 dark:bg-zinc-600'}`}>\n        <span className={`size-4 rounded-full bg-white shadow-sm transition-transform motion-reduce:transition-none ${enabled ? 'translate-x-5 dark:bg-zinc-900' : ''}`} />\n      </button>\n    </div>\n  </div>\n}\n"
+}

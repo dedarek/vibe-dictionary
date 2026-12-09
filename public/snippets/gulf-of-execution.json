@@ -1,0 +1,10 @@
+{
+  "slug": "gulf-of-execution",
+  "componentName": "GulfOfExecutionDemo",
+  "sourceType": "demo",
+  "dependencies": [
+    "react",
+    "tailwindcss"
+  ],
+  "code": "\"use client\";\n\nimport React2, { useState } from \"react\";\n\n// 118. Gulf of Execution · 执行鸿沟\nexport const GulfOfExecutionDemo = React2.memo(() => {\n  const [direct, setDirect] = useState(true)\n  const [done, setDone] = useState(false)\n  return (\n    <div className=\"h-full w-full bg-zinc-50 dark:bg-zinc-950 [html:not(.dark)_&]:bg-zinc-50 [html.dark_&]:bg-zinc-950 text-zinc-900 in-[html.dark]:text-zinc-100 p-3 flex flex-col justify-between items-center\">\n      <div className=\"my-auto text-center\">\n        {direct ? (\n          <button\n            onClick={() => setDone((d) => !d)}\n            className=\"px-4 py-2 rounded-xl bg-emerald-500 text-zinc-950 font-bold text-xs cursor-pointer\"\n          >\n            {done ? 'Exported PDF ✓' : '1-Click Export PDF'}\n          </button>\n        ) : (\n          <div className=\"text-[11px] text-zinc-600 in-[html.dark]:text-zinc-400 font-mono\">\n            File → Preferences → Output → Format → Export (5 steps)\n          </div>\n        )}\n      </div>\n      <button\n        onClick={() => setDirect((d) => !d)}\n        className=\"px-2.5 py-1 rounded-lg bg-zinc-100 in-[html.dark]:bg-white/10 text-[11px] text-zinc-900 in-[html.dark]:text-zinc-100 cursor-pointer\"\n      >\n        {direct ? 'Narrow Gulf (1-Click)' : 'Wide Gulf (Buried Menu)'}\n      </button>\n    </div>\n  )\n})\n"
+}

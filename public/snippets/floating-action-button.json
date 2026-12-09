@@ -1,0 +1,12 @@
+{
+  "slug": "floating-action-button",
+  "componentName": "FabDemo",
+  "sourceType": "demo",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react",
+    "react",
+    "tailwindcss"
+  ],
+  "code": "\"use client\";\n\nimport { AnimatePresence, motion } from \"framer-motion\";\nimport { Camera, FileText, Image as ImageIcon, Plus } from \"lucide-react\";\nimport React2, { useState } from \"react\";\n\n// 69. Floating Action Button\nexport const FabDemo = React2.memo(() => {\n  const [open, setOpen] = useState(false)\n  const actions = [\n    { icon: Camera, label: 'Photo' },\n    { icon: FileText, label: 'Note' },\n    { icon: ImageIcon, label: 'Asset' },\n  ]\n  return (\n    <div className=\"relative h-full w-full bg-zinc-50 dark:bg-zinc-950 [html:not(.dark)_&]:bg-zinc-50 [html.dark_&]:bg-zinc-950 text-zinc-900 in-[html.dark]:text-zinc-100 p-3 flex items-center justify-center\">\n      <span className=\"text-xs text-zinc-600 in-[html.dark]:text-zinc-400\">点击右下角悬浮按钮</span>\n      <div className=\"absolute bottom-3 right-3 flex flex-col items-end gap-1.5\">\n        <AnimatePresence>\n          {open &&\n            actions.map((a, i) => (\n              <motion.button\n                key={a.label}\n                initial={{ opacity: 0, y: 10, scale: 0.8 }}\n                animate={{ opacity: 1, y: 0, scale: 1 }}\n                exit={{ opacity: 0, y: 10, scale: 0.8 }}\n                transition={{ delay: i * 0.04 }}\n                onClick={() => setOpen(false)}\n                className=\"flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-zinc-100 in-[html.dark]:bg-zinc-800 border border-zinc-200 in-[html.dark]:border-white/15 text-[11px] text-zinc-900 in-[html.dark]:text-zinc-100 shadow cursor-pointer\"\n              >\n                <a.icon className=\"w-3 h-3 text-indigo-700 in-[html.dark]:text-indigo-400\" />\n                {a.label}\n              </motion.button>\n            ))}\n        </AnimatePresence>\n        <button\n          onClick={() => setOpen((o) => !o)}\n          className=\"w-10 h-10 rounded-full bg-indigo-600 hover:bg-indigo-700 text-white flex items-center justify-center shadow-lg shadow-indigo-500/40 cursor-pointer transition-transform\"\n          style={{ transform: open ? 'rotate(45deg)' : 'rotate(0deg)' }}\n        >\n          <Plus className=\"w-5 h-5\" />\n        </button>\n      </div>\n    </div>\n  )\n})\n"
+}

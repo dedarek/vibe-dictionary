@@ -1,0 +1,10 @@
+{
+  "slug": "origin-otp-input",
+  "componentName": "OriginOtpInput",
+  "sourceType": "demo",
+  "dependencies": [
+    "react",
+    "tailwindcss"
+  ],
+  "code": "\"use client\";\n\nimport { useState, useId } from \"react\";\n\nconst border = 'border-zinc-200 dark:border-zinc-700'\n\nconst surface = 'bg-white dark:bg-zinc-900'\n\nconst muted = 'text-zinc-600 dark:text-zinc-400'\n\nconst layout = 'w-full min-w-0 py-1 text-sm leading-relaxed text-zinc-950 dark:text-zinc-100'\n\nexport function OriginOtpInput() {\n  const [code, setCode] = useState('')\n  const [focused, setFocused] = useState(false)\n  const id = useId()\n  return <div className={layout}>\n    <label htmlFor={id} className=\"font-semibold\">Verification code</label>\n    <div className=\"relative mt-2 grid grid-cols-6 gap-1.5\">\n      <input id={id} inputMode=\"numeric\" autoComplete=\"one-time-code\" value={code}\n        onChange={(event) => setCode(event.target.value.replace(/\\D/g, '').slice(0, 6))}\n        onFocus={() => setFocused(true)} onBlur={() => setFocused(false)}\n        className=\"absolute inset-0 size-full cursor-text opacity-0\" />\n      {Array.from({ length: 6 }, (_, index) => <span key={index} aria-hidden=\"true\"\n        className={`grid min-h-11 place-items-center rounded-lg border font-mono text-lg tabular-nums shadow-[inset_0_1px_2px_#18181b0d] ${surface} ${focused && index === Math.min(code.length, 5) ? 'border-zinc-400 ring-2 ring-zinc-400/40 dark:border-zinc-500' : border}`}>\n        {code[index] ?? <span className=\"size-1 rounded-full bg-zinc-300 dark:bg-zinc-600\" />}\n      </span>)}\n    </div>\n    <div role=\"status\" className={`mt-2 text-xs tabular-nums ${muted}`}>{code.length === 6 ? 'Code ready' : `${code.length} / 6 digits`}</div>\n  </div>\n}\n"
+}

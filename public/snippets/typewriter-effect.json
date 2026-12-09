@@ -1,0 +1,10 @@
+{
+  "slug": "typewriter-effect",
+  "componentName": "TypewriterDemo",
+  "sourceType": "demo",
+  "dependencies": [
+    "react",
+    "tailwindcss"
+  ],
+  "code": "\"use client\";\n\nimport React2, { useState, useEffect } from \"react\";\n\n// 54. Typewriter Effect\nexport const TypewriterDemo = React2.memo(() => {\n  const words = ['Vibe Coding...', 'React Motion...', 'Pure Craft.']\n  const [wordIdx, setWordIdx] = useState(0)\n  const [charIdx, setCharIdx] = useState(0)\n  const [deleting, setDeleting] = useState(false)\n\n  useEffect(() => {\n    const current = words[wordIdx]\n    const delay = deleting ? 45 : charIdx === current.length ? 1100 : 85\n    const t = setTimeout(() => {\n      if (!deleting && charIdx < current.length) {\n        setCharIdx((c) => c + 1)\n      } else if (!deleting && charIdx === current.length) {\n        setDeleting(true)\n      } else if (deleting && charIdx > 0) {\n        setCharIdx((c) => c - 1)\n      } else {\n        setDeleting(false)\n        setWordIdx((w) => (w + 1) % words.length)\n      }\n    }, delay)\n    return () => clearTimeout(t)\n  }, [charIdx, deleting, wordIdx])\n\n  return (\n    <div className=\"h-full w-full bg-zinc-50 dark:bg-zinc-950 [html:not(.dark)_&]:bg-zinc-50 [html.dark_&]:bg-zinc-950 text-zinc-900 in-[html.dark]:text-zinc-100 flex items-center justify-center p-4\">\n      <div className=\"font-mono text-lg font-bold text-emerald-700 in-[html.dark]:text-emerald-400\">\n        {words[wordIdx].slice(0, charIdx)}\n        <span className=\"inline-block w-2 h-5 bg-emerald-400 ml-1 align-middle animate-pulse\" />\n      </div>\n    </div>\n  )\n})\n"
+}

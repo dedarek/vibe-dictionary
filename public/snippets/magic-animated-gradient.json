@@ -1,0 +1,10 @@
+{
+  "slug": "magic-animated-gradient",
+  "componentName": "MagicAnimatedGradient",
+  "sourceType": "demo",
+  "dependencies": [
+    "react",
+    "tailwindcss"
+  ],
+  "code": "\"use client\";\n\nimport { useState } from \"react\";\n\nconst tile = 'rounded-2xl border border-zinc-200 bg-white shadow-[inset_0_1px_0_#fff,0_2px_4px_#18181b0d] dark:border-white/12 dark:bg-zinc-900 dark:shadow-[inset_0_1px_0_#ffffff13,0_3px_7px_#0004]'\n\nexport function MagicAnimatedGradient() {\n  const [warm, setWarm] = useState(false)\n  return <button aria-pressed={warm} onClick={() => setWarm(!warm)} className=\"relative isolate grid min-h-36 w-full place-items-center overflow-hidden rounded-2xl border border-zinc-200 focus-visible:outline-2 focus-visible:outline-violet-500 dark:border-zinc-700\">\n    <span aria-hidden=\"true\" className={`absolute -inset-16 -z-10 motion-safe:animate-[spin_9s_linear_infinite] ${warm ? 'bg-[conic-gradient(#fde68a,#f9a8d4,#fef3c7,#fde68a)] dark:bg-[conic-gradient(#92400e,#831843,#78350f,#92400e)]' : 'bg-[conic-gradient(#bae6fd,#c4b5fd,#dbeafe,#bae6fd)] dark:bg-[conic-gradient(#0c4a6e,#4c1d95,#172554,#0c4a6e)]'}`} />\n    <span className={`px-3 py-2 text-xs font-medium ${tile}`}>{warm ? 'Warm spectrum' : 'Cool spectrum'}</span>\n  </button>\n}\n"
+}

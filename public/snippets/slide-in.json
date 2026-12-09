@@ -1,0 +1,11 @@
+{
+  "slug": "slide-in",
+  "componentName": "SlideInDemo",
+  "sourceType": "demo",
+  "dependencies": [
+    "framer-motion",
+    "react",
+    "tailwindcss"
+  ],
+  "code": "\"use client\";\n\nimport { motion } from \"framer-motion\";\nimport React2, { useState } from \"react\";\n\n// 25. Slide In\nexport const SlideInDemo = React2.memo(() => {\n  const [dir, setDir] = useState<'left' | 'right' | 'top' | 'bottom'>('left')\n  const [key, setKey] = useState(0)\n  const offsets = {\n    left: { x: -70, y: 0 },\n    right: { x: 70, y: 0 },\n    top: { x: 0, y: -50 },\n    bottom: { x: 0, y: 50 },\n  }\n  return (\n    <div className=\"h-full w-full bg-zinc-50 dark:bg-zinc-950 [html:not(.dark)_&]:bg-zinc-50 [html.dark_&]:bg-zinc-950 text-zinc-900 in-[html.dark]:text-zinc-100 p-3 flex flex-col justify-between overflow-hidden\">\n      <div className=\"flex-1 flex items-center justify-center\">\n        <motion.div\n          key={`${dir}-${key}`}\n          initial={{ ...offsets[dir], opacity: 0 }}\n          animate={{ x: 0, y: 0, opacity: 1 }}\n          transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}\n          className=\"px-4 py-2.5 rounded-xl bg-sky-500/20 border border-sky-400/40 text-sky-700 in-[html.dark]:text-sky-300 text-xs font-semibold\"\n        >\n          Slide from {dir.toUpperCase()}\n        </motion.div>\n      </div>\n      <div className=\"flex items-center justify-center gap-1.5\">\n        {(['left', 'right', 'top', 'bottom'] as const).map((d) => (\n          <button\n            key={d}\n            onClick={() => {\n              setDir(d)\n              setKey((k) => k + 1)\n            }}\n            className={`px-2 py-1 rounded text-[10px] font-mono uppercase cursor-pointer ${\n              dir === d ? 'bg-sky-500 text-zinc-950 font-bold' : 'bg-zinc-100 in-[html.dark]:bg-white/10 text-zinc-700 in-[html.dark]:text-zinc-300'\n            }`}\n          >\n            {d}\n          </button>\n        ))}\n      </div>\n    </div>\n  )\n})\n"
+}

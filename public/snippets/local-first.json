@@ -1,0 +1,10 @@
+{
+  "slug": "local-first",
+  "componentName": "LocalFirstDemo",
+  "sourceType": "demo",
+  "dependencies": [
+    "react",
+    "tailwindcss"
+  ],
+  "code": "\"use client\";\n\nimport React2, { useState } from \"react\";\n\n// 109. Local-First · 本地优先\nexport const LocalFirstDemo = React2.memo(() => {\n  const [likes, setLikes] = useState(42)\n  const [syncing, setSyncing] = useState(false)\n\n  const addLocal = () => {\n    setLikes((l) => l + 1)\n    setSyncing(true)\n    setTimeout(() => setSyncing(false), 700)\n  }\n\n  return (\n    <div className=\"h-full w-full bg-zinc-50 dark:bg-zinc-950 [html:not(.dark)_&]:bg-zinc-50 [html.dark_&]:bg-zinc-950 text-zinc-900 in-[html.dark]:text-zinc-100 p-4 flex flex-col items-center justify-center gap-3\">\n      <button\n        onClick={addLocal}\n        className=\"px-5 py-2.5 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-700 in-[html.dark]:text-emerald-300 font-bold text-sm cursor-pointer\"\n      >\n        0ms Local Write ({likes})\n      </button>\n      <span className=\"text-[11px] font-mono text-zinc-600 in-[html.dark]:text-zinc-400\">\n        {syncing ? 'Background syncing to cloud...' : 'Synced ✓ (Zero spinner wait)'}\n      </span>\n    </div>\n  )\n})\n"
+}

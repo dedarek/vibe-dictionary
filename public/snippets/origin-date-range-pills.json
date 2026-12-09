@@ -1,0 +1,11 @@
+{
+  "slug": "origin-date-range-pills",
+  "componentName": "OriginDateRangePills",
+  "sourceType": "demo",
+  "dependencies": [
+    "lucide-react",
+    "react",
+    "tailwindcss"
+  ],
+  "code": "\"use client\";\n\nimport { CalendarDays } from \"lucide-react\";\nimport { useState } from \"react\";\n\nconst focus2 = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400/65 dark:focus-visible:ring-zinc-500'\n\nconst border = 'border-zinc-200 dark:border-zinc-700'\n\nconst surface = 'bg-white dark:bg-zinc-900'\n\nconst buttonBase = `inline-flex min-h-9 shrink-0 items-center justify-center gap-2 rounded-lg border px-3 text-sm font-medium transition active:translate-y-px motion-reduce:transform-none disabled:pointer-events-none disabled:opacity-40 ${focus2}`\n\nconst button = `${buttonBase} ${border} ${surface} shadow-xs hover:bg-zinc-100 dark:hover:bg-zinc-800`\n\nconst primary = `${buttonBase} border-zinc-950 bg-zinc-900 text-white shadow-[inset_0_1px_0_#ffffff20,0_1px_2px_#18181b24] hover:bg-zinc-800 dark:border-zinc-200 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-white`\n\nconst layout = 'w-full min-w-0 py-1 text-sm leading-relaxed text-zinc-950 dark:text-zinc-100'\n\nexport function OriginDateRangePills() {\n  const ranges = [{ label: '7 days', dates: 'Dec 3–9' }, { label: '14 days', dates: 'Nov 26–Dec 9' }, { label: '30 days', dates: 'Nov 10–Dec 9' }]\n  const [active, setActive] = useState(0)\n  return <div className={layout}>\n    <output className=\"mb-3 flex items-center gap-2 font-medium tabular-nums\"><CalendarDays size={15} />{ranges[active].dates}</output>\n    <div className=\"flex flex-wrap gap-1.5\" role=\"group\" aria-label=\"Date range\">\n      {ranges.map((range, index) => <button key={range.label} type=\"button\" aria-pressed={active === index}\n        className={active === index ? primary : button} onClick={() => setActive(index)}>{range.label}</button>)}\n    </div>\n  </div>\n}\n"
+}

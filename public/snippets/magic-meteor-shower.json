@@ -1,0 +1,12 @@
+{
+  "slug": "magic-meteor-shower",
+  "componentName": "MagicMeteorShower",
+  "sourceType": "demo",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react",
+    "react",
+    "tailwindcss"
+  ],
+  "code": "\"use client\";\n\nimport { useReducedMotion, motion } from \"framer-motion\";\nimport { Play, Pause } from \"lucide-react\";\nimport { useState } from \"react\";\n\nconst tile = 'rounded-2xl border border-zinc-200 bg-white shadow-[inset_0_1px_0_#fff,0_2px_4px_#18181b0d] dark:border-white/12 dark:bg-zinc-900 dark:shadow-[inset_0_1px_0_#ffffff13,0_3px_7px_#0004]'\n\nexport function MagicMeteorShower() {\n  const [paused, setPaused] = useState(false)\n  const reduce = useReducedMotion()\n  return <button onClick={() => setPaused(!paused)} aria-label={paused ? 'Resume meteors' : 'Pause meteors'}\n    className=\"relative grid min-h-36 w-full place-items-center overflow-hidden rounded-xl border border-zinc-200 bg-white focus-visible:outline-2 dark:border-zinc-700 dark:bg-zinc-900\">\n    {[17, 31, 48, 65, 83].map((left, index) => <motion.span key={left} aria-hidden=\"true\" style={{ left: `${left}%` }}\n      className=\"absolute top-0 h-14 w-px origin-top rotate-[31deg] bg-linear-to-b from-violet-600 via-violet-400/55 to-transparent shadow-[0_-2px_7px_#a78bfa90] dark:from-violet-100\"\n      animate={paused || reduce ? { x: -12, y: 32, opacity: 0.55 } : { x: [60, -100], y: [-55, 125], opacity: [0, 1, 0] }}\n      transition={paused || reduce ? { duration: 0 } : { duration: 1.7, delay: index * 0.25, repeat: Infinity, repeatDelay: 0.65 }} />)}\n    <span className={`z-10 flex items-center gap-2 px-3 py-2 text-xs ${tile}`}>{paused ? <Play size={14} /> : <Pause size={14} />} Meteors</span>\n  </button>\n}\n"
+}

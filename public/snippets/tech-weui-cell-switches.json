@@ -1,0 +1,10 @@
+{
+  "slug": "tech-weui-cell-switches",
+  "componentName": "TechWeuiCellSwitches",
+  "sourceType": "demo",
+  "dependencies": [
+    "react",
+    "tailwindcss"
+  ],
+  "code": "\"use client\";\n\nimport { useState } from \"react\";\n\nconst frame = 'w-full min-w-0 rounded-[var(--radius)] border border-[var(--line)] bg-[var(--surface)] text-[var(--ink)] text-sm shadow-[0_1px_3px_#0000000d] [font-family:var(--font)] [color-scheme:light] in-[.dark]:[color-scheme:dark]'\n\nconst weui = '[--font:-apple-system,BlinkMacSystemFont,\"PingFang_SC\",sans-serif] [--radius:12px] [--surface:light-dark(#fff,#191919)] [--ink:light-dark(#191919,#ededed)] [--line:light-dark(#ebebeb,#363636)] [--muted:light-dark(#646464,#aaa)] [--accent:#07C160] [--hover:light-dark(#f4f4f4,#272727)]'\n\nconst focusRing = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]'\n\nexport function TechWeuiCellSwitches() {\n  const [settings, setSettings] = useState({ messages: true, mentions: false })\n  return (\n    <section aria-label=\"WeUI notifications\" className={`${frame} ${weui} divide-y divide-[var(--line)] px-4`}>\n      {(Object.keys(settings) as (keyof typeof settings)[]).map((key) => (\n        <div key={key} className=\"flex min-h-14 items-center justify-between gap-2\">\n          <span className=\"capitalize\">{key}</span>\n          <button type=\"button\" role=\"switch\" aria-label={key} aria-checked={settings[key]} onClick={() => setSettings({ ...settings, [key]: !settings[key] })}\n            className={`group grid h-11 w-[52px] shrink-0 content-center rounded-full ${focusRing}`}>\n            <span className=\"flex h-8 items-center rounded-full bg-[light-dark(#d9d9d9,#4a4a4a)] p-0.5 motion-safe:transition-colors group-aria-checked:bg-[#07C160]\">\n              <span className=\"size-7 rounded-full bg-white shadow-sm motion-safe:transition-transform group-aria-checked:translate-x-5\" />\n            </span>\n          </button>\n        </div>\n      ))}\n    </section>\n  )\n}\n"
+}

@@ -1,0 +1,12 @@
+{
+  "slug": "flip-animation",
+  "componentName": "FlipAnimationDemo",
+  "sourceType": "demo",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react",
+    "react",
+    "tailwindcss"
+  ],
+  "code": "\"use client\";\n\nimport { motion } from \"framer-motion\";\nimport { Shuffle } from \"lucide-react\";\nimport React2, { useState } from \"react\";\n\n// 29. FLIP Animation\nexport const FlipAnimationDemo = React2.memo(() => {\n  const [items, setItems] = useState([\n    { id: 'A', color: 'bg-indigo-500' },\n    { id: 'B', color: 'bg-pink-500' },\n    { id: 'C', color: 'bg-emerald-500' },\n    { id: 'D', color: 'bg-amber-500' },\n    { id: 'E', color: 'bg-cyan-500' },\n    { id: 'F', color: 'bg-violet-500' },\n  ])\n\n  const shuffle = () => {\n    setItems((prev) => [...prev].sort(() => Math.random() - 0.5))\n  }\n\n  return (\n    <div className=\"h-full w-full bg-zinc-50 dark:bg-zinc-950 [html:not(.dark)_&]:bg-zinc-50 [html.dark_&]:bg-zinc-950 text-zinc-900 in-[html.dark]:text-zinc-100 p-3 flex flex-col justify-between\">\n      <div className=\"grid grid-cols-3 gap-2 my-auto\">\n        {items.map((item) => (\n          <motion.div\n            key={item.id}\n            layout\n            transition={{ type: 'spring', stiffness: 350, damping: 24 }}\n            className={`h-12 rounded-xl ${item.color} flex items-center justify-center font-bold text-zinc-900 in-[html.dark]:text-zinc-100 text-sm shadow`}\n          >\n            {item.id}\n          </motion.div>\n        ))}\n      </div>\n      <button\n        onClick={shuffle}\n        className=\"self-end flex items-center gap-1 text-[11px] px-2.5 py-1 rounded-lg bg-zinc-100 in-[html.dark]:bg-white/10 hover:bg-zinc-200/80 in-[html.dark]:hover:bg-white/15 text-zinc-800 in-[html.dark]:text-zinc-200 cursor-pointer\"\n      >\n        <Shuffle className=\"w-3 h-3\" /> Shuffle FLIP\n      </button>\n    </div>\n  )\n})\n"
+}

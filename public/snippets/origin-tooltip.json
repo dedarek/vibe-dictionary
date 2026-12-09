@@ -1,0 +1,11 @@
+{
+  "slug": "origin-tooltip",
+  "componentName": "OriginTooltip",
+  "sourceType": "demo",
+  "dependencies": [
+    "lucide-react",
+    "react",
+    "tailwindcss"
+  ],
+  "code": "\"use client\";\n\nimport { Info } from \"lucide-react\";\nimport { useId, useState } from \"react\";\n\nconst focus2 = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400/65 dark:focus-visible:ring-zinc-500'\n\nconst border = 'border-zinc-200 dark:border-zinc-700'\n\nconst surface = 'bg-white dark:bg-zinc-900'\n\nconst buttonBase = `inline-flex min-h-9 shrink-0 items-center justify-center gap-2 rounded-lg border px-3 text-sm font-medium transition active:translate-y-px motion-reduce:transform-none disabled:pointer-events-none disabled:opacity-40 ${focus2}`\n\nconst button = `${buttonBase} ${border} ${surface} shadow-xs hover:bg-zinc-100 dark:hover:bg-zinc-800`\n\nconst layout = 'w-full min-w-0 py-1 text-sm leading-relaxed text-zinc-950 dark:text-zinc-100'\n\nexport function OriginTooltip() {\n  const id = useId()\n  const [hover, setHover] = useState(false)\n  const [focus, setFocus] = useState(false)\n  const [pinned, setPinned] = useState(false)\n  const [dismissed, setDismissed] = useState(false)\n  const visible = !dismissed && (hover || focus || pinned)\n  return <div className={layout}>\n    <div className=\"relative flex min-h-20 items-end justify-between gap-2\">\n      <span className=\"pb-1.5 font-medium\">Workspace visibility</span>\n      <button className={button} aria-label=\"About workspace visibility\" aria-describedby={visible ? id : undefined} aria-pressed={pinned}\n        onPointerEnter={(event) => { if (event.pointerType !== 'touch') { setHover(true); setDismissed(false) } }} onPointerLeave={() => setHover(false)}\n        onFocus={() => { setFocus(true); setDismissed(false) }} onBlur={() => { setFocus(false); setPinned(false) }}\n        onClick={() => { setPinned(!pinned); setDismissed(pinned) }}\n        onKeyDown={(event) => { if (event.key === 'Escape') { setPinned(false); setDismissed(true) } }}><Info size={15} /></button>\n      <span id={id} role=\"tooltip\" hidden={!visible} className=\"absolute right-0 bottom-11 z-10 max-w-full rounded-lg bg-zinc-900 px-2.5 py-2 text-white shadow-md dark:bg-zinc-100 dark:text-zinc-900\">Invited members can find this workspace.</span>\n    </div>\n  </div>\n}\n"
+}

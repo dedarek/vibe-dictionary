@@ -1,0 +1,11 @@
+{
+  "slug": "magic-shimmer-button",
+  "componentName": "MagicShimmerButton",
+  "sourceType": "demo",
+  "dependencies": [
+    "lucide-react",
+    "react",
+    "tailwindcss"
+  ],
+  "code": "\"use client\";\n\nimport { Check, Sparkles } from \"lucide-react\";\nimport { useState } from \"react\";\n\nconst focus2 = 'focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-violet-500'\n\nexport function MagicShimmerButton() {\n  const [ready, setReady] = useState(false)\n  return (\n    <button type=\"button\" aria-pressed={ready} onClick={() => setReady(!ready)}\n      className={`relative isolate mx-auto flex w-fit min-h-12 items-center gap-2 overflow-hidden rounded-full border border-zinc-700 bg-zinc-950 px-6 text-sm font-medium text-white shadow-[inset_0_1px_1px_#ffffff3d,0_5px_12px_#18181b38] transition hover:border-violet-400 active:scale-[.97] motion-reduce:transform-none dark:border-violet-300/40 dark:shadow-[inset_0_1px_1px_#ffffff4d,0_5px_20px_#a78bfa38] ${focus2}`}>\n      <span aria-hidden=\"true\" className=\"pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_bottom,#6d28d980,transparent_75%)]\" />\n      <span aria-hidden=\"true\" className=\"pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(110deg,transparent_28%,#c4b5fd33_42%,#ffffff73_50%,#a78bfa44_54%,transparent_67%)] motion-safe:animate-[shimmer-slide_3s_ease-in-out_infinite]\" />\n      {ready ? <Check size={16} /> : <Sparkles size={16} />}{ready ? 'Preview enabled' : 'Enable preview'}\n    </button>\n  )\n}\n"
+}

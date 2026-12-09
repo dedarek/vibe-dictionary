@@ -1,0 +1,10 @@
+{
+  "slug": "inline-editing",
+  "componentName": "InlineEditingDemo",
+  "sourceType": "demo",
+  "dependencies": [
+    "react",
+    "tailwindcss"
+  ],
+  "code": "\"use client\";\n\nimport React2, { useState } from \"react\";\n\n// 77. Inline Editing\nexport const InlineEditingDemo = React2.memo(() => {\n  const [editing, setEditing] = useState(false)\n  const [title, setTitle] = useState('Click me to edit inline')\n  const [draft, setDraft] = useState(title)\n\n  const commit = () => {\n    setTitle(draft.trim() || 'Untitled')\n    setEditing(false)\n  }\n\n  return (\n    <div className=\"h-full w-full bg-zinc-50 dark:bg-zinc-950 [html:not(.dark)_&]:bg-zinc-50 [html.dark_&]:bg-zinc-950 text-zinc-900 in-[html.dark]:text-zinc-100 p-4 flex flex-col items-center justify-center gap-2\">\n      {editing ? (\n        <input\n          autoFocus\n          value={draft}\n          onChange={(e) => setDraft(e.target.value)}\n          onBlur={commit}\n          onKeyDown={(e) => {\n            if (e.key === 'Enter') commit()\n            if (e.key === 'Escape') {\n              setDraft(title)\n              setEditing(false)\n            }\n          }}\n          className=\"w-full px-3 py-1.5 rounded-lg bg-white in-[html.dark]:bg-zinc-900 border border-indigo-400 text-sm font-semibold text-zinc-900 in-[html.dark]:text-zinc-100 text-center outline-none\"\n        />\n      ) : (\n        <button\n          onClick={() => {\n            setDraft(title)\n            setEditing(true)\n          }}\n          className=\"px-3 py-1.5 rounded-lg hover:bg-zinc-100 in-[html.dark]:hover:bg-white/10 border border-transparent hover:border-zinc-200 in-[html.dark]:hover:border-white/15 text-sm font-semibold text-zinc-900 in-[html.dark]:text-zinc-100 cursor-text transition-colors\"\n        >\n          {title}\n        </button>\n      )}\n      <span className=\"text-[10px] text-zinc-600 in-[html.dark]:text-zinc-400\">Enter 保存 · Esc 取消</span>\n    </div>\n  )\n})\n"
+}

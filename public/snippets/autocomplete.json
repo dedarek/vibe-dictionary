@@ -1,0 +1,10 @@
+{
+  "slug": "autocomplete",
+  "componentName": "AutocompleteDemo",
+  "sourceType": "demo",
+  "dependencies": [
+    "react",
+    "tailwindcss"
+  ],
+  "code": "\"use client\";\n\nimport React2, { useState } from \"react\";\n\n// 75. Autocomplete\nexport const AutocompleteDemo = React2.memo(() => {\n  const [val, setVal] = useState('')\n  const [open, setOpen] = useState(false)\n  const options = ['Glassmorphism', 'Gradient Border', 'Glow Effect', 'Glitch Effect', 'Grid Layout']\n  const matches = options.filter((o) => o.toLowerCase().includes(val.toLowerCase()))\n\n  return (\n    <div className=\"h-full w-full bg-zinc-50 dark:bg-zinc-950 [html:not(.dark)_&]:bg-zinc-50 [html.dark_&]:bg-zinc-950 text-zinc-900 in-[html.dark]:text-zinc-100 p-3 flex flex-col justify-start pt-5\">\n      <div className=\"relative\">\n        <input\n          value={val}\n          onFocus={() => setOpen(true)}\n          onChange={(e) => {\n            setVal(e.target.value)\n            setOpen(true)\n          }}\n          placeholder=\"输入 G...\"\n          className=\"w-full px-3 py-1.5 rounded-lg bg-white in-[html.dark]:bg-zinc-900 border border-zinc-200 in-[html.dark]:border-white/15 text-xs text-zinc-900 in-[html.dark]:text-zinc-100 outline-none focus:border-indigo-400\"\n        />\n        {open && matches.length > 0 && (\n          <div className=\"mt-1 rounded-lg bg-white in-[html.dark]:bg-zinc-900 border border-zinc-200 in-[html.dark]:border-white/15 p-1 shadow-xl\">\n            {matches.slice(0, 3).map((m) => (\n              <button\n                key={m}\n                onClick={() => {\n                  setVal(m)\n                  setOpen(false)\n                }}\n                className=\"w-full text-left px-2 py-1 rounded text-[11px] text-zinc-800 in-[html.dark]:text-zinc-200 hover:bg-indigo-500/25 cursor-pointer\"\n              >\n                {m}\n              </button>\n            ))}\n          </div>\n        )}\n      </div>\n    </div>\n  )\n})\n"
+}

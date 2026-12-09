@@ -1,0 +1,11 @@
+{
+  "slug": "hover-intent",
+  "componentName": "HoverIntentDemo",
+  "sourceType": "demo",
+  "dependencies": [
+    "framer-motion",
+    "react",
+    "tailwindcss"
+  ],
+  "code": "\"use client\";\n\nimport { AnimatePresence, motion } from \"framer-motion\";\nimport React2, { useState, useRef } from \"react\";\n\n// 94. Hover Intent · 悬停意图\nexport const HoverIntentDemo = React2.memo(() => {\n  const [open, setOpen] = useState(false)\n  const timerRef = useRef<number | null>(null)\n\n  return (\n    <div className=\"h-full w-full bg-zinc-50 dark:bg-zinc-950 [html:not(.dark)_&]:bg-zinc-50 [html.dark_&]:bg-zinc-950 text-zinc-900 in-[html.dark]:text-zinc-100 p-4 flex flex-col items-center justify-center gap-2\">\n      <div\n        onMouseEnter={() => {\n          timerRef.current = window.setTimeout(() => setOpen(true), 240)\n        }}\n        onMouseLeave={() => {\n          if (timerRef.current) clearTimeout(timerRef.current)\n          setOpen(false)\n        }}\n        className=\"relative\"\n      >\n        <div className=\"px-4 py-2 rounded-xl bg-white in-[html.dark]:bg-zinc-900 border border-zinc-200 in-[html.dark]:border-white/15 text-xs font-semibold text-zinc-900 in-[html.dark]:text-zinc-100 cursor-pointer\">\n          Hover &amp; Dwell (240ms)\n        </div>\n        <AnimatePresence>\n          {open && (\n            <motion.div\n              initial={{ opacity: 0, y: 6 }}\n              animate={{ opacity: 1, y: 0 }}\n              exit={{ opacity: 0, y: 6 }}\n              className=\"absolute left-0 right-0 mt-1.5 p-2 rounded-xl bg-indigo-600 text-white text-[11px] text-center shadow-xl\"\n            >\n              Intent Confirmed!\n            </motion.div>\n          )}\n        </AnimatePresence>\n      </div>\n      <span className=\"text-[10px] text-zinc-600 in-[html.dark]:text-zinc-400 mt-4\">快速划过不闪现，停留 240ms 才展开</span>\n    </div>\n  )\n})\n"
+}

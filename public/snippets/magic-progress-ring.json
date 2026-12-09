@@ -1,0 +1,10 @@
+{
+  "slug": "magic-progress-ring",
+  "componentName": "MagicProgressRing",
+  "sourceType": "demo",
+  "dependencies": [
+    "react",
+    "tailwindcss"
+  ],
+  "code": "\"use client\";\n\nimport { useState } from \"react\";\n\nexport function MagicProgressRing() {\n  const [progress, setProgress] = useState(25)\n  return <button aria-label={`Progress ${progress}%. Click to update`} onClick={() => setProgress(progress === 100 ? 0 : progress + 25)}\n    className=\"relative mx-auto grid size-32 place-items-center rounded-full focus-visible:outline-2 focus-visible:outline-violet-500\">\n    <svg viewBox=\"0 0 100 100\" aria-hidden=\"true\" className=\"absolute inset-0 size-full -rotate-90 fill-none\" strokeWidth=\"6\">\n      <circle cx=\"50\" cy=\"50\" r=\"43\" className=\"stroke-zinc-200 dark:stroke-zinc-800\" />\n      <circle cx=\"50\" cy=\"50\" r=\"43\" pathLength=\"100\" strokeLinecap=\"round\" strokeDasharray={`${progress} 100`}\n        className=\"stroke-violet-600 drop-shadow-[0_0_3px_#a78bfa80] transition-[stroke-dasharray] duration-500 motion-reduce:transition-none dark:stroke-violet-300\" />\n    </svg>\n    <span className=\"font-mono text-2xl font-semibold\">{progress}%</span>\n  </button>\n}\n"
+}

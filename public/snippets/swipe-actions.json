@@ -1,0 +1,12 @@
+{
+  "slug": "swipe-actions",
+  "componentName": "SwipeActionsDemo",
+  "sourceType": "demo",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react",
+    "react",
+    "tailwindcss"
+  ],
+  "code": "\"use client\";\n\nimport { motion } from \"framer-motion\";\nimport { Pin, Archive } from \"lucide-react\";\nimport React2, { useState } from \"react\";\n\n// 81. Swipe Actions\nexport const SwipeActionsDemo = React2.memo(() => {\n  const [status, setStatus] = useState<'idle' | 'pinned' | 'archived'>('idle')\n  return (\n    <div className=\"h-full w-full bg-zinc-50 dark:bg-zinc-950 [html:not(.dark)_&]:bg-zinc-50 [html.dark_&]:bg-zinc-950 text-zinc-900 in-[html.dark]:text-zinc-100 p-3 flex flex-col justify-center gap-2 overflow-hidden\">\n      <div className=\"relative h-14 rounded-xl overflow-hidden bg-white in-[html.dark]:bg-zinc-900 border border-zinc-200 in-[html.dark]:border-white/10\">\n        <div className=\"absolute inset-0 flex justify-between items-center px-3 text-xs font-bold\">\n          <span className=\"flex items-center gap-1 text-amber-700 in-[html.dark]:text-amber-400\">\n            <Pin className=\"w-3.5 h-3.5\" /> Pin\n          </span>\n          <span className=\"flex items-center gap-1 text-rose-700 in-[html.dark]:text-rose-400\">\n            Archive <Archive className=\"w-3.5 h-3.5\" />\n          </span>\n        </div>\n        <motion.div\n          drag=\"x\"\n          dragConstraints={{ left: -85, right: 85 }}\n          dragElastic={0.2}\n          onDragEnd={(_, info) => {\n            if (info.offset.x > 55) setStatus('pinned')\n            else if (info.offset.x < -55) setStatus('archived')\n            else setStatus('idle')\n          }}\n          className=\"relative z-10 h-full bg-zinc-100 in-[html.dark]:bg-zinc-800 px-3 flex items-center justify-between cursor-grab active:cursor-grabbing\"\n        >\n          <span className=\"text-xs font-medium text-zinc-900 in-[html.dark]:text-zinc-100\">← 左右拖动列表项 →</span>\n          <span className=\"text-[10px] font-mono text-indigo-700 in-[html.dark]:text-indigo-300 uppercase\">{status}</span>\n        </motion.div>\n      </div>\n    </div>\n  )\n})\n"
+}

@@ -1,0 +1,10 @@
+{
+  "slug": "kerning",
+  "componentName": "KerningDemo",
+  "sourceType": "demo",
+  "dependencies": [
+    "react",
+    "tailwindcss"
+  ],
+  "code": "\"use client\";\n\nimport React2, { useState } from \"react\";\n\n// 144. Kerning · 字偶间距\nexport const KerningDemo = React2.memo(() => {\n  const [kern, setKern] = useState(true)\n  return (\n    <div className=\"h-full w-full bg-zinc-50 dark:bg-zinc-950 [html:not(.dark)_&]:bg-zinc-50 [html.dark_&]:bg-zinc-950 text-zinc-900 in-[html.dark]:text-zinc-100 p-4 flex flex-col items-center justify-between\">\n      <div\n        className=\"my-auto text-3xl font-black text-zinc-900 in-[html.dark]:text-zinc-100\"\n        style={{\n          fontKerning: kern ? 'normal' : 'none',\n          letterSpacing: kern ? '-0.02em' : '0.06em',\n        }}\n      >\n        AVATAR\n      </div>\n      <button\n        onClick={() => setKern((k) => !k)}\n        className=\"px-2.5 py-1 rounded-lg bg-zinc-100 in-[html.dark]:bg-white/10 text-[11px] text-zinc-900 in-[html.dark]:text-zinc-100 cursor-pointer\"\n      >\n        Kerning: {kern ? 'Optical Normal' : 'Unkerned Gaps'}\n      </button>\n    </div>\n  )\n})\n"
+}

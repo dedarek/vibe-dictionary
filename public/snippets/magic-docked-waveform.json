@@ -1,0 +1,12 @@
+{
+  "slug": "magic-docked-waveform",
+  "componentName": "MagicDockedWaveform",
+  "sourceType": "demo",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react",
+    "react",
+    "tailwindcss"
+  ],
+  "code": "\"use client\";\n\nimport { useReducedMotion, motion } from \"framer-motion\";\nimport { Pause, Play, AudioLines } from \"lucide-react\";\nimport { useState } from \"react\";\n\nconst focus2 = 'focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-violet-500'\n\nconst action = `inline-flex min-h-9 items-center justify-center gap-2 rounded-full border border-zinc-200 bg-white px-3.5 text-xs font-semibold text-zinc-900 shadow-xs transition hover:bg-zinc-100 active:scale-[.97] motion-reduce:transform-none dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:bg-zinc-800 ${focus2}`\n\nconst tile = 'rounded-2xl border border-zinc-200 bg-white shadow-[inset_0_1px_0_#fff,0_2px_4px_#18181b0d] dark:border-white/12 dark:bg-zinc-900 dark:shadow-[inset_0_1px_0_#ffffff13,0_3px_7px_#0004]'\n\nconst violet = 'text-violet-700 dark:text-violet-300'\n\nexport function MagicDockedWaveform() {\n  const [playing, setPlaying] = useState(false)\n  const reduce = useReducedMotion()\n  return <div className={`flex w-full items-center gap-3 px-3 py-2.5 ${tile}`}>\n    <button aria-label={playing ? 'Pause waveform' : 'Play waveform'} onClick={() => setPlaying(!playing)} className={action}>{playing ? <Pause size={14} /> : <Play size={14} />}</button>\n    <div aria-hidden=\"true\" className=\"flex h-10 min-w-0 flex-1 items-center justify-center gap-0.5\">\n      {[13, 24, 16, 35, 22, 31, 12, 26, 18, 32, 14, 23].map((height, index) => <motion.span key={index} style={{ height }}\n        initial={false} animate={{ scaleY: playing && !reduce ? [0.4, 1, 0.4] : playing ? 1 : 0.5 }}\n        transition={playing && !reduce ? { duration: 0.65, delay: index * 0.05, repeat: Infinity } : { duration: 0 }}\n        className=\"w-1 min-w-0 origin-center rounded-full bg-linear-to-t from-violet-600 to-violet-400 dark:from-violet-400 dark:to-violet-200\" />)}\n    </div>\n    <AudioLines size={16} className={violet} aria-hidden=\"true\" />\n  </div>\n}\n"
+}

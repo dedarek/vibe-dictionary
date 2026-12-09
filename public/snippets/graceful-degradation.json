@@ -1,0 +1,10 @@
+{
+  "slug": "graceful-degradation",
+  "componentName": "GracefulDegradationDemo",
+  "sourceType": "demo",
+  "dependencies": [
+    "react",
+    "tailwindcss"
+  ],
+  "code": "\"use client\";\n\nimport React2, { useState } from \"react\";\n\n// 107. Graceful Degradation · 优雅降级\nexport const GracefulDegradationDemo = React2.memo(() => {\n  const [highCap, setHighCap] = useState(true)\n  return (\n    <div className=\"h-full w-full bg-zinc-50 dark:bg-zinc-950 [html:not(.dark)_&]:bg-zinc-50 [html.dark_&]:bg-zinc-950 text-zinc-900 in-[html.dark]:text-zinc-100 p-3 flex flex-col justify-between\">\n      <div\n        className={`flex-1 rounded-xl p-3 flex flex-col items-center justify-center border ${\n          highCap\n            ? 'bg-gradient-to-br from-indigo-600/30 via-purple-600/20 to-cyan-500/20 backdrop-blur-xl border-indigo-400/40 shadow-lg shadow-indigo-500/20'\n            : 'bg-white in-[html.dark]:bg-zinc-900 border-zinc-300 in-[html.dark]:border-zinc-700'\n        }`}\n      >\n        <div className=\"text-xs font-bold text-zinc-900 in-[html.dark]:text-zinc-100\">\n          {highCap ? 'Full GPU Blur + Glow Mode' : 'Degraded Static High-Contrast Mode'}\n        </div>\n        <div className=\"text-[10px] text-zinc-700 in-[html.dark]:text-zinc-300 mt-1\">Core content remains 100% usable</div>\n      </div>\n      <button\n        onClick={() => setHighCap((h) => !h)}\n        className=\"mt-2 self-end px-2.5 py-1 rounded-lg bg-zinc-100 in-[html.dark]:bg-white/10 text-[11px] text-zinc-900 in-[html.dark]:text-zinc-100 cursor-pointer\"\n      >\n        {highCap ? 'Simulate Low-End GPU' : 'Restore Full Effects'}\n      </button>\n    </div>\n  )\n})\n"
+}

@@ -514,12 +514,26 @@ function render(entry, slug) {
 
 const snippets = Object.fromEntries(catalog.effects.map((effect) => {
   try {
+    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(effect.slug)) throw new Error('Invalid filename slug')
     return [effect.slug, render(entryFor(effect), effect.slug)]
   } catch (error) {
     throw new Error(`Failed to generate ${effect.slug}: ${error.message}`, { cause: error })
   }
 }))
 if (Object.keys(snippets).length !== catalog.effects.length) throw new Error('Duplicate catalog slug')
-fs.writeFileSync(path.join(root, 'src/snippets/snippets.json'), JSON.stringify(snippets, null, 2) + '\n')
+const outputDir = path.join(root, 'public/snippets')
+fs.mkdirSync(outputDir, { recursive: true })
+for (const snippet of Object.values(snippets)) {
+  const file = path.join(outputDir, snippet.slug + '.json')
+  const json = JSON.stringify(snippet, null, 2) + '\n'
+  if (!fs.existsSync(file) || fs.readFileSync(file, 'utf8') !== json) {
+    fs.writeFileSync(file, json)
+  }
+}
+for (const file of fs.readdirSync(outputDir, { withFileTypes: true })) {
+  if (file.isFile() && file.name.endsWith('.json') && !Object.hasOwn(snippets, file.name.slice(0, -5))) {
+    fs.unlinkSync(path.join(outputDir, file.name))
+  }
+}
 const boardCount = Object.values(snippets).filter(({ sourceType }) => sourceType === 'boardui').length
 console.log(`Generated ${catalog.effects.length} snippets (${boardCount} BoardUI, ${catalog.effects.length - boardCount} studio demos)`)

@@ -1,0 +1,10 @@
+{
+  "slug": "fitts-law",
+  "componentName": "FittsLawDemo",
+  "sourceType": "demo",
+  "dependencies": [
+    "react",
+    "tailwindcss"
+  ],
+  "code": "\"use client\";\n\nimport React2, { useState } from \"react\";\n\n// 136. Fitts's Law · 菲茨定律\nexport const FittsLawDemo = React2.memo(() => {\n  const [start, setStart] = useState<number>(Date.now())\n  const [ms, setMs] = useState<number | null>(null)\n  const [easy, setEasy] = useState(true)\n\n  const hit = () => {\n    setMs(Date.now() - start)\n    setStart(Date.now())\n  }\n\n  return (\n    <div className=\"h-full w-full bg-zinc-50 dark:bg-zinc-950 [html:not(.dark)_&]:bg-zinc-50 [html.dark_&]:bg-zinc-950 text-zinc-900 in-[html.dark]:text-zinc-100 p-3 flex flex-col justify-between\">\n      <div className=\"flex justify-between text-[10px] font-mono text-zinc-600 in-[html.dark]:text-zinc-400\">\n        <span>{easy ? 'Large & Close Target' : 'Tiny & Distant Target'}</span>\n        <span className=\"text-emerald-700 in-[html.dark]:text-emerald-400\">{ms ? `${ms}ms` : 'Click target'}</span>\n      </div>\n      <div className={`flex-1 flex ${easy ? 'items-center justify-center' : 'items-start justify-end p-1'}`}>\n        <button\n          onClick={hit}\n          className={`rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white font-bold cursor-pointer transition-all ${\n            easy ? 'px-6 py-4 text-sm' : 'w-5 h-5 text-[9px]'\n          }`}\n        >\n          {easy ? 'HIT ME' : '×'}\n        </button>\n      </div>\n      <button\n        onClick={() => {\n          setEasy((e) => !e)\n          setStart(Date.now())\n        }}\n        className=\"self-center px-2.5 py-1 rounded-lg bg-zinc-100 in-[html.dark]:bg-white/10 text-[11px] text-zinc-900 in-[html.dark]:text-zinc-100 cursor-pointer\"\n      >\n        Toggle Target Size\n      </button>\n    </div>\n  )\n})\n"
+}

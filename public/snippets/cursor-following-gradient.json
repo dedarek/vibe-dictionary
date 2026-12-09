@@ -1,0 +1,10 @@
+{
+  "slug": "cursor-following-gradient",
+  "componentName": "CursorGradientDemo",
+  "sourceType": "demo",
+  "dependencies": [
+    "react",
+    "tailwindcss"
+  ],
+  "code": "\"use client\";\n\nimport React2, { useRef, useState } from \"react\";\n\n// 42. Cursor-following Gradient\nexport const CursorGradientDemo = React2.memo(() => {\n  const ref = useRef<HTMLDivElement>(null)\n  const [pos, setPos] = useState({ x: 50, y: 50 })\n\n  const handleMove = (e: React2.MouseEvent<HTMLDivElement>) => {\n    const rect = ref.current?.getBoundingClientRect()\n    if (!rect) return\n    setPos({\n      x: ((e.clientX - rect.left) / rect.width) * 100,\n      y: ((e.clientY - rect.top) / rect.height) * 100,\n    })\n  }\n\n  return (\n    <div\n      ref={ref}\n      onMouseMove={handleMove}\n      className=\"relative h-full w-full bg-zinc-50 dark:bg-zinc-950 [html:not(.dark)_&]:bg-zinc-50 [html.dark_&]:bg-zinc-950 text-zinc-900 in-[html.dark]:text-zinc-100 flex items-center justify-center overflow-hidden\"\n      style={{\n        backgroundImage: `radial-gradient(circle 140px at ${pos.x}% ${pos.y}%, rgba(236,72,153,0.45), rgba(99,102,241,0.25) 45%, transparent 80%)`,\n      }}\n    >\n      <div className=\"px-4 py-2 rounded-xl bg-white/95 in-[html.dark]:bg-zinc-900/95 border border-zinc-200 in-[html.dark]:border-zinc-800 shadow-sm backdrop-blur-sm text-xs font-medium text-zinc-900 in-[html.dark]:text-zinc-100 pointer-events-none\">\n        Follows Pointer ({Math.round(pos.x)}%, {Math.round(pos.y)}%)\n      </div>\n    </div>\n  )\n})\n"
+}

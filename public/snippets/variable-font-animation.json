@@ -1,0 +1,10 @@
+{
+  "slug": "variable-font-animation",
+  "componentName": "VariableFontDemo",
+  "sourceType": "demo",
+  "dependencies": [
+    "react",
+    "tailwindcss"
+  ],
+  "code": "\"use client\";\n\nimport React2, { useState } from \"react\";\n\n// 60. Variable Font Animation\nexport const VariableFontDemo = React2.memo(() => {\n  const [wght, setWght] = useState(700)\n  return (\n    <div className=\"h-full w-full bg-zinc-50 dark:bg-zinc-950 [html:not(.dark)_&]:bg-zinc-50 [html.dark_&]:bg-zinc-950 text-zinc-900 in-[html.dark]:text-zinc-100 p-3 flex flex-col justify-between items-center\">\n      <div className=\"my-auto text-center\">\n        <div\n          className=\"text-3xl text-zinc-900 in-[html.dark]:text-zinc-100 transition-all duration-150\"\n          style={{\n            fontFamily: \"'Roboto Flex', 'Inter', sans-serif\",\n            fontVariationSettings: `\"wght\" ${wght}`,\n            fontWeight: wght,\n          }}\n        >\n          Variable\n        </div>\n        <div className=\"text-[10px] font-mono text-indigo-700 in-[html.dark]:text-indigo-300 mt-1\">wght: {wght}</div>\n      </div>\n      <input\n        type=\"range\"\n        min={100}\n        max={900}\n        step={10}\n        value={wght}\n        onChange={(e) => setWght(Number(e.target.value))}\n        className=\"w-full accent-indigo-400 h-1 cursor-pointer\"\n      />\n    </div>\n  )\n})\n"
+}

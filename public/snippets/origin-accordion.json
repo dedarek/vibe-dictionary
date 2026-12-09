@@ -1,0 +1,11 @@
+{
+  "slug": "origin-accordion",
+  "componentName": "OriginAccordion",
+  "sourceType": "demo",
+  "dependencies": [
+    "lucide-react",
+    "react",
+    "tailwindcss"
+  ],
+  "code": "\"use client\";\n\nimport { ChevronDown } from \"lucide-react\";\nimport { useState, useId } from \"react\";\n\nconst focus2 = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400/65 dark:focus-visible:ring-zinc-500'\n\nconst muted = 'text-zinc-600 dark:text-zinc-400'\n\nconst layout = 'w-full min-w-0 py-1 text-sm leading-relaxed text-zinc-950 dark:text-zinc-100'\n\nexport function OriginAccordion() {\n  const entries = [{ label: 'Shipping', detail: 'Delivered in 3–5 business days.' }, { label: 'Returns', detail: 'Return unused items within 30 days.' }, { label: 'Pickup', detail: 'Available weekdays, 10–18.' }]\n  const [open, setOpen] = useState<number | null>(0)\n  const id = useId()\n  return <div className={layout}>{entries.map((entry, index) => <div key={entry.label} className=\"border-b border-zinc-100 last:border-none dark:border-zinc-800\">\n    <button type=\"button\" className={`flex min-h-11 w-full items-center justify-between rounded-sm text-left font-medium ${focus2}`}\n      aria-expanded={open === index} aria-controls={`${id}-${index}`} onClick={() => setOpen(open === index ? null : index)}>{entry.label}<ChevronDown size={14} className={`transition-transform motion-reduce:transition-none ${open === index ? 'rotate-180' : ''}`} /></button>\n    <p id={`${id}-${index}`} hidden={open !== index} className={`pb-2 ${muted}`}>{entry.detail}</p>\n  </div>)}</div>\n}\n"
+}

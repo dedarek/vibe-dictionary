@@ -1,0 +1,11 @@
+{
+  "slug": "gradient-text",
+  "componentName": "GradientTextDemo",
+  "sourceType": "demo",
+  "dependencies": [
+    "framer-motion",
+    "react",
+    "tailwindcss"
+  ],
+  "code": "\"use client\";\n\nimport { motion } from \"framer-motion\";\nimport React2 from \"react\";\n\n// 56. Gradient Text\nexport const GradientTextDemo = React2.memo(() => {\n  return (\n    <div className=\"h-full w-full bg-zinc-50 dark:bg-zinc-950 [html:not(.dark)_&]:bg-zinc-50 [html.dark_&]:bg-zinc-950 text-zinc-900 in-[html.dark]:text-zinc-100 flex items-center justify-center p-4\">\n      <motion.div\n        animate={{ backgroundPosition: ['0% 50%', '100% 50%', '0% 50%'] }}\n        transition={{ duration: 4, repeat: Infinity, ease: 'linear' }}\n        className=\"text-3xl font-black tracking-tight bg-clip-text text-transparent [--g1:var(--color-indigo-700)] [--g2:var(--color-pink-700)] [--g3:var(--color-amber-700)] [--g4:var(--color-emerald-700)] in-[html.dark]:[--g1:var(--color-indigo-400)] in-[html.dark]:[--g2:var(--color-pink-400)] in-[html.dark]:[--g3:var(--color-amber-400)] in-[html.dark]:[--g4:var(--color-emerald-400)]\"\n        style={{\n          backgroundImage: 'linear-gradient(90deg, var(--g1), var(--g2), var(--g3), var(--g4), var(--g1))',\n          backgroundSize: '200% 200%',\n        }}\n      >\n        Liquid Color\n      </motion.div>\n    </div>\n  )\n})\n"
+}

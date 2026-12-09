@@ -1,0 +1,11 @@
+{
+  "slug": "claymorphism",
+  "componentName": "ClaymorphismDemo",
+  "sourceType": "demo",
+  "dependencies": [
+    "framer-motion",
+    "react",
+    "tailwindcss"
+  ],
+  "code": "\"use client\";\n\nimport { motion } from \"framer-motion\";\nimport React2, { useState } from \"react\";\n\n// 4. Claymorphism\nexport const ClaymorphismDemo = React2.memo(() => {\n  const [squish, setSquish] = useState(false)\n  return (\n    <div className=\"h-full w-full bg-gradient-to-br from-sky-100 via-indigo-100 to-pink-100 in-[html.dark]:from-slate-950 in-[html.dark]:via-indigo-950 in-[html.dark]:to-zinc-950 flex items-center justify-center gap-4 p-4\">\n      <motion.button\n        onClick={() => setSquish((s) => !s)}\n        whileHover={{ scale: 1.06, y: -3 }}\n        whileTap={{ scale: 0.92, scaleY: 0.86 }}\n        animate={{ rotate: squish ? 6 : 0 }}\n        transition={{ type: 'spring', stiffness: 350, damping: 14 }}\n        className=\"px-5 py-4 rounded-[28px] bg-gradient-to-br from-rose-300 to-pink-400 text-rose-950 font-bold text-sm cursor-pointer\"\n        style={{\n          boxShadow:\n            '0 18px 30px -8px rgba(244, 63, 94, 0.45), inset 0 6px 10px rgba(255,255,255,0.65), inset 0 -8px 12px rgba(190, 18, 60, 0.35)',\n        }}\n      >\n        Puffy Clay\n      </motion.button>\n\n      <motion.div\n        whileHover={{ scale: 1.08, rotate: -6 }}\n        className=\"w-16 h-16 rounded-[24px] bg-gradient-to-br from-amber-200 to-amber-400 flex items-center justify-center text-amber-900 font-extrabold text-lg\"\n        style={{\n          boxShadow:\n            '0 16px 26px -6px rgba(245, 158, 11, 0.4), inset 0 6px 8px rgba(255,255,255,0.75), inset 0 -6px 10px rgba(180, 83, 9, 0.3)',\n        }}\n      >\n        3D\n      </motion.div>\n    </div>\n  )\n})\n"
+}

@@ -1,0 +1,11 @@
+{
+  "slug": "bits-shiny-text",
+  "componentName": "BitsShinyText",
+  "sourceType": "demo",
+  "dependencies": [
+    "framer-motion",
+    "react",
+    "tailwindcss"
+  ],
+  "code": "\"use client\";\n\nimport { useReducedMotion, motion } from \"framer-motion\";\nimport { useState } from \"react\";\n\nconst focus2 = 'focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-rose-500'\n\nconst display = 'text-[clamp(1.55rem,6vw,3rem)] font-extrabold leading-[.95] tracking-[-.07em] text-zinc-950 dark:text-zinc-50'\n\nexport function BitsShinyText() {\n  const [shine, setShine] = useState(true)\n  const reduce = useReducedMotion()\n  return <button aria-pressed={shine} aria-label=\"Toggle text shine\" onClick={() => setShine(!shine)}\n    className={`relative isolate mx-auto block min-h-20 overflow-hidden rounded-xl px-2 py-3 ${display} ${focus2}`}>\n    <motion.span\n      className={shine ? 'inline-block bg-[linear-gradient(108deg,#3f3f46_30%,#71717a_45%,#a1a1aa_50%,#71717a_55%,#3f3f46_70%)] bg-[length:240%_100%] bg-clip-text text-transparent dark:bg-[linear-gradient(108deg,#a1a1aa_30%,#d4d4d8_44%,#fff_50%,#d4d4d8_56%,#a1a1aa_70%)]' : ''}\n      animate={{ backgroundPositionX: shine && !reduce ? ['180%', '-80%'] : '50%' }}\n      transition={shine && !reduce ? { duration: 2.8, repeat: Infinity, ease: 'linear' } : { duration: 0 }}>\n      Silver lining\n    </motion.span>\n  </button>\n}\n"
+}

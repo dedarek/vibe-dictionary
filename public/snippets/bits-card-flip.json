@@ -1,0 +1,12 @@
+{
+  "slug": "bits-card-flip",
+  "componentName": "BitsCardFlip",
+  "sourceType": "demo",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react",
+    "react",
+    "tailwindcss"
+  ],
+  "code": "\"use client\";\n\nimport { useReducedMotion, motion } from \"framer-motion\";\nimport { Fingerprint } from \"lucide-react\";\nimport { useState } from \"react\";\n\nconst focus2 = 'focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-rose-500'\n\nconst panel = 'rounded-2xl border border-zinc-200 bg-white shadow-xs dark:border-white/12 dark:bg-zinc-900'\n\nconst accent = 'text-rose-700 dark:text-rose-300'\n\nexport function BitsCardFlip() {\n  const [flipped, setFlipped] = useState(false)\n  const reduce = useReducedMotion()\n  return <button aria-pressed={flipped} aria-label=\"Flip specimen card\" className={`aspect-[16/9] max-h-52 min-h-32 w-full rounded-2xl [perspective:650px] ${focus2}`} onClick={() => setFlipped(!flipped)}>\n    <motion.span animate={{ rotateY: flipped ? 180 : 0 }} transition={{ duration: reduce ? 0 : 0.48 }}\n      className=\"relative block size-full [transform-style:preserve-3d]\">\n      <span aria-hidden={flipped} className={`absolute inset-0 grid place-content-center justify-items-center gap-2 bg-[repeating-linear-gradient(125deg,transparent_0_8px,#71717a0a_8px_9px)] [backface-visibility:hidden] ${panel}`}>\n        <Fingerprint size={22} className={accent} /><span className=\"text-sm font-semibold\">Letterpress</span>\n      </span>\n      <span aria-hidden={!flipped} className={`absolute inset-0 grid place-content-center gap-2 text-sm font-semibold [backface-visibility:hidden] [transform:rotateY(180deg)] ${panel}`}>\n        <span>Uncoated cotton</span><span className=\"font-mono text-xs font-normal\">300 gsm</span>\n      </span>\n    </motion.span>\n  </button>\n}\n"
+}

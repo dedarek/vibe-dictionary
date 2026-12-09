@@ -1,0 +1,10 @@
+{
+  "slug": "calendar-board",
+  "componentName": "CalendarBoardDemo",
+  "sourceType": "demo",
+  "dependencies": [
+    "react",
+    "tailwindcss"
+  ],
+  "code": "\"use client\";\n\nimport React2, { useState } from \"react\";\n\n// 210. Calendar Board · 月视图日程事件板\nexport const CalendarBoardDemo = React2.memo(() => {\n  const [sel, setSel] = useState(8)\n  const events: Record<number, string> = { 8: 'Design Review', 10: 'Release v2.4', 12: 'Team Sync' }\n  return (\n    <div className=\"h-full w-full bg-zinc-50 dark:bg-zinc-950 [html:not(.dark)_&]:bg-zinc-50 [html.dark_&]:bg-zinc-950 text-zinc-900 in-[html.dark]:text-zinc-100 p-3 flex flex-col justify-between\">\n      <div className=\"grid grid-cols-5 gap-1.5\">\n        {[8, 9, 10, 11, 12].map((d) => (\n          <button\n            key={d}\n            onClick={() => setSel(d)}\n            className={`h-14 rounded-lg border p-1 text-left flex flex-col justify-between cursor-pointer ${\n              sel === d ? 'bg-indigo-500/20 border-indigo-400' : 'bg-white in-[html.dark]:bg-zinc-900 border-zinc-200 in-[html.dark]:border-white/10'\n            }`}\n          >\n            <span className=\"text-[10px] font-mono text-zinc-700 in-[html.dark]:text-zinc-300\">{d}</span>\n            {events[d] && <span className=\"h-1.5 w-full rounded-full bg-emerald-400\" />}\n          </button>\n        ))}\n      </div>\n      <div className=\"text-[11px] text-zinc-700 in-[html.dark]:text-zinc-300 text-center\">\n        Dec {sel}: <strong className=\"text-zinc-900 in-[html.dark]:text-zinc-100\">{events[sel] || 'No events'}</strong>\n      </div>\n    </div>\n  )\n})\n"
+}

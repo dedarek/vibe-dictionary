@@ -1,0 +1,10 @@
+{
+  "slug": "neobrutalism",
+  "componentName": "NeobrutalismDemo",
+  "sourceType": "demo",
+  "dependencies": [
+    "react",
+    "tailwindcss"
+  ],
+  "code": "\"use client\";\n\nimport React2, { useState } from \"react\";\n\n// 5. Neobrutalism\nexport const NeobrutalismDemo = React2.memo(() => {\n  const [count, setCount] = useState(1)\n  return (\n    <div className=\"h-full w-full bg-yellow-100 in-[html.dark]:bg-yellow-950 p-4 flex flex-col items-center justify-center gap-3 relative overflow-hidden\">\n      <div className=\"px-3 py-1 bg-[#22d3ee] border-[3px] border-black font-black text-xs text-black uppercase tracking-wide shadow-[4px_4px_0_#000]\">\n        RAW BRUTAL #{count}\n      </div>\n      <button\n        onClick={() => setCount((c) => c + 1)}\n        className=\"px-5 py-2.5 bg-[#fb7185] border-[3px] border-black font-black text-sm text-black shadow-[5px_5px_0_#000] active:translate-x-[4px] active:translate-y-[4px] active:shadow-[1px_1px_0_#000] transition-all cursor-pointer\"\n      >\n        CLICK ME!\n      </button>\n    </div>\n  )\n})\n"
+}

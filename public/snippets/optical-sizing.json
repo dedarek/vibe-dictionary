@@ -1,0 +1,10 @@
+{
+  "slug": "optical-sizing",
+  "componentName": "OpticalSizingDemo",
+  "sourceType": "demo",
+  "dependencies": [
+    "react",
+    "tailwindcss"
+  ],
+  "code": "\"use client\";\n\nimport React2, { useState } from \"react\";\n\n// 140. Optical Sizing · 光学尺寸\nexport const OpticalSizingDemo = React2.memo(() => {\n  const [display, setDisplay] = useState(true)\n  return (\n    <div className=\"h-full w-full bg-zinc-50 dark:bg-zinc-950 [html:not(.dark)_&]:bg-zinc-50 [html.dark_&]:bg-zinc-950 text-zinc-900 in-[html.dark]:text-zinc-100 p-4 flex flex-col items-center justify-between text-center\">\n      <div className=\"my-auto\">\n        {display ? (\n          <div className=\"text-3xl font-black tracking-[-0.04em] text-zinc-900 in-[html.dark]:text-zinc-100\">Display Tight</div>\n        ) : (\n          <div className=\"text-xs font-medium tracking-[0.06em] text-zinc-700 in-[html.dark]:text-zinc-300 uppercase\">\n            Micro Caption · Wide Tracking\n          </div>\n        )}\n      </div>\n      <button\n        onClick={() => setDisplay((d) => !d)}\n        className=\"px-2.5 py-1 rounded-lg bg-zinc-100 in-[html.dark]:bg-white/10 text-[11px] text-zinc-900 in-[html.dark]:text-zinc-100 cursor-pointer\"\n      >\n        Mode: {display ? 'Display (30px / -0.04em)' : 'Caption (12px / +0.06em)'}\n      </button>\n    </div>\n  )\n})\n"
+}

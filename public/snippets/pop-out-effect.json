@@ -1,0 +1,10 @@
+{
+  "slug": "pop-out-effect",
+  "componentName": "PopOutEffectDemo",
+  "sourceType": "demo",
+  "dependencies": [
+    "react",
+    "tailwindcss"
+  ],
+  "code": "\"use client\";\n\nimport React2, { useState } from \"react\";\n\n// 131. Pop-out Effect · 凸显效应\nexport const PopOutEffectDemo = React2.memo(() => {\n  const [pop, setPop] = useState(true)\n  return (\n    <div className=\"h-full w-full bg-zinc-50 dark:bg-zinc-950 [html:not(.dark)_&]:bg-zinc-50 [html.dark_&]:bg-zinc-950 text-zinc-900 in-[html.dark]:text-zinc-100 p-3 flex flex-col justify-between\">\n      <div className=\"grid grid-cols-5 gap-2 my-auto place-items-center\">\n        {Array.from({ length: 10 }).map((_, i) => (\n          <span\n            key={i}\n            className={`w-4 h-4 rounded-full ${\n              i === 7\n                ? 'bg-amber-400'\n                : pop\n                  ? 'bg-zinc-200 in-[html.dark]:bg-zinc-700'\n                  : i % 2 === 0\n                    ? 'bg-indigo-400'\n                    : 'bg-emerald-400'\n            }`}\n          />\n        ))}\n      </div>\n      <button\n        onClick={() => setPop((p) => !p)}\n        className=\"self-center px-2.5 py-1 rounded-lg bg-zinc-100 in-[html.dark]:bg-white/10 text-[11px] text-zinc-900 in-[html.dark]:text-zinc-100 cursor-pointer\"\n      >\n        {pop ? 'Pre-attentive Pop-out' : 'Noisy Conjunction'}\n      </button>\n    </div>\n  )\n})\n"
+}

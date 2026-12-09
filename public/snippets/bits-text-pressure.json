@@ -1,0 +1,10 @@
+{
+  "slug": "bits-text-pressure",
+  "componentName": "BitsTextPressure",
+  "sourceType": "demo",
+  "dependencies": [
+    "react",
+    "tailwindcss"
+  ],
+  "code": "\"use client\";\n\nimport { useState } from \"react\";\n\nconst display = 'text-[clamp(1.55rem,6vw,3rem)] font-extrabold leading-[.95] tracking-[-.07em] text-zinc-950 dark:text-zinc-50'\n\nexport function BitsTextPressure() {\n  const [pressure, setPressure] = useState(48)\n  return <div className=\"w-full text-center\">\n    <p className={`origin-center pt-2 ${display}`} style={{ fontWeight: 320 + pressure * 5.5, transform: `scaleX(${0.72 + pressure / 245})` }}>PRESSURE</p>\n    <input aria-label=\"Type pressure\" className=\"mt-5 w-full accent-rose-700 dark:accent-rose-300\" type=\"range\" value={pressure} onChange={(event) => setPressure(event.target.valueAsNumber)} />\n  </div>\n}\n"
+}

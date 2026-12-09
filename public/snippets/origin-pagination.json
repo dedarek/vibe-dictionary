@@ -1,0 +1,11 @@
+{
+  "slug": "origin-pagination",
+  "componentName": "OriginPagination",
+  "sourceType": "demo",
+  "dependencies": [
+    "lucide-react",
+    "react",
+    "tailwindcss"
+  ],
+  "code": "\"use client\";\n\nimport { ChevronLeft, ChevronRight } from \"lucide-react\";\nimport { useState } from \"react\";\n\nconst focus2 = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400/65 dark:focus-visible:ring-zinc-500'\n\nconst border = 'border-zinc-200 dark:border-zinc-700'\n\nconst surface = 'bg-white dark:bg-zinc-900'\n\nconst buttonBase = `inline-flex min-h-9 shrink-0 items-center justify-center gap-2 rounded-lg border px-3 text-sm font-medium transition active:translate-y-px motion-reduce:transform-none disabled:pointer-events-none disabled:opacity-40 ${focus2}`\n\nconst button = `${buttonBase} ${border} ${surface} shadow-xs hover:bg-zinc-100 dark:hover:bg-zinc-800`\n\nconst primary = `${buttonBase} border-zinc-950 bg-zinc-900 text-white shadow-[inset_0_1px_0_#ffffff20,0_1px_2px_#18181b24] hover:bg-zinc-800 dark:border-zinc-200 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-white`\n\nconst layout = 'w-full min-w-0 py-1 text-sm leading-relaxed text-zinc-950 dark:text-zinc-100'\n\nexport function OriginPagination() {\n  const [page, setPage] = useState(1)\n  return <div className={layout}>\n    <output className=\"mb-3 block text-center font-semibold\">Entries {(page - 1) * 5 + 1}–{page * 5}</output>\n    <nav aria-label=\"Entries pages\" className=\"flex justify-center gap-1\">\n      <button className={button} aria-label=\"Previous page\" disabled={page === 1} onClick={() => setPage(page - 1)}><ChevronLeft size={14} /></button>\n      {[1, 2, 3].map((item) => <button key={item} aria-label={`Page ${item}`} aria-current={item === page ? 'page' : undefined} className={item === page ? primary : button} onClick={() => setPage(item)}>{item}</button>)}\n      <button className={button} aria-label=\"Next page\" disabled={page === 3} onClick={() => setPage(page + 1)}><ChevronRight size={14} /></button>\n    </nav>\n  </div>\n}\n"
+}

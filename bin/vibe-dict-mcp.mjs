@@ -143,21 +143,16 @@ function requireAsset(slug) {
   return asset
 }
 
-function readSnippet({ id, slug }) {
+function readSnippet({ slug }) {
   try {
-    const raw = JSON.parse(fs.readFileSync(path.join(root, 'src/snippets/snippets.json'), 'utf8'))
-    const entries = raw.snippets ?? raw
-    const entry = Array.isArray(entries)
-      ? entries.find((snippet) => snippet?.slug === slug || snippet?.id === id)
-      : entries[slug] ?? entries[id]
-    if (typeof entry === 'string') return { sourceFile: null, code: entry }
-    const code = entry?.code ?? entry?.sourceCode
+    const { componentName, sourceType, dependencies, code } = JSON.parse(
+      fs.readFileSync(path.join(root, 'public/snippets', slug + '.json'), 'utf8'),
+    )
     if (typeof code === 'string') {
-      const { componentName, sourceType, dependencies } = entry
-      return { sourceFile: entry.sourceFile ?? entry.file ?? null, componentName, sourceType, dependencies, code }
+      return { sourceFile: null, componentName, sourceType, dependencies, code }
     }
   } catch {
-    // A missing or unreadable snippet index still leaves the catalog and CLI source map available.
+    // The catalog and CLI source map remain available when the generated file is missing.
   }
   return null
 }

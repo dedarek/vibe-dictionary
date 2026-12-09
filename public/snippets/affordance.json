@@ -1,0 +1,11 @@
+{
+  "slug": "affordance",
+  "componentName": "AffordanceDemo",
+  "sourceType": "demo",
+  "dependencies": [
+    "lucide-react",
+    "react",
+    "tailwindcss"
+  ],
+  "code": "\"use client\";\n\nimport { GripHorizontal } from \"lucide-react\";\nimport React2, { useState } from \"react\";\n\n// 117. Affordance · 可供性\nexport const AffordanceDemo = React2.memo(() => {\n  const [clear, setClear] = useState(true)\n  return (\n    <div className=\"h-full w-full bg-zinc-50 dark:bg-zinc-950 [html:not(.dark)_&]:bg-zinc-50 [html.dark_&]:bg-zinc-950 text-zinc-900 in-[html.dark]:text-zinc-100 p-4 flex flex-col items-center justify-between\">\n      <div className=\"my-auto\">\n        {clear ? (\n          <button className=\"flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-b from-zinc-200 in-[html.dark]:from-zinc-700 to-zinc-200 in-[html.dark]:to-zinc-800 border border-zinc-300 in-[html.dark]:border-white/20 shadow-[0_4px_0_#18181b] active:translate-y-0.5 text-xs font-bold text-zinc-900 in-[html.dark]:text-zinc-100 cursor-pointer\">\n            <GripHorizontal className=\"w-3.5 h-3.5 text-zinc-700 in-[html.dark]:text-zinc-300\" />\n            Save &amp; Drag\n          </button>\n        ) : (\n          <span className=\"text-xs text-zinc-600 in-[html.dark]:text-zinc-400\">save_and_drag (无点击/拖拽线索)</span>\n        )}\n      </div>\n      <button\n        onClick={() => setClear((c) => !c)}\n        className=\"px-2.5 py-1 rounded-lg bg-zinc-100 in-[html.dark]:bg-white/10 text-[11px] text-zinc-900 in-[html.dark]:text-zinc-100 cursor-pointer\"\n      >\n        Affordance: {clear ? 'Strong Signifiers' : 'Flat Ambiguous'}\n      </button>\n    </div>\n  )\n})\n"
+}

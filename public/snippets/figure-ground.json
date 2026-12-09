@@ -1,0 +1,10 @@
+{
+  "slug": "figure-ground",
+  "componentName": "FigureGroundDemo",
+  "sourceType": "demo",
+  "dependencies": [
+    "react",
+    "tailwindcss"
+  ],
+  "code": "\"use client\";\n\nimport React2, { useState } from \"react\";\n\n// 132. Figure-Ground · 图底关系\nexport const FigureGroundDemo = React2.memo(() => {\n  const [separated, setSeparated] = useState(true)\n  return (\n    <div className=\"relative h-full w-full bg-zinc-50 dark:bg-zinc-950 [html:not(.dark)_&]:bg-zinc-50 [html.dark_&]:bg-zinc-950 text-zinc-900 in-[html.dark]:text-zinc-100 p-3 flex items-center justify-center overflow-hidden\">\n      <div className=\"grid grid-cols-3 gap-1.5 w-full opacity-80\">\n        {[1, 2, 3, 4, 5, 6].map((n) => (\n          <div key={n} className=\"h-12 rounded bg-zinc-100 in-[html.dark]:bg-zinc-800 border border-zinc-200 in-[html.dark]:border-white/10\" />\n        ))}\n      </div>\n      {separated && <div className=\"absolute inset-0 bg-black/60 backdrop-blur-[2px]\" />}\n      <button\n        onClick={() => setSeparated((s) => !s)}\n        className={`relative z-10 px-4 py-2.5 rounded-xl text-xs font-bold cursor-pointer transition-all ${\n          separated\n            ? 'bg-white text-zinc-950 shadow-2xl scale-105'\n            : 'bg-zinc-100 in-[html.dark]:bg-zinc-800 text-zinc-700 in-[html.dark]:text-zinc-300 border border-zinc-200 in-[html.dark]:border-white/10'\n        }`}\n      >\n        {separated ? 'Clear Figure-Ground' : 'Flat Overlap'}\n      </button>\n    </div>\n  )\n})\n"
+}

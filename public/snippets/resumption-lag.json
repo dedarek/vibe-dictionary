@@ -1,0 +1,10 @@
+{
+  "slug": "resumption-lag",
+  "componentName": "ResumptionLagDemo",
+  "sourceType": "demo",
+  "dependencies": [
+    "react",
+    "tailwindcss"
+  ],
+  "code": "\"use client\";\n\nimport React2, { useState } from \"react\";\n\n// 106. Resumption Lag · 任务恢复延迟\nexport const ResumptionLagDemo = React2.memo(() => {\n  const [cue, setCue] = useState(true)\n  return (\n    <div className=\"h-full w-full bg-zinc-50 dark:bg-zinc-950 [html:not(.dark)_&]:bg-zinc-50 [html.dark_&]:bg-zinc-950 text-zinc-900 in-[html.dark]:text-zinc-100 p-3 flex flex-col justify-between\">\n      <div className=\"space-y-1.5 my-auto\">\n        {['Step 1 · Upload', 'Step 2 · Configure (Last Active)', 'Step 3 · Publish'].map((s, i) => (\n          <div\n            key={s}\n            className={`px-3 py-1.5 rounded-lg text-xs border transition-all ${\n              i === 1 && cue\n                ? 'bg-amber-500/20 border-amber-400 text-amber-700 in-[html.dark]:text-amber-300 font-semibold ring-1 ring-amber-400/50'\n                : 'bg-white in-[html.dark]:bg-zinc-900 border-zinc-200 in-[html.dark]:border-white/10 text-zinc-600 in-[html.dark]:text-zinc-400'\n            }`}\n          >\n            {s}\n          </div>\n        ))}\n      </div>\n      <button\n        onClick={() => setCue((c) => !c)}\n        className=\"self-end px-2.5 py-1 rounded-lg bg-zinc-100 in-[html.dark]:bg-white/10 text-[11px] text-zinc-900 in-[html.dark]:text-zinc-100 cursor-pointer\"\n      >\n        Last-Action Cue: {cue ? 'ON' : 'OFF'}\n      </button>\n    </div>\n  )\n})\n"
+}

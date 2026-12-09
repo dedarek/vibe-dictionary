@@ -38,7 +38,7 @@ vibe-dict export-skill ./SKILL.md
 vibe-dict add button --out ./src/components/vibe
 ```
 
-Use `favorite`, `unfavorite`, `delete`, and `restore` with a slug to edit the checkout's curation. `add` copies source for components mapped by the CLI.
+Use `favorite`, `unfavorite`, `delete`, and `restore` with a slug to edit the checkout's curation. The gallery’s Code tab, CLI `add`, and MCP `get_asset_code` share the generated files in `public/snippets/<slug>.json`. Opening Code fetches only the selected asset. The CLI and MCP read it from disk. After editing a demo, run `node scripts/generate-snippets.mjs` to refresh the exports.
 
 ## `vibe-dict-mcp` MCP server
 

@@ -1,0 +1,10 @@
+{
+  "slug": "perceptual-uniformity",
+  "componentName": "PerceptualUniformityDemo",
+  "sourceType": "demo",
+  "dependencies": [
+    "react",
+    "tailwindcss"
+  ],
+  "code": "\"use client\";\n\nimport React2, { useState } from \"react\";\n\n// 135. Perceptual Uniformity · 感知均匀性\nexport const PerceptualUniformityDemo = React2.memo(() => {\n  const [oklch, setOklch] = useState(true)\n  const hslColors = ['hsl(0,90%,50%)', 'hsl(60,90%,50%)', 'hsl(120,90%,50%)', 'hsl(240,90%,50%)']\n  const oklchColors = ['oklch(0.68 0.16 25)', 'oklch(0.68 0.16 95)', 'oklch(0.68 0.16 145)', 'oklch(0.68 0.16 260)']\n  const list = oklch ? oklchColors : hslColors\n\n  return (\n    <div className=\"h-full w-full bg-zinc-50 dark:bg-zinc-950 [html:not(.dark)_&]:bg-zinc-50 [html.dark_&]:bg-zinc-950 text-zinc-900 in-[html.dark]:text-zinc-100 p-3 flex flex-col justify-between\">\n      <div className=\"grid grid-cols-4 gap-2 my-auto\">\n        {list.map((bg, i) => (\n          <div\n            key={i}\n            style={{ background: bg }}\n            className=\"h-16 rounded-xl flex items-end p-1.5 text-[9px] font-mono text-black font-bold\"\n          >\n            {oklch ? 'L=0.68' : 'L=50%'}\n          </div>\n        ))}\n      </div>\n      <button\n        onClick={() => setOklch((o) => !o)}\n        className=\"self-center px-2.5 py-1 rounded-lg bg-zinc-100 in-[html.dark]:bg-white/10 text-[11px] text-zinc-900 in-[html.dark]:text-zinc-100 cursor-pointer\"\n      >\n        Space: {oklch ? 'OKLCH (Uniform)' : 'HSL (Uneven)'}\n      </button>\n    </div>\n  )\n})\n"
+}

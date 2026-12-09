@@ -1,0 +1,11 @@
+{
+  "slug": "origin-copy-field",
+  "componentName": "OriginCopyField",
+  "sourceType": "demo",
+  "dependencies": [
+    "lucide-react",
+    "react",
+    "tailwindcss"
+  ],
+  "code": "\"use client\";\n\nimport { Check, Copy } from \"lucide-react\";\nimport { useState, useRef, useId } from \"react\";\n\nconst focus2 = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400/65 dark:focus-visible:ring-zinc-500'\n\nconst border = 'border-zinc-200 dark:border-zinc-700'\n\nconst surface = 'bg-white dark:bg-zinc-900'\n\nconst field = `min-h-10 min-w-0 rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-950 shadow-[inset_0_1px_2px_#18181b0b,0_1px_1px_#18181b08] transition-[border-color,box-shadow] outline-none placeholder:text-zinc-500 focus:border-zinc-400 focus:ring-2 focus:ring-zinc-400/35 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100 dark:focus:border-zinc-500 dark:focus:ring-zinc-500/35`\n\nconst buttonBase = `inline-flex min-h-9 shrink-0 items-center justify-center gap-2 rounded-lg border px-3 text-sm font-medium transition active:translate-y-px motion-reduce:transform-none disabled:pointer-events-none disabled:opacity-40 ${focus2}`\n\nconst button = `${buttonBase} ${border} ${surface} shadow-xs hover:bg-zinc-100 dark:hover:bg-zinc-800`\n\nconst muted = 'text-zinc-600 dark:text-zinc-400'\n\nconst layout = 'w-full min-w-0 py-1 text-sm leading-relaxed text-zinc-950 dark:text-zinc-100'\n\nexport function OriginCopyField() {\n  const [status, setStatus] = useState('')\n  const input = useRef<HTMLInputElement>(null)\n  const id = useId()\n  return <div className={layout}>\n    <label className=\"mb-2 block font-semibold\" htmlFor={id}>Workspace identifier</label>\n    <div className=\"flex gap-1.5\">\n      <input id={id} ref={input} className={`${field} w-full font-mono`} value=\"studio-north\" readOnly />\n      <button className={button} aria-label=\"Copy identifier\" onClick={async () => {\n        try { await navigator.clipboard.writeText('studio-north'); setStatus('Copied') }\n        catch { input.current?.select(); setStatus('Press your copy shortcut') }\n      }}>{status === 'Copied' ? <Check size={14} /> : <Copy size={14} />}</button>\n    </div>\n    <p role=\"status\" className={`mt-1 text-xs ${muted}`}>{status}</p>\n  </div>\n}\n"
+}

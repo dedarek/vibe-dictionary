@@ -1,0 +1,11 @@
+{
+  "slug": "bits-accordion-motion",
+  "componentName": "BitsAccordionMotion",
+  "sourceType": "demo",
+  "dependencies": [
+    "framer-motion",
+    "react",
+    "tailwindcss"
+  ],
+  "code": "\"use client\";\n\nimport { useReducedMotion, motion } from \"framer-motion\";\nimport { useState, useId } from \"react\";\n\nconst panel = 'rounded-2xl border border-zinc-200 bg-white shadow-xs dark:border-white/12 dark:bg-zinc-900'\n\nexport function BitsAccordionMotion() {\n  const [active, setActive] = useState(0)\n  const id = useId()\n  const reduce = useReducedMotion()\n  return <div className=\"flex min-h-36 w-full gap-1.5\">\n    {['Paper', 'Ink', 'Type'].map((name, index) => <motion.button key={name} layout={!reduce}\n      aria-expanded={index === active} aria-controls={`${id}-${index}`} onClick={() => setActive(index)}\n      className={`flex min-w-0 flex-col justify-end overflow-hidden p-2.5 text-left focus-visible:outline-2 focus-visible:outline-rose-500 ${panel} ${index === active ? 'flex-[2.2] text-rose-800 dark:text-rose-200' : 'flex-1'}`}>\n      <span className=\"text-sm font-semibold tracking-tight\">{name}</span>\n      <span id={`${id}-${index}`} hidden={index !== active} className=\"mt-1 text-xs\">{['Cotton stock', 'Soy pigment', 'Grotesk'][index]}</span>\n    </motion.button>)}\n  </div>\n}\n"
+}

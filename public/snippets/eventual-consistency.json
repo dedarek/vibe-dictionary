@@ -1,0 +1,10 @@
+{
+  "slug": "eventual-consistency",
+  "componentName": "EventualConsistencyDemo",
+  "sourceType": "demo",
+  "dependencies": [
+    "react",
+    "tailwindcss"
+  ],
+  "code": "\"use client\";\n\nimport React2, { useState } from \"react\";\n\n// 113. Eventual Consistency · 最终一致性\nexport const EventualConsistencyDemo = React2.memo(() => {\n  const [nodeA, setNodeA] = useState(1)\n  const [nodeB, setNodeB] = useState(1)\n\n  const updateA = () => {\n    const next = nodeA + 1\n    setNodeA(next)\n    setTimeout(() => setNodeB(next), 750)\n  }\n\n  return (\n    <div className=\"h-full w-full bg-zinc-50 dark:bg-zinc-950 [html:not(.dark)_&]:bg-zinc-50 [html.dark_&]:bg-zinc-950 text-zinc-900 in-[html.dark]:text-zinc-100 p-3 flex flex-col justify-between items-center\">\n      <div className=\"grid grid-cols-2 gap-3 w-full my-auto\">\n        <div className=\"p-2.5 rounded-xl bg-white in-[html.dark]:bg-zinc-900 border border-indigo-400/30 text-center\">\n          <div className=\"text-[10px] text-zinc-600 in-[html.dark]:text-zinc-400\">Node A (Primary)</div>\n          <div className=\"text-lg font-mono font-bold text-zinc-900 in-[html.dark]:text-zinc-100\">v{nodeA}</div>\n        </div>\n        <div className=\"p-2.5 rounded-xl bg-white in-[html.dark]:bg-zinc-900 border border-zinc-200 in-[html.dark]:border-white/10 text-center\">\n          <div className=\"text-[10px] text-zinc-600 in-[html.dark]:text-zinc-400\">Node B (Replica)</div>\n          <div className={`text-lg font-mono font-bold ${nodeA === nodeB ? 'text-emerald-700 in-[html.dark]:text-emerald-400' : 'text-amber-700 in-[html.dark]:text-amber-300'}`}>\n            v{nodeB}\n          </div>\n        </div>\n      </div>\n      <button\n        onClick={updateA}\n        className=\"px-3.5 py-1.5 rounded-lg bg-indigo-600 text-white text-xs font-semibold cursor-pointer\"\n      >\n        Write Node A (750ms Converge)\n      </button>\n    </div>\n  )\n})\n"
+}

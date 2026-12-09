@@ -1,0 +1,10 @@
+{
+  "slug": "pointer-cancellation",
+  "componentName": "PointerCancellationDemo",
+  "sourceType": "demo",
+  "dependencies": [
+    "react",
+    "tailwindcss"
+  ],
+  "code": "\"use client\";\n\nimport React2, { useState } from \"react\";\n\n// 91. Pointer Cancellation · 指针取消\nexport const PointerCancellationDemo = React2.memo(() => {\n  const [pressed, setPressed] = useState(false)\n  const [inside, setInside] = useState(true)\n  const [log, setLog] = useState('按下后移出按钮再松手可取消')\n\n  return (\n    <div className=\"h-full w-full bg-zinc-50 dark:bg-zinc-950 [html:not(.dark)_&]:bg-zinc-50 [html.dark_&]:bg-zinc-950 text-zinc-900 in-[html.dark]:text-zinc-100 p-4 flex flex-col items-center justify-center gap-3 select-none\">\n      <button\n        onPointerDown={() => {\n          setPressed(true)\n          setInside(true)\n          setLog('Holding... move out to cancel')\n        }}\n        onPointerLeave={() => {\n          if (pressed) {\n            setInside(false)\n            setLog('Outside target → Release to Cancel')\n          }\n        }}\n        onPointerEnter={() => {\n          if (pressed) {\n            setInside(true)\n            setLog('Back inside → Release to Confirm')\n          }\n        }}\n        onPointerUp={() => {\n          if (pressed && inside) setLog('Confirmed Action! ✓')\n          else if (pressed) setLog('Safely Cancelled ✕')\n          setPressed(false)\n        }}\n        className={`px-5 py-2.5 rounded-xl font-bold text-xs transition-all cursor-pointer ${\n          pressed && !inside\n            ? 'bg-zinc-100 in-[html.dark]:bg-zinc-800 text-zinc-600 in-[html.dark]:text-zinc-400 border border-dashed border-zinc-500'\n            : pressed\n              ? 'bg-rose-600 text-white scale-95'\n              : 'bg-rose-600 text-white hover:bg-rose-400'\n        }`}\n      >\n        Delete Account\n      </button>\n      <span className=\"text-[11px] font-mono text-zinc-700 in-[html.dark]:text-zinc-300 text-center\">{log}</span>\n    </div>\n  )\n})\n"
+}

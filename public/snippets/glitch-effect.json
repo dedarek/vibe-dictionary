@@ -1,0 +1,10 @@
+{
+  "slug": "glitch-effect",
+  "componentName": "GlitchEffectDemo",
+  "sourceType": "demo",
+  "dependencies": [
+    "react",
+    "tailwindcss"
+  ],
+  "code": "\"use client\";\n\nimport React2 from \"react\";\n\n// 62. Glitch Effect\nexport const GlitchEffectDemo = React2.memo(() => {\n  return <><VibeSnippetStyles />{(\n    <div className=\"h-full w-full bg-zinc-50 dark:bg-zinc-950 [html:not(.dark)_&]:bg-zinc-50 [html.dark_&]:bg-zinc-950 flex items-center justify-center overflow-hidden select-none\">\n      <div className=\"relative text-2xl font-black font-mono tracking-widest text-zinc-900 in-[html.dark]:text-zinc-100\">\n        <span className=\"relative z-10\">CYBER_ERR</span>\n        <span\n          className=\"absolute inset-0 text-cyan-700 in-[html.dark]:text-cyan-400 animate-glitch-top pointer-events-none\"\n          style={{ clipPath: 'inset(0 0 52% 0)' }}\n        >\n          CYBER_ERR\n        </span>\n        <span\n          className=\"absolute inset-0 text-rose-500 animate-glitch-bottom pointer-events-none\"\n          style={{ clipPath: 'inset(48% 0 0 0)' }}\n        >\n          CYBER_ERR\n        </span>\n      </div>\n    </div>\n  )}</>\n})\n\nfunction VibeSnippetStyles() {\n  return <style href=\"vibe-dict-glitch-effect\" precedence=\"low\">{`@keyframes glitch-top {\n  0%, 100% { transform: translate(0); }\n  20% { transform: translate(-2px, 1px); }\n  40% { transform: translate(2px, -1px); }\n  60% { transform: translate(-1px, -1px); }\n  80% { transform: translate(2px, 1px); }\n}\n\n@keyframes glitch-bottom {\n  0%, 100% { transform: translate(0); }\n  25% { transform: translate(2px, -1px); }\n  50% { transform: translate(-3px, 1px); }\n  75% { transform: translate(1px, 2px); }\n}\n\n.animate-glitch-top {\n  animation: glitch-top 0.35s infinite steps(2);\n}\n\n.animate-glitch-bottom {\n  animation: glitch-bottom 0.4s infinite steps(2);\n}`}</style>;\n}\n"
+}

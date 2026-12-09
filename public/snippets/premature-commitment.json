@@ -1,0 +1,10 @@
+{
+  "slug": "premature-commitment",
+  "componentName": "PrematureCommitmentDemo",
+  "sourceType": "demo",
+  "dependencies": [
+    "react",
+    "tailwindcss"
+  ],
+  "code": "\"use client\";\n\nimport React2, { useState } from \"react\";\n\n// 123. Premature Commitment · 过早承诺\nexport const PrematureCommitmentDemo = React2.memo(() => {\n  const [saved, setSaved] = useState(false)\n  const [tag, setTag] = useState('Untagged')\n  return (\n    <div className=\"h-full w-full bg-zinc-50 dark:bg-zinc-950 [html:not(.dark)_&]:bg-zinc-50 [html.dark_&]:bg-zinc-950 text-zinc-900 in-[html.dark]:text-zinc-100 p-3 flex flex-col justify-center gap-2\">\n      <div className=\"p-3 rounded-xl bg-white in-[html.dark]:bg-zinc-900 border border-zinc-200 in-[html.dark]:border-white/10 flex items-center justify-between\">\n        <span className=\"text-xs text-zinc-900 in-[html.dark]:text-zinc-100\">Quick Idea Note</span>\n        <span className=\"text-[10px] font-mono px-2 py-0.5 rounded bg-zinc-100 in-[html.dark]:bg-white/10 text-indigo-700 in-[html.dark]:text-indigo-300\">{tag}</span>\n      </div>\n      <div className=\"flex gap-2\">\n        <button\n          onClick={() => setSaved(true)}\n          className=\"flex-1 py-1.5 rounded-lg bg-emerald-500 text-zinc-950 font-bold text-xs cursor-pointer\"\n        >\n          {saved ? 'Saved Immediately ✓' : '1. Save First'}\n        </button>\n        <button\n          onClick={() => setTag(tag === 'Untagged' ? '#Design' : 'Untagged')}\n          className=\"px-3 py-1.5 rounded-lg bg-zinc-100 in-[html.dark]:bg-white/10 text-xs text-zinc-900 in-[html.dark]:text-zinc-100 cursor-pointer\"\n        >\n          2. Tag Later\n        </button>\n      </div>\n    </div>\n  )\n})\n"
+}

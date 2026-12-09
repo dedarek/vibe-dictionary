@@ -1,0 +1,11 @@
+{
+  "slug": "interruptible-animation",
+  "componentName": "InterruptibleAnimationDemo",
+  "sourceType": "demo",
+  "dependencies": [
+    "framer-motion",
+    "react",
+    "tailwindcss"
+  ],
+  "code": "\"use client\";\n\nimport { motion } from \"framer-motion\";\nimport React2, { useState } from \"react\";\n\n// 96. Interruptible Animation · 可中断动画\nexport const InterruptibleAnimationDemo = React2.memo(() => {\n  const [target, setTarget] = useState<'left' | 'right'>('left')\n  return (\n    <div className=\"h-full w-full bg-zinc-50 dark:bg-zinc-950 [html:not(.dark)_&]:bg-zinc-50 [html.dark_&]:bg-zinc-950 text-zinc-900 in-[html.dark]:text-zinc-100 p-3 flex flex-col justify-between\">\n      <div className=\"flex-1 flex items-center justify-center\">\n        <motion.div\n          animate={{ x: target === 'left' ? -68 : 68 }}\n          transition={{ type: 'spring', stiffness: 120, damping: 16 }}\n          className=\"w-12 h-12 rounded-2xl bg-gradient-to-tr from-indigo-500 to-cyan-400 shadow-lg\"\n        />\n      </div>\n      <div className=\"flex justify-center gap-2\">\n        <button\n          onClick={() => setTarget('left')}\n          className=\"px-3 py-1 rounded-lg bg-zinc-100 in-[html.dark]:bg-white/10 hover:bg-zinc-200/80 in-[html.dark]:hover:bg-white/20 text-[11px] text-zinc-900 in-[html.dark]:text-zinc-100 cursor-pointer\"\n        >\n          ← Left\n        </button>\n        <button\n          onClick={() => setTarget('right')}\n          className=\"px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-[11px] text-white cursor-pointer\"\n        >\n          Right →\n        </button>\n      </div>\n    </div>\n  )\n})\n"
+}

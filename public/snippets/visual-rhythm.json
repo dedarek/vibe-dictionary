@@ -1,0 +1,10 @@
+{
+  "slug": "visual-rhythm",
+  "componentName": "VisualRhythmDemo",
+  "sourceType": "demo",
+  "dependencies": [
+    "react",
+    "tailwindcss"
+  ],
+  "code": "\"use client\";\n\nimport React2, { useState } from \"react\";\n\n// 134. Visual Rhythm · 视觉节奏\nexport const VisualRhythmDemo = React2.memo(() => {\n  const [rhythmic, setRhythmic] = useState(true)\n  return (\n    <div className=\"h-full w-full bg-zinc-50 dark:bg-zinc-950 [html:not(.dark)_&]:bg-zinc-50 [html.dark_&]:bg-zinc-950 text-zinc-900 in-[html.dark]:text-zinc-100 p-3 flex flex-col justify-between\">\n      <div className={rhythmic ? 'flex gap-2 items-center my-auto' : 'flex gap-0.5 items-end my-auto'}>\n        {[1, 2, 3, 4].map((n, i) => (\n          <div\n            key={n}\n            style={{ height: rhythmic ? 56 : [28, 72, 36, 62][i] }}\n            className=\"flex-1 rounded-lg bg-indigo-500/25 border border-indigo-400/35 flex items-center justify-center text-[10px] font-mono text-indigo-700 in-[html.dark]:text-indigo-300\"\n          >\n            8px\n          </div>\n        ))}\n      </div>\n      <button\n        onClick={() => setRhythmic((r) => !r)}\n        className=\"self-center px-2.5 py-1 rounded-lg bg-zinc-100 in-[html.dark]:bg-white/10 text-[11px] text-zinc-900 in-[html.dark]:text-zinc-100 cursor-pointer\"\n      >\n        {rhythmic ? '8px Modular Rhythm' : 'Erratic Spacing'}\n      </button>\n    </div>\n  )\n})\n"
+}

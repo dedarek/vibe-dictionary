@@ -1,0 +1,12 @@
+{
+  "slug": "drag-and-drop",
+  "componentName": "DragAndDropDemo",
+  "sourceType": "demo",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react",
+    "react",
+    "tailwindcss"
+  ],
+  "code": "\"use client\";\n\nimport { Reorder } from \"framer-motion\";\nimport { GripVertical } from \"lucide-react\";\nimport React2, { useState } from \"react\";\n\n// 74. Drag and Drop\nexport const DragAndDropDemo = React2.memo(() => {\n  const [items, setItems] = useState(['Design Tokens', 'Motion Curve', 'Micro-Interactions'])\n  return (\n    <div className=\"h-full w-full bg-zinc-50 dark:bg-zinc-950 [html:not(.dark)_&]:bg-zinc-50 [html.dark_&]:bg-zinc-950 text-zinc-900 in-[html.dark]:text-zinc-100 p-3 flex flex-col justify-center\">\n      <Reorder.Group axis=\"y\" values={items} onReorder={setItems} className=\"space-y-1.5\">\n        {items.map((item) => (\n          <Reorder.Item\n            key={item}\n            value={item}\n            className=\"px-3 py-2 rounded-xl bg-white in-[html.dark]:bg-zinc-900 border border-zinc-200 in-[html.dark]:border-white/10 flex items-center gap-2 text-xs text-zinc-800 in-[html.dark]:text-zinc-200 cursor-grab active:cursor-grabbing active:bg-zinc-100 in-[html.dark]:active:bg-zinc-800\"\n          >\n            <GripVertical className=\"w-3.5 h-3.5 text-zinc-600 in-[html.dark]:text-zinc-400\" />\n            <span>{item}</span>\n          </Reorder.Item>\n        ))}\n      </Reorder.Group>\n    </div>\n  )\n})\n"
+}

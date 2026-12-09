@@ -1,0 +1,10 @@
+{
+  "slug": "progressive-enhancement",
+  "componentName": "ProgressiveEnhancementDemo",
+  "sourceType": "demo",
+  "dependencies": [
+    "react",
+    "tailwindcss"
+  ],
+  "code": "\"use client\";\n\nimport React2, { useState } from \"react\";\n\n// 108. Progressive Enhancement · 渐进增强\nexport const ProgressiveEnhancementDemo = React2.memo(() => {\n  const [layer, setLayer] = useState<1 | 2 | 3>(3)\n  return (\n    <div className=\"h-full w-full bg-zinc-50 dark:bg-zinc-950 [html:not(.dark)_&]:bg-zinc-50 [html.dark_&]:bg-zinc-950 text-zinc-900 in-[html.dark]:text-zinc-100 p-3 flex flex-col justify-between\">\n      <div\n        className={\n          layer === 1\n            ? 'p-2 text-xs text-zinc-800 in-[html.dark]:text-zinc-200 font-serif'\n            : layer === 2\n              ? 'p-3 rounded-xl bg-white in-[html.dark]:bg-zinc-900 border border-zinc-200 in-[html.dark]:border-white/15 text-xs text-zinc-900 in-[html.dark]:text-zinc-100'\n              : 'p-3 rounded-xl bg-gradient-to-r from-indigo-500/25 to-cyan-500/20 border border-indigo-400/50 text-xs text-zinc-900 in-[html.dark]:text-zinc-100 shadow-lg'\n        }\n      >\n        <div className=\"font-bold\">Core Article Title</div>\n        <div className={layer === 1 ? 'mt-1' : 'text-zinc-700 in-[html.dark]:text-zinc-300 mt-1'}>\n          {layer === 1 ? 'Layer 1: Pure Semantic HTML' : layer === 2 ? 'Layer 2: + Visual CSS' : 'Layer 3: + Interactive Motion'}\n        </div>\n      </div>\n      <div className=\"flex justify-center gap-1.5\">\n        {([1, 2, 3] as const).map((l) => (\n          <button\n            key={l}\n            onClick={() => setLayer(l)}\n            className={`px-2.5 py-1 rounded text-[10px] font-mono cursor-pointer ${\n              layer === l ? 'bg-indigo-600 text-white' : 'bg-zinc-100 in-[html.dark]:bg-white/10 text-zinc-700 in-[html.dark]:text-zinc-300'\n            }`}\n          >\n            L{l}\n          </button>\n        ))}\n      </div>\n    </div>\n  )\n})\n"
+}

@@ -1,0 +1,12 @@
+{
+  "slug": "bits-decrypted-text",
+  "componentName": "BitsDecryptedText",
+  "sourceType": "demo",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react",
+    "react",
+    "tailwindcss"
+  ],
+  "code": "\"use client\";\n\nimport { useReducedMotion } from \"framer-motion\";\nimport { RotateCcw } from \"lucide-react\";\nimport { type ReactNode, useState, useEffect } from \"react\";\n\nconst focus2 = 'focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-rose-500'\n\nconst control = `inline-flex min-h-9 items-center justify-center gap-2 rounded-full border border-zinc-200 bg-white px-3.5 text-xs font-semibold text-zinc-900 shadow-xs transition hover:bg-zinc-100 active:scale-[.97] motion-reduce:transform-none dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:bg-zinc-800 ${focus2}`\n\nconst accent = 'text-rose-700 dark:text-rose-300'\n\nfunction Replay({ children }: { children: (run: number, reduce: boolean) => ReactNode }) {\n  const [run, setRun] = useState(0)\n  const reduce = useReducedMotion() ?? false\n  return <div className=\"w-full text-center\">\n    <div key={run} className=\"grid min-h-20 place-items-center px-1 py-3\">{children(run, reduce)}</div>\n    <button className={`${control} mt-2`} onClick={() => setRun(run + 1)}><RotateCcw size={13} />Replay</button>\n  </div>\n}\n\nexport function BitsDecryptedText() {\n  return <Replay>{(run, reduce) => <Decryption key={run} reduce={reduce} />}</Replay>\n}\n\nconst decoded = 'UNLOCKED'\n\nconst cipher = '09@#%XZA'\n\nfunction Decryption({ reduce }: { reduce: boolean }) {\n  const [tick, setTick] = useState(0)\n  useEffect(() => {\n    if (reduce) return\n    const timer = window.setInterval(() => setTick((current) => current + 1), 55)\n    const end = window.setTimeout(() => {\n      window.clearInterval(timer)\n      setTick(decoded.length * 2)\n    }, 900)\n    return () => { window.clearInterval(timer); window.clearTimeout(end) }\n  }, [reduce])\n  return <p aria-label={decoded} className=\"font-mono text-[clamp(1.35rem,6vw,2.65rem)] font-bold tracking-[0.1em] text-zinc-950 dark:text-zinc-100\">{Array.from(decoded).map((letter, index) => {\n    const ready = reduce || tick >= (index + 1) * 2\n    return <span key={index} aria-hidden=\"true\" className={ready ? '' : accent}>{ready ? letter : cipher[(index + tick) % cipher.length]}</span>\n  })}</p>\n}\n"
+}

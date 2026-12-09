@@ -1,0 +1,11 @@
+{
+  "slug": "magic-grid-spotlight",
+  "componentName": "MagicGridSpotlight",
+  "sourceType": "demo",
+  "dependencies": [
+    "lucide-react",
+    "react",
+    "tailwindcss"
+  ],
+  "code": "\"use client\";\n\nimport { Sparkles } from \"lucide-react\";\nimport { useState } from \"react\";\n\nconst tile = 'rounded-2xl border border-zinc-200 bg-white shadow-[inset_0_1px_0_#fff,0_2px_4px_#18181b0d] dark:border-white/12 dark:bg-zinc-900 dark:shadow-[inset_0_1px_0_#ffffff13,0_3px_7px_#0004]'\n\nconst violet = 'text-violet-700 dark:text-violet-300'\n\nconst grid = 'bg-[linear-gradient(to_right,currentColor_1px,transparent_1px),linear-gradient(to_bottom,currentColor_1px,transparent_1px)] bg-[size:18px_18px] text-violet-400/60 dark:text-violet-400/45'\n\nexport function MagicGridSpotlight() {\n  const [point, setPoint] = useState({ x: 50, y: 50 })\n  const [pinned, setPinned] = useState(false)\n  return <button aria-label=\"Pin grid spotlight\" aria-pressed={pinned} onClick={() => setPinned(!pinned)}\n    onPointerMove={(event) => {\n      if (pinned) return\n      const bounds = event.currentTarget.getBoundingClientRect()\n      setPoint({ x: (event.clientX - bounds.left) / bounds.width * 100, y: (event.clientY - bounds.top) / bounds.height * 100 })\n    }} onPointerLeave={() => { if (!pinned) setPoint({ x: 50, y: 50 }) }}\n    className=\"relative grid min-h-36 w-full place-items-center overflow-hidden rounded-xl border border-zinc-200 focus-visible:outline-2 focus-visible:outline-violet-500 dark:border-zinc-700\">\n    <span aria-hidden=\"true\" className={`absolute inset-0 ${grid}`} style={{ maskImage: `radial-gradient(circle at ${point.x}% ${point.y}%, black, transparent 62%)` }} />\n    <span className={`z-10 rounded-lg px-3 py-2 text-xs font-medium ${tile}`}><span className=\"flex items-center gap-2\"><Sparkles size={14} className={violet} />{pinned ? 'Spotlight pinned' : 'Pin spotlight'}</span></span>\n  </button>\n}\n"
+}

@@ -1,0 +1,10 @@
+{
+  "slug": "trust-calibration",
+  "componentName": "TrustCalibrationDemo",
+  "sourceType": "demo",
+  "dependencies": [
+    "react",
+    "tailwindcss"
+  ],
+  "code": "\"use client\";\n\nimport React2 from \"react\";\n\n// 149. Trust Calibration · 信任校准\nexport const TrustCalibrationDemo = React2.memo(() => {\n  return (\n    <div className=\"h-full w-full bg-zinc-50 dark:bg-zinc-950 [html:not(.dark)_&]:bg-zinc-50 [html.dark_&]:bg-zinc-950 text-zinc-900 in-[html.dark]:text-zinc-100 p-3 flex flex-col justify-between\">\n      <div className=\"flex items-center justify-between\">\n        <span className=\"text-xs font-bold text-zinc-900 in-[html.dark]:text-zinc-100\">AI Summary</span>\n        <span className=\"px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/40 text-[10px] font-mono text-amber-700 in-[html.dark]:text-amber-300\">\n          Confidence: 76% (Medium)\n        </span>\n      </div>\n      <div className=\"h-1.5 w-full rounded-full bg-zinc-100 in-[html.dark]:bg-zinc-800 overflow-hidden\">\n        <div className=\"h-full w-[76%] bg-amber-400\" />\n      </div>\n      <div className=\"flex gap-1.5 text-[10px] font-mono\">\n        <span className=\"px-2 py-0.5 rounded bg-zinc-100 in-[html.dark]:bg-white/10 text-zinc-700 in-[html.dark]:text-zinc-300\">Source: Q3.pdf p.4</span>\n        <span className=\"px-2 py-0.5 rounded bg-amber-500/10 text-amber-700 in-[html.dark]:text-amber-300\">Verify 2026 forecast</span>\n      </div>\n    </div>\n  )\n})\n"
+}

@@ -1,0 +1,12 @@
+{
+  "slug": "progressive-disclosure",
+  "componentName": "ProgressiveDisclosureDemo",
+  "sourceType": "demo",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react",
+    "react",
+    "tailwindcss"
+  ],
+  "code": "\"use client\";\n\nimport { AnimatePresence, motion } from \"framer-motion\";\nimport { ChevronDown } from \"lucide-react\";\nimport React2, { useState } from \"react\";\n\n// 78. Progressive Disclosure\nexport const ProgressiveDisclosureDemo = React2.memo(() => {\n  const [open, setOpen] = useState(false)\n  return (\n    <div className=\"h-full w-full bg-zinc-50 dark:bg-zinc-950 [html:not(.dark)_&]:bg-zinc-50 [html.dark_&]:bg-zinc-950 text-zinc-900 in-[html.dark]:text-zinc-100 p-3 flex flex-col justify-center\">\n      <div className=\"rounded-xl bg-white in-[html.dark]:bg-zinc-900 border border-zinc-200 in-[html.dark]:border-white/10 p-3 space-y-2\">\n        <div className=\"flex items-center justify-between\">\n          <span className=\"text-xs font-semibold text-zinc-900 in-[html.dark]:text-zinc-100\">Export Image (PNG)</span>\n          <button\n            onClick={() => setOpen((o) => !o)}\n            className=\"flex items-center gap-1 text-[11px] text-indigo-700 in-[html.dark]:text-indigo-400 cursor-pointer\"\n          >\n            Advanced\n            <ChevronDown className={`w-3.5 h-3.5 transition-transform ${open ? 'rotate-180' : ''}`} />\n          </button>\n        </div>\n        <AnimatePresence>\n          {open && (\n            <motion.div\n              initial={{ height: 0, opacity: 0 }}\n              animate={{ height: 'auto', opacity: 1 }}\n              exit={{ height: 0, opacity: 0 }}\n              className=\"overflow-hidden border-t border-zinc-200 in-[html.dark]:border-white/10 pt-2 space-y-1 text-[11px] text-zinc-600 in-[html.dark]:text-zinc-400\"\n            >\n              <div className=\"flex justify-between\">\n                <span>Scale</span>\n                <span className=\"font-mono text-zinc-800 in-[html.dark]:text-zinc-200\">2x Retina</span>\n              </div>\n              <div className=\"flex justify-between\">\n                <span>Color Profile</span>\n                <span className=\"font-mono text-zinc-800 in-[html.dark]:text-zinc-200\">Display P3</span>\n              </div>\n            </motion.div>\n          )}\n        </AnimatePresence>\n      </div>\n    </div>\n  )\n})\n"
+}

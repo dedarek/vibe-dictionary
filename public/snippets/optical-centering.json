@@ -1,0 +1,11 @@
+{
+  "slug": "optical-centering",
+  "componentName": "OpticalCenteringDemo",
+  "sourceType": "demo",
+  "dependencies": [
+    "lucide-react",
+    "react",
+    "tailwindcss"
+  ],
+  "code": "\"use client\";\n\nimport { Play } from \"lucide-react\";\nimport React2, { useState } from \"react\";\n\n// 139. Optical Centering · 光学居中\nexport const OpticalCenteringDemo = React2.memo(() => {\n  const [optical, setOptical] = useState(true)\n  return (\n    <div className=\"h-full w-full bg-zinc-50 dark:bg-zinc-950 [html:not(.dark)_&]:bg-zinc-50 [html.dark_&]:bg-zinc-950 text-zinc-900 in-[html.dark]:text-zinc-100 p-4 flex flex-col items-center justify-between\">\n      <div className=\"my-auto w-16 h-16 rounded-full bg-white flex items-center justify-center shadow-lg\">\n        <Play\n          className=\"w-7 h-7 fill-zinc-950 text-zinc-950 transition-transform\"\n          style={{ transform: optical ? 'translateX(2.5px)' : 'translateX(0)' }}\n        />\n      </div>\n      <button\n        onClick={() => setOptical((o) => !o)}\n        className=\"px-2.5 py-1 rounded-lg bg-zinc-100 in-[html.dark]:bg-white/10 text-[11px] text-zinc-900 in-[html.dark]:text-zinc-100 cursor-pointer\"\n      >\n        {optical ? 'Optical Center (+2.5px)' : 'Geometric Center (0px)'}\n      </button>\n    </div>\n  )\n})\n"
+}

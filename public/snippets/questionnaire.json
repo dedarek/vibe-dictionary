@@ -1,0 +1,10 @@
+{
+  "slug": "questionnaire",
+  "componentName": "QuestionnaireDemo",
+  "sourceType": "demo",
+  "dependencies": [
+    "react",
+    "tailwindcss"
+  ],
+  "code": "\"use client\";\n\nimport React2, { useState } from \"react\";\n\n// 206. Questionnaire · 计划模式分步问卷\nexport const QuestionnaireDemo = React2.memo(() => {\n  const [step, setStep] = useState(0)\n  const qs = ['Target Theme: Dark or Light?', 'Chart Density: Compact or Rich?']\n  const opts = [\n    ['Dark Obsidian', 'Clean Light'],\n    ['Compact KPI', 'Rich Analytics'],\n  ]\n  return (\n    <div className=\"h-full w-full bg-zinc-50 dark:bg-zinc-950 [html:not(.dark)_&]:bg-zinc-50 [html.dark_&]:bg-zinc-950 text-zinc-900 in-[html.dark]:text-zinc-100 p-3 flex flex-col justify-between\">\n      <div className=\"text-[10px] font-mono text-indigo-700 in-[html.dark]:text-indigo-300\">PLAN QUESTION {step + 1}/2</div>\n      <div className=\"text-xs font-bold text-zinc-900 in-[html.dark]:text-zinc-100\">{qs[step]}</div>\n      <div className=\"grid grid-cols-2 gap-2\">\n        {opts[step].map((o) => (\n          <button\n            key={o}\n            onClick={() => setStep((s) => (s + 1) % 2)}\n            className=\"p-2 rounded-xl bg-white in-[html.dark]:bg-zinc-900 hover:bg-indigo-500/20 border border-zinc-200 in-[html.dark]:border-white/10 hover:border-indigo-400/50 text-[11px] text-zinc-800 in-[html.dark]:text-zinc-200 cursor-pointer\"\n          >\n            {o}\n          </button>\n        ))}\n      </div>\n    </div>\n  )\n})\n"
+}

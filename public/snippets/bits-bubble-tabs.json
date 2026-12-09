@@ -1,0 +1,12 @@
+{
+  "slug": "bits-bubble-tabs",
+  "componentName": "BitsBubbleTabs",
+  "sourceType": "demo",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react",
+    "react",
+    "tailwindcss"
+  ],
+  "code": "\"use client\";\n\nimport { useReducedMotion, motion } from \"framer-motion\";\nimport { Waves } from \"lucide-react\";\nimport { useState, useId } from \"react\";\n\nconst panel = 'rounded-2xl border border-zinc-200 bg-white shadow-xs dark:border-white/12 dark:bg-zinc-900'\n\nexport function BitsBubbleTabs() {\n  const tabs = ['Lines', 'Dots', 'Waves']\n  const [active, setActive] = useState(0)\n  const id = useId()\n  const reduce = useReducedMotion()\n  return <div className=\"w-full\">\n    <div className=\"mb-2 grid min-h-24 place-items-center overflow-hidden rounded-2xl bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-200\">\n      {active === 2 ? <Waves size={35} /> : <div aria-hidden=\"true\" className={`size-full ${active ? 'bg-[radial-gradient(currentColor_1px,transparent_1px)] bg-[size:9px_9px]' : 'bg-[repeating-linear-gradient(125deg,transparent_0_6px,currentColor_6px_7px)]'} opacity-45`} />}\n    </div>\n    <div className={`grid grid-cols-3 gap-0.5 p-1 ${panel}`}>\n      {tabs.map((tab, index) => <button key={tab} aria-pressed={index === active} onClick={() => setActive(index)}\n        className=\"relative isolate min-h-8 rounded-lg text-xs font-semibold focus-visible:outline-2 focus-visible:outline-rose-500\">\n        {index === active && <motion.span layoutId={id} transition={reduce ? { duration: 0 } : { type: 'spring', stiffness: 430, damping: 26 }}\n          className=\"absolute inset-0 -z-10 rounded-lg bg-rose-100 dark:bg-rose-950\" />}{tab}\n      </button>)}\n    </div>\n  </div>\n}\n"
+}

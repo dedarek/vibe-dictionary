@@ -1,0 +1,10 @@
+{
+  "slug": "bits-magnet-lines",
+  "componentName": "BitsMagnetLines",
+  "sourceType": "demo",
+  "dependencies": [
+    "react",
+    "tailwindcss"
+  ],
+  "code": "\"use client\";\n\nimport { useState, type PointerEvent as PointerEvent2 } from \"react\";\n\nconst panel = 'rounded-2xl border border-zinc-200 bg-white shadow-xs dark:border-white/12 dark:bg-zinc-900'\n\nfunction pointerPosition(event: PointerEvent2<HTMLElement>) {\n  const bounds = event.currentTarget.getBoundingClientRect()\n  return { x: (event.clientX - bounds.left) / bounds.width, y: (event.clientY - bounds.top) / bounds.height }\n}\n\nconst center = { x: 0.5, y: 0.5 }\n\nexport function BitsMagnetLines() {\n  const [point, setPoint] = useState(center)\n  const [reverse, setReverse] = useState(false)\n  return <button aria-label=\"Reverse magnetic field\" aria-pressed={reverse} onClick={() => setReverse(!reverse)}\n    onPointerMove={(event) => setPoint(pointerPosition(event))} onPointerLeave={() => setPoint(center)}\n    className={`grid min-h-40 w-full grid-cols-10 grid-rows-6 place-items-center overflow-hidden focus-visible:outline-2 focus-visible:outline-rose-500 ${panel}`}>\n    {Array.from({ length: 60 }, (_, index) => {\n      const x = index % 10 / 10 + 0.05\n      const y = Math.floor(index / 10) / 6 + 1 / 12\n      const angle = Math.atan2(point.y - y, point.x - x) + (reverse ? Math.PI / 2 : 0)\n      return <span key={index} aria-hidden=\"true\" className=\"h-0.5 w-[58%] rounded-full bg-linear-to-r from-rose-400 to-rose-800 dark:from-rose-600 dark:to-rose-100\" style={{ transform: `rotate(${angle}rad)`, opacity: 0.95 - Math.hypot(point.y - y, point.x - x) * 0.48 }} />\n    })}\n  </button>\n}\n"
+}

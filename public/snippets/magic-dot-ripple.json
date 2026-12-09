@@ -1,0 +1,11 @@
+{
+  "slug": "magic-dot-ripple",
+  "componentName": "MagicDotRipple",
+  "sourceType": "demo",
+  "dependencies": [
+    "framer-motion",
+    "react",
+    "tailwindcss"
+  ],
+  "code": "\"use client\";\n\nimport { useReducedMotion, motion } from \"framer-motion\";\nimport { useState } from \"react\";\n\nexport function MagicDotRipple() {\n  const [ripple, setRipple] = useState({ x: 4, y: 2, run: 0 })\n  const reduce = useReducedMotion()\n  return <button aria-label=\"Send dot ripple\" onClick={(event) => {\n    const rect = event.currentTarget.getBoundingClientRect()\n    const x = event.detail ? Math.min(8, Math.max(0, Math.floor((event.clientX - rect.left) / rect.width * 9))) : 4\n    const y = event.detail ? Math.min(4, Math.max(0, Math.floor((event.clientY - rect.top) / rect.height * 5))) : 2\n    setRipple({ x, y, run: ripple.run + 1 })\n  }} className=\"grid min-h-36 w-full grid-cols-9 grid-rows-5 place-items-center rounded-xl border border-zinc-200 focus-visible:outline-2 dark:border-zinc-700\">\n    {Array.from({ length: 45 }, (_, index) => {\n      const distance = Math.hypot(index % 9 - ripple.x, Math.floor(index / 9) - ripple.y)\n      return <motion.span key={`${ripple.run}-${index}`} aria-hidden=\"true\" className={`size-1.5 rounded-full ${distance === 0 ? 'bg-violet-600 dark:bg-violet-300' : 'bg-zinc-300 dark:bg-zinc-700'}`}\n        animate={ripple.run && !reduce ? { scale: [1, 2.3, 1], opacity: [0.7, 1, 0.7] } : { scale: 1 }} transition={{ delay: distance * 0.055, duration: 0.42 }} />\n    })}\n  </button>\n}\n"
+}

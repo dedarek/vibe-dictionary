@@ -1,0 +1,11 @@
+{
+  "slug": "idempotency",
+  "componentName": "IdempotencyDemo",
+  "sourceType": "demo",
+  "dependencies": [
+    "lucide-react",
+    "react",
+    "tailwindcss"
+  ],
+  "code": "\"use client\";\n\nimport { ShieldCheck } from \"lucide-react\";\nimport React2, { useState } from \"react\";\n\n// 111. Idempotency · 幂等性\nexport const IdempotencyDemo = React2.memo(() => {\n  const [clicks, setClicks] = useState(0)\n  const [charges, setCharges] = useState(0)\n\n  const submitPay = () => {\n    setClicks((c) => c + 1)\n    if (charges === 0) setCharges(1)\n  }\n\n  return (\n    <div className=\"h-full w-full bg-zinc-50 dark:bg-zinc-950 [html:not(.dark)_&]:bg-zinc-50 [html.dark_&]:bg-zinc-950 text-zinc-900 in-[html.dark]:text-zinc-100 p-3 flex flex-col justify-between items-center\">\n      <div className=\"w-full flex justify-between text-[10px] font-mono text-zinc-600 in-[html.dark]:text-zinc-400\">\n        <span>Key: idem_9f2a</span>\n        <span className=\"text-emerald-700 in-[html.dark]:text-emerald-400\">Charges: {charges} (Clicks: {clicks})</span>\n      </div>\n      <button\n        onClick={submitPay}\n        className=\"flex items-center gap-1.5 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold cursor-pointer\"\n      >\n        <ShieldCheck className=\"w-4 h-4\" /> Pay ¥99 (连点测试)\n      </button>\n      <button\n        onClick={() => {\n          setClicks(0)\n          setCharges(0)\n        }}\n        className=\"text-[10px] text-zinc-600 in-[html.dark]:text-zinc-400 hover:text-zinc-700 in-[html.dark]:hover:text-zinc-300 cursor-pointer\"\n      >\n        Reset Key\n      </button>\n    </div>\n  )\n})\n"
+}

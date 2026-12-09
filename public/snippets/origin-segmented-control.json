@@ -1,0 +1,10 @@
+{
+  "slug": "origin-segmented-control",
+  "componentName": "OriginSegmentedControl",
+  "sourceType": "demo",
+  "dependencies": [
+    "react",
+    "tailwindcss"
+  ],
+  "code": "\"use client\";\n\nimport { useState } from \"react\";\n\nconst focus2 = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400/65 dark:focus-visible:ring-zinc-500'\n\nconst border = 'border-zinc-200 dark:border-zinc-700'\n\nconst muted = 'text-zinc-600 dark:text-zinc-400'\n\nconst layout = 'w-full min-w-0 py-1 text-sm leading-relaxed text-zinc-950 dark:text-zinc-100'\n\nexport function OriginSegmentedControl() {\n  const [view, setView] = useState('Week')\n  const views = ['Day', 'Week', 'Month']\n  return <div className={layout}>\n    <div role=\"group\" aria-label=\"Calendar grouping\" className={`grid grid-cols-3 gap-0.5 rounded-xl border bg-zinc-100 p-1 shadow-inner dark:bg-zinc-950 ${border}`}>\n      {views.map((name) => <button key={name} className={`min-h-9 rounded-lg ${focus2} ${view === name ? 'bg-white font-medium shadow-sm ring-1 ring-black/5 dark:bg-zinc-800 dark:ring-white/10' : muted}`}\n        aria-pressed={view === name} onClick={() => setView(name)}>{name}</button>)}\n    </div>\n    <output className=\"mt-3 block text-center font-medium\">{({ Day: 'December 9', Week: 'December 7–13', Month: 'December 2026' })[view]}</output>\n  </div>\n}\n"
+}

@@ -1,0 +1,10 @@
+{
+  "slug": "custom-cursor",
+  "componentName": "CustomCursorDemo",
+  "sourceType": "demo",
+  "dependencies": [
+    "react",
+    "tailwindcss"
+  ],
+  "code": "\"use client\";\n\nimport React2, { useRef, useState } from \"react\";\n\n// 38. Custom Cursor\nexport const CustomCursorDemo = React2.memo(() => {\n  const ref = useRef<HTMLDivElement>(null)\n  const [pos, setPos] = useState({ x: 0, y: 0, inside: false })\n  const [label, setLabel] = useState<string>('')\n\n  const handleMove = (e: React2.MouseEvent<HTMLDivElement>) => {\n    const rect = ref.current?.getBoundingClientRect()\n    if (!rect) return\n    setPos({ x: e.clientX - rect.left, y: e.clientY - rect.top, inside: true })\n  }\n\n  return (\n    <div\n      ref={ref}\n      onMouseMove={handleMove}\n      onMouseLeave={() => {\n        setPos((p) => ({ ...p, inside: false }))\n        setLabel('')\n      }}\n      className=\"relative h-full w-full bg-zinc-50 dark:bg-zinc-950 [html:not(.dark)_&]:bg-zinc-50 [html.dark_&]:bg-zinc-950 text-zinc-900 in-[html.dark]:text-zinc-100 p-3 flex items-center justify-center gap-2 cursor-none overflow-hidden select-none\"\n    >\n      {(['VIEW', 'DRAG', 'PLAY'] as const).map((zone) => (\n        <div\n          key={zone}\n          onMouseEnter={() => setLabel(zone)}\n          onMouseLeave={() => setLabel('')}\n          className=\"flex-1 h-24 rounded-xl border border-zinc-200 in-[html.dark]:border-white/10 bg-white/70 in-[html.dark]:bg-zinc-900/70 flex items-center justify-center text-xs font-mono text-zinc-600 in-[html.dark]:text-zinc-400\"\n        >\n          {zone}\n        </div>\n      ))}\n\n      {pos.inside && (\n        <div\n          className=\"pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 z-30 flex items-center justify-center rounded-full bg-white text-black font-bold text-[10px] transition-[width,height] duration-150\"\n          style={{\n            left: pos.x,\n            top: pos.y,\n            width: label ? 46 : 16,\n            height: label ? 46 : 16,\n          }}\n        >\n          {label}\n        </div>\n      )}\n    </div>\n  )\n})\n"
+}

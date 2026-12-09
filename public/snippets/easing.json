@@ -1,0 +1,12 @@
+{
+  "slug": "easing",
+  "componentName": "EasingDemo",
+  "sourceType": "demo",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react",
+    "react",
+    "tailwindcss"
+  ],
+  "code": "\"use client\";\n\nimport { motion } from \"framer-motion\";\nimport { RotateCcw } from \"lucide-react\";\nimport React2, { useState } from \"react\";\n\n// 23. Easing\nexport const EasingDemo = React2.memo(() => {\n  const [run, setRun] = useState(0)\n  const curves = [\n    { label: 'linear', ease: 'linear' as const, color: 'bg-zinc-400' },\n    { label: 'easeIn', ease: [0.42, 0, 1, 1] as const, color: 'bg-rose-400' },\n    { label: 'easeOut', ease: [0, 0, 0.2, 1] as const, color: 'bg-emerald-400' },\n    { label: 'expoOut', ease: [0.16, 1, 0.3, 1] as const, color: 'bg-indigo-400' },\n  ]\n  return (\n    <div className=\"h-full w-full bg-zinc-50 dark:bg-zinc-950 [html:not(.dark)_&]:bg-zinc-50 [html.dark_&]:bg-zinc-950 text-zinc-900 in-[html.dark]:text-zinc-100 p-3 flex flex-col justify-between\">\n      <div className=\"space-y-2.5 my-auto\">\n        {curves.map((c) => (\n          <div key={c.label} className=\"flex items-center gap-2\">\n            <span className=\"w-14 text-[10px] font-mono text-zinc-600 in-[html.dark]:text-zinc-400\">{c.label}</span>\n            <div className=\"flex-1 h-4 rounded-full bg-zinc-100/80 in-[html.dark]:bg-white/5 relative overflow-hidden p-0.5\">\n              <motion.div\n                key={`${c.label}-${run}`}\n                initial={{ x: 0 }}\n                animate={{ x: 135 }}\n                transition={{ duration: 1.2, ease: c.ease }}\n                className={`w-3 h-3 rounded-full ${c.color}`}\n              />\n            </div>\n          </div>\n        ))}\n      </div>\n      <button\n        onClick={() => setRun((r) => r + 1)}\n        className=\"self-end flex items-center gap-1 text-[11px] px-2.5 py-1 rounded-lg bg-zinc-100 in-[html.dark]:bg-white/10 hover:bg-zinc-200/80 in-[html.dark]:hover:bg-white/15 text-zinc-800 in-[html.dark]:text-zinc-200 cursor-pointer\"\n      >\n        <RotateCcw className=\"w-3 h-3\" /> Race Again\n      </button>\n    </div>\n  )\n})\n"
+}

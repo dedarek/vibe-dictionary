@@ -1,0 +1,10 @@
+{
+  "slug": "cursor-trail",
+  "componentName": "CursorTrailDemo",
+  "sourceType": "demo",
+  "dependencies": [
+    "react",
+    "tailwindcss"
+  ],
+  "code": "\"use client\";\n\nimport React2, { useRef, useState } from \"react\";\n\n// 37. Cursor Trail\nexport const CursorTrailDemo = React2.memo(() => {\n  const ref = useRef<HTMLDivElement>(null)\n  const [dots, setDots] = useState<Array<{ x: number; y: number; id: number }>>([])\n  const idRef = useRef(0)\n\n  const handleMove = (e: React2.MouseEvent<HTMLDivElement>) => {\n    const rect = ref.current?.getBoundingClientRect()\n    if (!rect) return\n    const id = ++idRef.current\n    setDots((prev) => [...prev.slice(-11), { x: e.clientX - rect.left, y: e.clientY - rect.top, id }])\n  }\n\n  return (\n    <div\n      ref={ref}\n      onMouseMove={handleMove}\n      onMouseLeave={() => setDots([])}\n      className=\"relative h-full w-full bg-zinc-50 dark:bg-zinc-950 [html:not(.dark)_&]:bg-zinc-50 [html.dark_&]:bg-zinc-950 text-zinc-900 in-[html.dark]:text-zinc-100 overflow-hidden flex items-center justify-center select-none\"\n    >\n      <span className=\"text-xs text-zinc-600 in-[html.dark]:text-zinc-400 pointer-events-none\">在此区域移动鼠标</span>\n      {dots.map((d, i) => {\n        const ratio = (i + 1) / dots.length\n        return (\n          <div\n            key={d.id}\n            className=\"pointer-events-none absolute rounded-full bg-cyan-400 -translate-x-1/2 -translate-y-1/2\"\n            style={{\n              left: d.x,\n              top: d.y,\n              width: 6 + ratio * 12,\n              height: 6 + ratio * 12,\n              opacity: ratio * 0.85,\n            }}\n          />\n        )\n      })}\n    </div>\n  )\n})\n"
+}

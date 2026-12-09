@@ -1,0 +1,11 @@
+{
+  "slug": "mixed-initiative-interaction",
+  "componentName": "MixedInitiativeDemo",
+  "sourceType": "demo",
+  "dependencies": [
+    "lucide-react",
+    "react",
+    "tailwindcss"
+  ],
+  "code": "\"use client\";\n\nimport { Sparkles } from \"lucide-react\";\nimport React2, { useState } from \"react\";\n\n// 147. Mixed-Initiative Interaction · 混合主动性交互\nexport const MixedInitiativeDemo = React2.memo(() => {\n  const [text, setText] = useState('Build a pricing page')\n  const [applied, setApplied] = useState(false)\n  return (\n    <div className=\"h-full w-full bg-zinc-50 dark:bg-zinc-950 [html:not(.dark)_&]:bg-zinc-50 [html.dark_&]:bg-zinc-950 text-zinc-900 in-[html.dark]:text-zinc-100 p-3 flex flex-col justify-between\">\n      <div className=\"p-2.5 rounded-xl bg-white in-[html.dark]:bg-zinc-900 border border-zinc-200 in-[html.dark]:border-white/10 text-xs text-zinc-900 in-[html.dark]:text-zinc-100\">{text}</div>\n      <div className=\"p-2.5 rounded-xl bg-indigo-500/15 border border-indigo-400/35 flex items-center justify-between gap-2\">\n        <div className=\"text-[11px] text-indigo-700 in-[html.dark]:text-indigo-300 flex items-center gap-1.5\">\n          <Sparkles className=\"w-3.5 h-3.5 shrink-0\" />\n          <span>{applied ? 'Added Annual Toggle ✓' : 'AI Suggestion: Add Annual/Monthly toggle?'}</span>\n        </div>\n        {!applied && (\n          <button\n            onClick={() => {\n              setText((t) => `${t} + Annual Toggle`)\n              setApplied(true)\n            }}\n            className=\"shrink-0 px-2 py-0.5 rounded bg-indigo-600 text-white text-[10px] font-bold cursor-pointer\"\n          >\n            Accept\n          </button>\n        )}\n      </div>\n    </div>\n  )\n})\n"
+}

@@ -1,0 +1,10 @@
+{
+  "slug": "text-scramble",
+  "componentName": "TextScrambleDemo",
+  "sourceType": "demo",
+  "dependencies": [
+    "react",
+    "tailwindcss"
+  ],
+  "code": "\"use client\";\n\nimport React2, { useState } from \"react\";\n\n// 55. Text Scramble\nexport const TextScrambleDemo = React2.memo(() => {\n  const target = 'SYSTEM_READY'\n  const chars = '!<>-_\\\\/[]{}—=+*^?#'\n  const [display, setDisplay] = useState(target)\n\n  const scramble = () => {\n    let frame = 0\n    const interval = setInterval(() => {\n      frame++\n      setDisplay(\n        target\n          .split('')\n          .map((ch, i) => (i < frame / 2 ? ch : chars[Math.floor(Math.random() * chars.length)]))\n          .join('')\n      )\n      if (frame >= target.length * 2) {\n        clearInterval(interval)\n        setDisplay(target)\n      }\n    }, 35)\n  }\n\n  return (\n    <div\n      onMouseEnter={scramble}\n      onClick={scramble}\n      className=\"h-full w-full bg-zinc-50 dark:bg-zinc-950 [html:not(.dark)_&]:bg-zinc-50 [html.dark_&]:bg-zinc-950 text-zinc-900 in-[html.dark]:text-zinc-100 flex flex-col items-center justify-center gap-2 cursor-pointer\"\n    >\n      <div className=\"font-mono text-xl font-bold tracking-wider text-cyan-700 in-[html.dark]:text-cyan-300\">{display}</div>\n      <span className=\"text-[11px] text-zinc-600 in-[html.dark]:text-zinc-400\">悬停或点击解密</span>\n    </div>\n  )\n})\n"
+}

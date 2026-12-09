@@ -1,0 +1,10 @@
+{
+  "slug": "mode-error",
+  "componentName": "ModeErrorDemo",
+  "sourceType": "demo",
+  "dependencies": [
+    "react",
+    "tailwindcss"
+  ],
+  "code": "\"use client\";\n\nimport React2, { useState } from \"react\";\n\n// 120. Mode Error · 模式错误\nexport const ModeErrorDemo = React2.memo(() => {\n  const [mode, setMode] = useState<'select' | 'erase'>('select')\n  return (\n    <div\n      className={`h-full w-full p-3 flex flex-col justify-between transition-colors ${\n        mode === 'erase' ? 'bg-rose-50 in-[html.dark]:bg-rose-950/35' : 'bg-zinc-50 in-[html.dark]:bg-zinc-950'\n      }`}\n    >\n      <div\n        className={`px-2.5 py-1 rounded-lg text-[11px] font-bold text-center border ${\n          mode === 'erase'\n            ? 'bg-rose-500/20 border-rose-400 text-rose-700 in-[html.dark]:text-rose-300'\n            : 'bg-sky-500/15 border-sky-400/30 text-sky-700 in-[html.dark]:text-sky-300'\n        }`}\n      >\n        {mode === 'erase' ? '⚠ ERASE MODE ACTIVE (Click deletes!)' : 'SELECT MODE (Safe)'}\n      </div>\n      <div className=\"flex gap-2 justify-center\">\n        <button\n          onClick={() => setMode('select')}\n          className={`px-3 py-1.5 rounded-lg text-xs cursor-pointer ${\n            mode === 'select' ? 'bg-sky-500 text-zinc-950 font-bold' : 'bg-zinc-100 in-[html.dark]:bg-white/10 text-zinc-700 in-[html.dark]:text-zinc-300'\n          }`}\n        >\n          Select\n        </button>\n        <button\n          onClick={() => setMode('erase')}\n          className={`px-3 py-1.5 rounded-lg text-xs cursor-pointer ${\n            mode === 'erase' ? 'bg-rose-600 text-white font-bold' : 'bg-zinc-100 in-[html.dark]:bg-white/10 text-zinc-700 in-[html.dark]:text-zinc-300'\n          }`}\n        >\n          Erase\n        </button>\n      </div>\n    </div>\n  )\n})\n"
+}

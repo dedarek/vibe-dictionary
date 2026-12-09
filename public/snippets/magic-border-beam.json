@@ -1,0 +1,11 @@
+{
+  "slug": "magic-border-beam",
+  "componentName": "MagicBorderBeam",
+  "sourceType": "demo",
+  "dependencies": [
+    "lucide-react",
+    "react",
+    "tailwindcss"
+  ],
+  "code": "\"use client\";\n\nimport { Sparkles, Pause, Play } from \"lucide-react\";\nimport { useState } from \"react\";\n\nconst focus2 = 'focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-violet-500'\n\nconst tile = 'rounded-2xl border border-zinc-200 bg-white shadow-[inset_0_1px_0_#fff,0_2px_4px_#18181b0d] dark:border-white/12 dark:bg-zinc-900 dark:shadow-[inset_0_1px_0_#ffffff13,0_3px_7px_#0004]'\n\nconst violet = 'text-violet-700 dark:text-violet-300'\n\nexport function MagicBorderBeam() {\n  const [running, setRunning] = useState(true)\n  return (\n    <button type=\"button\" onClick={() => setRunning(!running)} aria-label={running ? 'Pause border beam' : 'Play border beam'}\n      className={`relative isolate grid min-h-32 w-full place-content-center justify-items-center gap-2 overflow-hidden rounded-2xl border border-zinc-200 bg-white px-4 py-6 text-zinc-950 dark:border-zinc-700 dark:bg-zinc-950 dark:text-white ${focus2}`}>\n      <span aria-hidden=\"true\" className=\"pointer-events-none absolute inset-0 -z-10 rounded-[inherit] border border-transparent [mask:linear-gradient(#fff,#fff)_padding-box,linear-gradient(#fff,#fff)] [mask-composite:exclude]\">\n        <span className=\"absolute inset-0 [offset-path:rect(0_100%_100%_0_round_14px)] [offset-anchor:50%_50%] [offset-distance:35%] motion-safe:animate-[magic-border-travel_4s_linear_infinite]\"\n          style={{ animationPlayState: running ? 'running' : 'paused' }}>\n          <span className=\"absolute top-1/2 left-1/2 h-7 w-28 -translate-1/2 bg-[radial-gradient(ellipse,#fff_2%,#c084fc_21%,#7c3aed_41%,transparent_70%)]\" />\n        </span>\n      </span>\n      <style>{'@keyframes magic-border-travel { to { offset-distance: 135%; } }'}</style>\n      <span className={`grid size-9 place-items-center rounded-xl ${tile} ${violet}`}><Sparkles size={17} /></span>\n      <span className=\"text-sm font-medium\">Border beam</span>\n      {running ? <Pause aria-hidden=\"true\" size={13} className=\"absolute right-3 bottom-3 text-zinc-500\" /> : <Play aria-hidden=\"true\" size={13} className=\"absolute right-3 bottom-3 text-zinc-500\" />}\n    </button>\n  )\n}\n"
+}

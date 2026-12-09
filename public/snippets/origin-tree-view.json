@@ -1,0 +1,11 @@
+{
+  "slug": "origin-tree-view",
+  "componentName": "OriginTreeView",
+  "sourceType": "demo",
+  "dependencies": [
+    "lucide-react",
+    "react",
+    "tailwindcss"
+  ],
+  "code": "\"use client\";\n\nimport { ChevronRight, Folder, File as File2 } from \"lucide-react\";\nimport { useState, useId } from \"react\";\n\nconst focus2 = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400/65 dark:focus-visible:ring-zinc-500'\n\nconst border = 'border-zinc-200 dark:border-zinc-700'\n\nconst surface = 'bg-white dark:bg-zinc-900'\n\nconst selected = 'border-zinc-300 bg-zinc-100 text-zinc-950 dark:border-zinc-600 dark:bg-zinc-800 dark:text-zinc-50'\n\nconst layout = 'w-full min-w-0 py-1 text-sm leading-relaxed text-zinc-950 dark:text-zinc-100'\n\nexport function OriginTreeView() {\n  const [open, setOpen] = useState(true)\n  const [file, setFile] = useState('index.ts')\n  const folder = useId()\n  return <div className={layout}>\n    <ul aria-label=\"Workspace files\" className={`space-y-0.5 rounded-xl border p-1.5 ${border} ${surface}`}>\n      <li>\n        <button type=\"button\" aria-expanded={open} aria-controls={folder} onClick={() => setOpen(!open)}\n          className={`flex min-h-9 w-full items-center gap-2 rounded-md px-2 text-left font-medium hover:bg-zinc-100 dark:hover:bg-zinc-800 ${focus2}`}><ChevronRight size={13} className={open ? 'rotate-90' : ''} /><Folder size={14} />src</button>\n        <ul id={folder} hidden={!open} className=\"ml-4 space-y-0.5 border-l border-zinc-200 pl-2 dark:border-zinc-700\">\n          {['index.ts', 'theme.css'].map((name) => <li key={name}><button type=\"button\" aria-pressed={file === name}\n            onClick={() => setFile(name)} className={`flex min-h-8 w-full items-center gap-2 rounded-md px-2 text-left font-mono text-xs ${focus2} ${file === name ? selected : 'hover:bg-zinc-100 dark:hover:bg-zinc-800'}`}><File2 size={13} />{name}</button></li>)}\n        </ul>\n      </li>\n      <li><button type=\"button\" aria-pressed={file === 'README.md'} onClick={() => setFile('README.md')}\n        className={`flex min-h-8 w-full items-center gap-2 rounded-md px-2 text-left font-mono text-xs ${focus2} ${file === 'README.md' ? selected : 'hover:bg-zinc-100 dark:hover:bg-zinc-800'}`}><File2 size={13} />README.md</button></li>\n    </ul>\n  </div>\n}\n"
+}

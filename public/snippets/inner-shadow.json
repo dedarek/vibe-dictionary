@@ -1,0 +1,10 @@
+{
+  "slug": "inner-shadow",
+  "componentName": "InnerShadowDemo",
+  "sourceType": "demo",
+  "dependencies": [
+    "react",
+    "tailwindcss"
+  ],
+  "code": "\"use client\";\n\nimport React2, { useState } from \"react\";\n\n// 12. Inner Shadow\nexport const InnerShadowDemo = React2.memo(() => {\n  const [depth, setDepth] = useState<'deep' | 'soft'>('deep')\n  return (\n    <div className=\"h-full w-full bg-zinc-50 dark:bg-zinc-950 [html:not(.dark)_&]:bg-zinc-50 [html.dark_&]:bg-zinc-950 text-zinc-900 in-[html.dark]:text-zinc-100 flex flex-col items-center justify-center gap-3 p-4\">\n      <button\n        onClick={() => setDepth((d) => (d === 'deep' ? 'soft' : 'deep'))}\n        className=\"w-48 h-24 rounded-2xl bg-white in-[html.dark]:bg-zinc-900 border border-zinc-200 in-[html.dark]:border-zinc-800 flex flex-col items-center justify-center transition-all duration-300 cursor-pointer [--well-shadow:rgb(39_39_42/.20)] [--well-rim:rgb(255_255_255/.8)] in-[html.dark]:[--well-shadow:rgb(0_0_0/.85)] in-[html.dark]:[--well-rim:rgb(255_255_255/.08)]\"\n        style={{\n          boxShadow:\n            depth === 'deep'\n              ? 'inset 0 10px 22px var(--well-shadow), inset 0 2px 6px var(--well-shadow), 0 1px 0 var(--well-rim)'\n              : 'inset 0 4px 10px var(--well-shadow), 0 1px 0 var(--well-rim)',\n        }}\n      >\n        <span className=\"text-xs font-mono text-zinc-600 in-[html.dark]:text-zinc-400\">RECESSED WELL</span>\n        <span className=\"text-sm font-semibold text-zinc-800 in-[html.dark]:text-zinc-200 mt-1\">\n          {depth === 'deep' ? 'Deep Inset' : 'Soft Inset'}\n        </span>\n      </button>\n    </div>\n  )\n})\n"
+}

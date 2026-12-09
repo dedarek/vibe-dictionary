@@ -1,16 +1,16 @@
-import React, { lazy, Suspense, useId, useLayoutEffect, useRef, useState } from 'react'
+import React, { useId, useLayoutEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { UNSAFE_PortalProvider } from 'react-aria'
 import { Copy, Check, Maximize2, Star, Trash2, X } from 'lucide-react'
 import type { EffectItem } from '../data/effects'
 import { EffectDemoStage } from '../demos/DemoRegistry'
+import { CodePreviewPanel } from './CodePreviewPanel'
 
 const REAL_SOURCE_IDS = new Set([
   71, 73,
   ...Array.from({ length: 49 }, (_, i) => 150 + i),
   199, 200, 209, 211, 212, 213, 214, 215, 216, 217, 235,
 ])
-const CodePreviewPanel = lazy(() => import('./CodePreviewPanel'))
 const VIEWS = ['Preview', 'Code'] as const
 
 interface EffectCardProps {
@@ -162,11 +162,7 @@ export const EffectCard: React.FC<EffectCardProps> = React.memo(
                   </div>
                 </div>
               </div>
-              {view === 'Code' && (
-                <Suspense fallback={<p role="status" className="p-4 text-sm text-zinc-500 [.dark_&]:text-zinc-400">Loading source…</p>}>
-                  <CodePreviewPanel effect={effect} />
-                </Suspense>
-              )}
+              {view === 'Code' && <CodePreviewPanel key={effect.slug} effect={effect} />}
             </div>
           </dialog>,
           document.body,

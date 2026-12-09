@@ -1,0 +1,10 @@
+{
+  "slug": "gradient-border",
+  "componentName": "GradientBorderDemo",
+  "sourceType": "demo",
+  "dependencies": [
+    "react",
+    "tailwindcss"
+  ],
+  "code": "\"use client\";\n\nimport React2 from \"react\";\n\n// 17. Gradient Border\nexport const GradientBorderDemo = React2.memo(() => {\n  return <><VibeSnippetStyles />{(\n    <div className=\"h-full w-full bg-zinc-50 dark:bg-zinc-950 [html:not(.dark)_&]:bg-zinc-50 [html.dark_&]:bg-zinc-950 text-zinc-900 in-[html.dark]:text-zinc-100 flex items-center justify-center p-4\">\n      <div\n        className=\"p-[2px] rounded-2xl animate-rotate-border\"\n        style={{\n          background: 'conic-gradient(from var(--angle), #6366f1, #ec4899, #06b6d4, #10b981, #6366f1)',\n        }}\n      >\n        <div className=\"px-6 py-5 rounded-[14px] bg-zinc-50 in-[html.dark]:bg-zinc-950 text-center\">\n          <div className=\"text-xs font-mono text-indigo-700 in-[html.dark]:text-indigo-300 uppercase tracking-wider\">Conic Spin</div>\n          <div className=\"text-sm font-bold text-zinc-900 in-[html.dark]:text-zinc-100 mt-1\">Gradient Border</div>\n        </div>\n      </div>\n    </div>\n  )}</>\n})\n\nfunction VibeSnippetStyles() {\n  return <style href=\"vibe-dict-gradient-border\" precedence=\"low\">{`@property --angle {\n  syntax: '<angle>';\n  initial-value: 0deg;\n  inherits: false;\n}\n\n@keyframes rotate-angle {\n  to {\n    --angle: 360deg;\n  }\n}\n\n.animate-rotate-border {\n  animation: rotate-angle 3s linear infinite;\n}`}</style>;\n}\n"
+}

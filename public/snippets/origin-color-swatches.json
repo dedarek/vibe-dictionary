@@ -1,0 +1,11 @@
+{
+  "slug": "origin-color-swatches",
+  "componentName": "OriginColorSwatches",
+  "sourceType": "demo",
+  "dependencies": [
+    "lucide-react",
+    "react",
+    "tailwindcss"
+  ],
+  "code": "\"use client\";\n\nimport { Check } from \"lucide-react\";\nimport { useState } from \"react\";\n\nconst focus2 = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400/65 dark:focus-visible:ring-zinc-500'\n\nconst layout = 'w-full min-w-0 py-1 text-sm leading-relaxed text-zinc-950 dark:text-zinc-100'\n\nexport function OriginColorSwatches() {\n  const colors = [{ name: 'Cobalt', hex: '#3158CB' }, { name: 'Jade', hex: '#087F6A' }, { name: 'Lilac', hex: '#7957B8' }, { name: 'Brick', hex: '#B44638' }]\n  const [chosen, setChosen] = useState(colors[0])\n  return <div className={layout}>\n    <div className=\"mb-3 flex items-center justify-between gap-2\"><output className=\"font-semibold\">{chosen.name}</output><code>{chosen.hex}</code></div>\n    <div className=\"grid grid-cols-4 gap-2\">\n      {colors.map((color) => <button key={color.hex} aria-label={color.name} aria-pressed={chosen.hex === color.hex} onClick={() => setChosen(color)}\n        style={{ backgroundColor: color.hex }} className={`grid min-h-11 place-items-center rounded-lg text-white shadow-[inset_0_0_0_1px_#0002,inset_0_1px_0_#fff4] ring-offset-2 ring-offset-white dark:ring-offset-zinc-900 ${focus2} ${chosen.hex === color.hex ? 'ring-1 ring-zinc-500 dark:ring-zinc-400' : ''}`}>{chosen.hex === color.hex && <Check size={16} />}</button>)}\n    </div>\n  </div>\n}\n"
+}

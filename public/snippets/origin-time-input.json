@@ -1,0 +1,11 @@
+{
+  "slug": "origin-time-input",
+  "componentName": "OriginTimeInput",
+  "sourceType": "demo",
+  "dependencies": [
+    "lucide-react",
+    "react",
+    "tailwindcss"
+  ],
+  "code": "\"use client\";\n\nimport { Clock3 } from \"lucide-react\";\nimport { useState } from \"react\";\n\nconst field = `min-h-10 min-w-0 rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-950 shadow-[inset_0_1px_2px_#18181b0b,0_1px_1px_#18181b08] transition-[border-color,box-shadow] outline-none placeholder:text-zinc-500 focus:border-zinc-400 focus:ring-2 focus:ring-zinc-400/35 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100 dark:focus:border-zinc-500 dark:focus:ring-zinc-500/35`\n\nconst muted = 'text-zinc-600 dark:text-zinc-400'\n\nconst layout = 'w-full min-w-0 py-1 text-sm leading-relaxed text-zinc-950 dark:text-zinc-100'\n\nexport function OriginTimeInput() {\n  const [time, setTime] = useState('09:30')\n  const [hours, minutes] = time.split(':').map(Number)\n  return <div className={layout}>\n    <label className=\"flex flex-wrap items-center justify-between gap-2 font-medium\"><span className=\"flex items-center gap-2\"><Clock3 size={16} />Starts at</span>\n      <input type=\"time\" className={`${field} font-normal dark:[color-scheme:dark]`} value={time} onChange={(event) => setTime(event.target.value)} />\n    </label>\n    <output className={`mt-2 block ${muted}`}>{time ? `Ends at ${String((hours + Math.floor((minutes + 45) / 60)) % 24).padStart(2, '0')}:${String((minutes + 45) % 60).padStart(2, '0')}` : 'Select a start time'}</output>\n  </div>\n}\n"
+}

@@ -1,0 +1,11 @@
+{
+  "slug": "specular-highlight",
+  "componentName": "SpecularHighlightDemo",
+  "sourceType": "demo",
+  "dependencies": [
+    "lucide-react",
+    "react",
+    "tailwindcss"
+  ],
+  "code": "\"use client\";\n\nimport { Sun } from \"lucide-react\";\nimport React2, { useRef, useState } from \"react\";\n\n// 18. Specular Highlight\nexport const SpecularHighlightDemo = React2.memo(() => {\n  const ref = useRef<HTMLDivElement>(null)\n  const [pos, setPos] = useState({ x: 50, y: 50 })\n\n  const handleMove = (e: React2.MouseEvent<HTMLDivElement>) => {\n    const rect = ref.current?.getBoundingClientRect()\n    if (!rect) return\n    setPos({\n      x: ((e.clientX - rect.left) / rect.width) * 100,\n      y: ((e.clientY - rect.top) / rect.height) * 100,\n    })\n  }\n\n  return (\n    <div\n      ref={ref}\n      onMouseMove={handleMove}\n      className=\"h-full w-full bg-zinc-50 dark:bg-zinc-950 [html:not(.dark)_&]:bg-zinc-50 [html.dark_&]:bg-zinc-950 text-zinc-900 in-[html.dark]:text-zinc-100 flex items-center justify-center p-4\"\n    >\n      <div className=\"relative w-48 h-28 rounded-2xl bg-linear-to-br from-indigo-100 to-white in-[html.dark]:from-zinc-800 in-[html.dark]:to-zinc-900 border border-indigo-200 in-[html.dark]:border-zinc-700 overflow-hidden flex items-center justify-center shadow-lg [--specular:rgb(129_140_248/.65)] in-[html.dark]:[--specular:rgb(255_255_255/.5)]\">\n        <div\n          className=\"pointer-events-none absolute inset-0\"\n          style={{\n            background: `radial-gradient(circle at ${pos.x}% ${pos.y}%, var(--specular) 0%, transparent 65%)`,\n          }}\n        />\n        <div className=\"relative z-10 flex items-center gap-2 text-zinc-800 in-[html.dark]:text-zinc-200 font-semibold text-sm\">\n          <Sun className=\"w-4 h-4 text-amber-700 in-[html.dark]:text-amber-300\" />\n          Glossy Surface\n        </div>\n      </div>\n    </div>\n  )\n})\n"
+}

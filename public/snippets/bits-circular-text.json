@@ -1,0 +1,11 @@
+{
+  "slug": "bits-circular-text",
+  "componentName": "BitsCircularText",
+  "sourceType": "demo",
+  "dependencies": [
+    "lucide-react",
+    "react",
+    "tailwindcss"
+  ],
+  "code": "\"use client\";\n\nimport { RotateCcw } from \"lucide-react\";\nimport { useId, useState } from \"react\";\n\nconst accent = 'text-rose-700 dark:text-rose-300'\n\nexport function BitsCircularText() {\n  const id = useId()\n  const [reverse, setReverse] = useState(false)\n  return <button aria-label=\"Reverse circular lettering\" aria-pressed={reverse} onClick={() => setReverse(!reverse)}\n    className=\"relative mx-auto grid size-40 place-items-center rounded-full border border-zinc-200 dark:border-zinc-800 focus-visible:outline-2 focus-visible:outline-rose-500\">\n    <svg viewBox=\"0 0 144 144\" aria-hidden=\"true\" className=\"absolute inset-0 size-full fill-current motion-safe:animate-[spin_14s_linear_infinite]\" style={{ animationDirection: reverse ? 'reverse' : 'normal' }}>\n      <path id={id} d=\"M72,72 m-49,0 a49,49 0 1,1 98,0 a49,49 0 1,1 -98,0\" fill=\"none\" />\n      <text fontSize=\"11\" fontWeight=\"650\" letterSpacing=\"1.7\"><textPath href={`#${id}`} textLength=\"307\" lengthAdjust=\"spacing\">TYPE IN ORBIT · TYPE IN ORBIT ·</textPath></text>\n    </svg>\n    <span className={`grid size-11 place-items-center rounded-full bg-rose-100 dark:bg-rose-950 ${accent}`}><RotateCcw size={19} /></span>\n  </button>\n}\n"
+}

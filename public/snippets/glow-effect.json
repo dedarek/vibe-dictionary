@@ -1,0 +1,11 @@
+{
+  "slug": "glow-effect",
+  "componentName": "GlowEffectDemo",
+  "sourceType": "demo",
+  "dependencies": [
+    "lucide-react",
+    "react",
+    "tailwindcss"
+  ],
+  "code": "\"use client\";\n\nimport { Sparkles } from \"lucide-react\";\nimport React2, { useState } from \"react\";\n\n// 11. Glow Effect\nexport const GlowEffectDemo = React2.memo(() => {\n  const [intense, setIntense] = useState(true)\n  return (\n    <div className=\"h-full w-full bg-zinc-50 dark:bg-zinc-950 [html:not(.dark)_&]:bg-zinc-50 [html.dark_&]:bg-zinc-950 flex flex-col items-center justify-center gap-3 relative overflow-hidden [--glow-halo:rgb(99_102_241/.28)] [--glow-shadow:rgb(79_70_229/.34)] in-[html.dark]:[--glow-halo:rgb(129_140_248/.62)] in-[html.dark]:[--glow-shadow:rgb(99_102_241/.65)]\">\n      <div\n        className=\"absolute w-36 h-36 rounded-full blur-3xl transition-opacity duration-500\"\n        style={{\n          background: 'radial-gradient(circle, var(--glow-halo), transparent 68%)',\n          opacity: intense ? 0.9 : 0.35,\n        }}\n      />\n      <button\n        onClick={() => setIntense((v) => !v)}\n        aria-pressed={intense}\n        className=\"relative z-10 px-5 py-2.5 rounded-xl bg-indigo-50 in-[html.dark]:bg-indigo-950 border border-indigo-300 in-[html.dark]:border-indigo-500 text-indigo-700 in-[html.dark]:text-indigo-300 font-semibold text-sm transition-all duration-300 cursor-pointer\"\n        style={{\n          boxShadow: intense\n            ? '0 0 22px var(--glow-shadow), 0 0 52px var(--glow-halo)'\n            : '0 0 8px var(--glow-halo)',\n        }}\n      >\n        <span className=\"flex items-center gap-1.5\">\n          <Sparkles className=\"w-4 h-4 text-cyan-700 in-[html.dark]:text-cyan-300\" />\n          Neon Glow ({intense ? 'High' : 'Low'})\n        </span>\n      </button>\n    </div>\n  )\n})\n"
+}

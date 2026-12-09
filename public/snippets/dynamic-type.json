@@ -1,0 +1,10 @@
+{
+  "slug": "dynamic-type",
+  "componentName": "DynamicTypeDemo",
+  "sourceType": "demo",
+  "dependencies": [
+    "react",
+    "tailwindcss"
+  ],
+  "code": "\"use client\";\n\nimport React2, { useState } from \"react\";\n\n// 145. Dynamic Type · 动态字号\nexport const DynamicTypeDemo = React2.memo(() => {\n  const [scale, setScale] = useState(14)\n  return (\n    <div className=\"h-full w-full bg-zinc-50 dark:bg-zinc-950 [html:not(.dark)_&]:bg-zinc-50 [html.dark_&]:bg-zinc-950 text-zinc-900 in-[html.dark]:text-zinc-100 p-3 flex flex-col justify-between\">\n      <div className=\"my-auto rounded-xl bg-white in-[html.dark]:bg-zinc-900 border border-zinc-200 in-[html.dark]:border-white/10 p-2.5 overflow-hidden\">\n        <div style={{ fontSize: `${scale}px` }} className=\"font-semibold text-zinc-900 in-[html.dark]:text-zinc-100 leading-snug break-words\">\n          Adaptive Title\n        </div>\n        <div style={{ fontSize: `${Math.max(10, scale - 3)}px` }} className=\"text-zinc-600 in-[html.dark]:text-zinc-400 mt-0.5 leading-snug\">\n          Wraps cleanly without clipping\n        </div>\n      </div>\n      <div className=\"flex items-center gap-2 text-[10px] font-mono text-zinc-600 in-[html.dark]:text-zinc-400\">\n        <span>XS</span>\n        <input\n          type=\"range\"\n          min={12}\n          max={22}\n          value={scale}\n          onChange={(e) => setScale(Number(e.target.value))}\n          className=\"flex-1 accent-indigo-400 cursor-pointer\"\n        />\n        <span>XXL</span>\n      </div>\n    </div>\n  )\n})\n"
+}

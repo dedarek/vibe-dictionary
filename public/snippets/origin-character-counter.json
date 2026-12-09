@@ -1,0 +1,10 @@
+{
+  "slug": "origin-character-counter",
+  "componentName": "OriginCharacterCounter",
+  "sourceType": "demo",
+  "dependencies": [
+    "react",
+    "tailwindcss"
+  ],
+  "code": "\"use client\";\n\nimport { useState } from \"react\";\n\nconst field = `min-h-10 min-w-0 rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-950 shadow-[inset_0_1px_2px_#18181b0b,0_1px_1px_#18181b08] transition-[border-color,box-shadow] outline-none placeholder:text-zinc-500 focus:border-zinc-400 focus:ring-2 focus:ring-zinc-400/35 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100 dark:focus:border-zinc-500 dark:focus:ring-zinc-500/35`\n\nconst muted = 'text-zinc-600 dark:text-zinc-400'\n\nconst layout = 'w-full min-w-0 py-1 text-sm leading-relaxed text-zinc-950 dark:text-zinc-100'\n\nexport function OriginCharacterCounter() {\n  const [text, setText] = useState('Product designer at Studio North.')\n  return <div className={layout}>\n    <label className=\"block font-medium\">Profile bio\n      <textarea maxLength={80} rows={2} value={text} onChange={(event) => setText(event.target.value)} className={`${field} mt-2 w-full resize-none font-normal`} />\n    </label>\n    <output className={`mt-1 block text-right text-xs tabular-nums ${text.length === 80 ? 'font-semibold text-teal-700 dark:text-teal-300' : muted}`}>{text.length}/80</output>\n  </div>\n}\n"
+}

@@ -1,13 +1,23 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Check, Copy } from 'lucide-react'
 import type { EffectItem } from '../data/effects'
-import { getSnippet } from '../snippets'
+import { getSnippet, type Snippet } from '../snippets'
 
 export function CodePreviewPanel({ effect }: { effect: EffectItem }) {
-  const snippet = getSnippet(effect.slug)
+  const [snippet, setSnippet] = useState<Snippet | 'error' | null>(null)
+  const [attempt, setAttempt] = useState(0)
   const command = `vibe-dict add ${effect.slug}`
   const [copied, setCopied] = useState<string | null>(null)
   const [copyError, setCopyError] = useState(false)
+
+  useEffect(() => {
+    const controller = new AbortController()
+    getSnippet(effect.slug, controller.signal).then(
+      (source) => { if (!controller.signal.aborted) setSnippet(source) },
+      () => { if (!controller.signal.aborted) setSnippet('error') },
+    )
+    return () => controller.abort()
+  }, [effect.slug, attempt])
 
   async function copy(label: string, value: string) {
     try {
@@ -20,9 +30,24 @@ export function CodePreviewPanel({ effect }: { effect: EffectItem }) {
     }
   }
 
-  if (!snippet) {
-    return <p className="p-4 text-sm text-zinc-600 [.dark_&]:text-zinc-300">Source unavailable for this effect.</p>
+  if (snippet === 'error') {
+    return (
+      <div className="flex items-center gap-3 px-4 text-sm text-zinc-700 dark:text-zinc-200">
+        <span role="alert">Couldn’t load source.</span>
+        <button
+          type="button"
+          className="min-h-11 cursor-pointer font-semibold underline underline-offset-4"
+          onClick={() => {
+            setSnippet(null)
+            setAttempt(attempt + 1)
+          }}
+        >
+          Retry
+        </button>
+      </div>
+    )
   }
+  if (!snippet) return <p role="status" className="p-4 text-sm text-zinc-600 dark:text-zinc-300">Loading source…</p>
 
   const actions = [
     { label: 'Copy TSX', value: snippet.code },

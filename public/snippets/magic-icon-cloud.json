@@ -1,0 +1,12 @@
+{
+  "slug": "magic-icon-cloud",
+  "componentName": "MagicIconCloud",
+  "sourceType": "demo",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react",
+    "react",
+    "tailwindcss"
+  ],
+  "code": "\"use client\";\n\nimport { useReducedMotion, motion } from \"framer-motion\";\nimport { Code2, Compass, Files, Image as Image2, Cloud, Link, Command } from \"lucide-react\";\nimport { useState } from \"react\";\n\nconst tile = 'rounded-2xl border border-zinc-200 bg-white shadow-[inset_0_1px_0_#fff,0_2px_4px_#18181b0d] dark:border-white/12 dark:bg-zinc-900 dark:shadow-[inset_0_1px_0_#ffffff13,0_3px_7px_#0004]'\n\nconst violet = 'text-violet-700 dark:text-violet-300'\n\nexport function MagicIconCloud() {\n  const icons = [Code2, Compass, Files, Image2, Cloud, Link]\n  const [top, setTop] = useState(0)\n  const reduce = useReducedMotion()\n  return <button onClick={() => setTop(top + 1)} aria-label=\"Rotate icon cloud\" className=\"relative mx-auto grid size-40 place-items-center rounded-full focus-visible:outline-2 focus-visible:outline-violet-500\">\n    <span className=\"absolute inset-1 rounded-full border border-zinc-200 bg-[radial-gradient(ellipse,#a78bfa29,transparent_70%)] dark:border-zinc-700\" />\n    <Command size={24} className={violet} />\n    {icons.map((Icon, index) => {\n      const angle = (index + top) * Math.PI / 3 - Math.PI / 2\n      return <motion.span key={index} initial={false} animate={{ x: Math.cos(angle) * 55, y: Math.sin(angle) * 55 }} transition={{ duration: reduce ? 0 : 0.4 }}\n        className={`absolute grid size-7 place-items-center ${tile}`}><Icon size={13} /></motion.span>\n    })}\n  </button>\n}\n"
+}

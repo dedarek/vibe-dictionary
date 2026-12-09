@@ -1,0 +1,10 @@
+{
+  "slug": "hysteresis",
+  "componentName": "HysteresisDemo",
+  "sourceType": "demo",
+  "dependencies": [
+    "react",
+    "tailwindcss"
+  ],
+  "code": "\"use client\";\n\nimport React2, { useState } from \"react\";\n\n// 87. Hysteresis · 滞回机制\nexport const HysteresisDemo = React2.memo(() => {\n  const [val, setVal] = useState(50)\n  const [active, setActive] = useState(false)\n\n  const handleChange = (next: number) => {\n    setVal(next)\n    if (!active && next >= 65) setActive(true)\n    else if (active && next <= 35) setActive(false)\n  }\n\n  return (\n    <div className=\"h-full w-full bg-zinc-50 dark:bg-zinc-950 [html:not(.dark)_&]:bg-zinc-50 [html.dark_&]:bg-zinc-950 text-zinc-900 in-[html.dark]:text-zinc-100 p-4 flex flex-col justify-between\">\n      <div className=\"flex items-center justify-between\">\n        <span className=\"text-xs font-mono text-zinc-600 in-[html.dark]:text-zinc-400\">Value: {val}%</span>\n        <span\n          className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold ${\n            active ? 'bg-emerald-500/20 text-emerald-700 in-[html.dark]:text-emerald-300 border border-emerald-400/40' : 'bg-zinc-100 in-[html.dark]:bg-zinc-800 text-zinc-600 in-[html.dark]:text-zinc-400'\n          }`}\n        >\n          {active ? 'ON (≤35% 才关)' : 'OFF (≥65% 才开)'}\n        </span>\n      </div>\n      <div className=\"space-y-2\">\n        <div className=\"relative h-2 bg-zinc-100 in-[html.dark]:bg-zinc-800 rounded-full overflow-hidden\">\n          <div className=\"absolute left-[35%] right-[35%] inset-y-0 bg-amber-400/25\" />\n          <div className=\"h-full bg-indigo-500\" style={{ width: `${val}%` }} />\n        </div>\n        <input\n          type=\"range\"\n          min={0}\n          max={100}\n          value={val}\n          onChange={(e) => handleChange(Number(e.target.value))}\n          className=\"w-full accent-indigo-400 cursor-pointer\"\n        />\n      </div>\n      <span className=\"text-[10px] text-zinc-600 in-[html.dark]:text-zinc-400 text-center\">35%–65% 为滞回死区，防止边界抖动闪烁</span>\n    </div>\n  )\n})\n"
+}

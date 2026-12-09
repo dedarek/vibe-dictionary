@@ -1,0 +1,11 @@
+{
+  "slug": "situational-disability",
+  "componentName": "SituationalDisabilityDemo",
+  "sourceType": "demo",
+  "dependencies": [
+    "lucide-react",
+    "react",
+    "tailwindcss"
+  ],
+  "code": "\"use client\";\n\nimport { Sun, Smartphone } from \"lucide-react\";\nimport React2, { useState } from \"react\";\n\n// 146. Situational Disability · 情境性能力受限\nexport const SituationalDisabilityDemo = React2.memo(() => {\n  const [mode, setMode] = useState<'normal' | 'sunlight' | 'onehand'>('sunlight')\n  return (\n    <div\n      className={`h-full w-full p-3 flex flex-col justify-between transition-colors ${\n        mode === 'sunlight' ? 'bg-white text-black' : 'bg-zinc-50 in-[html.dark]:bg-zinc-950 text-zinc-900 in-[html.dark]:text-zinc-100'\n      }`}\n    >\n      <div className=\"flex gap-1.5\">\n        <button\n          onClick={() => setMode('sunlight')}\n          className={`flex-1 py-1 rounded text-[10px] font-semibold flex items-center justify-center gap-1 cursor-pointer ${\n            mode === 'sunlight' ? 'bg-black text-white' : 'bg-zinc-100 in-[html.dark]:bg-white/10 text-zinc-700 in-[html.dark]:text-zinc-300'\n          }`}\n        >\n          <Sun className=\"w-3 h-3\" /> 强光高对比\n        </button>\n        <button\n          onClick={() => setMode('onehand')}\n          className={`flex-1 py-1 rounded text-[10px] font-semibold flex items-center justify-center gap-1 cursor-pointer ${\n            mode === 'onehand' ? 'bg-indigo-600 text-white' : 'bg-black/10 text-zinc-500'\n          }`}\n        >\n          <Smartphone className=\"w-3 h-3\" /> 单手大热区\n        </button>\n      </div>\n      <button\n        className={`w-full rounded-xl font-black transition-all ${\n          mode === 'sunlight'\n            ? 'py-3 bg-black text-yellow-300 border-2 border-black text-sm'\n            : 'py-4 bg-indigo-600 text-white text-base'\n        }`}\n      >\n        Primary Action\n      </button>\n    </div>\n  )\n})\n"
+}

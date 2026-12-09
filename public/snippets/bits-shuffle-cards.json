@@ -1,0 +1,12 @@
+{
+  "slug": "bits-shuffle-cards",
+  "componentName": "BitsShuffleCards",
+  "sourceType": "demo",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react",
+    "react",
+    "tailwindcss"
+  ],
+  "code": "\"use client\";\n\nimport { useReducedMotion, motion } from \"framer-motion\";\nimport { Shuffle } from \"lucide-react\";\nimport { useState } from \"react\";\n\nconst focus2 = 'focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-rose-500'\n\nconst control = `inline-flex min-h-9 items-center justify-center gap-2 rounded-full border border-zinc-200 bg-white px-3.5 text-xs font-semibold text-zinc-900 shadow-xs transition hover:bg-zinc-100 active:scale-[.97] motion-reduce:transform-none dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:bg-zinc-800 ${focus2}`\n\nconst panel = 'rounded-2xl border border-zinc-200 bg-white shadow-xs dark:border-white/12 dark:bg-zinc-900'\n\nconst accent = 'text-rose-700 dark:text-rose-300'\n\nexport function BitsShuffleCards() {\n  const [order, setOrder] = useState(['A', 'B', 'C'])\n  const reduce = useReducedMotion()\n  return <div className=\"w-full text-center\">\n    <div className=\"grid grid-cols-3 gap-2\">\n      {order.map((letter) => <motion.span layout={!reduce} key={letter} transition={{ type: 'spring', stiffness: 330, damping: 23 }} className={`grid min-h-18 place-items-center bg-[linear-gradient(135deg,transparent_45%,#fb718522_150%)] text-3xl font-bold tracking-tight ${panel} ${accent}`}>{letter}</motion.span>)}\n    </div>\n    <button className={`${control} mt-4`} onClick={() => setOrder(([first, ...rest]) => [...rest, first])}><Shuffle size={15} />Shuffle</button>\n  </div>\n}\n"
+}

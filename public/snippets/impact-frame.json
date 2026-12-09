@@ -1,0 +1,11 @@
+{
+  "slug": "impact-frame",
+  "componentName": "ImpactFrameDemo",
+  "sourceType": "demo",
+  "dependencies": [
+    "lucide-react",
+    "react",
+    "tailwindcss"
+  ],
+  "code": "\"use client\";\n\nimport { Zap } from \"lucide-react\";\nimport React2, { useState } from \"react\";\n\n// 32. Impact Frame\nexport const ImpactFrameDemo = React2.memo(() => {\n  const [flash, setFlash] = useState<0 | 1 | 2>(0)\n\n  const triggerImpact = () => {\n    if (flash !== 0) return\n    setFlash(1) // High-contrast inverted manga frame\n    setTimeout(() => {\n      setFlash(2) // Secondary contrast frame\n      setTimeout(() => setFlash(0), 90)\n    }, 80)\n  }\n\n  return (\n    <div\n      className={`relative h-full w-full p-3 flex flex-col justify-between overflow-hidden ${\n        flash === 1 ? 'bg-white text-black' : flash === 2 ? 'bg-zinc-50 in-[html.dark]:bg-zinc-950 text-zinc-900 in-[html.dark]:text-zinc-100 invert' : 'bg-zinc-50 in-[html.dark]:bg-zinc-950 text-zinc-900 in-[html.dark]:text-zinc-100'\n      }`}\n    >\n      {flash !== 0 && (\n        <div\n          className=\"absolute inset-0 pointer-events-none\"\n          style={{\n            background:\n              'repeating-conic-gradient(from 0deg, transparent 0deg 8deg, currentColor 8deg 11deg)',\n            opacity: 0.25,\n          }}\n        />\n      )}\n      <div className=\"flex-1 flex items-center justify-center relative z-10\">\n        <div\n          className={`w-16 h-16 rounded-full border-4 flex items-center justify-center font-black text-sm ${\n            flash !== 0 ? 'scale-125 border-current' : 'border-amber-400 text-amber-700 in-[html.dark]:text-amber-300'\n          }`}\n        >\n          {flash !== 0 ? 'BAM!' : 'READY'}\n        </div>\n      </div>\n      <button\n        onClick={triggerImpact}\n        className=\"relative z-10 self-center flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-zinc-950 font-bold text-xs cursor-pointer\"\n      >\n        <Zap className=\"w-3.5 h-3.5\" /> Trigger Impact Frame\n      </button>\n    </div>\n  )\n})\n"
+}

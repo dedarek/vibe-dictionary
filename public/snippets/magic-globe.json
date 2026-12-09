@@ -1,0 +1,12 @@
+{
+  "slug": "magic-globe",
+  "componentName": "MagicGlobe",
+  "sourceType": "demo",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react",
+    "react",
+    "tailwindcss"
+  ],
+  "code": "\"use client\";\n\nimport { useReducedMotion } from \"framer-motion\";\nimport { Play, Pause } from \"lucide-react\";\nimport { useState, useRef, useEffect } from \"react\";\n\nconst tile = 'rounded-2xl border border-zinc-200 bg-white shadow-[inset_0_1px_0_#fff,0_2px_4px_#18181b0d] dark:border-white/12 dark:bg-zinc-900 dark:shadow-[inset_0_1px_0_#ffffff13,0_3px_7px_#0004]'\n\nexport function MagicGlobe() {\n  const [paused, setPaused] = useState(false)\n  const reduce = useReducedMotion()\n  const globe = useRef<SVGSVGElement>(null)\n  useEffect(() => {\n    if (paused || reduce) globe.current?.pauseAnimations()\n    else globe.current?.unpauseAnimations()\n  }, [paused, reduce])\n  return <button className=\"relative mx-auto grid size-40 place-items-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet-500\"\n    aria-label={paused ? 'Resume globe' : 'Pause globe'} onClick={() => setPaused(!paused)}>\n    <svg ref={globe} aria-hidden=\"true\" viewBox=\"0 0 128 128\" className=\"absolute inset-0 size-full fill-indigo-50 stroke-indigo-500/65 drop-shadow-[0_10px_12px_#6366f133] dark:fill-indigo-950 dark:stroke-indigo-300/65\">\n      <circle cx=\"64\" cy=\"64\" r=\"54\" />\n      {[40, 64, 88].map((y) => <ellipse key={y} cx=\"64\" cy={y} rx={y === 64 ? 54 : 47} ry=\"0.9\" opacity=\".45\" />)}\n      {[12, 27, 42].map((width, index) => <ellipse key={width} cx=\"64\" cy=\"64\" rx={width} ry=\"54\" fill=\"none\" opacity=\".45\">\n        {!reduce && <animate attributeName=\"rx\" values={`${width};53;1;${width}`} begin={`-${index}s`} dur=\"6s\" repeatCount=\"indefinite\" />}\n      </ellipse>)}\n      <circle cx=\"88\" cy=\"40\" r=\"4\" className=\"fill-violet-600 dark:fill-violet-300\" />\n    </svg>\n    <span className={`z-10 grid size-8 place-items-center rounded-full ${tile}`}>{paused ? <Play size={14} /> : <Pause size={14} />}</span>\n  </button>\n}\n"
+}

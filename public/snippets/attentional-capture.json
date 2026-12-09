@@ -1,0 +1,10 @@
+{
+  "slug": "attentional-capture",
+  "componentName": "AttentionalCaptureDemo",
+  "sourceType": "demo",
+  "dependencies": [
+    "react",
+    "tailwindcss"
+  ],
+  "code": "\"use client\";\n\nimport React2 from \"react\";\n\n// 130. Attentional Capture · 注意力捕获\nexport const AttentionalCaptureDemo = React2.memo(() => {\n  return (\n    <div className=\"h-full w-full bg-zinc-50 dark:bg-zinc-950 [html:not(.dark)_&]:bg-zinc-50 [html.dark_&]:bg-zinc-950 text-zinc-900 in-[html.dark]:text-zinc-100 p-3 grid grid-cols-3 gap-2\">\n      {[0, 1, 2, 3, 4, 5].map((i) => (\n        <div\n          key={i}\n          className={`rounded-xl border flex items-center justify-center text-xs font-mono ${\n            i === 4\n              ? 'bg-rose-500/20 border-rose-400 text-rose-700 in-[html.dark]:text-rose-300 font-bold animate-pulse'\n              : 'bg-white in-[html.dark]:bg-zinc-900 border-zinc-200 in-[html.dark]:border-white/5 text-zinc-600 in-[html.dark]:text-zinc-400'\n          }`}\n        >\n          {i === 4 ? 'ALERT!' : 'calm'}\n        </div>\n      ))}\n    </div>\n  )\n})\n"
+}

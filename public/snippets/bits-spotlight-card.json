@@ -1,0 +1,12 @@
+{
+  "slug": "bits-spotlight-card",
+  "componentName": "BitsSpotlightCard",
+  "sourceType": "demo",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react",
+    "react",
+    "tailwindcss"
+  ],
+  "code": "\"use client\";\n\nimport { useMotionValue, useTransform, motion } from \"framer-motion\";\nimport { Sun } from \"lucide-react\";\nimport { useState, type PointerEvent as PointerEvent2 } from \"react\";\n\nconst focus2 = 'focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-rose-500'\n\nconst panel = 'rounded-2xl border border-zinc-200 bg-white shadow-xs dark:border-white/12 dark:bg-zinc-900'\n\nfunction pointerPosition(event: PointerEvent2<HTMLElement>) {\n  const bounds = event.currentTarget.getBoundingClientRect()\n  return { x: (event.clientX - bounds.left) / bounds.width, y: (event.clientY - bounds.top) / bounds.height }\n}\n\nexport function BitsSpotlightCard() {\n  const [active, setActive] = useState(false)\n  const x = useMotionValue(50)\n  const y = useMotionValue(50)\n  const light = useTransform(() =>\n    `radial-gradient(9rem circle at ${x.get()}% ${y.get()}%, var(--spotlight), transparent)`\n  )\n  return (\n    <button type=\"button\" onPointerMove={event => {\n      const point = pointerPosition(event)\n      x.set(point.x * 100)\n      y.set(point.y * 100)\n    }} onPointerLeave={() => { x.set(50); y.set(50) }} onClick={() => setActive(!active)}\n      aria-pressed={active} aria-label=\"Toggle warm spotlight\"\n      className={`relative isolate flex min-h-38 w-full flex-col items-start justify-between gap-6 overflow-hidden p-4 text-left sm:p-5 ${panel} ${focus2} ${active ? '[--spotlight:#fbbf2470] dark:[--spotlight:#fbbf2445]' : '[--spotlight:#fb71855c] dark:[--spotlight:#fb71854d]'}`}>\n      <motion.span aria-hidden=\"true\" className=\"absolute inset-0 -z-10\" style={{ backgroundImage: light }} />\n      <span aria-hidden=\"true\" className=\"absolute inset-x-3 top-0 h-px bg-linear-to-r from-transparent via-white to-transparent dark:via-white/60\" />\n      <span className={`grid size-10 place-items-center rounded-xl ${panel}`}><Sun size={18} /></span>\n      <span className=\"text-xl font-semibold tracking-tight\">{active ? 'Warm light' : 'Rose light'}</span>\n    </button>\n  )\n}\n"
+}

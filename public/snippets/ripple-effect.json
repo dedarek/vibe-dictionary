@@ -1,0 +1,11 @@
+{
+  "slug": "ripple-effect",
+  "componentName": "RippleEffectDemo",
+  "sourceType": "demo",
+  "dependencies": [
+    "framer-motion",
+    "react",
+    "tailwindcss"
+  ],
+  "code": "\"use client\";\n\nimport { motion } from \"framer-motion\";\nimport React2, { useState, useRef } from \"react\";\n\n// 40. Ripple Effect\nexport const RippleEffectDemo = React2.memo(() => {\n  const [ripples, setRipples] = useState<Array<{ x: number; y: number; id: number }>>([])\n  const idRef = useRef(0)\n\n  const handleClick = (e: React2.MouseEvent<HTMLDivElement>) => {\n    const rect = e.currentTarget.getBoundingClientRect()\n    const id = ++idRef.current\n    setRipples((prev) => [...prev, { x: e.clientX - rect.left, y: e.clientY - rect.top, id }])\n    setTimeout(() => {\n      setRipples((prev) => prev.filter((r) => r.id !== id))\n    }, 650)\n  }\n\n  return (\n    <div\n      onClick={handleClick}\n      className=\"relative h-full w-full bg-indigo-50 in-[html.dark]:bg-indigo-950/60 overflow-hidden flex items-center justify-center cursor-pointer select-none\"\n    >\n      <span className=\"text-xs font-semibold text-indigo-700 in-[html.dark]:text-indigo-300 pointer-events-none\">点击任意处扩散水波纹</span>\n      {ripples.map((r) => (\n        <motion.span\n          key={r.id}\n          initial={{ scale: 0, opacity: 0.65 }}\n          animate={{ scale: 4.5, opacity: 0 }}\n          transition={{ duration: 0.6, ease: 'easeOut' }}\n          className=\"pointer-events-none absolute w-16 h-16 -ml-8 -mt-8 rounded-full bg-indigo-300/50\"\n          style={{ left: r.x, top: r.y }}\n        />\n      ))}\n    </div>\n  )\n})\n"
+}

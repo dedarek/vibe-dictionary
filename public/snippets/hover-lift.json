@@ -1,0 +1,10 @@
+{
+  "slug": "hover-lift",
+  "componentName": "HoverLiftDemo",
+  "sourceType": "demo",
+  "dependencies": [
+    "react",
+    "tailwindcss"
+  ],
+  "code": "\"use client\";\n\nimport React2 from \"react\";\n\n// 36. Hover Lift\nexport const HoverLiftDemo = React2.memo(() => {\n  return (\n    <div className=\"h-full w-full bg-zinc-50 dark:bg-zinc-950 [html:not(.dark)_&]:bg-zinc-50 [html.dark_&]:bg-zinc-950 text-zinc-900 in-[html.dark]:text-zinc-100 flex items-center justify-center p-4\">\n      <div className=\"w-48 h-28 rounded-2xl bg-white in-[html.dark]:bg-zinc-900 border border-zinc-200 in-[html.dark]:border-white/10 p-4 flex flex-col justify-center items-center text-center transition-all duration-300 ease-out hover:-translate-y-2 hover:shadow-[0_20px_35px_-10px_rgba(99,102,241,0.45)] hover:border-indigo-400/50 cursor-pointer\">\n        <div className=\"text-sm font-bold text-zinc-900 in-[html.dark]:text-zinc-100\">Hover to Lift</div>\n        <div className=\"text-[11px] text-zinc-600 in-[html.dark]:text-zinc-400 mt-1\">translateY(-8px) + elevation</div>\n      </div>\n    </div>\n  )\n})\n"
+}

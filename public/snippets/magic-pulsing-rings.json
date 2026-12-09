@@ -1,0 +1,11 @@
+{
+  "slug": "magic-pulsing-rings",
+  "componentName": "MagicPulsingRings",
+  "sourceType": "demo",
+  "dependencies": [
+    "lucide-react",
+    "react",
+    "tailwindcss"
+  ],
+  "code": "\"use client\";\n\nimport { Activity } from \"lucide-react\";\nimport { useState } from \"react\";\n\nconst focus2 = 'focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-violet-500'\n\nconst action = `inline-flex min-h-9 items-center justify-center gap-2 rounded-full border border-zinc-200 bg-white px-3.5 text-xs font-semibold text-zinc-900 shadow-xs transition hover:bg-zinc-100 active:scale-[.97] motion-reduce:transform-none dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:bg-zinc-800 ${focus2}`\n\nconst violet = 'text-violet-700 dark:text-violet-300'\n\nexport function MagicPulsingRings() {\n  const [live, setLive] = useState(true)\n  return <div className=\"relative grid min-h-40 w-full place-items-center overflow-hidden\">\n    {live && [0, 0.65, 1.3].map((delay) => <span key={delay} aria-hidden=\"true\" style={{ animationDelay: `${delay}s` }}\n      className=\"pointer-events-none absolute size-18 rounded-full border border-violet-500/60 shadow-[0_0_14px_#a78bfa4d] motion-safe:animate-[ping_2s_ease-out_infinite] dark:border-violet-300/55\" />)}\n    <button className={action} aria-pressed={live} onClick={() => setLive(!live)}><Activity size={15} className={violet} />{live ? 'Live' : 'Offline'}</button>\n  </div>\n}\n"
+}

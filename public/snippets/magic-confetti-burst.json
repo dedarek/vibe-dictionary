@@ -1,0 +1,12 @@
+{
+  "slug": "magic-confetti-burst",
+  "componentName": "MagicConfettiBurst",
+  "sourceType": "demo",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react",
+    "react",
+    "tailwindcss"
+  ],
+  "code": "\"use client\";\n\nimport { useReducedMotion, motion } from \"framer-motion\";\nimport { Sparkles } from \"lucide-react\";\nimport { useState } from \"react\";\n\nconst focus2 = 'focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-violet-500'\n\nconst action = `inline-flex min-h-9 items-center justify-center gap-2 rounded-full border border-zinc-200 bg-white px-3.5 text-xs font-semibold text-zinc-900 shadow-xs transition hover:bg-zinc-100 active:scale-[.97] motion-reduce:transform-none dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:bg-zinc-800 ${focus2}`\n\nconst violet = 'text-violet-700 dark:text-violet-300'\n\nconst confettiColors = ['#a78bfa', '#f59e0b', '#f472b6', '#34d399', '#60a5fa']\n\nexport function MagicConfettiBurst() {\n  const [bursts, setBursts] = useState(0)\n  const reduce = useReducedMotion()\n  return <div className=\"relative isolate grid min-h-32 w-full place-items-center overflow-hidden\">\n    {bursts > 0 && !reduce && <div key={bursts} aria-hidden=\"true\" className=\"pointer-events-none absolute inset-0 grid place-items-center\">\n      {Array.from({ length: 22 }, (_, index) => {\n        const angle = index * Math.PI * 2 / 22\n        const distance = 50 + index % 5 * 12\n        return <motion.span key={index} className=\"absolute size-1.5 rounded-sm\" style={{ background: confettiColors[index % confettiColors.length] }}\n          initial={{ x: 0, y: 0, opacity: 1 }} animate={{ x: Math.cos(angle) * distance, y: [0, Math.sin(angle) * distance - 28, Math.sin(angle) * distance + 48], rotate: index * 39, opacity: [1, 1, 0] }}\n          transition={{ duration: 0.8, ease: 'easeOut' }} />\n      })}\n    </div>}\n    <button className={`${action} z-10`} onClick={() => setBursts(bursts + 1)}><Sparkles size={15} className={violet} />{bursts ? 'Celebrate again' : 'Celebrate'}</button>\n  </div>\n}\n"
+}

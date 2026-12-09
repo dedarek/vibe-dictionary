@@ -1,0 +1,11 @@
+{
+  "slug": "rubber-banding",
+  "componentName": "RubberBandingDemo",
+  "sourceType": "demo",
+  "dependencies": [
+    "framer-motion",
+    "react",
+    "tailwindcss"
+  ],
+  "code": "\"use client\";\n\nimport { motion } from \"framer-motion\";\nimport React2 from \"react\";\n\n// 82. Rubber Banding\nexport const RubberBandingDemo = React2.memo(() => {\n  return (\n    <div className=\"h-full w-full bg-zinc-50 dark:bg-zinc-950 [html:not(.dark)_&]:bg-zinc-50 [html.dark_&]:bg-zinc-950 text-zinc-900 in-[html.dark]:text-zinc-100 p-3 flex flex-col items-center justify-center gap-2 overflow-hidden\">\n      <div className=\"w-full h-24 rounded-xl border border-dashed border-zinc-200 in-[html.dark]:border-white/15 flex items-center justify-center relative\">\n        <motion.div\n          drag=\"x\"\n          dragConstraints={{ left: 0, right: 0 }}\n          dragElastic={0.45}\n          className=\"px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-500 text-white font-bold text-xs cursor-grab active:cursor-grabbing shadow-lg\"\n        >\n          Drag Past Edge ↔\n        </motion.div>\n      </div>\n      <span className=\"text-[10px] text-zinc-600 in-[html.dark]:text-zinc-400\">松手后橡皮筋弹性回弹</span>\n    </div>\n  )\n})\n"
+}

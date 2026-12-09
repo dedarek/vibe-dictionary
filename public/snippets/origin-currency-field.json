@@ -1,0 +1,10 @@
+{
+  "slug": "origin-currency-field",
+  "componentName": "OriginCurrencyField",
+  "sourceType": "demo",
+  "dependencies": [
+    "react",
+    "tailwindcss"
+  ],
+  "code": "\"use client\";\n\nimport { useState } from \"react\";\n\nconst field = `min-h-10 min-w-0 rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-950 shadow-[inset_0_1px_2px_#18181b0b,0_1px_1px_#18181b08] transition-[border-color,box-shadow] outline-none placeholder:text-zinc-500 focus:border-zinc-400 focus:ring-2 focus:ring-zinc-400/35 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100 dark:focus:border-zinc-500 dark:focus:ring-zinc-500/35`\n\nconst layout = 'w-full min-w-0 py-1 text-sm leading-relaxed text-zinc-950 dark:text-zinc-100'\n\nexport function OriginCurrencyField() {\n  const [amount, setAmount] = useState('148.50')\n  const [currency, setCurrency] = useState('USD')\n  const amountNumber = Number(amount)\n  return <div className={layout}>\n    <div className=\"mb-2 font-medium\">Invoice amount</div>\n    <div className=\"flex gap-2\">\n      <input type=\"number\" aria-label=\"Invoice amount\" min=\"0\" step=\".01\" className={`${field} w-full`} value={amount} onChange={(event) => setAmount(event.target.value)} />\n      <select aria-label=\"Currency\" value={currency} onChange={(event) => setCurrency(event.target.value)} className={field}>{['USD', 'EUR', 'JPY'].map((item) => <option key={item}>{item}</option>)}</select>\n    </div>\n    <output className=\"mt-3 block text-lg font-semibold tabular-nums\">{amount !== '' && amountNumber >= 0 ? new Intl.NumberFormat('en', { style: 'currency', currency }).format(amountNumber) : '—'}</output>\n  </div>\n}\n"
+}

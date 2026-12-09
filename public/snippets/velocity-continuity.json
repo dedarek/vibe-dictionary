@@ -1,0 +1,11 @@
+{
+  "slug": "velocity-continuity",
+  "componentName": "VelocityContinuityDemo",
+  "sourceType": "demo",
+  "dependencies": [
+    "framer-motion",
+    "react",
+    "tailwindcss"
+  ],
+  "code": "\"use client\";\n\nimport { motion } from \"framer-motion\";\nimport React2, { useState } from \"react\";\n\n// 97. Velocity Continuity · 速度连续性\nexport const VelocityContinuityDemo = React2.memo(() => {\n  const [pos, setPos] = useState(0)\n  return (\n    <div className=\"h-full w-full bg-zinc-50 dark:bg-zinc-950 [html:not(.dark)_&]:bg-zinc-50 [html.dark_&]:bg-zinc-950 text-zinc-900 in-[html.dark]:text-zinc-100 p-3 flex flex-col items-center justify-center gap-2 overflow-hidden\">\n      <motion.div\n        drag=\"x\"\n        dragConstraints={{ left: -80, right: 80 }}\n        dragTransition={{ bounceStiffness: 220, bounceDamping: 18, power: 0.45 }}\n        onDragEnd={(_, info) => setPos(Math.round(info.velocity.x))}\n        className=\"px-4 py-2 rounded-xl bg-emerald-500 text-zinc-950 font-bold text-xs cursor-grab active:cursor-grabbing shadow-lg\"\n      >\n        Fling Me ↔\n      </motion.div>\n      <span className=\"text-[10px] font-mono text-zinc-600 in-[html.dark]:text-zinc-400\">\n        Release Velocity: {pos} px/s (无缝接力)\n      </span>\n    </div>\n  )\n})\n"
+}

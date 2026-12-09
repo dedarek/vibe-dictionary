@@ -1,0 +1,11 @@
+{
+  "slug": "agent-task-list",
+  "componentName": "AgentTaskListDemo",
+  "sourceType": "demo",
+  "dependencies": [
+    "lucide-react",
+    "react",
+    "tailwindcss"
+  ],
+  "code": "\"use client\";\n\nimport { CheckCircle2, Circle } from \"lucide-react\";\nimport React2, { useState } from \"react\";\n\n// 204. Agent Task List · 流式执行步骤日志\nexport const AgentTaskListDemo = React2.memo(() => {\n  const [step, setStep] = useState(2)\n  const tasks = ['Parse prompt', 'Generate 18 charts', 'Verify build']\n  return (\n    <div className=\"h-full w-full bg-zinc-50 dark:bg-zinc-950 [html:not(.dark)_&]:bg-zinc-50 [html.dark_&]:bg-zinc-950 text-zinc-900 in-[html.dark]:text-zinc-100 p-3 flex flex-col justify-between\">\n      <div className=\"space-y-1.5 my-auto\">\n        {tasks.map((t, i) => (\n          <div key={t} className=\"flex items-center gap-2 text-xs\">\n            {i < step ? (\n              <CheckCircle2 className=\"w-3.5 h-3.5 text-emerald-700 in-[html.dark]:text-emerald-400 shrink-0\" />\n            ) : (\n              <Circle className=\"w-3.5 h-3.5 text-zinc-600 in-[html.dark]:text-zinc-400 shrink-0\" />\n            )}\n            <span className={i < step ? 'text-zinc-800 in-[html.dark]:text-zinc-200' : 'text-zinc-600 in-[html.dark]:text-zinc-400'}>{t}</span>\n          </div>\n        ))}\n      </div>\n      <button\n        onClick={() => setStep((s) => (s % 3) + 1)}\n        className=\"self-end px-2.5 py-1 rounded-lg bg-zinc-100 in-[html.dark]:bg-white/10 text-[11px] text-zinc-900 in-[html.dark]:text-zinc-100 cursor-pointer\"\n      >\n        Advance Step ({step}/3)\n      </button>\n    </div>\n  )\n})\n"
+}

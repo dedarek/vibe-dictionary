@@ -1,0 +1,11 @@
+{
+  "slug": "origin-quantity-stepper",
+  "componentName": "OriginQuantityStepper",
+  "sourceType": "demo",
+  "dependencies": [
+    "lucide-react",
+    "react",
+    "tailwindcss"
+  ],
+  "code": "\"use client\";\n\nimport { Minus, Plus } from \"lucide-react\";\nimport { useState } from \"react\";\n\nconst focus2 = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400/65 dark:focus-visible:ring-zinc-500'\n\nconst border = 'border-zinc-200 dark:border-zinc-700'\n\nconst surface = 'bg-white dark:bg-zinc-900'\n\nconst layout = 'w-full min-w-0 py-1 text-sm leading-relaxed text-zinc-950 dark:text-zinc-100'\n\nconst quantityButton = `grid size-9 place-items-center rounded-md hover:bg-zinc-100 disabled:opacity-30 dark:hover:bg-zinc-800 ${focus2}`\n\nexport function OriginQuantityStepper() {\n  const [quantity, setQuantity] = useState(1)\n  return <div className={layout}>\n    <div className=\"flex items-center justify-between gap-2\">\n      <span className=\"font-semibold\">Prints</span>\n      <div className={`flex items-center rounded-lg border ${border} ${surface} shadow-xs`}>\n        <button className={quantityButton} disabled={quantity <= 1} aria-label=\"Decrease quantity\" onClick={() => setQuantity(quantity - 1)}><Minus size={14} /></button>\n        <output aria-label=\"Quantity\" className=\"min-w-9 text-center tabular-nums\">{quantity}</output>\n        <button className={quantityButton} disabled={quantity >= 9} aria-label=\"Increase quantity\" onClick={() => setQuantity(quantity + 1)}><Plus size={14} /></button>\n      </div>\n    </div>\n    <output className=\"mt-2 block text-right font-semibold tabular-nums\">${(quantity * 8).toFixed(2)}</output>\n  </div>\n}\n"
+}

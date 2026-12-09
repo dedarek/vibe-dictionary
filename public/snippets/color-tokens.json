@@ -1,0 +1,10 @@
+{
+  "slug": "color-tokens",
+  "componentName": "ColorTokens",
+  "sourceType": "boardui",
+  "dependencies": [
+    "react",
+    "tailwindcss"
+  ],
+  "code": "\"use client\";\n\n// Component source vendored from BoardUI (MIT).\n\nexport const ColorTokens = () => (\n    <div className=\"absolute inset-0 flex items-center justify-center overflow-hidden\">\n      {/* A painter's strip per hue — each column runs down its own scale, and\n          the alternating offsets keep it from reading as a spreadsheet. */}\n      <div className=\"flex items-center gap-2\">\n        {[\n          [\"bg-blue-300\", \"bg-blue-400\", \"bg-blue-500\", \"bg-blue-600\"],\n          [\"bg-violet-300\", \"bg-violet-400\", \"bg-violet-500\", \"bg-violet-600\"],\n          [\"bg-rose-300\", \"bg-rose-400\", \"bg-rose-500\", \"bg-rose-600\"],\n          [\"bg-amber-300\", \"bg-amber-400\", \"bg-amber-500\", \"bg-amber-600\"],\n          [\"bg-lime-300\", \"bg-lime-400\", \"bg-lime-500\", \"bg-lime-600\"],\n          [\"bg-cyan-300\", \"bg-cyan-400\", \"bg-cyan-500\", \"bg-cyan-600\"],\n        ].map((scale, i) => (\n          <div\n            key={scale[0]}\n            className={`flex flex-col overflow-hidden rounded-full ${i % 2 ? \"translate-y-2.5\" : \"-translate-y-2.5\"}`}\n          >\n            {scale.map((tone) => (\n              <span key={tone} className={`h-8 w-7 ${tone}`} />\n            ))}\n          </div>\n        ))}\n      </div>\n    </div>\n  );\n"
+}

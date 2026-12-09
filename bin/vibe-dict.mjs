@@ -6,7 +6,6 @@ import { fileURLToPath } from 'node:url'
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const ROOT = path.resolve(__dirname, '..')
 const CATALOG_PATH = path.join(ROOT, 'src', 'data', 'catalog.json')
-const SNIPPETS_PATH = path.join(ROOT, 'src', 'snippets', 'snippets.json')
 const PREFS_PATH = path.join(ROOT, 'vibe-library.json')
 
 const BOARDUI_SOURCE_MAP = {
@@ -298,9 +297,7 @@ if (cmd === 'add') {
     process.exit(1)
   }
   try {
-    // The generated registry prefers vendored BoardUI and inlines its local imports.
-    const snippets = JSON.parse(fs.readFileSync(SNIPPETS_PATH, 'utf8'))
-    const snippet = Object.hasOwn(snippets, eff.slug) && snippets[eff.slug]
+    const snippet = JSON.parse(fs.readFileSync(path.join(ROOT, 'public/snippets', eff.slug + '.json'), 'utf8'))
     if (!snippet?.code) throw new Error(`源码缺失，请运行 node scripts/generate-snippets.mjs`)
 
     const output = getOpt('--out')

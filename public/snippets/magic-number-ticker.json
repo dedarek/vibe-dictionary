@@ -1,0 +1,11 @@
+{
+  "slug": "magic-number-ticker",
+  "componentName": "MagicNumberTicker",
+  "sourceType": "demo",
+  "dependencies": [
+    "framer-motion",
+    "react",
+    "tailwindcss"
+  ],
+  "code": "\"use client\";\n\nimport { useReducedMotion, animate } from \"framer-motion\";\nimport { useState, useRef, useEffect } from \"react\";\n\nconst focus2 = 'focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-violet-500'\n\nconst action = `inline-flex min-h-9 items-center justify-center gap-2 rounded-full border border-zinc-200 bg-white px-3.5 text-xs font-semibold text-zinc-900 shadow-xs transition hover:bg-zinc-100 active:scale-[.97] motion-reduce:transform-none dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:bg-zinc-800 ${focus2}`\n\nexport function MagicNumberTicker() {\n  const [target, setTarget] = useState(2400)\n  const [value, setValue] = useState(target)\n  const displayed = useRef(target)\n  const reduce = useReducedMotion()\n  useEffect(() => {\n    if (reduce) {\n      displayed.current = target\n      setValue(target)\n      return\n    }\n    const playback = animate(displayed.current, target, {\n      duration: 0.85,\n      ease: 'easeOut',\n      onUpdate: (next) => { displayed.current = next; setValue(next) },\n    })\n    return () => playback.stop()\n  }, [target, reduce])\n  return <div className=\"grid w-full justify-items-center text-center\">\n    <span className=\"mb-2 text-xs font-medium text-zinc-600 dark:text-zinc-400\">Preview renders</span>\n    <div className=\"flex justify-center gap-0.5 text-[clamp(1.5rem,7vw,2.25rem)] font-semibold tracking-tight tabular-nums\" aria-hidden=\"true\">\n      {Math.round(reduce ? target : value).toLocaleString('en-US').split('').map((digit, index) => digit === ',' ?\n        <span key={index} className=\"self-end leading-tight text-zinc-400\">,</span> :\n        <span key={index} className=\"grid h-[1.32em] w-[.74em] place-items-center rounded-md border border-zinc-200 bg-linear-to-b from-white to-zinc-100 shadow-xs dark:border-zinc-700 dark:from-zinc-800 dark:to-zinc-950\">{digit}</span>)}\n    </div>\n    <output className=\"sr-only\">{target.toLocaleString('en-US')}</output>\n    <button className={`${action} mt-4`} onClick={() => setTarget(target + 325)}>Add 325</button>\n  </div>\n}\n"
+}

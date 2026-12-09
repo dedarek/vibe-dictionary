@@ -1,0 +1,11 @@
+{
+  "slug": "morphing",
+  "componentName": "MorphingDemo",
+  "sourceType": "demo",
+  "dependencies": [
+    "framer-motion",
+    "react",
+    "tailwindcss"
+  ],
+  "code": "\"use client\";\n\nimport { motion } from \"framer-motion\";\nimport React2, { useState } from \"react\";\n\n// 27. Morphing (matching 8-point cubic/line paths for smooth interpolation)\nexport const MorphingDemo = React2.memo(() => {\n  const shapes = [\n    {\n      name: 'Diamond',\n      color: '#38bdf8',\n      d: 'M 50 10 L 90 50 L 50 90 L 10 50 Z',\n    },\n    {\n      name: 'Square',\n      color: '#a855f7',\n      d: 'M 18 18 L 82 18 L 82 82 L 18 82 Z',\n    },\n    {\n      name: 'Hourglass',\n      color: '#34d399',\n      d: 'M 15 15 L 85 15 L 15 85 L 85 85 Z',\n    },\n    {\n      name: 'Shard',\n      color: '#fb7185',\n      d: 'M 50 6 L 92 65 L 50 92 L 16 40 Z',\n    },\n  ]\n  const [idx, setIdx] = useState(0)\n  const s = shapes[idx]\n\n  return (\n    <div\n      onClick={() => setIdx((i) => (i + 1) % shapes.length)}\n      className=\"h-full w-full bg-zinc-50 dark:bg-zinc-950 [html:not(.dark)_&]:bg-zinc-50 [html.dark_&]:bg-zinc-950 text-zinc-900 in-[html.dark]:text-zinc-100 flex flex-col items-center justify-center gap-2 cursor-pointer\"\n    >\n      <svg viewBox=\"0 0 100 100\" className=\"w-28 h-28\">\n        <motion.path\n          d={s.d}\n          fill={s.color}\n          animate={{ d: s.d, fill: s.color }}\n          transition={{ type: 'spring', stiffness: 220, damping: 18 }}\n        />\n      </svg>\n      <span className=\"text-[11px] font-mono text-zinc-700 in-[html.dark]:text-zinc-300\">\n        Shape: {s.name} · 点击变形\n      </span>\n    </div>\n  )\n})\n"
+}
