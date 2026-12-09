@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto'
 import fs from 'node:fs'
 import path from 'node:path'
+import { applyBatch, prepareBatch } from './curation-batch.mjs'
 
 const filename = 'vibe-library.json'
 
@@ -82,6 +83,21 @@ export function createCurationStore(checkout, bySlug) {
     }
   }
 
+  function update(change, shouldWrite = () => true) {
+    const file = preferencesFile()
+    return withLock(file, () => {
+      const { data, favorites, deleted } = read(file)
+      const result = change({ favorites, deleted })
+      if (shouldWrite(result)) {
+        write(file, {
+          ...data, version: data.version ?? 1, updatedAt: new Date().toISOString(),
+          favorites: [...favorites], deleted: [...deleted],
+        })
+      }
+      return { ...result, preferencesFile: file }
+    })
+  }
+
   return {
     preferencesFile,
     read: (file = preferencesFile()) => read(file),
@@ -98,17 +114,10 @@ export function createCurationStore(checkout, bySlug) {
         return { created: true, preferencesFile: file }
       })
     },
-    update(change) {
-      const file = preferencesFile()
-      return withLock(file, () => {
-        const { data, favorites, deleted } = read(file)
-        const result = change({ favorites, deleted })
-        write(file, {
-          ...data, version: data.version ?? 1, updatedAt: new Date().toISOString(),
-          favorites: [...favorites], deleted: [...deleted],
-        })
-        return { ...result, preferencesFile: file }
-      })
+    update,
+    curate(input) {
+      const changes = prepareBatch(input, bySlug)
+      return update(library => applyBatch(library, changes), result => result.changed > 0)
     },
   }
 }

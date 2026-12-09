@@ -4,6 +4,7 @@ import { createHash } from 'node:crypto'
 import { assetStatus, queryAssets } from './catalog-query.mjs'
 import { createCatalogSearch } from './catalog-search.mjs'
 import { createCurationStore } from './curation.mjs'
+import { batchInput } from './curation-batch.mjs'
 import { compactRules, selectedAssets } from './curation-rules.mjs'
 import fs from 'node:fs'
 import path from 'node:path'
@@ -197,6 +198,13 @@ const tools = [
       cursor: describeString('Pass the previous page.nextCursor for the same slug to read the next part.'),
     }, ['slug']),
     handler: getAssetCode,
+  },
+  {
+    name: 'curate_assets',
+    description: 'Set asset statuses in one atomic batch. Supply one change per slug. Replaying the same targets skips already applied changes. Use from to detect conflicting edits.',
+    inputSchema: batchInput,
+    annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: true },
+    handler: libraryStore.curate,
   },
   {
     name: 'toggle_favorite',

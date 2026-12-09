@@ -107,6 +107,7 @@ function printHelp() {
   vibe-dict show <id-or-slug>           查看单个资产详情与 Prompt
   vibe-dict stats [--json]              查看总数 / 允许数 / 收藏数 / 黑名单数
   vibe-dict doctor [--json]             检查资产目录、源码包与当前项目偏好
+  vibe-dict curate <file|-> [--json]    从 JSON 文件或标准输入一次设置多个资产的状态
   vibe-dict favorite <id-or-slug>       收藏效果
   vibe-dict unfavorite <id-or-slug>     取消收藏
   vibe-dict delete <id-or-slug>         删除并拉黑效果（Agent 严禁使用）
@@ -151,6 +152,18 @@ function main(args) {
   if (cmd === 'init') {
     const { created, preferencesFile } = store.init()
     console.log(`${created ? '已创建' : '已存在'}: ${preferencesFile}`)
+    return 0
+  }
+
+  if (cmd === 'curate') {
+    const [, file, ...flags] = args
+    if (!file || file.startsWith('--') || flags.some(flag => flag !== '--json')) {
+      throw new Error('用法: vibe-dict curate <file|-> [--json]')
+    }
+    const input = fs.readFileSync(file === '-' ? 0 : file, 'utf8')
+    const report = store.curate(JSON.parse(input))
+    if (hasFlag('--json')) console.log(JSON.stringify(report))
+    else console.log(`已更改 ${report.changed} 项，${report.unchanged} 项已是目标状态 · ${report.preferencesFile}`)
     return 0
   }
 
@@ -366,7 +379,7 @@ Before writing any frontend/UI code, you MUST query the user's curated design li
 try {
   process.exitCode = main(process.argv.slice(2))
 } catch (error) {
-  if (process.argv[2] === 'add' && process.argv.slice(3).includes('--json')) console.log(JSON.stringify({ error: error.message }))
+  if (['add', 'curate'].includes(process.argv[2]) && process.argv.slice(3).includes('--json')) console.log(JSON.stringify({ error: error.message }))
   else console.error(error.message)
   process.exitCode = 1
 }

@@ -232,6 +232,67 @@ function checkSourcePages(mcp, installedSnippets) {
   console.log(`MCP reconstructed ${slug} (${Buffer.byteLength(snippet.code)} bytes in ${count} pages) and preserved UTF-8 boundaries.`)
 }
 
+function checkBatchCuration({ project, nested, run, mcp }) {
+  const file = path.join(project, 'batch-library.json')
+  const input = path.join(project, 'changes.json')
+  const cli = (payload, source = '-') => {
+    const body = JSON.stringify(payload)
+    if (source !== '-') fs.writeFileSync(source, body)
+    return JSON.parse(run('vibe-dict.mjs', ['curate', source, '--json'], source === '-' ? body : undefined, nested, file))
+  }
+  const call = payload => mcp('curate_assets', payload, file)
+  const states = ['favorite', 'deleted', 'allowed']
+  const seed = {
+    favorites: ['future-component', effects[0].slug], deleted: [999999, effects[0].id],
+    version: 1, label: 'Preserve this project field',
+  }
+  fs.writeFileSync(file, JSON.stringify(seed))
+  // Start with mixed slug/ID entries and a ban that takes precedence over a favorite.
+  let current = effects.map((_, index) => index === 0 ? 'deleted' : 'allowed')
+  for (let pass = 0; pass < 3; pass++) {
+    const targets = effects.map((_, index) => states[(index + pass) % states.length])
+    const changes = effects.map(({ slug }, i) => ({ slug, from: current[i], to: targets[i] }))
+    const changed = targets.filter((to, i) => to !== current[i]).length
+    const report = { changed, unchanged: effects.length - changed, preferencesFile: file }
+    if (pass === 1) assert.deepEqual(JSON.parse(call({ changes }).content[0].text), report)
+    else assert.deepEqual(cli({ changes }, pass === 0 ? input : '-'), report)
+    const saved = readJson(file)
+    assert.deepEqual(new Set(saved.favorites), new Set(['future-component', ...effects.filter((_, i) => targets[i] === 'favorite').map(a => a.id)]))
+    assert.deepEqual(new Set(saved.deleted), new Set([999999, ...effects.filter((_, i) => targets[i] === 'deleted').map(a => a.id)]))
+    assert.equal(saved.label, seed.label)
+    const before = read(file)
+    fs.utimesSync(file, 1, 1)
+    assert.deepEqual(JSON.parse(call({ changes }).content[0].text), { ...report, changed: 0, unchanged: effects.length })
+    assert.equal(read(file), before)
+    assert.equal(fs.statSync(file).mtimeMs, 1000)
+    current = targets
+  }
+
+  const before = read(file)
+  const [first, second] = effects
+  const change = { slug: first.slug, to: 'favorite' }
+  const invalid = [
+    [{ changes: [change, { slug: second.slug, from: 'deleted', to: 'allowed' }] }, /Curation conflict/],
+    [{ changes: [change, { slug: first.slug.toUpperCase(), to: 'deleted' }] }, /duplicate asset/],
+    [{ changes: [change, { slug: 'absent-from-catalog', to: 'allowed' }] }, /unknown asset slug/],
+    [{ changes: [change, { slug: second.slug, to: 'all' }] }, /status/i],
+    [{ changes: [change, { ...change, form: 'deleted' }] }, /changes\[1\]/],
+    [{ changes: [] }, /non-empty/],
+  ]
+  for (const [payload, reason] of invalid) {
+    const reply = call(payload)
+    assert.equal(reply.isError, true)
+    assert.match(reply.content[0].text, reason)
+    assert.throws(() => cli(payload), error => error.status === 1 && reason.test(JSON.parse(error.stdout).error))
+    assert.equal(read(file), before)
+  }
+  fs.writeFileSync(file + '.lock', '')
+  assert.match(call({ changes: [change] }).content[0].text, /Curation is locked/)
+  assert.equal(read(file), before)
+  fs.unlinkSync(file + '.lock')
+  console.log(`Installed CLI/MCP passed atomic batches across all ${effects.length} assets, including replay, conflict and rollback checks.`)
+}
+
 function checkTools(temp, galleryRules) {
   const project = path.join(temp, 'consumer project')
   const nested = path.join(project, 'src', 'nested')
@@ -256,6 +317,7 @@ function checkTools(temp, galleryRules) {
     return JSON.parse(run('vibe-dict-mcp.mjs', [], JSON.stringify(request) + '\n', nested, override)).result
   }
   const board = JSON.parse(cli('show', '159'))
+  checkBatchCuration({ project, nested, run, mcp })
   assert.equal(board.sourceFile, null)
   assert.equal(readJson(path.join(checkout, board.snippetFile)).slug, board.slug)
   cli('favorite', slug)
@@ -379,6 +441,9 @@ function checkTools(temp, galleryRules) {
   const [hello, list, source, favorite] = replies.map((msg) => msg.result)
   assert.equal(hello.protocolVersion, '2025-03-26')
   assert.ok(list.tools.some((tool) => tool.name === 'get_asset_code'))
+  const batch = list.tools.find(tool => tool.name === 'curate_assets')
+  assert.equal(batch.annotations.idempotentHint, true)
+  assert.deepEqual(batch.inputSchema.properties.changes.items.required, ['slug', 'to'])
   assert.ok(JSON.parse(source.content[0].text).code === code, `MCP source mismatch: ${slug}`)
   assert.equal(JSON.parse(favorite.content[0].text).favorite, true)
   assert.equal(JSON.parse(cli('show', slug)).favorite, true, 'CLI did not see the MCP favorite')

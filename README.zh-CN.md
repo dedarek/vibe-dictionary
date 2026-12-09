@@ -56,6 +56,19 @@ vibe-dict stats
 
 在业务项目中运行 `vibe-dict doctor` 可检查当前偏好文件、资产 ID 与 slug，以及各组件源码包的内容和元数据。命令只读，通过时退出码为 0。失败时退出码为 1，用 `doctor --json` 可在 `issues` 中读取每个问题的文件路径和原因。源码包损坏时，在词典仓库运行 `node scripts/generate-snippets.mjs` 重新生成，再用 `npm run verify` 核对文件并编译导出组件。
 
+批量调整时，把下面的内容保存为 `changes.json`，运行 `vibe-dict curate changes.json --json`。通过管道传入时用 `vibe-dict curate - --json`。MCP 工具 `curate_assets` 接受同一个 JSON 对象。
+
+```json
+{
+  "changes": [
+    { "slug": "case-apple-control-center", "from": "allowed", "to": "favorite" },
+    { "slug": "bento-grid", "to": "allowed" }
+  ]
+}
+```
+
+每个 slug 只写一次。`to` 可填 `favorite`（收藏）、`deleted`（拉黑）或 `allowed`（清除收藏和拉黑）。可选的 `from` 用来核对上次看到的状态。已达到目标的条目会跳过，其余条目只要有一项发生冲突或输入无效，整批都保留原状。结果返回实际改动数、已达目标数和偏好文件路径。重复提交同一批次会保留文件时间戳。
+
 ## 接入 MCP
 
 服务通过标准输入输出通信。Claude Desktop、Cursor 等客户端可在 MCP 配置中添加以下服务，把两个示例路径替换为本机绝对路径。使用离线包时，脚本位于业务项目的 `node_modules/vibe-dictionary/bin/vibe-dict-mcp.mjs`。偏好文件可先用 `vibe-dict init` 创建。

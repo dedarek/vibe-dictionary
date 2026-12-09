@@ -75,6 +75,19 @@ CLI 与 MCP 都按目录顺序分页。查询同一组可用资产时，CLI 使�
 
 Run `vibe-dict init` from a project's root to create an empty `vibe-library.json`. You can also place a gallery export there. Running `init` again preserves the existing file. Use `favorite`, `unfavorite`, `delete`, and `restore` with a slug to edit the active library. `vibe-dict stats` prints its path.
 
+To curate several assets together, save the following JSON as `changes.json` and run `vibe-dict curate changes.json --json`. Use `vibe-dict curate - --json` to read the same document from stdin, or pass it directly to the MCP tool `curate_assets`.
+
+```json
+{
+  "changes": [
+    { "slug": "case-apple-control-center", "from": "allowed", "to": "favorite" },
+    { "slug": "bento-grid", "to": "allowed" }
+  ]
+}
+```
+
+Each slug may appear once. Set `to` to `favorite`, `deleted` (banned), or `allowed` (clears a favorite or ban). Include `from` to check a previously observed status before changing it. An entry already at its target counts as unchanged. An invalid entry or conflicting status cancels the entire batch. The result gives the changed and unchanged counts and the active preferences path. Replaying a completed batch preserves the file timestamp.
+
 Run `vibe-dict doctor` from the consumer project to see which preferences file the tools will read. It checks that file, catalog IDs and slugs, and the packaged source and metadata for each slug using Node alone. Exit status 0 means all checks passed. On status 1, `doctor --json` lists the affected paths and reasons in `issues`. The check is read-only. To rebuild damaged snippets, run `node scripts/generate-snippets.mjs` in the dictionary checkout. Use `npm run verify` there to check freshness and compile the exports.
 
 The CLI and MCP use the same lookup order. An explicit `VIBE_LIBRARY_PATH` takes priority, followed by the nearest `vibe-library.json` in the working directory or its ancestors, then an existing library in the dictionary checkout. A fresh archive starts with empty preferences. Its first edit creates the file beside the nearest project `package.json`, or in the working directory when there is no project manifest. For a desktop MCP client with a different working directory, set `VIBE_LIBRARY_PATH` to the project's absolute file path in the server environment. The catalog and snippets come from the installed dictionary.
@@ -115,7 +128,8 @@ args = ["/absolute/path/to/vibe-dictionary/bin/vibe-dict-mcp.mjs"]
 | `search_assets` | `query` searches catalog text and returns matches with their curation status, including bans. Use optional `offset` and `limit` to page through matches. |
 | `get_design_system_prompt` | Pass `{"format":"compact"}` for the gallery’s Markdown rules. Omit `format` or use `"full"` to list all allowed entries as well. |
 | `get_asset_code` | `slug` returns metadata, `vibePrompt`, and full source when available. Supply `pageBytes` for a source page or `cursor` to resume. |
-| `toggle_favorite` | `slug` adds or removes a favorite. Use `vibe-dict restore` or the gallery to restore a banned asset first. |
+| `curate_assets` | Set one or more explicit target statuses in a single write. Pass the same `changes` array as CLI `curate`. |
+| `toggle_favorite` | `slug` adds or removes a favorite. Use `curate_assets` with `to: "allowed"` to restore a banned asset first. |
 | `ban_asset` | `slug` bans an asset, removes its favorite status, and saves the change. |
 
 For large components, call `get_asset_code` with `{"slug":"chat-starter","pageBytes":8192}`. Append the returned `code` string as-is. For each subsequent call, send the same slug and the previous `page.nextCursor` as `cursor`. Stop at `null`. Each page contains up to the requested number of UTF-8 source bytes (minimum budget 4). Metadata and JSON encoding add to the response size. The cursor keeps the byte budget and can be retried across server restarts. If the source changes, discard the partial result and start a new read.
