@@ -9,7 +9,7 @@ import { createCurationStore, normalizeSelection } from './curation.mjs'
 import { selectionChanges } from './curation-batch.mjs'
 import { compactRules, selectedAssets, selectedProjectAssets } from './curation-rules.mjs'
 import { diagnose } from './doctor.mjs'
-import { manifestDependencies } from './dependency-filter.mjs'
+import { manifestDependencies, printPackageDependencies } from './dependency-filter.mjs'
 import { checkKit, exportKit, exportKitArchive, inspectKit, verifyKit } from './export-kit.mjs'
 import { exportShadcn } from './export-shadcn.mjs'
 import { listPresets, usePreset } from './presets.mjs'
@@ -119,7 +119,7 @@ function printHelp() {
   vibe-dict verify-kit <dir|file.zip|file.tgz> [--from <file|->] [--json]   在接收项目核对设计包内容、禁用项及所选组件顺序
   vibe-dict export-shadcn <file.json> [--from <file|->] [--check] [--json] 导出或核对所选组件的 shadcn 安装文件
   vibe-dict export-shadcn <dir> --registry [--from <file|->] [--check] [--json] 导出或核对可按组件安装的静态 shadcn 注册表
-  vibe-dict add <id-or-slug... | --favorites | --from <file|-> | --kit <dir|file.zip|file.tgz> [--from <file|->]> [--out <dir>] [--shared-media] [--dry-run] [--force] [--json]
+  vibe-dict add <id-or-slug... | --favorites | --from <file|-> | --kit <dir|file.zip|file.tgz> [--from <file|->]> [--out <dir>] [--package-json <file>] [--shared-media] [--dry-run] [--force] [--json]
                                        安装组件并列出导入语句和依赖（默认 ./src/components/vibe）
   vibe-dict show <id-or-slug>           查看单个资产详情与 Prompt
   vibe-dict stats [--json]              查看总数 / 允许数 / 收藏数 / 黑名单数
@@ -552,11 +552,11 @@ Before writing any frontend/UI code, you MUST query the user's curated design li
     }
     const batch = options.favorites || selection !== undefined || options.targets.length > 1
     const report = batch ? addComponents(ROOT, [...new Set(assets)], options) : addComponent(ROOT, assets[0], options)
-    const ok = batch ? report.ok : report.action !== 'conflict'
+    const ok = report.ok ?? (report.action !== 'conflict')
     if (hasFlag('--json')) {
       console.log(JSON.stringify(report, null, 2))
     } else {
-      const labels = { create: '新建', replace: '替换', skip: '内容一致，跳过', conflict: '文件冲突', blocked: '因冲突跳过' }
+      const labels = { create: '新建', replace: '替换', skip: '内容一致，跳过', conflict: '文件冲突', blocked: '跳过写入' }
       const components = batch ? report.components : [report]
       if (batch) console.log(`${options.favorites ? '收藏组件' : '所选组件'}: ${components.length} · ${report.directory}`)
       for (const item of components) {
@@ -564,8 +564,9 @@ Before writing any frontend/UI code, you MUST query the user's curated design li
         if (ok) console.log(item.importStatement)
       }
       for (const { file, action } of [...report.notices, ...(report.media ?? [])]) console.log(`  ${file} · ${labels[action]}`)
-      if (!ok) console.error('目标文件内容不同。指定 --force 可替换文件。')
-      else if (components.length) console.log(`依赖: ${report.dependencies.join(', ')}`)
+      if (report.packageJson) printPackageDependencies(report)
+      if (!ok && !report.missingDependencies?.length) console.error('目标文件内容不同。指定 --force 可替换文件。')
+      if (ok && components.length) console.log(`依赖: ${report.dependencies.join(', ')}`)
     }
     return ok ? 0 : 1
   }

@@ -68,9 +68,44 @@ function checkSelectedInstall({ checkout, project, nested, run }) {
   assert.equal(plan.notices.length, 3)
   assert.ok(plan.media.length > 0)
   assert.ok(!fs.existsSync(directory))
+
+  const manifest = path.join(nested, 'receiver package.json')
+  const packageCheck = ['--package-json', path.basename(manifest)]
+  const ranges = readJson(path.join(checkout, 'package.json')).devDependencies
+  const consumer = { dependencies: Object.fromEntries(plan.dependencies.map(name => [name, '*'])) }
+  delete consumer.dependencies['lucide-react']
+  fs.writeFileSync(manifest, JSON.stringify(consumer))
+  const kit = path.join(project, 'dependency-check.zip')
+  run('vibe-dict.mjs', ['export-kit', kit, '--zip'], undefined, nested, prefs)
+  const shortlist = path.join(project, 'dependency-check.json')
+  fs.writeFileSync(shortlist, JSON.stringify(plan.components.map(({ slug }) => ({ slug }))))
+  function missingLucide(args, requiredBy) {
+    assert.throws(() => install(...args, ...packageCheck), error => {
+      assert.equal(error.status, 1)
+      const report = JSON.parse(error.stdout)
+      assert.equal(report.ok, false)
+      assert.equal(report.packageJson, manifest)
+      assert.deepEqual(report.missingDependencies, [{ name: 'lucide-react', catalogRange: ranges['lucide-react'], requiredBy }])
+      assert.ok([...(report.components ?? [report]), ...report.notices, ...report.media].every(file => file.action === 'blocked'))
+      return true
+    })
+  }
+  missingLucide([apple, '--dry-run'], [apple])
+  missingLucide(['--favorites'], ['bento-grid'])
+  missingLucide(['--kit', kit], ['bento-grid'])
+  missingLucide(['--from', shortlist], [apple])
+  rejected([apple, '--package-json'], /--package-json/)
+  rejected([apple, ...packageCheck, ...packageCheck], /--package-json/)
+  rejected([apple, '--package-json', manifest + '.absent'], /ENOENT/)
+  assert.ok(!fs.existsSync(directory))
   fs.mkdirSync(directory)
   const last = plan.components.at(-1).destination
   fs.writeFileSync(last, 'local copy')
+  missingLucide([...targets, '--force'], [apple])
+  assert.deepEqual(fs.readdirSync(directory), [path.basename(last)])
+  assert.equal(read(last), 'local copy')
+  consumer.peerDependencies = { 'lucide-react': '*' }
+  fs.writeFileSync(manifest, JSON.stringify(consumer))
   // Package damage must be caught before a forced batch replaces this local copy
   // or publishes any of the other components' images and notices.
   const snippetFile = 'public/snippets/token-input.json'
@@ -106,8 +141,11 @@ function checkSelectedInstall({ checkout, project, nested, run }) {
   })
   assert.deepEqual(fs.readdirSync(directory), [path.basename(last)])
   assert.equal(read(last), 'local copy')
-  const repaired = install(...targets, '--force')
+  const repaired = install(...targets, '--force', ...packageCheck)
   assert.ok(repaired.ok && repaired.components.at(-1).action === 'replace')
+  assert.deepEqual(repaired.missingDependencies, [])
+  assert.equal(install(apple, ...packageCheck).action, 'skip')
+  assert.equal(read(manifest), JSON.stringify(consumer))
   const replay = install(...targets)
   assert.ok(replay.ok && [...replay.components, ...replay.media, ...replay.notices].every(item => item.action === 'skip'))
   const audit = cli('audit')

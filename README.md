@@ -145,6 +145,8 @@ Use `vibe-dict prompt --compact` to give an agent the same Markdown as the galle
 
 Run `vibe-dict add case-apple-control-center --dry-run --json` to see the destination, named import and required packages before writing a file. For example, the installed `CaseAppleControlCenter.tsx` exports `AppleControlCenter`. The printed import path is relative to the component’s directory. Add the listed dependencies to your app and configure Tailwind CSS for its source files.
 
+Run `vibe-dict add case-apple-control-center --package-json ./package.json` to require the app to declare every selected component’s dependencies before copying any files. The check also works with `--favorites`, `--from`, and `--kit`. If a package name is missing from the manifest’s dependencies, devDependencies, peerDependencies, and optionalDependencies, the entire install exits 1. With `--json`, each entry in `missingDependencies` gives the package name, the catalog’s version range, and the slugs that require it. Dry runs and forced installs use the same check. Version compatibility and installed package contents are outside its scope.
+
 To match the gallery’s theme switch, put `.dark` on the root element in dark mode. In your Tailwind v4 stylesheet, add `@custom-variant dark (&:where(.dark, .dark *));` so your app’s utilities switch with the BoardUI component styles.
 
 Run the same command without `--dry-run` to install. The JSON report’s `action` is `create` for a new file or `skip` for identical source. When the destination has different contents, `add` preserves it, reports `conflict` and exits with status 1. Pass `--force` to replace that file, or combine `--force --dry-run` to preview the replacement. Project bans apply to every mode.

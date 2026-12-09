@@ -5,6 +5,7 @@ import { componentBasename, snippetIssue } from './component-source.mjs'
 import { componentNotices } from './component-notices.mjs'
 import { integrityFile, readIntegrityManifest, readVerifiedAsset } from './asset-integrity.mjs'
 import { withSharedMedia } from './shared-media.mjs'
+import { checkPackageDependencies } from './dependency-filter.mjs'
 
 export { componentBasename }
 
@@ -23,6 +24,10 @@ export function parseAddArgs(args) {
   const options = { out: defaultComponentDirectory, dryRun: false, force: false, targets: [] }
   for (let i = 0; i < args.length; i++) {
     switch (args[i]) {
+      case '--package-json':
+        if (options.packageJson || !args[i + 1]?.trim() || args[i + 1].startsWith('--')) throw new Error('--package-json 需要一份项目清单路径')
+        options.packageJson = path.resolve(args[++i])
+        break
       case '--kit':
         if (options.kit || !args[i + 1] || args[i + 1].startsWith('--')) throw new Error('--kit 需要一个设计包目录、.zip 或 .tgz 路径')
         options.kit = args[++i]
@@ -97,7 +102,7 @@ function publish({ destination, bytes, action, mode }, force) {
   }
 }
 
-export function addComponents(root, assets, { out, dryRun, force, sharedMedia }) {
+export function addComponents(root, assets, { out, dryRun, force, sharedMedia, packageJson }) {
   const directory = path.resolve(out)
   const digests = assets.length ? readIntegrityManifest(path.join(root, integrityFile)) : null
   const images = new Map()
@@ -136,16 +141,17 @@ export function addComponents(root, assets, { out, dryRun, force, sharedMedia })
   // Publish shared files first so every published TSX has its notices and images. A retry
   // after interruption reuses complete files via the same single-file installer.
   const files = [...notices, ...images.values(), ...components.map(component => component.source)]
-  let ok = files.every(file => file.action !== 'conflict')
-  if (!dryRun) {
-    for (const file of files) {
-      if (file.action !== 'create' && file.action !== 'replace') continue
-      file.action = ok ? publish(file, force) : 'blocked'
-      if (file.action === 'conflict') ok = false
-    }
+  const requirements = packageJson && checkPackageDependencies(root, packageJson, components)
+  const missingPackages = !!requirements?.missingDependencies.length
+  let ok = !missingPackages && files.every(file => file.action !== 'conflict')
+  for (const file of files) {
+    if (file.action !== 'create' && file.action !== 'replace') continue
+    if (missingPackages) file.action = 'blocked'
+    else if (!dryRun) file.action = ok ? publish(file, force) : 'blocked'
+    if (file.action === 'conflict') ok = false
   }
   return {
-    ok, directory, dryRun,
+    ok, directory, dryRun, ...requirements,
     components: components.map(({ source, ...metadata }) => ({ ...metadata, destination: source.destination, action: source.action })),
     dependencies: [...new Set(components.flatMap(component => component.dependencies))].sort(),
     notices: notices.map(({ file, action }) => ({ file, action })),
@@ -154,9 +160,9 @@ export function addComponents(root, assets, { out, dryRun, force, sharedMedia })
 }
 
 export function addComponent(root, asset, options) {
-  const { components: [component], dryRun, notices, media, ok } = addComponents(root, [asset], options)
-  const report = { ...component, dryRun, notices, ...(media && { media }) }
-  if (!ok && component.action !== 'conflict') {
+  const { components: [component], dryRun, notices, media, ok, packageJson, missingDependencies } = addComponents(root, [asset], options)
+  const report = { ...component, dryRun, notices, ...(media && { media }), ...(packageJson && { packageJson, missingDependencies, ok }) }
+  if (!ok && !missingDependencies?.length && component.action !== 'conflict') {
     report.sourceAction = component.action
     report.action = 'conflict'
   }

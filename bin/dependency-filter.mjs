@@ -1,4 +1,5 @@
 import fs from 'node:fs'
+import path from 'node:path'
 
 export function groupSnippetDependencies(snippets) {
   const groups = new Map()
@@ -25,6 +26,30 @@ export function manifestDependencies(file) {
     for (const name of Object.keys(entries)) names.add(name)
   }
   return [...names]
+}
+
+export function checkPackageDependencies(root, packageJson, components) {
+  const declared = new Set(manifestDependencies(packageJson))
+  const requiredBy = new Map()
+  for (const { slug, dependencies } of components) {
+    for (const name of dependencies) {
+      if (declared.has(name)) continue
+      if (!requiredBy.has(name)) requiredBy.set(name, [])
+      requiredBy.get(name).push(slug)
+    }
+  }
+  const { devDependencies } = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'))
+  const missingDependencies = [...requiredBy.keys()].sort().map(name => ({
+    name, catalogRange: devDependencies[name], requiredBy: requiredBy.get(name),
+  }))
+  return { packageJson, missingDependencies }
+}
+
+export function printPackageDependencies({ packageJson, missingDependencies }) {
+  console.log(`依赖清单: ${packageJson}`)
+  for (const dep of missingDependencies) {
+    console.log(`缺少声明 ${dep.name}@${dep.catalogRange} · ${dep.requiredBy.join(', ')}`)
+  }
 }
 
 let groups

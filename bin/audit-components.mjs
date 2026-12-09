@@ -5,7 +5,7 @@ import { integrityFile, readIntegrityManifest, readVerifiedAsset } from './asset
 import { assetStatus } from './catalog-query.mjs'
 import { componentNotices } from './component-notices.mjs'
 import { selectedProjectAssets } from './curation-rules.mjs'
-import { manifestDependencies } from './dependency-filter.mjs'
+import { checkPackageDependencies, printPackageDependencies } from './dependency-filter.mjs'
 import { withSharedMedia } from './shared-media.mjs'
 
 function compareSource(directory, file, expected) {
@@ -78,8 +78,7 @@ export function parseAuditArgs(args) {
 }
 
 export function auditComponents(root, effects, library, { directory, packageJson, requireFavorites, requireNotices, exact }, shortlist) {
-  const declared = packageJson && new Set(manifestDependencies(packageJson))
-  const requiredBy = new Map()
+  const requirements = []
   const noticeUsers = new Map()
   const preferred = requireFavorites ? selectedProjectAssets(effects, library).preferred : null
   const files = (requireFavorites || shortlist) && !fs.lstatSync(directory, { throwIfNoEntry: false })
@@ -109,19 +108,13 @@ export function auditComponents(root, effects, library, { directory, packageJson
           noticeUsers.get(notice).push(asset.slug)
         }
       }
-      if (declared) {
-        for (const name of expected.dependencies) {
-          if (declared.has(name)) continue
-          if (!requiredBy.has(name)) requiredBy.set(name, [])
-          requiredBy.get(name).push(asset.slug)
-        }
-      }
+      if (packageJson) requirements.push({ slug: asset.slug, dependencies: expected.dependencies })
       components.push({ ...identity, ...compareSource(directory, file, expected.code) })
     } catch (error) {
       components.push({ ...identity, source: 'unavailable', error: error.message })
     }
   }
-  const ok = !missingRequested?.length && !missingFavorites?.length && requiredBy.size === 0 && components.every(item => item.source === 'identical' && !item.mediaIssues && item.status !== 'deleted')
+  const ok = !missingRequested?.length && !missingFavorites?.length && components.every(item => item.source === 'identical' && !item.mediaIssues && item.status !== 'deleted')
   const report = { ok, directory, preferencesFile: library.preferencesFile, components, unrecognized: [...entries.keys()].sort() }
   if (exact) {
     const expected = new Set([...(preferred ?? []), ...(shortlist ?? [])].map(asset => asset.slug))
@@ -139,11 +132,8 @@ export function auditComponents(root, effects, library, { directory, packageJson
   if (requireFavorites) report.missingFavorites = missingFavorites
   if (shortlist) report.missingRequested = missingRequested
   if (packageJson) {
-    const { devDependencies } = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'))
-    report.packageJson = packageJson
-    report.missingDependencies = [...requiredBy.keys()].sort().map(name => ({
-      name, catalogRange: devDependencies[name], requiredBy: requiredBy.get(name),
-    }))
+    Object.assign(report, checkPackageDependencies(root, packageJson, requirements))
+    if (report.missingDependencies.length) report.ok = false
   }
   return report
 }
@@ -164,11 +154,6 @@ export function printAudit(report) {
   for (const notice of report.noticeIssues ?? []) {
     console.log(`许可声明${noticeLabels[notice.issue]}: ${notice.file} · ${notice.requiredBy.join(', ')}${notice.error ? ' · ' + notice.error : ''}`)
   }
-  if (report.packageJson) {
-    console.log(`依赖清单: ${report.packageJson}`)
-    for (const dep of report.missingDependencies) {
-      console.log(`缺少声明 ${dep.name}@${dep.catalogRange} · ${dep.requiredBy.join(', ')}`)
-    }
-  }
+  if (report.packageJson) printPackageDependencies(report)
   console.log(`已识别 ${report.components.length} 个组件 · ${report.ok ? '检查通过' : '需要复核'}`)
 }

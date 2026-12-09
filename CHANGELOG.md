@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- `vibe-dict add --package-json ./package.json` checks the consuming app’s declared dependencies before copying components, images or licenses. The report identifies each missing package and the selected components that need it.
+
 - `vibe-dict list` now rejects malformed filters before emitting a shortlist. Previously, a misspelled option or a trailing `--brand` could send the entire allowed catalog to a piped install or export.
 
 - The Pages artifact ships 8,977,872 fewer bytes of image files. Eight retired images remain available in the source checkout under `scripts/media-archive/`.
