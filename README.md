@@ -74,6 +74,12 @@ args = ["/absolute/path/to/vibe-dictionary/bin/vibe-dict-mcp.mjs"]
 | `toggle_favorite` | `slug` adds or removes a favorite. Use `vibe-dict restore` or the gallery to restore a banned asset first. |
 | `ban_asset` | `slug` bans an asset, removes its favorite status, and saves the change. |
 
+## Verifying a contribution
+
+After `npm ci`, run `npm run verify` to check catalog IDs and slugs, gallery registrations, packaged snippets, and literal external image URLs. The check compiles every exported TSX file outside the gallery source tree and verifies that its advertised component is exported. It also compares the Apple Control Center source returned by CLI and MCP, then checks that a favorite saved by MCP is visible to the CLI. These smoke tests use temporary preferences.
+
+修改演示后先运行 `node scripts/generate-snippets.mjs` 同步源码，再运行 `npm run verify` 和 `npm run build`。GitHub Pages 在构建前执行同一套校验。
+
 ## GitHub Pages
 
 Set the Pages source to **GitHub Actions** in repository settings. The Deploy GitHub Pages workflow builds on pushes to `main` and supports manual runs from the Actions tab. After the first successful deployment, open the [online demo](https://dedarek.github.io/vibe-dictionary/). The CLI and MCP server run locally.
