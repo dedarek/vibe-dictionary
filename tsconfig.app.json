@@ -1,0 +1,31 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "useDefineForClassFields": true,
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "skipLibCheck": true,
+    "moduleResolution": "bundler",
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["src/boardui/*"],
+      "next/image": ["src/boardui/shims/next-image.tsx"],
+      "next/link": ["src/boardui/shims/next-link.tsx"],
+      "next/navigation": ["src/boardui/shims/next-navigation.ts"],
+      "@ai-sdk/react": ["src/boardui/shims/ai-sdk-react.ts"],
+      "ai": ["src/boardui/shims/ai.ts"]
+    },
+    "resolveJsonModule": true,
+    "allowImportingTsExtensions": true,
+    "isolatedModules": true,
+    "moduleDetection": "force",
+    "noEmit": true,
+    "jsx": "react-jsx",
+    "strict": true,
+    "noImplicitAny": false,
+    "noUnusedLocals": false,
+    "noUnusedParameters": false,
+    "noFallthroughCasesInSwitch": true
+  },
+  "include": ["src"]
+}

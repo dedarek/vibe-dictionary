@@ -1,0 +1,123 @@
+@import "tailwindcss";
+@import "./boardui/styles/theme.css";
+@import "./boardui/styles/typography.css";
+
+@layer base {
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: #09090b;
+    color: #f4f4f5;
+  }
+  code, pre, .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+}
+
+@property --angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes rotate-angle {
+  to {
+    --angle: 360deg;
+  }
+}
+
+@keyframes mesh-drift-1 {
+  0%, 100% { transform: translate(0%, 0%) scale(1); }
+  50% { transform: translate(18%, 12%) scale(1.15); }
+}
+
+@keyframes mesh-drift-2 {
+  0%, 100% { transform: translate(0%, 0%) scale(1.05); }
+  50% { transform: translate(-15%, 16%) scale(0.92); }
+}
+
+@keyframes aurora-flow {
+  0%, 100% { transform: translateX(-10%) skewX(-12deg) scaleY(1); opacity: 0.7; }
+  50% { transform: translateX(12%) skewX(8deg) scaleY(1.2); opacity: 0.95; }
+}
+
+@keyframes marquee-scroll {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes shimmer-slide {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+@keyframes glitch-top {
+  0%, 100% { transform: translate(0); }
+  20% { transform: translate(-2px, 1px); }
+  40% { transform: translate(2px, -1px); }
+  60% { transform: translate(-1px, -1px); }
+  80% { transform: translate(2px, 1px); }
+}
+
+@keyframes glitch-bottom {
+  0%, 100% { transform: translate(0); }
+  25% { transform: translate(2px, -1px); }
+  50% { transform: translate(-3px, 1px); }
+  75% { transform: translate(1px, 2px); }
+}
+
+.animate-rotate-border {
+  animation: rotate-angle 3s linear infinite;
+}
+
+.animate-mesh-1 {
+  animation: mesh-drift-1 8s ease-in-out infinite;
+}
+
+.animate-mesh-2 {
+  animation: mesh-drift-2 10s ease-in-out infinite;
+}
+
+.animate-aurora {
+  animation: aurora-flow 7s ease-in-out infinite;
+}
+
+.animate-marquee {
+  animation: marquee-scroll 10s linear infinite;
+}
+
+.animate-shimmer {
+  animation: shimmer-slide 1.4s infinite;
+}
+
+.animate-glitch-top {
+  animation: glitch-top 0.35s infinite steps(2);
+}
+
+.animate-glitch-bottom {
+  animation: glitch-bottom 0.4s infinite steps(2);
+}
+
+/* Custom sleek scrollbars for mini-viewports and page */
+.mini-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+.mini-scroll::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 999px;
+}
+.mini-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+}
+.mini-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

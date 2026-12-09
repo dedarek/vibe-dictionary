@@ -1,0 +1,3080 @@
+{
+  "version": 1,
+  "categories": [
+    {
+      "id": "visual-style",
+      "number": "一",
+      "title": "视觉风格",
+      "subtitle": "Visual Style"
+    },
+    {
+      "id": "lighting-texture",
+      "number": "二",
+      "title": "光影与质感",
+      "subtitle": "Lighting & Texture"
+    },
+    {
+      "id": "animation",
+      "number": "三",
+      "title": "动画效果",
+      "subtitle": "Animation"
+    },
+    {
+      "id": "mouse-interaction",
+      "number": "四",
+      "title": "鼠标交互",
+      "subtitle": "Mouse Interaction"
+    },
+    {
+      "id": "scroll-effect",
+      "number": "五",
+      "title": "滚动效果",
+      "subtitle": "Scroll Effect"
+    },
+    {
+      "id": "text-effect",
+      "number": "六",
+      "title": "文字效果",
+      "subtitle": "Text Effect"
+    },
+    {
+      "id": "page-layout",
+      "number": "七",
+      "title": "页面布局",
+      "subtitle": "Page Layout"
+    },
+    {
+      "id": "interaction-pattern",
+      "number": "八",
+      "title": "操作与交互",
+      "subtitle": "Interaction Pattern"
+    },
+    {
+      "id": "tactile-precision",
+      "number": "九",
+      "title": "操作手感与交互精度",
+      "subtitle": "Tactile & Precision"
+    },
+    {
+      "id": "responsiveness-motion",
+      "number": "十",
+      "title": "响应速度与动效",
+      "subtitle": "Responsiveness & Motion"
+    },
+    {
+      "id": "state-continuity",
+      "number": "十一",
+      "title": "状态管理与体验连续性",
+      "subtitle": "State & Continuity"
+    },
+    {
+      "id": "architecture-reliability",
+      "number": "十二",
+      "title": "软件架构与可靠性",
+      "subtitle": "Architecture & Reliability"
+    },
+    {
+      "id": "hci-cognition",
+      "number": "十三",
+      "title": "人机交互与认知",
+      "subtitle": "HCI & Cognition"
+    },
+    {
+      "id": "info-arch",
+      "number": "十四",
+      "title": "信息架构与导航",
+      "subtitle": "Info Architecture"
+    },
+    {
+      "id": "visual-perception",
+      "number": "十五",
+      "title": "视觉感知与注意力",
+      "subtitle": "Perception & Attention"
+    },
+    {
+      "id": "ergonomics",
+      "number": "十六",
+      "title": "人体工学",
+      "subtitle": "Ergonomics"
+    },
+    {
+      "id": "craft-typography",
+      "number": "十七",
+      "title": "视觉工艺与字体排版",
+      "subtitle": "Craft & Typography"
+    },
+    {
+      "id": "a11y-inclusive",
+      "number": "十八",
+      "title": "无障碍与包容性设计",
+      "subtitle": "Accessibility & Inclusive"
+    },
+    {
+      "id": "ai-interaction",
+      "number": "十九",
+      "title": "AI 交互设计",
+      "subtitle": "AI Interaction"
+    },
+    {
+      "id": "boardui-base",
+      "number": "二十",
+      "title": "基础组件",
+      "subtitle": "Base Components"
+    },
+    {
+      "id": "boardui-ai-blocks",
+      "number": "二十一",
+      "title": "AI 智能体",
+      "subtitle": "AI Agentic Blocks"
+    },
+    {
+      "id": "boardui-app-blocks",
+      "number": "二十二",
+      "title": "应用与数据区块",
+      "subtitle": "App & Data Blocks"
+    },
+    {
+      "id": "boardui-charts",
+      "number": "二十三",
+      "title": "数据可视化图表",
+      "subtitle": "Data Visualization"
+    },
+    {
+      "id": "boardui-templates",
+      "number": "二十四",
+      "title": "整页模板",
+      "subtitle": "Page Templates"
+    }
+  ],
+  "effects": [
+    {
+      "id": 1,
+      "slug": "bento-grid",
+      "name": "Bento Grid",
+      "description": "苹果官网那种大小不一、错落有致的卡片布局",
+      "category": "visual-style",
+      "interactionHint": "点击卡片切换焦点",
+      "vibePrompt": "Use an Apple-style Bento Grid layout with asymmetric col-span/row-span cards, subtle borders, and distinct visual hierarchy.",
+      "aliases": []
+    },
+    {
+      "id": 2,
+      "slug": "glassmorphism",
+      "name": "Glassmorphism",
+      "description": "半透明磨砂玻璃质感",
+      "category": "visual-style",
+      "interactionHint": "观察背景透视模糊",
+      "vibePrompt": "Apply Glassmorphism with translucent background (bg-white/10), backdrop-blur-xl, crisp 1px specular border, and vibrant orbs behind.",
+      "aliases": []
+    },
+    {
+      "id": 3,
+      "slug": "neumorphism",
+      "name": "Neumorphism",
+      "description": "按钮像是从背景中浮出来的柔和立体效果",
+      "category": "visual-style",
+      "interactionHint": "点击按压浮雕按钮",
+      "vibePrompt": "Style with Neumorphism (soft UI) on a #e0e5ec surface using dual light/dark outer shadows for extruded state and inset shadows when pressed.",
+      "aliases": []
+    },
+    {
+      "id": 4,
+      "slug": "claymorphism",
+      "name": "Claymorphism",
+      "description": "像黏土捏出来一样的圆润立体效果",
+      "category": "visual-style",
+      "interactionHint": "悬停或点击捏压黏土",
+      "vibePrompt": "Use Claymorphism with large border-radius, pastel colors, puffy outer drop shadow, and dual inner highlight/shadow for a 3D sculpted clay feel.",
+      "aliases": []
+    },
+    {
+      "id": 5,
+      "slug": "neobrutalism",
+      "name": "Neobrutalism",
+      "description": "粗黑边框、高饱和色彩、硬阴影",
+      "category": "visual-style",
+      "interactionHint": "点击按压硬阴影按钮",
+      "vibePrompt": "Design with Neobrutalism: thick 3px solid black borders, high-saturation acid colors, zero blur hard offset shadows (4px 4px 0 #000), and snappy press translation.",
+      "aliases": []
+    },
+    {
+      "id": 6,
+      "slug": "mesh-gradient",
+      "name": "Mesh Gradient",
+      "description": "多团颜色自然融合的网格渐变",
+      "category": "visual-style",
+      "interactionHint": "点击切换配色网格",
+      "vibePrompt": "Render an organic Mesh Gradient using overlapping blurred radial color blobs that gently drift and blend smoothly.",
+      "aliases": []
+    },
+    {
+      "id": 7,
+      "slug": "aurora-gradient",
+      "name": "Aurora Gradient",
+      "description": "像极光一样流动的渐变背景",
+      "category": "visual-style",
+      "interactionHint": "实时极光流动",
+      "vibePrompt": "Create a flowing Aurora Gradient background on a deep dark canvas using skewed, animated emerald/cyan/violet light ribbons.",
+      "aliases": []
+    },
+    {
+      "id": 8,
+      "slug": "film-grain",
+      "name": "Film Grain",
+      "description": "细微的电影胶片颗粒感",
+      "category": "visual-style",
+      "interactionHint": "切换颗粒强度",
+      "vibePrompt": "Overlay a subtle Film Grain texture using an SVG feTurbulence noise filter with low opacity and overlay blend mode.",
+      "aliases": []
+    },
+    {
+      "id": 9,
+      "slug": "halftone",
+      "name": "Halftone",
+      "description": "由大小不同的圆点组成的复古印刷效果",
+      "category": "visual-style",
+      "interactionHint": "悬停观察网点错位",
+      "vibePrompt": "Apply a retro Halftone print pattern with size-graded radial dot matrices and CMYK offset on hover.",
+      "aliases": []
+    },
+    {
+      "id": 10,
+      "slug": "duotone",
+      "name": "Duotone",
+      "description": "用两种主色重新渲染整张图片",
+      "category": "visual-style",
+      "interactionHint": "点击切换双色调方案",
+      "vibePrompt": "Apply a Duotone treatment mapping shadows to a deep primary tone and highlights to a vibrant accent via SVG feColorMatrix/feComponentTransfer.",
+      "aliases": []
+    },
+    {
+      "id": 11,
+      "slug": "glow-effect",
+      "name": "Glow Effect",
+      "description": "元素边缘向外散发柔和光芒",
+      "category": "lighting-texture",
+      "interactionHint": "悬停或切换发光强度",
+      "vibePrompt": "Add a multi-layered neon Glow Effect around key elements using stacked colored box-shadows and a diffused radial halo.",
+      "aliases": []
+    },
+    {
+      "id": 12,
+      "slug": "inner-shadow",
+      "name": "Inner Shadow",
+      "description": "元素内部向下凹陷的阴影",
+      "category": "lighting-texture",
+      "interactionHint": "点击切换凹陷深度",
+      "vibePrompt": "Use deep Inner Shadow (inset box-shadow) to carve recessed wells, inputs, and pressed states into the surface.",
+      "aliases": []
+    },
+    {
+      "id": 13,
+      "slug": "layered-shadows",
+      "name": "Layered Shadows",
+      "description": "多层不同浓度的阴影营造真实空间感",
+      "category": "lighting-texture",
+      "interactionHint": "切换单层 vs 多层阴影",
+      "vibePrompt": "Replace flat single drop shadows with Layered Shadows: 5 progressively larger, softer shadows with decreasing alpha for realistic elevation.",
+      "aliases": []
+    },
+    {
+      "id": 14,
+      "slug": "ambient-shadow",
+      "name": "Ambient Shadow",
+      "description": "物体周围柔和自然的环境阴影",
+      "category": "lighting-texture",
+      "interactionHint": "悬停感受环境光扩散",
+      "vibePrompt": "Create a color-matched Ambient Shadow beneath floating cards using a blurred duplicate layer or wide diffused shadow.",
+      "aliases": []
+    },
+    {
+      "id": 15,
+      "slug": "backdrop-blur",
+      "name": "Backdrop Blur",
+      "description": "面板后面的背景被模糊处理",
+      "category": "lighting-texture",
+      "interactionHint": "拖动滑块调节模糊度",
+      "vibePrompt": "Apply Backdrop Blur (backdrop-filter: blur(16px)) on floating overlays so underlying text and shapes soften dynamically.",
+      "aliases": []
+    },
+    {
+      "id": 16,
+      "slug": "spotlight-effect",
+      "name": "Spotlight Effect",
+      "description": "像聚光灯一样跟随鼠标照亮局部区域",
+      "category": "lighting-texture",
+      "interactionHint": "移动鼠标照亮区域",
+      "vibePrompt": "Implement a cursor-tracking Spotlight Effect using CSS radial-gradient masks that illuminate dark card borders and surfaces on hover.",
+      "aliases": []
+    },
+    {
+      "id": 17,
+      "slug": "gradient-border",
+      "name": "Gradient Border",
+      "description": "边框呈现连续变化的渐变色",
+      "category": "lighting-texture",
+      "interactionHint": "连续流光渐变边框",
+      "vibePrompt": "Build an animated Gradient Border using a rotating conic-gradient (@property --angle) masked around the inner card surface.",
+      "aliases": []
+    },
+    {
+      "id": 18,
+      "slug": "specular-highlight",
+      "name": "Specular Highlight",
+      "description": "物体表面像被光照射一样产生高光",
+      "category": "lighting-texture",
+      "interactionHint": "移动鼠标扫过表面高光",
+      "vibePrompt": "Add a Specular Highlight sheen that tracks pointer angle across a glossy surface with a crisp diagonal light reflection.",
+      "aliases": []
+    },
+    {
+      "id": 19,
+      "slug": "chromatic-aberration",
+      "name": "Chromatic Aberration",
+      "description": "画面边缘出现轻微的红蓝色分离",
+      "category": "lighting-texture",
+      "interactionHint": "移动鼠标触发色散分离",
+      "vibePrompt": "Simulate Chromatic Aberration by offsetting red, green, and cyan/blue layers with mix-blend-screen at the edges.",
+      "aliases": []
+    },
+    {
+      "id": 20,
+      "slug": "liquid-glass",
+      "name": "Liquid Glass",
+      "description": "透明材质产生类似液态玻璃的折射和形变",
+      "category": "lighting-texture",
+      "interactionHint": "拖动液态玻璃透镜",
+      "vibePrompt": "Craft a Liquid Glass lens using SVG feTurbulence + feDisplacementMap distortion combined with specular edge highlights.",
+      "aliases": []
+    },
+    {
+      "id": 21,
+      "slug": "staggered-animation",
+      "name": "Staggered Animation",
+      "description": "多个元素按照时间差依次出现",
+      "category": "animation",
+      "interactionHint": "点击重播交错动画",
+      "vibePrompt": "Use Staggered Animation (Framer Motion staggerChildren: 0.06) so list items or grid cards enter sequentially.",
+      "aliases": []
+    },
+    {
+      "id": 22,
+      "slug": "spring-animation",
+      "name": "Spring Animation",
+      "description": "元素移动时带着自然的物理弹性",
+      "category": "animation",
+      "interactionHint": "拖拽或点击弹性球体",
+      "vibePrompt": "Drive motion with Spring Animation physics (type: \"spring\", stiffness: 320, damping: 18) for natural bounce and momentum.",
+      "aliases": [
+        "弹簧动画"
+      ]
+    },
+    {
+      "id": 23,
+      "slug": "easing",
+      "name": "Easing",
+      "description": "动画自然加速和减速",
+      "category": "animation",
+      "interactionHint": "点击对比缓动曲线",
+      "vibePrompt": "Tune Easing curves (cubic-bezier(0.22, 1, 0.36, 1) ease-out) instead of linear timing so transitions accelerate and settle naturally.",
+      "aliases": []
+    },
+    {
+      "id": 24,
+      "slug": "fade-in",
+      "name": "Fade In",
+      "description": "元素从透明逐渐变得清晰",
+      "category": "animation",
+      "interactionHint": "点击重播淡入效果",
+      "vibePrompt": "Animate opacity from 0 to 1 with a subtle vertical settle for a clean Fade In entrance.",
+      "aliases": []
+    },
+    {
+      "id": 25,
+      "slug": "slide-in",
+      "name": "Slide In",
+      "description": "元素从某个方向滑入画面",
+      "category": "animation",
+      "interactionHint": "选择方向并重播滑入",
+      "vibePrompt": "Slide elements smoothly into the viewport from left, right, top, or bottom using GPU-accelerated transform translate3d.",
+      "aliases": []
+    },
+    {
+      "id": 26,
+      "slug": "scale-animation",
+      "name": "Scale Animation",
+      "description": "元素通过放大缩小产生动效",
+      "category": "animation",
+      "interactionHint": "点击触发缩放脉冲",
+      "vibePrompt": "Apply Scale Animation (scale from 0.85 to 1.0 with spring or pulse feedback) to emphasize focal state changes.",
+      "aliases": []
+    },
+    {
+      "id": 27,
+      "slug": "morphing",
+      "name": "Morphing",
+      "description": "一个形状平滑变成另一个形状",
+      "category": "animation",
+      "interactionHint": "点击切换平滑变形",
+      "vibePrompt": "Implement SVG Morphing by interpolating between paths with matching vertex counts for seamless shape transformation.",
+      "aliases": []
+    },
+    {
+      "id": 28,
+      "slug": "shared-element-transition",
+      "name": "Shared Element Transition",
+      "description": "卡片平滑变成下一页的详情区域",
+      "category": "animation",
+      "interactionHint": "点击卡片展开详情",
+      "vibePrompt": "Use Framer Motion layoutId for a Shared Element Transition that morphs a thumbnail card directly into its expanded detail view.",
+      "aliases": []
+    },
+    {
+      "id": 29,
+      "slug": "flip-animation",
+      "name": "FLIP Animation",
+      "description": "元素改变位置或尺寸时保持平滑过渡",
+      "category": "animation",
+      "interactionHint": "点击打乱或排序重排",
+      "vibePrompt": "Use FLIP Animation (First, Last, Invert, Play via Framer Motion layout prop) to smoothly animate elements between reordered positions.",
+      "aliases": []
+    },
+    {
+      "id": 30,
+      "slug": "overshoot",
+      "name": "Overshoot",
+      "description": "元素运动时略微超过目标位置再回弹",
+      "category": "animation",
+      "interactionHint": "点击观察过冲回弹",
+      "vibePrompt": "Apply an Overshoot curve (cubic-bezier(0.34, 1.56, 0.64, 1)) so elements travel past their target (~112%) before settling back.",
+      "aliases": []
+    },
+    {
+      "id": 31,
+      "slug": "hitstop",
+      "name": "Hitstop",
+      "description": "攻击命中瞬间短暂停顿，增强打击感",
+      "category": "animation",
+      "interactionHint": "点击攻击体验顿帧",
+      "vibePrompt": "Add Hitstop on impact: freeze motion for ~85ms at contact with micro screen-shake and flash before launching the target.",
+      "aliases": []
+    },
+    {
+      "id": 32,
+      "slug": "impact-frame",
+      "name": "Impact Frame",
+      "description": "碰撞瞬间插入高反差画面，增强视觉冲击力",
+      "category": "animation",
+      "interactionHint": "点击触发高反差冲击帧",
+      "vibePrompt": "Insert 2-3 high-contrast inverted/B&W manga Impact Frames with radial speed lines at the exact moment of collision.",
+      "aliases": []
+    },
+    {
+      "id": 33,
+      "slug": "magnetic-button",
+      "name": "Magnetic Button",
+      "description": "鼠标靠近时按钮主动向鼠标偏移",
+      "category": "mouse-interaction",
+      "interactionHint": "鼠标靠近按钮体验吸附",
+      "vibePrompt": "Create a Magnetic Button that calculates pointer offset from center and translates smoothly toward the cursor with spring return.",
+      "aliases": []
+    },
+    {
+      "id": 34,
+      "slug": "3d-tilt",
+      "name": "3D Tilt",
+      "description": "鼠标移动时卡片随之立体倾斜",
+      "category": "mouse-interaction",
+      "interactionHint": "移动鼠标体验立体倾斜",
+      "vibePrompt": "Implement 3D Tilt using perspective(800px), rotateX/rotateY mapped to cursor coordinates, and translateZ on inner layers.",
+      "aliases": []
+    },
+    {
+      "id": 35,
+      "slug": "hover-reveal",
+      "name": "Hover Reveal",
+      "description": "鼠标悬停时才显示隐藏内容",
+      "category": "mouse-interaction",
+      "interactionHint": "悬停卡片显现隐藏操作",
+      "vibePrompt": "Use Hover Reveal to keep cards minimal at rest and smoothly fade/slide in secondary actions or metadata on hover.",
+      "aliases": []
+    },
+    {
+      "id": 36,
+      "slug": "hover-lift",
+      "name": "Hover Lift",
+      "description": "鼠标悬停时卡片轻微抬升",
+      "category": "mouse-interaction",
+      "interactionHint": "悬停卡片轻微抬升",
+      "vibePrompt": "Apply Hover Lift with translateY(-6px) and deeper elevation shadow on hover for crisp tactile feedback.",
+      "aliases": []
+    },
+    {
+      "id": 37,
+      "slug": "cursor-trail",
+      "name": "Cursor Trail",
+      "description": "鼠标移动时留下动态轨迹",
+      "category": "mouse-interaction",
+      "interactionHint": "在区域内移动鼠标",
+      "vibePrompt": "Render a smooth Cursor Trail of fading circles or ribbon segments following pointer history.",
+      "aliases": []
+    },
+    {
+      "id": 38,
+      "slug": "custom-cursor",
+      "name": "Custom Cursor",
+      "description": "根据交互对象改变鼠标指针的外观",
+      "category": "mouse-interaction",
+      "interactionHint": "悬停不同区域切换指针",
+      "vibePrompt": "Replace the default pointer with a Custom Cursor that morphs size, label, and blend mode based on the hovered target.",
+      "aliases": []
+    },
+    {
+      "id": 39,
+      "slug": "image-magnifier",
+      "name": "Image Magnifier",
+      "description": "鼠标移动到图片上时局部放大",
+      "category": "mouse-interaction",
+      "interactionHint": "移动鼠标局部放大细节",
+      "vibePrompt": "Build a 2.5x circular Image Magnifier loupe that tracks cursor position over detailed artwork.",
+      "aliases": []
+    },
+    {
+      "id": 40,
+      "slug": "ripple-effect",
+      "name": "Ripple Effect",
+      "description": "点击位置向外扩散水波纹",
+      "category": "mouse-interaction",
+      "interactionHint": "点击任意位置扩散波纹",
+      "vibePrompt": "Trigger a Material-style Ripple Effect expanding radially from the exact click coordinates (e.clientX/Y).",
+      "aliases": []
+    },
+    {
+      "id": 41,
+      "slug": "particle-trail",
+      "name": "Particle Trail",
+      "description": "鼠标经过时留下粒子效果",
+      "category": "mouse-interaction",
+      "interactionHint": "划过画布生成粒子拖尾",
+      "vibePrompt": "Emit lightweight canvas particles with velocity, gravity, and alpha decay along the mouse path for a Particle Trail.",
+      "aliases": []
+    },
+    {
+      "id": 42,
+      "slug": "cursor-following-gradient",
+      "name": "Cursor-following Gradient",
+      "description": "渐变光斑跟随鼠标移动",
+      "category": "mouse-interaction",
+      "interactionHint": "移动鼠标引导渐变光斑",
+      "vibePrompt": "Track pointer coordinates to smoothly position a multi-hue radial Cursor-following Gradient behind UI content.",
+      "aliases": []
+    },
+    {
+      "id": 43,
+      "slug": "parallax-scrolling",
+      "name": "Parallax Scrolling",
+      "description": "前景与背景以不同速度移动产生纵深感",
+      "category": "scroll-effect",
+      "interactionHint": "框内上下滚动体验视差",
+      "vibePrompt": "Create Parallax Scrolling depth by translating background, midground, and foreground layers at 0.2x, 0.5x, and 1.0x scroll speed.",
+      "aliases": []
+    },
+    {
+      "id": 44,
+      "slug": "scroll-reveal",
+      "name": "Scroll Reveal",
+      "description": "内容进入可视区域时才播放入场动画",
+      "category": "scroll-effect",
+      "interactionHint": "框内滚动触发入场",
+      "vibePrompt": "Use IntersectionObserver (or Framer Motion whileInView) to trigger Scroll Reveal animations as elements enter the viewport.",
+      "aliases": []
+    },
+    {
+      "id": 45,
+      "slug": "scroll-snap",
+      "name": "Scroll Snap",
+      "description": "滚动结束时自动吸附到指定位置",
+      "category": "scroll-effect",
+      "interactionHint": "框内滚动自动吸附分屏",
+      "vibePrompt": "Apply CSS Scroll Snap (snap-y snap-mandatory with snap-start children) so scrolling cleanly locks onto full sections.",
+      "aliases": [
+        "滚动吸附"
+      ]
+    },
+    {
+      "id": 46,
+      "slug": "scroll-driven-animation",
+      "name": "Scroll-driven Animation",
+      "description": "动画进度与滚动距离实时绑定",
+      "category": "scroll-effect",
+      "interactionHint": "框内滚动实时驱动旋转",
+      "vibePrompt": "Bind transform, rotation, and scale directly to scrollProgress (0..1) for a frame-accurate Scroll-driven Animation.",
+      "aliases": []
+    },
+    {
+      "id": 47,
+      "slug": "sticky-scroll",
+      "name": "Sticky Scroll",
+      "description": "某个元素滚动到指定位置后保持固定",
+      "category": "scroll-effect",
+      "interactionHint": "框内滚动观察吸顶标题",
+      "vibePrompt": "Use Sticky Scroll (position: sticky; top: 0) to pin section headers or visual anchors while content scrolls underneath.",
+      "aliases": []
+    },
+    {
+      "id": 48,
+      "slug": "horizontal-scroll",
+      "name": "Horizontal Scroll",
+      "description": "内容沿水平方向滚动",
+      "category": "scroll-effect",
+      "interactionHint": "左右滚动或点击箭头",
+      "vibePrompt": "Implement a smooth Horizontal Scroll gallery strip with snap alignment and wheel/button navigation.",
+      "aliases": []
+    },
+    {
+      "id": 49,
+      "slug": "scroll-progress",
+      "name": "Scroll Progress",
+      "description": "页面顶部实时显示阅读进度",
+      "category": "scroll-effect",
+      "interactionHint": "框内滚动查看顶部进度条",
+      "vibePrompt": "Display a top Scroll Progress bar (scaleX driven by scrollTop / maxScroll) with live percentage feedback.",
+      "aliases": []
+    },
+    {
+      "id": 50,
+      "slug": "scroll-scrubbing",
+      "name": "Scroll Scrubbing",
+      "description": "滚动页面像拖动视频进度条一样控制动画",
+      "category": "scroll-effect",
+      "interactionHint": "框内滚动搓擦时间轴",
+      "vibePrompt": "Use Scroll Scrubbing to map scroll offset directly to timeline frames (00–60), letting users scrub forward and backward.",
+      "aliases": []
+    },
+    {
+      "id": 51,
+      "slug": "scrollytelling",
+      "name": "Scrollytelling",
+      "description": "随着滚动逐步展开叙事和视觉内容",
+      "category": "scroll-effect",
+      "interactionHint": "框内滚动推进叙事章节",
+      "vibePrompt": "Build Scrollytelling by pairing a sticky visual stage with scrolling narrative steps that morph the scene per chapter.",
+      "aliases": []
+    },
+    {
+      "id": 52,
+      "slug": "infinite-scroll",
+      "name": "Infinite Scroll",
+      "description": "滚动到底部自动加载下一批内容",
+      "category": "scroll-effect",
+      "interactionHint": "框内滚到底部自动加载",
+      "vibePrompt": "Implement Infinite Scroll using a bottom sentinel IntersectionObserver that appends the next batch with a brief shimmer state.",
+      "aliases": []
+    },
+    {
+      "id": 53,
+      "slug": "kinetic-typography",
+      "name": "Kinetic Typography",
+      "description": "文字本身通过运动传递信息",
+      "category": "text-effect",
+      "interactionHint": "动态排版韵律运动",
+      "vibePrompt": "Design Kinetic Typography where scale, tracking, rotation, and rhythm animate expressively to convey energy.",
+      "aliases": []
+    },
+    {
+      "id": 54,
+      "slug": "typewriter-effect",
+      "name": "Typewriter Effect",
+      "description": "文字像打字机一样逐字出现",
+      "category": "text-effect",
+      "interactionHint": "逐字输入与闪烁光标",
+      "vibePrompt": "Implement a Typewriter Effect cycling through phrases character-by-character with a blinking monospace cursor.",
+      "aliases": []
+    },
+    {
+      "id": 55,
+      "slug": "text-scramble",
+      "name": "Text Scramble",
+      "description": "字符不断随机变化后组成目标文字",
+      "category": "text-effect",
+      "interactionHint": "悬停或点击触发乱码解密",
+      "vibePrompt": "Create a Text Scramble decoder that cycles random glyphs before locking each character into the target string.",
+      "aliases": []
+    },
+    {
+      "id": 56,
+      "slug": "gradient-text",
+      "name": "Gradient Text",
+      "description": "文字内部呈现渐变色",
+      "category": "text-effect",
+      "interactionHint": "流光渐变填充文字",
+      "vibePrompt": "Style Gradient Text with bg-clip-text text-transparent and an animated multi-stop linear gradient.",
+      "aliases": []
+    },
+    {
+      "id": 57,
+      "slug": "text-reveal",
+      "name": "Text Reveal",
+      "description": "文字通过遮罩逐渐显现",
+      "category": "text-effect",
+      "interactionHint": "点击重播遮罩揭幕",
+      "vibePrompt": "Use an overflow-hidden line mask with upward y-translation for a crisp editorial Text Reveal.",
+      "aliases": []
+    },
+    {
+      "id": 58,
+      "slug": "text-marquee",
+      "name": "Text Marquee",
+      "description": "文字像跑马灯一样循环滚动",
+      "category": "text-effect",
+      "interactionHint": "悬停暂停无缝跑马灯",
+      "vibePrompt": "Build a seamless infinite Text Marquee using duplicated inline tracks translated -50% continuously, pausing on hover.",
+      "aliases": []
+    },
+    {
+      "id": 59,
+      "slug": "count-up-animation",
+      "name": "Count-up Animation",
+      "description": "数字从初始值滚动到目标值",
+      "category": "text-effect",
+      "interactionHint": "点击重播数字递增",
+      "vibePrompt": "Animate KPIs with a Count-up Animation using ease-out interpolation and tabular-nums formatting.",
+      "aliases": []
+    },
+    {
+      "id": 60,
+      "slug": "variable-font-animation",
+      "name": "Variable Font Animation",
+      "description": "字体粗细、宽度等属性连续变化",
+      "category": "text-effect",
+      "interactionHint": "拖动或自动连续变粗细",
+      "vibePrompt": "Animate font-variation-settings (\"wght\" 100..900, \"wdth\" 75..125) smoothly on a variable font.",
+      "aliases": []
+    },
+    {
+      "id": 61,
+      "slug": "text-stroke",
+      "name": "Text Stroke",
+      "description": "文字只显示轮廓或带有描边",
+      "category": "text-effect",
+      "interactionHint": "悬停填充描边轮廓文字",
+      "vibePrompt": "Use -webkit-text-stroke for hollow outline Text Stroke typography that fills with color on hover.",
+      "aliases": []
+    },
+    {
+      "id": 62,
+      "slug": "glitch-effect",
+      "name": "Glitch Effect",
+      "description": "文字出现电子故障般的错位和闪烁",
+      "category": "text-effect",
+      "interactionHint": "悬停增强故障错位",
+      "vibePrompt": "Create a cyberpunk Glitch Effect using sliced clip-path pseudo-layers with cyan/magenta RGB offsets.",
+      "aliases": []
+    },
+    {
+      "id": 63,
+      "slug": "masonry-layout",
+      "name": "Masonry Layout",
+      "description": "高低不一的图片紧密排列成瀑布流",
+      "category": "page-layout",
+      "interactionHint": "点击追加瀑布流卡片",
+      "vibePrompt": "Arrange variable-height cards into a tight multi-column Masonry Layout waterfall without vertical gaps.",
+      "aliases": []
+    },
+    {
+      "id": 64,
+      "slug": "split-screen",
+      "name": "Split Screen",
+      "description": "页面分成两个独立的展示区域",
+      "category": "page-layout",
+      "interactionHint": "左右拖动分割线对比",
+      "vibePrompt": "Design a Split Screen layout with two contrasting independent panels and a draggable center divider.",
+      "aliases": []
+    },
+    {
+      "id": 65,
+      "slug": "asymmetric-layout",
+      "name": "Asymmetric Layout",
+      "description": "通过非对称排版营造视觉张力",
+      "category": "page-layout",
+      "interactionHint": "点击切换非对称重心",
+      "vibePrompt": "Compose an Asymmetric Layout with off-balance overlapping editorial blocks and intentional whitespace.",
+      "aliases": []
+    },
+    {
+      "id": 66,
+      "slug": "hero-section",
+      "name": "Hero Section",
+      "description": "网站首页最醒目的主视觉区域",
+      "category": "page-layout",
+      "interactionHint": "完整首屏主视觉结构",
+      "vibePrompt": "Craft a high-impact Hero Section with announcement pill, bold gradient headline, dual CTAs, and ambient glow.",
+      "aliases": []
+    },
+    {
+      "id": 67,
+      "slug": "sticky-navigation",
+      "name": "Sticky Navigation",
+      "description": "滚动时固定在指定位置的导航栏",
+      "category": "page-layout",
+      "interactionHint": "框内滚动观察导航吸顶",
+      "vibePrompt": "Build a Sticky Navigation bar that pins to the top on scroll and transitions to a compact frosted-glass state.",
+      "aliases": []
+    },
+    {
+      "id": 68,
+      "slug": "responsive-grid",
+      "name": "Responsive Grid",
+      "description": "根据屏幕尺寸自动调整列数的网格",
+      "category": "page-layout",
+      "interactionHint": "切换视口宽度看列数重排",
+      "vibePrompt": "Use a Responsive Grid (1→2→4 columns) with Framer Motion layout animations as container breakpoints change.",
+      "aliases": []
+    },
+    {
+      "id": 69,
+      "slug": "floating-action-button",
+      "name": "Floating Action Button",
+      "description": "悬浮在页面上的主要操作按钮",
+      "category": "page-layout",
+      "interactionHint": "点击右下角悬浮按钮展开",
+      "vibePrompt": "Place a Floating Action Button (FAB) in the bottom-right corner that fans out contextual quick actions on click.",
+      "aliases": []
+    },
+    {
+      "id": 70,
+      "slug": "bottom-sheet",
+      "name": "Bottom Sheet",
+      "description": "从屏幕底部滑出的操作面板",
+      "category": "page-layout",
+      "interactionHint": "点击唤出底部操作面板",
+      "vibePrompt": "Animate a mobile Bottom Sheet sliding up from the bottom edge with drag handle, dimmed backdrop, and spring physics.",
+      "aliases": []
+    },
+    {
+      "id": 71,
+      "slug": "drawer",
+      "name": "Drawer",
+      "description": "从页面侧边滑出的功能面板",
+      "category": "page-layout",
+      "interactionHint": "点击展开侧边抽屉面板",
+      "vibePrompt": "Implement a slide-over Drawer panel from the side edge with backdrop blur and smooth spring entrance.",
+      "aliases": []
+    },
+    {
+      "id": 72,
+      "slug": "lightbox",
+      "name": "Lightbox",
+      "description": "背景变暗并放大展示图片或视频",
+      "category": "page-layout",
+      "interactionHint": "点击缩略图放大灯箱预览",
+      "vibePrompt": "Open clicked media in a darkened Lightbox overlay with smooth zoom transition, prev/next controls, and Esc/click dismiss.",
+      "aliases": []
+    },
+    {
+      "id": 73,
+      "slug": "command-palette",
+      "name": "Command Palette",
+      "description": "通过快捷键唤出全局搜索和命令面板",
+      "category": "interaction-pattern",
+      "interactionHint": "输入关键词过滤执行命令",
+      "vibePrompt": "Build a Raycast/Linear-style Command Palette with instant fuzzy filtering, keyboard navigation, and quick actions.",
+      "aliases": []
+    },
+    {
+      "id": 74,
+      "slug": "drag-and-drop",
+      "name": "Drag and Drop",
+      "description": "直接拖动元素完成排序、上传或移动",
+      "category": "interaction-pattern",
+      "interactionHint": "上下拖拽列表项重新排序",
+      "vibePrompt": "Enable tactile Drag and Drop list reordering using Framer Motion Reorder with elevated drag shadow.",
+      "aliases": []
+    },
+    {
+      "id": 75,
+      "slug": "autocomplete",
+      "name": "Autocomplete",
+      "description": "输入内容时实时提供补全建议",
+      "category": "interaction-pattern",
+      "interactionHint": "输入字符查看实时补全",
+      "vibePrompt": "Provide instant Autocomplete suggestions below the input with highlighted matches and click/Enter selection.",
+      "aliases": []
+    },
+    {
+      "id": 76,
+      "slug": "debounce",
+      "name": "Debounce",
+      "description": "停止连续输入后再执行搜索等操作",
+      "category": "interaction-pattern",
+      "interactionHint": "快速打字对比防抖请求",
+      "vibePrompt": "Debounce rapid input by 500ms so expensive search/API calls only fire after the user pauses typing.",
+      "aliases": []
+    },
+    {
+      "id": 77,
+      "slug": "inline-editing",
+      "name": "Inline Editing",
+      "description": "不打开新页面，直接修改当前位置的内容",
+      "category": "interaction-pattern",
+      "interactionHint": "点击文本直接原位编辑",
+      "vibePrompt": "Support Inline Editing: click text to morph into an auto-focused input, saving on Enter/blur and canceling on Esc.",
+      "aliases": []
+    },
+    {
+      "id": 78,
+      "slug": "progressive-disclosure",
+      "name": "Progressive Disclosure",
+      "description": "先展示核心功能，需要时再展开复杂选项",
+      "category": "interaction-pattern",
+      "interactionHint": "点击展开高级设置选项",
+      "vibePrompt": "Apply Progressive Disclosure by keeping the default form minimal and smoothly revealing advanced options on demand.",
+      "aliases": [
+        "渐进式披露"
+      ]
+    },
+    {
+      "id": 79,
+      "slug": "undo-pattern",
+      "name": "Undo Pattern",
+      "description": "删除或修改后允许用户短时间内撤销",
+      "category": "interaction-pattern",
+      "interactionHint": "删除条目后点击撤销恢复",
+      "vibePrompt": "Replace destructive confirmation modals with an Undo Pattern toast featuring a countdown bar to restore deleted items.",
+      "aliases": []
+    },
+    {
+      "id": 80,
+      "slug": "long-press",
+      "name": "Long Press",
+      "description": "长按元素触发更多操作",
+      "category": "interaction-pattern",
+      "interactionHint": "按住按钮 0.8s 触发操作",
+      "vibePrompt": "Implement a Long Press interaction with an animated circular SVG progress ring that triggers once held for 800ms.",
+      "aliases": []
+    },
+    {
+      "id": 81,
+      "slug": "swipe-actions",
+      "name": "Swipe Actions",
+      "description": "左右滑动列表项显示快捷操作",
+      "category": "interaction-pattern",
+      "interactionHint": "左右拖动列表项触发操作",
+      "vibePrompt": "Add mobile-style Swipe Actions using horizontal drag gestures to reveal Pin (right) and Archive/Delete (left) actions.",
+      "aliases": []
+    },
+    {
+      "id": 82,
+      "slug": "rubber-banding",
+      "name": "Rubber Banding",
+      "description": "滚动到边界后产生橡皮筋般的回弹",
+      "category": "interaction-pattern",
+      "interactionHint": "拖出边界感受橡皮筋回弹",
+      "vibePrompt": "Simulate iOS-style Rubber Banding with nonlinear elastic resistance past boundaries and snappy spring snap-back.",
+      "aliases": [
+        "橡皮筋效应"
+      ]
+    },
+    {
+      "id": 83,
+      "slug": "coyote-time",
+      "name": "Coyote Time",
+      "description": "游戏角色已经跑出悬崖，短时间内依然允许起跳",
+      "category": "interaction-pattern",
+      "interactionHint": "跑出悬崖后点击起跳",
+      "vibePrompt": "Implement game-feel Coyote Time: grant a 220ms grace window after leaving a ledge where jump input still succeeds.",
+      "aliases": []
+    },
+    {
+      "id": 84,
+      "slug": "optimistic-ui",
+      "name": "Optimistic UI",
+      "description": "点击点赞立即显示成功，后台再确认请求结果",
+      "category": "interaction-pattern",
+      "interactionHint": "点击点赞体验乐观更新",
+      "vibePrompt": "Use Optimistic UI to update like/toggle state immediately on click, rolling back gracefully if the async request fails.",
+      "aliases": [
+        "乐观更新"
+      ]
+    },
+    {
+      "id": 85,
+      "slug": "perceived-latency",
+      "name": "Perceived Latency",
+      "description": "系统实际耗时没变，但通过反馈设计让用户感觉更快",
+      "category": "interaction-pattern",
+      "interactionHint": "点击对比同等耗时加载",
+      "vibePrompt": "Reduce Perceived Latency by pairing skeleton shimmer + staged progress feedback instead of a static spinner over the same duration.",
+      "aliases": [
+        "感知延迟"
+      ]
+    },
+    {
+      "id": 86,
+      "slug": "touch-slop",
+      "name": "Touch Slop · 触摸容差",
+      "description": "允许手指按下后有 8–12px 微小抖动才判定为拖拽，避免把轻点误判成滑动",
+      "category": "tactile-precision",
+      "interactionHint": "拖出 12px 容差圈激活拖拽",
+      "aliases": [
+        "触摸容差",
+        "Touch Slop"
+      ],
+      "vibePrompt": "Implement a 10–12px Touch Slop deadzone before initiating drag gestures so slight finger jitter on tap does not trigger accidental drags."
+    },
+    {
+      "id": 87,
+      "slug": "hysteresis",
+      "name": "Hysteresis · 滞回机制",
+      "description": "开启与关闭采用不同阈值区间（如 65% 开 / 35% 关），防止边界值附近来回抖动闪烁",
+      "category": "tactile-precision",
+      "interactionHint": "拖动滑块体验双阈值滞回",
+      "aliases": [
+        "滞回机制",
+        "Hysteresis"
+      ],
+      "vibePrompt": "Add Hysteresis thresholds (distinct upper engage and lower release bounds) to prevent state flickering when pointer or scroll hovers near a boundary."
+    },
+    {
+      "id": 88,
+      "slug": "input-buffering",
+      "name": "Input Buffering · 输入缓冲",
+      "description": "角色落地前短暂提前按键会被系统记住，落地瞬间自动执行起跳，提升操作跟手度",
+      "category": "tactile-precision",
+      "interactionHint": "落地前提前点击起跳",
+      "aliases": [
+        "输入缓冲",
+        "Input Buffering"
+      ],
+      "vibePrompt": "Add a 180ms Input Buffering window so actions pressed slightly before an animation or landing completes are queued and executed immediately on readiness."
+    },
+    {
+      "id": 89,
+      "slug": "gesture-disambiguation",
+      "name": "Gesture Disambiguation · 手势消歧",
+      "description": "根据初始位移方向自动锁定为水平滑动或垂直滚动，防止斜向误触",
+      "category": "tactile-precision",
+      "interactionHint": "斜向拖动观察轴向锁定",
+      "aliases": [
+        "手势消歧",
+        "Gesture Disambiguation"
+      ],
+      "vibePrompt": "Use directional Gesture Disambiguation to lock a drag gesture to either the horizontal or vertical axis once initial movement crosses slop."
+    },
+    {
+      "id": 90,
+      "slug": "pointer-capture",
+      "name": "Pointer Capture · 指针捕获",
+      "description": "通过 setPointerCapture 锁定指针归属，鼠标拖出滑块外依然顺滑可控",
+      "category": "tactile-precision",
+      "interactionHint": "按住拖出框外仍可控制",
+      "aliases": [
+        "指针捕获",
+        "Pointer Capture"
+      ],
+      "vibePrompt": "Call element.setPointerCapture(e.pointerId) on pointerdown so slider/knob drags remain smooth and responsive even when the cursor leaves the element."
+    },
+    {
+      "id": 91,
+      "slug": "pointer-cancellation",
+      "name": "Pointer Cancellation · 指针取消",
+      "description": "按下按钮后若在松手前将指针移出按钮区域，则安全取消本次触发",
+      "category": "tactile-precision",
+      "interactionHint": "按下移出再松手取消触发",
+      "aliases": [
+        "指针取消",
+        "Pointer Cancellation"
+      ],
+      "vibePrompt": "Support Pointer Cancellation by triggering destructive or primary actions on pointerup inside the target bounds rather than pointerdown."
+    },
+    {
+      "id": 92,
+      "slug": "haptic-feedback",
+      "name": "Haptic Feedback · 触觉反馈",
+      "description": "通过差异化的微震动波形与视觉脉冲传达轻触、确认、阻尼与错误反馈",
+      "category": "tactile-precision",
+      "interactionHint": "点击体验不同强度脉冲",
+      "aliases": [
+        "触觉反馈",
+        "Haptic Feedback"
+      ],
+      "vibePrompt": "Pair key interactions with Haptic Feedback (navigator.vibrate patterns + crisp micro-pulse animation) scaled to action severity."
+    },
+    {
+      "id": 93,
+      "slug": "momentum-scrolling",
+      "name": "Momentum Scrolling · 惯性滚动",
+      "description": "松手后依据释放瞬间的速度继续滑行并按物理摩擦系数自然衰减停下",
+      "category": "tactile-precision",
+      "interactionHint": "快速甩动体验惯性滑行",
+      "aliases": [
+        "惯性滚动",
+        "Momentum Scrolling"
+      ],
+      "vibePrompt": "Apply Momentum Scrolling by carrying pointer release velocity into an exponentially decaying glide animation."
+    },
+    {
+      "id": 94,
+      "slug": "hover-intent",
+      "name": "Hover Intent · 悬停意图",
+      "description": "忽略鼠标快速划过，仅当指针在目标上短暂停留确认意图后才展开菜单",
+      "category": "tactile-precision",
+      "interactionHint": "快划不触发，停留展开菜单",
+      "aliases": [
+        "悬停意图",
+        "Hover Intent"
+      ],
+      "vibePrompt": "Implement Hover Intent with a ~180ms dwell delay or velocity check so menus do not flash open when the cursor merely passes over."
+    },
+    {
+      "id": 95,
+      "slug": "frame-pacing",
+      "name": "Frame Pacing · 帧间隔稳定性",
+      "description": "保持每帧均匀稳定的 16.6ms 渲染间隔，比单纯高平均帧率更显丝滑",
+      "category": "responsiveness-motion",
+      "interactionHint": "对比均匀帧与掉帧抖动",
+      "aliases": [
+        "帧间隔稳定性",
+        "Frame Pacing"
+      ],
+      "vibePrompt": "Optimize Frame Pacing by keeping animations on compositor-only transforms/opacity so every frame hits a steady 16.6ms budget without jank spikes."
+    },
+    {
+      "id": 96,
+      "slug": "interruptible-animation",
+      "name": "Interruptible Animation · 可中断动画",
+      "description": "动画运行到一半时接收新指令可立即平滑转向，不卡顿也不瞬移",
+      "category": "responsiveness-motion",
+      "interactionHint": "连续快速点击左右切换方向",
+      "aliases": [
+        "可中断动画",
+        "Interruptible Animation"
+      ],
+      "vibePrompt": "Make transitions Interruptible Animations using spring physics so mid-flight retargeting preserves velocity and redirects smoothly."
+    },
+    {
+      "id": 97,
+      "slug": "velocity-continuity",
+      "name": "Velocity Continuity · 速度连续性",
+      "description": "手势拖拽松手瞬间将当前速度无缝接力给后续动画，消除生硬停顿",
+      "category": "responsiveness-motion",
+      "interactionHint": "甩动滑块观察速度接力",
+      "aliases": [
+        "速度连续性",
+        "Velocity Continuity"
+      ],
+      "vibePrompt": "Preserve Velocity Continuity by passing gesture release velocity directly into the spring transition config."
+    },
+    {
+      "id": 98,
+      "slug": "object-constancy",
+      "name": "Object Constancy · 对象恒常性",
+      "description": "数据重排、过滤或视图切换时保持同一数据对象连续追踪，不凭空闪现消失",
+      "category": "responsiveness-motion",
+      "interactionHint": "切换排序观察数据条追踪",
+      "aliases": [
+        "对象恒常性",
+        "Object Constancy"
+      ],
+      "vibePrompt": "Maintain Object Constancy across data sorts and filters using keyed layout transitions so users visually track each item."
+    },
+    {
+      "id": 99,
+      "slug": "spatial-continuity",
+      "name": "Spatial Continuity · 空间连续性",
+      "description": "元素从它原本所在的空间位置展开详情并原路收回，建立明确的空间心智模型",
+      "category": "responsiveness-motion",
+      "interactionHint": "点击网格卡片原地展开收回",
+      "aliases": [
+        "空间连续性",
+        "Spatial Continuity"
+      ],
+      "vibePrompt": "Ensure Spatial Continuity by expanding modals/drawers directly from their origin trigger coordinates and collapsing back to them."
+    },
+    {
+      "id": 100,
+      "slug": "progressive-rendering",
+      "name": "Progressive Rendering · 渐进式渲染",
+      "description": "先展示骨架结构，再依次呈现文字、低清模糊占位图与高清成图",
+      "category": "responsiveness-motion",
+      "interactionHint": "点击重播渐进加载阶段",
+      "aliases": [
+        "渐进式渲染",
+        "Progressive Rendering"
+      ],
+      "vibePrompt": "Implement Progressive Rendering: render layout shell immediately, stream text, show blurred preview, then crossfade crisp imagery."
+    },
+    {
+      "id": 101,
+      "slug": "scroll-anchoring",
+      "name": "Scroll Anchoring · 滚动锚定",
+      "description": "上方动态插入新内容时自动补偿滚动偏移，保证用户当前阅读位置不被顶跑",
+      "category": "state-continuity",
+      "interactionHint": "顶部插入消息观察当前行不动",
+      "aliases": [
+        "滚动锚定",
+        "Scroll Anchoring"
+      ],
+      "vibePrompt": "Apply Scroll Anchoring by adjusting scrollTop by the height delta whenever items are prepended above the current viewport."
+    },
+    {
+      "id": 102,
+      "slug": "scroll-restoration",
+      "name": "Scroll Restoration · 滚动位置恢复",
+      "description": "从详情页返回列表时精确恢复离开前的滚动位置，无需重新往下翻找",
+      "category": "state-continuity",
+      "interactionHint": "滚动后进详情再返回恢复位置",
+      "aliases": [
+        "滚动位置恢复",
+        "Scroll Restoration"
+      ],
+      "vibePrompt": "Persist and restore list scrollTop on route/view return for seamless Scroll Restoration."
+    },
+    {
+      "id": 103,
+      "slug": "state-persistence",
+      "name": "State Persistence · 状态持久化",
+      "description": "表单草稿与偏好设置实时持久化存储，刷新页面或重启后内容依然保留",
+      "category": "state-continuity",
+      "interactionHint": "输入草稿后点击模拟刷新",
+      "aliases": [
+        "状态持久化",
+        "State Persistence"
+      ],
+      "vibePrompt": "Implement State Persistence so user inputs, filters, and drafts survive page reloads cleanly."
+    },
+    {
+      "id": 104,
+      "slug": "state-restoration",
+      "name": "State Restoration · 状态恢复",
+      "description": "意外关闭或崩溃重连后自动恢复之前的标签页、选中项与工作现场",
+      "category": "state-continuity",
+      "interactionHint": "点击模拟崩溃后恢复现场",
+      "aliases": [
+        "状态恢复",
+        "State Restoration"
+      ],
+      "vibePrompt": "Support State Restoration by serializing active workspace tab, selection, and draft state to recover seamlessly after interruption."
+    },
+    {
+      "id": 105,
+      "slug": "focus-management",
+      "name": "Focus Management · 焦点管理",
+      "description": "弹窗打开时自动将焦点移入内部，关闭后精确归还给原触发按钮",
+      "category": "state-continuity",
+      "interactionHint": "打开关闭弹窗观察焦点环归位",
+      "aliases": [
+        "焦点管理",
+        "Focus Management"
+      ],
+      "vibePrompt": "Practice strict Focus Management: trap/move focus into opened dialogs and restore focus to the invoking trigger on close."
+    },
+    {
+      "id": 106,
+      "slug": "resumption-lag",
+      "name": "Resumption Lag · 任务恢复延迟",
+      "description": "被打断后用视觉高亮标出上次操作位置，缩短用户重新接续任务的时间",
+      "category": "state-continuity",
+      "interactionHint": "模拟打断并对比上次位置提示",
+      "aliases": [
+        "任务恢复延迟",
+        "Resumption Lag"
+      ],
+      "vibePrompt": "Minimize Resumption Lag after interruptions by highlighting the last-edited row or step with a subtle visual beacon."
+    },
+    {
+      "id": 107,
+      "slug": "graceful-degradation",
+      "name": "Graceful Degradation · 优雅降级",
+      "description": "高阶视觉特效或显卡能力不可用时自动退化为简洁可靠的可用界面",
+      "category": "architecture-reliability",
+      "interactionHint": "切换模拟 GPU/特效受限降级",
+      "aliases": [
+        "优雅降级",
+        "Graceful Degradation"
+      ],
+      "vibePrompt": "Design with Graceful Degradation: detect reduced-motion or missing capabilities and fall back to crisp static layouts without breaking core flows."
+    },
+    {
+      "id": 108,
+      "slug": "progressive-enhancement",
+      "name": "Progressive Enhancement · 渐进增强",
+      "description": "以语义化核心内容为基座，按能力逐层叠加样式与交互增强",
+      "category": "architecture-reliability",
+      "interactionHint": "逐层开启 HTML/CSS/JS 增强",
+      "aliases": [
+        "渐进增强",
+        "Progressive Enhancement"
+      ],
+      "vibePrompt": "Build with Progressive Enhancement: start with accessible semantic markup, layer visual styling, then hydrate rich interactive motion."
+    },
+    {
+      "id": 109,
+      "slug": "local-first",
+      "name": "Local-First · 本地优先",
+      "description": "读写优先在本地毫秒级完成，后台静默与云端同步，告别转圈等待",
+      "category": "architecture-reliability",
+      "interactionHint": "即时切换本地状态并异步同步",
+      "aliases": [
+        "本地优先",
+        "Local-First"
+      ],
+      "vibePrompt": "Adopt a Local-First UX where edits apply in 0ms locally with a non-blocking background sync indicator."
+    },
+    {
+      "id": 110,
+      "slug": "offline-first",
+      "name": "Offline-First · 离线优先",
+      "description": "断网环境下照常记录与操作，恢复网络后自动按序回放同步队列",
+      "category": "architecture-reliability",
+      "interactionHint": "切到离线新增条目再联网同步",
+      "aliases": [
+        "离线优先",
+        "Offline-First"
+      ],
+      "vibePrompt": "Support Offline-First workflows with a visible local mutation queue that flushes automatically when connectivity returns."
+    },
+    {
+      "id": 111,
+      "slug": "idempotency",
+      "name": "Idempotency · 幂等性",
+      "description": "使用同一幂等键防止连点提交产生重复扣款或重复创建记录",
+      "category": "architecture-reliability",
+      "interactionHint": "连点支付按钮仅扣款一次",
+      "aliases": [
+        "幂等性",
+        "Idempotency"
+      ],
+      "vibePrompt": "Enforce Idempotency on critical actions using an idempotency key so rapid repeated clicks never trigger duplicate mutations."
+    },
+    {
+      "id": 112,
+      "slug": "race-condition",
+      "name": "Race Condition · 竞态条件",
+      "description": "快速切换请求时取消或丢弃过期响应，避免慢请求覆盖最新界面状态",
+      "category": "architecture-reliability",
+      "interactionHint": "快切选项对比 Abort 防竞态",
+      "aliases": [
+        "竞态条件",
+        "Race Condition"
+      ],
+      "vibePrompt": "Guard async UI updates against Race Conditions using AbortController or request sequence tokens so stale responses are discarded."
+    },
+    {
+      "id": 113,
+      "slug": "eventual-consistency",
+      "name": "Eventual Consistency · 最终一致性",
+      "description": "多端节点短暂存在状态差异，随后自动收敛达成一致",
+      "category": "architecture-reliability",
+      "interactionHint": "修改节点 A 观察节点 B 收敛",
+      "aliases": [
+        "最终一致性",
+        "Eventual Consistency"
+      ],
+      "vibePrompt": "Communicate Eventual Consistency clearly with subtle propagating/synced badges as distributed replicas converge."
+    },
+    {
+      "id": 114,
+      "slug": "finite-state-machine",
+      "name": "Finite State Machine · 有限状态机",
+      "description": "用明确的状态与合法迁移约束界面行为，杜绝不可能出现的并发状态",
+      "category": "architecture-reliability",
+      "interactionHint": "点击状态节点体验合法流转",
+      "aliases": [
+        "有限状态机",
+        "Finite State Machine"
+      ],
+      "vibePrompt": "Model complex UI flows as an explicit Finite State Machine (idle/loading/success/error) to eliminate impossible boolean combinations."
+    },
+    {
+      "id": 115,
+      "slug": "direct-manipulation",
+      "name": "Direct Manipulation · 直接操纵",
+      "description": "直接拖拉画布上的对象来调整尺寸或位置，而非填写抽象的宽高表单",
+      "category": "hci-cognition",
+      "interactionHint": "拖动右下角手柄直接缩放",
+      "aliases": [
+        "直接操纵",
+        "Direct Manipulation"
+      ],
+      "vibePrompt": "Prefer Direct Manipulation handles on canvas objects with live visual feedback over indirect numeric form inputs."
+    },
+    {
+      "id": 116,
+      "slug": "natural-mapping",
+      "name": "Natural Mapping · 自然映射",
+      "description": "控件排布与真实空间方位一一对应，无需思考即可凭直觉操作",
+      "category": "hci-cognition",
+      "interactionHint": "对比自然空间映射 vs 错位排布",
+      "aliases": [
+        "自然映射",
+        "Natural Mapping"
+      ],
+      "vibePrompt": "Apply Natural Mapping by aligning control layouts spatially with the physical or visual targets they affect."
+    },
+    {
+      "id": 117,
+      "slug": "affordance",
+      "name": "Affordance · 可供性",
+      "description": "通过形状、阴影与把手等视觉线索，一眼看出元素可点击、可拖拽或可输入",
+      "category": "hci-cognition",
+      "interactionHint": "切换无提示文本 vs 强可供性控件",
+      "aliases": [
+        "可供性",
+        "Affordance"
+      ],
+      "vibePrompt": "Signal clear Affordance using tactile elevation, cursor cues, and grip/chevron signifiers so interactive elements look actionable."
+    },
+    {
+      "id": 118,
+      "slug": "gulf-of-execution",
+      "name": "Gulf of Execution · 执行鸿沟",
+      "description": "缩短用户意图到实际操作步骤的距离，把深层菜单变成一键直达",
+      "category": "hci-cognition",
+      "interactionHint": "对比 3 步深藏菜单 vs 1 键直达",
+      "aliases": [
+        "执行鸿沟",
+        "Gulf of Execution"
+      ],
+      "vibePrompt": "Bridge the Gulf of Execution by surfacing high-frequency user intents as direct 1-click actions instead of nested menus."
+    },
+    {
+      "id": 119,
+      "slug": "gulf-of-evaluation",
+      "name": "Gulf of Evaluation · 评估鸿沟",
+      "description": "操作后清晰反馈系统当前发生了什么以及结果如何，不让用户猜状态",
+      "category": "hci-cognition",
+      "interactionHint": "对比无反馈 vs 清晰结果反馈",
+      "aliases": [
+        "评估鸿沟",
+        "Gulf of Evaluation"
+      ],
+      "vibePrompt": "Bridge the Gulf of Evaluation with immediate, unambiguous system status feedback showing what changed and whether it succeeded."
+    },
+    {
+      "id": 120,
+      "slug": "mode-error",
+      "name": "Mode Error · 模式错误",
+      "description": "强化当前所处模式的视觉标识与快捷键提示，防止在错误模式下误操作",
+      "category": "hci-cognition",
+      "interactionHint": "切换选择/擦除模式观察强提示",
+      "aliases": [
+        "模式错误",
+        "Mode Error"
+      ],
+      "vibePrompt": "Prevent Mode Errors with unmistakable mode indicators (color, cursor, banner) whenever a tool switches into a destructive or modal state."
+    },
+    {
+      "id": 121,
+      "slug": "cognitive-offloading",
+      "name": "Cognitive Offloading · 认知卸载",
+      "description": "把规则校验、进度与条件直接外化在界面上，减轻用户的短期记忆负担",
+      "category": "hci-cognition",
+      "interactionHint": "输入密码观察实时条件勾选",
+      "aliases": [
+        "认知卸载",
+        "Cognitive Offloading"
+      ],
+      "vibePrompt": "Use Cognitive Offloading by displaying live rule checklists and inline constraints instead of making users memorize requirements."
+    },
+    {
+      "id": 122,
+      "slug": "viscosity",
+      "name": "Viscosity · 认知黏滞性",
+      "description": "降低批量修改的阻力，支持全选一键应用，避免用户重复繁琐的逐项改动",
+      "category": "hci-cognition",
+      "interactionHint": "体验一键批量修改降低黏滞",
+      "aliases": [
+        "认知黏滞性",
+        "Viscosity"
+      ],
+      "vibePrompt": "Reduce UI Viscosity by providing bulk-select and batch-edit actions instead of forcing repetitive item-by-item edits."
+    },
+    {
+      "id": 123,
+      "slug": "premature-commitment",
+      "name": "Premature Commitment · 过早承诺",
+      "description": "允许用户先快速记录核心内容，分类、标签与归档等决策可以稍后再补",
+      "category": "hci-cognition",
+      "interactionHint": "先保存草稿再按需补充标签",
+      "aliases": [
+        "过早承诺",
+        "Premature Commitment"
+      ],
+      "vibePrompt": "Avoid Premature Commitment by letting users capture content immediately and deferring folder/tag/category choices."
+    },
+    {
+      "id": 124,
+      "slug": "information-scent",
+      "name": "Information Scent · 信息气味",
+      "description": "用精准的文案、数量与预览标签让用户在点击前就能预判链接背后的内容",
+      "category": "info-arch",
+      "interactionHint": "对比模糊链接 vs 高信息气味卡片",
+      "aliases": [
+        "信息气味",
+        "Information Scent"
+      ],
+      "vibePrompt": "Strengthen Information Scent on links and nav items with descriptive labels, item counts, and preview tags."
+    },
+    {
+      "id": 125,
+      "slug": "information-foraging",
+      "name": "Information Foraging · 信息觅食",
+      "description": "通过高扫读性的关键词高亮与快速标签筛选，帮助用户高效定位目标信息",
+      "category": "info-arch",
+      "interactionHint": "点击标签快速过滤定位目标",
+      "aliases": [
+        "信息觅食",
+        "Information Foraging"
+      ],
+      "vibePrompt": "Support Information Foraging with scannable card summaries, highlighted keywords, and one-click topic filters."
+    },
+    {
+      "id": 126,
+      "slug": "faceted-navigation",
+      "name": "Faceted Navigation · 分面导航",
+      "description": "通过多个正交维度（如颜色×尺寸）组合筛选，实时缩小并展示命中数量",
+      "category": "info-arch",
+      "interactionHint": "组合点击颜色与尺寸过滤",
+      "aliases": [
+        "分面导航",
+        "Faceted Navigation"
+      ],
+      "vibePrompt": "Implement Faceted Navigation with orthogonal attribute chips that combine live and display updated result counts."
+    },
+    {
+      "id": 127,
+      "slug": "semantic-distance",
+      "name": "Semantic Distance · 语义距离",
+      "description": "用贴近用户心智的自然语言替代底层技术报错码，拉近人机理解距离",
+      "category": "info-arch",
+      "interactionHint": "切换技术错误码 vs 人话提示",
+      "aliases": [
+        "语义距离",
+        "Semantic Distance"
+      ],
+      "vibePrompt": "Minimize Semantic Distance by translating system codes into clear, human-centered language and actionable next steps."
+    },
+    {
+      "id": 128,
+      "slug": "change-blindness",
+      "name": "Change Blindness · 变化盲视",
+      "description": "画面短暂闪白或跨帧切换时人眼极易忽略局部变化，连续过渡可避免盲视",
+      "category": "visual-perception",
+      "interactionHint": "对比闪断切换 vs 连续过渡",
+      "aliases": [
+        "变化盲视",
+        "Change Blindness"
+      ],
+      "vibePrompt": "Prevent Change Blindness during UI updates by animating state changes continuously rather than hard-swapping frames."
+    },
+    {
+      "id": 129,
+      "slug": "inattentional-blindness",
+      "name": "Inattentional Blindness · 无意视盲",
+      "description": "当注意力集中在主要任务时，周围静止或微弱的提示常被视而不见",
+      "category": "visual-perception",
+      "interactionHint": "数移动圆点时留意角落提示",
+      "aliases": [
+        "无意视盲",
+        "Inattentional Blindness"
+      ],
+      "vibePrompt": "Account for Inattentional Blindness by placing critical alerts near the user focal point rather than quiet distant corners."
+    },
+    {
+      "id": 130,
+      "slug": "attentional-capture",
+      "name": "Attentional Capture · 注意力捕获",
+      "description": "在克制安静的界面中用单一高对比脉冲或动效精准捕获视线焦点",
+      "category": "visual-perception",
+      "interactionHint": "观察克制网格中的唯一焦点",
+      "aliases": [
+        "注意力捕获",
+        "Attentional Capture"
+      ],
+      "vibePrompt": "Use Attentional Capture sparingly: keep the surrounding UI calm so a single pulsing or high-contrast cue draws immediate focus."
+    },
+    {
+      "id": 131,
+      "slug": "pop-out-effect",
+      "name": "Pop-out Effect · 凸显效应",
+      "description": "利用单一维度的强烈色相或形状差异，让目标元素在毫秒内被前注意视觉识别",
+      "category": "visual-perception",
+      "interactionHint": "切换单维凸显 vs 混杂查找",
+      "aliases": [
+        "凸显效应",
+        "Pop-out Effect"
+      ],
+      "vibePrompt": "Leverage the pre-attentive Pop-out Effect by differentiating key status items along a single salient visual channel (color or shape)."
+    },
+    {
+      "id": 132,
+      "slug": "figure-ground",
+      "name": "Figure-Ground · 图底关系",
+      "description": "通过暗化背景、模糊遮罩与投影抬升，明确区分前景主体与后景容器",
+      "category": "visual-perception",
+      "interactionHint": "点击切换图底分离强度",
+      "aliases": [
+        "图底关系",
+        "Figure-Ground"
+      ],
+      "vibePrompt": "Establish crisp Figure-Ground separation using backdrop dimming, subtle blur, and elevation shadows behind active foreground surfaces."
+    },
+    {
+      "id": 133,
+      "slug": "visual-weight",
+      "name": "Visual Weight · 视觉重量",
+      "description": "通过面积、对比度与饱和度调节元素的视觉分量，构建主次平衡",
+      "category": "visual-perception",
+      "interactionHint": "切换平衡 vs 失衡视觉重量",
+      "aliases": [
+        "视觉重量",
+        "Visual Weight"
+      ],
+      "vibePrompt": "Balance Visual Weight across layouts by tuning scale, contrast, and color saturation according to element priority."
+    },
+    {
+      "id": 134,
+      "slug": "visual-rhythm",
+      "name": "Visual Rhythm · 视觉节奏",
+      "description": "基于 8px 模数与规律的留白韵律排布元素，带来专业稳定的阅读呼吸感",
+      "category": "visual-perception",
+      "interactionHint": "切换杂乱间距 vs 8px 节奏",
+      "aliases": [
+        "视觉节奏",
+        "Visual Rhythm"
+      ],
+      "vibePrompt": "Maintain consistent Visual Rhythm using an 8px spacing scale and uniform card proportions."
+    },
+    {
+      "id": 135,
+      "slug": "perceptual-uniformity",
+      "name": "Perceptual Uniformity · 感知均匀性",
+      "description": "采用 OKLCH 等感知均匀色彩空间，使不同色相在同等亮度下视觉明暗一致",
+      "category": "visual-perception",
+      "interactionHint": "对比普通 HSL 与 OKLCH 均匀色阶",
+      "aliases": [
+        "感知均匀性",
+        "Perceptual Uniformity"
+      ],
+      "vibePrompt": "Use Perceptual Uniformity (OKLCH color ramps) so status badges across hues share consistent perceived brightness and contrast."
+    },
+    {
+      "id": 136,
+      "slug": "fitts-law",
+      "name": "Fitts's Law · 菲茨定律",
+      "description": "目标越大、距离越近，指向与点击所需时间越短且越不容易误触",
+      "category": "ergonomics",
+      "interactionHint": "点击大近靶 vs 小远靶测耗时",
+      "aliases": [
+        "菲茨定律",
+        "Fitts's Law"
+      ],
+      "vibePrompt": "Apply Fitts's Law by giving primary actions generous hit targets positioned close to the user's natural pointer or thumb zone."
+    },
+    {
+      "id": 137,
+      "slug": "steering-law",
+      "name": "Steering Law · 导引定律",
+      "description": "指针沿狭窄通道移动时通道越窄越长越易碰壁，宽裕路径可大幅降低出错率",
+      "category": "ergonomics",
+      "interactionHint": "移动指针穿过窄通道 vs 宽通道",
+      "aliases": [
+        "导引定律",
+        "Steering Law"
+      ],
+      "vibePrompt": "Respect the Steering Law in hover submenus and sliders by providing generous corridor width and forgiving diagonal grace zones."
+    },
+    {
+      "id": 138,
+      "slug": "optical-alignment",
+      "name": "Optical Alignment · 光学对齐",
+      "description": "对引号、圆角图标做微米级视觉边缘微调，比绝对几何对齐看起来更齐整",
+      "category": "craft-typography",
+      "interactionHint": "切换几何对齐 vs 光学对齐",
+      "aliases": [
+        "光学对齐",
+        "Optical Alignment"
+      ],
+      "vibePrompt": "Apply Optical Alignment (hanging punctuation and subtle negative margin nudges on rounded shapes) so edges look visually flush."
+    },
+    {
+      "id": 139,
+      "slug": "optical-centering",
+      "name": "Optical Centering · 光学居中",
+      "description": "播放三角形等非对称图标向右微调 +2px，让视觉重心真正落在圆心",
+      "category": "craft-typography",
+      "interactionHint": "切换几何居中 vs 光学居中 +2px",
+      "aliases": [
+        "光学居中",
+        "Optical Centering"
+      ],
+      "vibePrompt": "Use Optical Centering (e.g. translateX(+2px) on play triangles inside circular buttons) so asymmetric icons feel truly centered."
+    },
+    {
+      "id": 140,
+      "slug": "optical-sizing",
+      "name": "Optical Sizing · 光学尺寸",
+      "description": "小字号放宽字距与字重保证可读性，大标题收紧字距增强张力",
+      "category": "craft-typography",
+      "interactionHint": "切换标题与小字光学尺寸调校",
+      "aliases": [
+        "光学尺寸",
+        "Optical Sizing"
+      ],
+      "vibePrompt": "Enable Optical Sizing (tight tracking on display headings, slightly looser tracking and sturdy weight on small captions)."
+    },
+    {
+      "id": 141,
+      "slug": "glyph-overshoot",
+      "name": "Glyph Overshoot · 字形超调",
+      "description": "O/C 等圆形字母略微高出基线与顶线 1–2%，避免视觉上显得比方形字母矮",
+      "category": "craft-typography",
+      "interactionHint": "查看参考线中 O 的超调细节",
+      "aliases": [
+        "字形超调",
+        "Glyph Overshoot"
+      ],
+      "vibePrompt": "Account for Glyph Overshoot when pairing circular badges or large rounded numerals alongside flat-topped caps."
+    },
+    {
+      "id": 142,
+      "slug": "baseline-alignment",
+      "name": "Baseline Alignment · 基线对齐",
+      "description": "不同字号混排时沿统一文字基线对齐，而非生硬居中，呈现杂志级精致感",
+      "category": "craft-typography",
+      "interactionHint": "显示红线对比基线对齐",
+      "aliases": [
+        "基线对齐",
+        "Baseline Alignment"
+      ],
+      "vibePrompt": "Align mixed-size inline text, prices, and units with items-baseline (Baseline Alignment) instead of center alignment."
+    },
+    {
+      "id": 143,
+      "slug": "tabular-numerals",
+      "name": "Tabular Numerals · 等宽数字",
+      "description": "启用 font-variant-numeric: tabular-nums，使倒计时与实时跳动数字不再左右抖动",
+      "category": "craft-typography",
+      "interactionHint": "对比等宽数字 vs 比例数字抖动",
+      "aliases": [
+        "等宽数字",
+        "Tabular Numerals"
+      ],
+      "vibePrompt": "Always apply tabular-nums (font-variant-numeric: tabular-nums) to timers, counters, prices, and data tables so digits never jitter."
+    },
+    {
+      "id": 144,
+      "slug": "kerning",
+      "name": "Kerning · 字偶间距",
+      "description": "针对 AV、To 等特定字母组合微调字偶间距，消除排版中不自然的空洞感",
+      "category": "craft-typography",
+      "interactionHint": "切换原始间距 vs 字偶间距优化",
+      "aliases": [
+        "字偶间距",
+        "Kerning"
+      ],
+      "vibePrompt": "Enable optical Kerning (font-kerning: normal) and fine-tune display pair spacing for crisp editorial headlines."
+    },
+    {
+      "id": 145,
+      "slug": "dynamic-type",
+      "name": "Dynamic Type · 动态字号",
+      "description": "跟随用户字号偏好平滑放大文字并弹性重排容器，不截断也不重叠",
+      "category": "a11y-inclusive",
+      "interactionHint": "拖动 XS–XXL 字号滑块测试",
+      "aliases": [
+        "动态字号",
+        "Dynamic Type"
+      ],
+      "vibePrompt": "Support Dynamic Type scaling with relative rem units and flexible wrapping containers that never clip at 200% text size."
+    },
+    {
+      "id": 146,
+      "slug": "situational-disability",
+      "name": "Situational Disability · 情境性能力受限",
+      "description": "针对强光反光、单手握持或颠簸通勤等场景提供高对比与大热区适配",
+      "category": "a11y-inclusive",
+      "interactionHint": "切换强光/单手/颠簸场景适配",
+      "aliases": [
+        "情境性能力受限",
+        "Situational Disability"
+      ],
+      "vibePrompt": "Design for Situational Disabilities (sunlight high-contrast mode, one-handed bottom reachability, and larger touch targets in motion)."
+    },
+    {
+      "id": 147,
+      "slug": "mixed-initiative-interaction",
+      "name": "Mixed-Initiative Interaction · 混合主动性交互",
+      "description": "用户与 AI 轮流或协同推进任务，AI 在恰当时机主动给出可一键采纳的建议",
+      "category": "ai-interaction",
+      "interactionHint": "点击采纳或忽略 AI 主动建议",
+      "aliases": [
+        "混合主动性交互",
+        "Mixed-Initiative Interaction"
+      ],
+      "vibePrompt": "Design Mixed-Initiative Interaction where AI offers non-intrusive inline suggestions the user can accept, edit, or dismiss seamlessly."
+    },
+    {
+      "id": 148,
+      "slug": "adjustable-autonomy",
+      "name": "Adjustable Autonomy · 可调节自主性",
+      "description": "允许用户自由调节 AI 的权限等级：仅建议、执行前确认、或自动执行+可撤销",
+      "category": "ai-interaction",
+      "interactionHint": "滑动调节 AI 自主权限等级",
+      "aliases": [
+        "可调节自主性",
+        "Adjustable Autonomy"
+      ],
+      "vibePrompt": "Provide Adjustable Autonomy controls letting users dial AI behavior between Suggest Only, Ask Before Acting, and Auto with Undo."
+    },
+    {
+      "id": 149,
+      "slug": "trust-calibration",
+      "name": "Trust Calibration · 信任校准",
+      "description": "通过置信度、引用来源与不确定性标注，帮助用户恰当判断何时采信 AI 结果",
+      "category": "ai-interaction",
+      "interactionHint": "查看置信度与来源校准条",
+      "aliases": [
+        "信任校准",
+        "Trust Calibration"
+      ],
+      "vibePrompt": "Build Trust Calibration into AI outputs with calibrated confidence indicators, verifiable source chips, and explicit uncertainty notes."
+    },
+    {
+      "id": 150,
+      "slug": "color-tokens",
+      "name": "Color Tokens · 语义色板",
+      "description": "完整语义化色板与明暗主题 Token，一键复制色值",
+      "category": "boardui-base",
+      "interactionHint": "点击色块复制 Token",
+      "aliases": [
+        "Color Tokens",
+        "语义色板"
+      ],
+      "vibePrompt": "Use BoardUI Color Tokens (完整语义化色板与明暗主题 Token，一键复制色值) built with accessible Tailwind CSS v4 tokens and crisp interactive states."
+    },
+    {
+      "id": 151,
+      "slug": "typography-scale",
+      "name": "Typography Scale · 字体层级",
+      "description": "Display/Heading/Body/Mono 标准化字号与行高阶梯",
+      "category": "boardui-base",
+      "interactionHint": "点击切换字阶视图",
+      "aliases": [
+        "Typography Scale",
+        "字体层级"
+      ],
+      "vibePrompt": "Use BoardUI Typography Scale (Display/Heading/Body/Mono 标准化字号与行高阶梯) built with accessible Tailwind CSS v4 tokens and crisp interactive states."
+    },
+    {
+      "id": 152,
+      "slug": "accordion",
+      "name": "Accordion · 手风琴折叠",
+      "description": "FAQ 与设置分组的平滑原地展开收起面板",
+      "category": "boardui-base",
+      "interactionHint": "点击标题展开/收起",
+      "aliases": [
+        "Accordion",
+        "手风琴折叠"
+      ],
+      "vibePrompt": "Use BoardUI Accordion (FAQ 与设置分组的平滑原地展开收起面板) built with accessible Tailwind CSS v4 tokens and crisp interactive states."
+    },
+    {
+      "id": 153,
+      "slug": "announcement",
+      "name": "Announcement · 顶部公告条",
+      "description": "可关闭的产品更新与版本发布顶部横幅",
+      "category": "boardui-base",
+      "interactionHint": "点击关闭或重置公告",
+      "aliases": [
+        "Announcement",
+        "顶部公告条"
+      ],
+      "vibePrompt": "Use BoardUI Announcement (可关闭的产品更新与版本发布顶部横幅) built with accessible Tailwind CSS v4 tokens and crisp interactive states."
+    },
+    {
+      "id": 154,
+      "slug": "avatar",
+      "name": "Avatar · 头像与首字母回退",
+      "description": "用户照片头像、在线状态点与首字母色块回退",
+      "category": "boardui-base",
+      "interactionHint": "点击切换加载/回退",
+      "aliases": [
+        "Avatar",
+        "头像与首字母回退"
+      ],
+      "vibePrompt": "Use BoardUI Avatar (用户照片头像、在线状态点与首字母色块回退) built with accessible Tailwind CSS v4 tokens and crisp interactive states."
+    },
+    {
+      "id": 155,
+      "slug": "breadcrumb",
+      "name": "Breadcrumb · 面包屑导航",
+      "description": "支持中间层级自动折叠的路径面包屑导航",
+      "category": "boardui-base",
+      "interactionHint": "点击展开折叠路径",
+      "aliases": [
+        "Breadcrumb",
+        "面包屑导航"
+      ],
+      "vibePrompt": "Use BoardUI Breadcrumb (支持中间层级自动折叠的路径面包屑导航) built with accessible Tailwind CSS v4 tokens and crisp interactive states."
+    },
+    {
+      "id": 156,
+      "slug": "button",
+      "name": "Button · 多态按钮",
+      "description": "Primary / Secondary / Danger / Loading 多态按钮组",
+      "category": "boardui-base",
+      "interactionHint": "点击触发加载态",
+      "aliases": [
+        "Button",
+        "多态按钮"
+      ],
+      "vibePrompt": "Use BoardUI Button (Primary / Secondary / Danger / Loading 多态按钮组) built with accessible Tailwind CSS v4 tokens and crisp interactive states."
+    },
+    {
+      "id": 157,
+      "slug": "button-group",
+      "name": "Button Group · 组合按钮组",
+      "description": "无缝拼接的关联操作按钮排",
+      "category": "boardui-base",
+      "interactionHint": "点击切换选中操作",
+      "aliases": [
+        "Button Group",
+        "组合按钮组"
+      ],
+      "vibePrompt": "Use BoardUI Button Group (无缝拼接的关联操作按钮排) built with accessible Tailwind CSS v4 tokens and crisp interactive states."
+    },
+    {
+      "id": 158,
+      "slug": "carousel",
+      "name": "Carousel · 卡片轮播",
+      "description": "支持吸附滑动、左右箭头与指示点的卡片轮播",
+      "category": "boardui-base",
+      "interactionHint": "点击箭头切换卡片",
+      "aliases": [
+        "Carousel",
+        "卡片轮播"
+      ],
+      "vibePrompt": "Use BoardUI Carousel (支持吸附滑动、左右箭头与指示点的卡片轮播) built with accessible Tailwind CSS v4 tokens and crisp interactive states."
+    },
+    {
+      "id": 159,
+      "slug": "checkbox",
+      "name": "Checkbox · 复选框与卡片多选",
+      "description": "带弹性勾选动画的基础复选框与卡片式多选",
+      "category": "boardui-base",
+      "interactionHint": "点击勾选体验动效",
+      "aliases": [
+        "Checkbox",
+        "复选框与卡片多选"
+      ],
+      "vibePrompt": "Use BoardUI Checkbox (带弹性勾选动画的基础复选框与卡片式多选) built with accessible Tailwind CSS v4 tokens and crisp interactive states."
+    },
+    {
+      "id": 160,
+      "slug": "chip",
+      "name": "Chip · 可移除筛选芯片",
+      "description": "紧凑的已选条件芯片，支持一键移除与重置",
+      "category": "boardui-base",
+      "interactionHint": "点击 × 移除筛选芯片",
+      "aliases": [
+        "Chip",
+        "可移除筛选芯片"
+      ],
+      "vibePrompt": "Use BoardUI Chip (紧凑的已选条件芯片，支持一键移除与重置) built with accessible Tailwind CSS v4 tokens and crisp interactive states."
+    },
+    {
+      "id": 161,
+      "slug": "close-button",
+      "name": "Close Button · 关闭按钮",
+      "description": "精致克制的悬浮关闭小叉按钮与多种尺寸",
+      "category": "boardui-base",
+      "interactionHint": "悬停或点击关闭按钮",
+      "aliases": [
+        "Close Button",
+        "关闭按钮"
+      ],
+      "vibePrompt": "Use BoardUI Close Button (精致克制的悬浮关闭小叉按钮与多种尺寸) built with accessible Tailwind CSS v4 tokens and crisp interactive states."
+    },
+    {
+      "id": 162,
+      "slug": "token-input",
+      "name": "Token Input · @提及与/命令输入",
+      "description": "在输入框内将 @成员 与 /指令 实时转化为结构化芯片",
+      "category": "boardui-base",
+      "interactionHint": "点击插入 @ 或 / 令牌",
+      "aliases": [
+        "Token Input",
+        "@提及与/命令输入"
+      ],
+      "vibePrompt": "Use BoardUI Token Input (在输入框内将 @成员 与 /指令 实时转化为结构化芯片) built with accessible Tailwind CSS v4 tokens and crisp interactive states."
+    },
+    {
+      "id": 163,
+      "slug": "context-menu",
+      "name": "Context Menu · 右键上下文菜单",
+      "description": "右键（或点击）在指针位置呼出带二级子菜单的上下文菜单",
+      "category": "boardui-base",
+      "interactionHint": "右键或点击区域呼出",
+      "aliases": [
+        "Context Menu",
+        "右键上下文菜单"
+      ],
+      "vibePrompt": "Use BoardUI Context Menu (右键（或点击）在指针位置呼出带二级子菜单的上下文菜单) built with accessible Tailwind CSS v4 tokens and crisp interactive states."
+    },
+    {
+      "id": 164,
+      "slug": "color-picker",
+      "name": "Color Picker · 取色器",
+      "description": "支持色板预设、Hex 输入与实时色块预览的取色器",
+      "category": "boardui-base",
+      "interactionHint": "选择色块或输入 Hex",
+      "aliases": [
+        "Color Picker",
+        "取色器"
+      ],
+      "vibePrompt": "Use BoardUI Color Picker (支持色板预设、Hex 输入与实时色块预览的取色器) built with accessible Tailwind CSS v4 tokens and crisp interactive states."
+    },
+    {
+      "id": 165,
+      "slug": "combobox",
+      "name": "Combobox · 可搜索下拉选择",
+      "description": "边输入边过滤候选列表的可搜索组合框",
+      "category": "boardui-base",
+      "interactionHint": "输入过滤并选择模型",
+      "aliases": [
+        "Combobox",
+        "可搜索下拉选择"
+      ],
+      "vibePrompt": "Use BoardUI Combobox (边输入边过滤候选列表的可搜索组合框) built with accessible Tailwind CSS v4 tokens and crisp interactive states."
+    },
+    {
+      "id": 166,
+      "slug": "date-calendar",
+      "name": "Date Calendar · 月历日期选择",
+      "description": "直接在页面内展开的整月日历与区间选择",
+      "category": "boardui-base",
+      "interactionHint": "点击日期选择区间",
+      "aliases": [
+        "Date Calendar",
+        "月历日期选择"
+      ],
+      "vibePrompt": "Use BoardUI Date Calendar (直接在页面内展开的整月日历与区间选择) built with accessible Tailwind CSS v4 tokens and crisp interactive states."
+    },
+    {
+      "id": 167,
+      "slug": "date-picker",
+      "name": "Date Picker · 弹层日期选择器",
+      "description": "点击输入框弹出浮层月历选定单个日期",
+      "category": "boardui-base",
+      "interactionHint": "点击打开日期浮层",
+      "aliases": [
+        "Date Picker",
+        "弹层日期选择器"
+      ],
+      "vibePrompt": "Use BoardUI Date Picker (点击输入框弹出浮层月历选定单个日期) built with accessible Tailwind CSS v4 tokens and crisp interactive states."
+    },
+    {
+      "id": 168,
+      "slug": "divider",
+      "name": "Divider · 分割线",
+      "description": "单线、双线与带中间标签的内容分割线",
+      "category": "boardui-base",
+      "interactionHint": "点击切换分割线样式",
+      "aliases": [
+        "Divider",
+        "分割线"
+      ],
+      "vibePrompt": "Use BoardUI Divider (单线、双线与带中间标签的内容分割线) built with accessible Tailwind CSS v4 tokens and crisp interactive states."
+    },
+    {
+      "id": 169,
+      "slug": "dropdown",
+      "name": "Dropdown · 组合下拉菜单",
+      "description": "可组合团队、模型与快捷操作的下拉菜单",
+      "category": "boardui-base",
+      "interactionHint": "点击展开模型菜单",
+      "aliases": [
+        "Dropdown",
+        "组合下拉菜单"
+      ],
+      "vibePrompt": "Use BoardUI Dropdown (可组合团队、模型与快捷操作的下拉菜单) built with accessible Tailwind CSS v4 tokens and crisp interactive states."
+    },
+    {
+      "id": 170,
+      "slug": "file-upload",
+      "name": "File Upload · 拖拽文件上传",
+      "description": "支持拖拽投放、格式校验与上传进度条的文件上传区",
+      "category": "boardui-base",
+      "interactionHint": "点击模拟上传进度",
+      "aliases": [
+        "File Upload",
+        "拖拽文件上传"
+      ],
+      "vibePrompt": "Use BoardUI File Upload (支持拖拽投放、格式校验与上传进度条的文件上传区) built with accessible Tailwind CSS v4 tokens and crisp interactive states."
+    },
+    {
+      "id": 171,
+      "slug": "icon-button",
+      "name": "Icon Button · 图标按钮",
+      "description": "纯图标方形动作按钮，支持 Ghost/Outline/Solid 态",
+      "category": "boardui-base",
+      "interactionHint": "点击切换图标动作",
+      "aliases": [
+        "Icon Button",
+        "图标按钮"
+      ],
+      "vibePrompt": "Use BoardUI Icon Button (纯图标方形动作按钮，支持 Ghost/Outline/Solid 态) built with accessible Tailwind CSS v4 tokens and crisp interactive states."
+    },
+    {
+      "id": 172,
+      "slug": "input",
+      "name": "Input · 增强文本输入框",
+      "description": "带前后缀图标、单位提示与实时校验的输入框",
+      "category": "boardui-base",
+      "interactionHint": "输入测试校验状态",
+      "aliases": [
+        "Input",
+        "增强文本输入框"
+      ],
+      "vibePrompt": "Use BoardUI Input (带前后缀图标、单位提示与实时校验的输入框) built with accessible Tailwind CSS v4 tokens and crisp interactive states."
+    },
+    {
+      "id": 173,
+      "slug": "input-otp",
+      "name": "Input OTP · 验证码分段框",
+      "description": "支持自动跳格、退格回退与粘贴填充的验证码框",
+      "category": "boardui-base",
+      "interactionHint": "输入数字体验自动跳格",
+      "aliases": [
+        "Input OTP",
+        "验证码分段框"
+      ],
+      "vibePrompt": "Use BoardUI Input OTP (支持自动跳格、退格回退与粘贴填充的验证码框) built with accessible Tailwind CSS v4 tokens and crisp interactive states."
+    },
+    {
+      "id": 174,
+      "slug": "link-button",
+      "name": "Link Button · 链接样式按钮",
+      "description": "内联文本样式但具备完整交互态的轻量动作按钮",
+      "category": "boardui-base",
+      "interactionHint": "悬停或点击内联动作",
+      "aliases": [
+        "Link Button",
+        "链接样式按钮"
+      ],
+      "vibePrompt": "Use BoardUI Link Button (内联文本样式但具备完整交互态的轻量动作按钮) built with accessible Tailwind CSS v4 tokens and crisp interactive states."
+    },
+    {
+      "id": 175,
+      "slug": "meter",
+      "name": "Meter · 用量仪表条",
+      "description": "随用量接近上限自动变色的配额仪表条",
+      "category": "boardui-base",
+      "interactionHint": "拖动滑块看配额变色",
+      "aliases": [
+        "Meter",
+        "用量仪表条"
+      ],
+      "vibePrompt": "Use BoardUI Meter (随用量接近上限自动变色的配额仪表条) built with accessible Tailwind CSS v4 tokens and crisp interactive states."
+    },
+    {
+      "id": 176,
+      "slug": "modal",
+      "name": "Modal · 模态对话框",
+      "description": "带背景暗化与焦点锁定的标准/警示模态弹窗",
+      "category": "boardui-base",
+      "interactionHint": "点击打开模态框",
+      "aliases": [
+        "Modal",
+        "模态对话框"
+      ],
+      "vibePrompt": "Use BoardUI Modal (带背景暗化与焦点锁定的标准/警示模态弹窗) built with accessible Tailwind CSS v4 tokens and crisp interactive states."
+    },
+    {
+      "id": 177,
+      "slug": "notification",
+      "name": "Notification · 状态通知卡片",
+      "description": "带状态图标、头像与快捷操作按钮的通知卡片",
+      "category": "boardui-base",
+      "interactionHint": "点击切换通知状态",
+      "aliases": [
+        "Notification",
+        "状态通知卡片"
+      ],
+      "vibePrompt": "Use BoardUI Notification (带状态图标、头像与快捷操作按钮的通知卡片) built with accessible Tailwind CSS v4 tokens and crisp interactive states."
+    },
+    {
+      "id": 178,
+      "slug": "number-field",
+      "name": "Number Field · 步进数字框",
+      "description": "带加减步进按钮、单位与上下限约束的数字输入框",
+      "category": "boardui-base",
+      "interactionHint": "点击 +/- 增减数值",
+      "aliases": [
+        "Number Field",
+        "步进数字框"
+      ],
+      "vibePrompt": "Use BoardUI Number Field (带加减步进按钮、单位与上下限约束的数字输入框) built with accessible Tailwind CSS v4 tokens and crisp interactive states."
+    },
+    {
+      "id": 179,
+      "slug": "pagination",
+      "name": "Pagination · 分页器",
+      "description": "长页码自动省略号折叠的响应式分页控件",
+      "category": "boardui-base",
+      "interactionHint": "点击页码切换当前页",
+      "aliases": [
+        "Pagination",
+        "分页器"
+      ],
+      "vibePrompt": "Use BoardUI Pagination (长页码自动省略号折叠的响应式分页控件) built with accessible Tailwind CSS v4 tokens and crisp interactive states."
+    },
+    {
+      "id": 180,
+      "slug": "popover",
+      "name": "Popover · 锚点气泡浮层",
+      "description": "紧贴触发器锚定展开的富内容气泡卡片",
+      "category": "boardui-base",
+      "interactionHint": "点击开关气泡浮层",
+      "aliases": [
+        "Popover",
+        "锚点气泡浮层"
+      ],
+      "vibePrompt": "Use BoardUI Popover (紧贴触发器锚定展开的富内容气泡卡片) built with accessible Tailwind CSS v4 tokens and crisp interactive states."
+    },
+    {
+      "id": 181,
+      "slug": "progress",
+      "name": "Progress · 线性与环形进度",
+      "description": "支持确定进度与循环扫光态的线性/环形进度条",
+      "category": "boardui-base",
+      "interactionHint": "拖动或切换扫光态",
+      "aliases": [
+        "Progress",
+        "线性与环形进度"
+      ],
+      "vibePrompt": "Use BoardUI Progress (支持确定进度与循环扫光态的线性/环形进度条) built with accessible Tailwind CSS v4 tokens and crisp interactive states."
+    },
+    {
+      "id": 182,
+      "slug": "radio",
+      "name": "Radio · 单选与卡片单选",
+      "description": "渐变圆点单选框与带说明的卡片式单选组",
+      "category": "boardui-base",
+      "interactionHint": "点击切换方案卡片",
+      "aliases": [
+        "Radio",
+        "单选与卡片单选"
+      ],
+      "vibePrompt": "Use BoardUI Radio (渐变圆点单选框与带说明的卡片式单选组) built with accessible Tailwind CSS v4 tokens and crisp interactive states."
+    },
+    {
+      "id": 183,
+      "slug": "segmented-control",
+      "name": "Segmented Control · 分段滑块切换",
+      "description": "带平滑滑动胶囊背景的多选项分段控制器",
+      "category": "boardui-base",
+      "interactionHint": "点击切换分段胶囊",
+      "aliases": [
+        "Segmented Control",
+        "分段滑块切换"
+      ],
+      "vibePrompt": "Use BoardUI Segmented Control (带平滑滑动胶囊背景的多选项分段控制器) built with accessible Tailwind CSS v4 tokens and crisp interactive states."
+    },
+    {
+      "id": 184,
+      "slug": "search-field",
+      "name": "Search Field · 搜索输入框",
+      "description": "带搜索图标、快捷键提示与一键清空的搜索框",
+      "category": "boardui-base",
+      "interactionHint": "输入关键词并一键清空",
+      "aliases": [
+        "Search Field",
+        "搜索输入框"
+      ],
+      "vibePrompt": "Use BoardUI Search Field (带搜索图标、快捷键提示与一键清空的搜索框) built with accessible Tailwind CSS v4 tokens and crisp interactive states."
+    },
+    {
+      "id": 185,
+      "slug": "select",
+      "name": "Select · 单选列表框",
+      "description": "带内置搜索与对勾标记的受控单选列表框",
+      "category": "boardui-base",
+      "interactionHint": "点击展开并选择选项",
+      "aliases": [
+        "Select",
+        "单选列表框"
+      ],
+      "vibePrompt": "Use BoardUI Select (带内置搜索与对勾标记的受控单选列表框) built with accessible Tailwind CSS v4 tokens and crisp interactive states."
+    },
+    {
+      "id": 186,
+      "slug": "skeleton",
+      "name": "Skeleton · 骨架屏占位",
+      "description": "可一键从脉冲骨架占位平滑切换为真实内容的加载态",
+      "category": "boardui-base",
+      "interactionHint": "点击切换骨架/内容态",
+      "aliases": [
+        "Skeleton",
+        "骨架屏占位"
+      ],
+      "vibePrompt": "Use BoardUI Skeleton (可一键从脉冲骨架占位平滑切换为真实内容的加载态) built with accessible Tailwind CSS v4 tokens and crisp interactive states."
+    },
+    {
+      "id": 187,
+      "slug": "slider",
+      "name": "Slider · 单值与区间滑块",
+      "description": "支持单滑块与双端 Min/Max 区间拖动的滑块控件",
+      "category": "boardui-base",
+      "interactionHint": "拖动滑块调节数值",
+      "aliases": [
+        "Slider",
+        "单值与区间滑块"
+      ],
+      "vibePrompt": "Use BoardUI Slider (支持单滑块与双端 Min/Max 区间拖动的滑块控件) built with accessible Tailwind CSS v4 tokens and crisp interactive states."
+    },
+    {
+      "id": 188,
+      "slug": "social-button",
+      "name": "Social Button · 第三方登录按钮",
+      "description": "内置主流平台品牌图标的 OAuth 登录按钮组",
+      "category": "boardui-base",
+      "interactionHint": "点击体验第三方登录",
+      "aliases": [
+        "Social Button",
+        "第三方登录按钮"
+      ],
+      "vibePrompt": "Use BoardUI Social Button (内置主流平台品牌图标的 OAuth 登录按钮组) built with accessible Tailwind CSS v4 tokens and crisp interactive states."
+    },
+    {
+      "id": 189,
+      "slug": "spinner",
+      "name": "Spinner · 轨道光环加载器",
+      "description": "多层轨道光影旋转的现代加载指示器",
+      "category": "boardui-base",
+      "interactionHint": "点击切换尺寸与速度",
+      "aliases": [
+        "Spinner",
+        "轨道光环加载器"
+      ],
+      "vibePrompt": "Use BoardUI Spinner (多层轨道光影旋转的现代加载指示器) built with accessible Tailwind CSS v4 tokens and crisp interactive states."
+    },
+    {
+      "id": 190,
+      "slug": "switch",
+      "name": "Switch · 弹性开关",
+      "description": "带弹簧物理回弹与卡片式容器的开关控件",
+      "category": "boardui-base",
+      "interactionHint": "点击切换弹性开关",
+      "aliases": [
+        "Switch",
+        "弹性开关"
+      ],
+      "vibePrompt": "Use BoardUI Switch (带弹簧物理回弹与卡片式容器的开关控件) built with accessible Tailwind CSS v4 tokens and crisp interactive states."
+    },
+    {
+      "id": 191,
+      "slug": "table",
+      "name": "Table · 可排序吸顶表格",
+      "description": "支持表头吸顶与点击列排序的数据表格",
+      "category": "boardui-base",
+      "interactionHint": "点击表头按列排序",
+      "aliases": [
+        "Table",
+        "可排序吸顶表格"
+      ],
+      "vibePrompt": "Use BoardUI Table (支持表头吸顶与点击列排序的数据表格) built with accessible Tailwind CSS v4 tokens and crisp interactive states."
+    },
+    {
+      "id": 192,
+      "slug": "tabs",
+      "name": "Tabs · 下划线与胶囊标签页",
+      "description": "支持共享下划线滑动与胶囊样式切换的标签页",
+      "category": "boardui-base",
+      "interactionHint": "点击切换标签与样式",
+      "aliases": [
+        "Tabs",
+        "下划线与胶囊标签页"
+      ],
+      "vibePrompt": "Use BoardUI Tabs (支持共享下划线滑动与胶囊样式切换的标签页) built with accessible Tailwind CSS v4 tokens and crisp interactive states."
+    },
+    {
+      "id": 193,
+      "slug": "tag-group",
+      "name": "Tag Group · 标签组",
+      "description": "可用于筛选、点选与动态增删的标签组",
+      "category": "boardui-base",
+      "interactionHint": "点击点选或移除标签",
+      "aliases": [
+        "Tag Group",
+        "标签组"
+      ],
+      "vibePrompt": "Use BoardUI Tag Group (可用于筛选、点选与动态增删的标签组) built with accessible Tailwind CSS v4 tokens and crisp interactive states."
+    },
+    {
+      "id": 194,
+      "slug": "textarea",
+      "name": "Textarea · 自适应多行文本",
+      "description": "随输入自动增高并实时显示字数统计的文本域",
+      "category": "boardui-base",
+      "interactionHint": "输入文字看字数统计",
+      "aliases": [
+        "Textarea",
+        "自适应多行文本"
+      ],
+      "vibePrompt": "Use BoardUI Textarea (随输入自动增高并实时显示字数统计的文本域) built with accessible Tailwind CSS v4 tokens and crisp interactive states."
+    },
+    {
+      "id": 195,
+      "slug": "time-field",
+      "name": "Time Field · 分段时钟输入",
+      "description": "按小时、分钟、AM/PM 分段调节的时间输入框",
+      "category": "boardui-base",
+      "interactionHint": "点击微调时间分段",
+      "aliases": [
+        "Time Field",
+        "分段时钟输入"
+      ],
+      "vibePrompt": "Use BoardUI Time Field (按小时、分钟、AM/PM 分段调节的时间输入框) built with accessible Tailwind CSS v4 tokens and crisp interactive states."
+    },
+    {
+      "id": 196,
+      "slug": "toast",
+      "name": "Toast · 全局堆叠轻提示",
+      "description": "可从任意位置触发的自动堆叠与倒计时轻提示",
+      "category": "boardui-base",
+      "interactionHint": "点击触发堆叠 Toast",
+      "aliases": [
+        "Toast",
+        "全局堆叠轻提示"
+      ],
+      "vibePrompt": "Use BoardUI Toast (可从任意位置触发的自动堆叠与倒计时轻提示) built with accessible Tailwind CSS v4 tokens and crisp interactive states."
+    },
+    {
+      "id": 197,
+      "slug": "tree-view",
+      "name": "Tree View · 树形文件夹视图",
+      "description": "支持展开折叠、选中高亮的嵌套文件夹树视图",
+      "category": "boardui-base",
+      "interactionHint": "点击文件夹展开/折叠",
+      "aliases": [
+        "Tree View",
+        "树形文件夹视图"
+      ],
+      "vibePrompt": "Use BoardUI Tree View (支持展开折叠、选中高亮的嵌套文件夹树视图) built with accessible Tailwind CSS v4 tokens and crisp interactive states."
+    },
+    {
+      "id": 198,
+      "slug": "tooltip",
+      "name": "Tooltip · 悬停提示框",
+      "description": "悬停或聚焦时带方向箭头出现的轻量文字提示",
+      "category": "boardui-base",
+      "interactionHint": "悬停按钮显示提示框",
+      "aliases": [
+        "Tooltip",
+        "悬停提示框"
+      ],
+      "vibePrompt": "Use BoardUI Tooltip (悬停或聚焦时带方向箭头出现的轻量文字提示) built with accessible Tailwind CSS v4 tokens and crisp interactive states."
+    },
+    {
+      "id": 199,
+      "slug": "agent-thinking",
+      "name": "Agent Thinking · 智能体思考指示器",
+      "description": "展示 AI 正在推理、检索或工具调用的动态思考指示条",
+      "category": "boardui-ai-blocks",
+      "interactionHint": "点击切换思考阶段",
+      "aliases": [
+        "Agent Thinking",
+        "智能体思考指示器"
+      ],
+      "vibePrompt": "Implement BoardUI Agent Thinking block: 展示 AI 正在推理、检索或工具调用的动态思考指示条, with smooth streaming state transitions."
+    },
+    {
+      "id": 200,
+      "slug": "composer-loader",
+      "name": "Composer Loader · 输入框轨道流光加载",
+      "description": "围绕对话输入框边缘流转的轨道光带加载效果",
+      "category": "boardui-ai-blocks",
+      "interactionHint": "点击切换流光生成态",
+      "aliases": [
+        "Composer Loader",
+        "输入框轨道流光加载"
+      ],
+      "vibePrompt": "Implement BoardUI Composer Loader block: 围绕对话输入框边缘流转的轨道光带加载效果, with smooth streaming state transitions."
+    },
+    {
+      "id": 201,
+      "slug": "composer-panel",
+      "name": "Composer Panel · 双行 AI 对话输入面板",
+      "description": "含模型选择、权限模式切换与发送按钮的双行 Composer",
+      "category": "boardui-ai-blocks",
+      "interactionHint": "切换权限模式或输入",
+      "aliases": [
+        "Composer Panel",
+        "双行 AI 对话输入面板"
+      ],
+      "vibePrompt": "Implement BoardUI Composer Panel block: 含模型选择、权限模式切换与发送按钮的双行 Composer, with smooth streaming state transitions."
+    },
+    {
+      "id": 202,
+      "slug": "composer-attachments",
+      "name": "Composer Attachments · 提示词附件磁贴",
+      "description": "文件与图片磁贴逐个落入输入框上方的附件预览栏",
+      "category": "boardui-ai-blocks",
+      "interactionHint": "点击添加/移除附件磁贴",
+      "aliases": [
+        "Composer Attachments",
+        "提示词附件磁贴"
+      ],
+      "vibePrompt": "Implement BoardUI Composer Attachments block: 文件与图片磁贴逐个落入输入框上方的附件预览栏, with smooth streaming state transitions."
+    },
+    {
+      "id": 203,
+      "slug": "web-search-trail",
+      "name": "Web Search Trail · AI 联网溯源轨迹",
+      "description": "实时展示智能体检索关键词与已打开信源的溯源轨迹",
+      "category": "boardui-ai-blocks",
+      "interactionHint": "点击展开信源列表",
+      "aliases": [
+        "Web Search Trail",
+        "AI 联网溯源轨迹"
+      ],
+      "vibePrompt": "Implement BoardUI Web Search Trail block: 实时展示智能体检索关键词与已打开信源的溯源轨迹, with smooth streaming state transitions."
+    },
+    {
+      "id": 204,
+      "slug": "agent-task-list",
+      "name": "Agent Task List · 流式执行步骤日志",
+      "description": "随执行进度逐行揭示状态图标与耗时的智能体任务日志",
+      "category": "boardui-ai-blocks",
+      "interactionHint": "点击重播流式步骤",
+      "aliases": [
+        "Agent Task List",
+        "流式执行步骤日志"
+      ],
+      "vibePrompt": "Implement BoardUI Agent Task List block: 随执行进度逐行揭示状态图标与耗时的智能体任务日志, with smooth streaming state transitions."
+    },
+    {
+      "id": 205,
+      "slug": "agent-limits",
+      "name": "Agent Limits · 上下文窗口与额度卡",
+      "description": "直观展示 Context Window 占用率与 Plan 用量限额的仪表卡",
+      "category": "boardui-ai-blocks",
+      "interactionHint": "点击切换用量情景",
+      "aliases": [
+        "Agent Limits",
+        "上下文窗口与额度卡"
+      ],
+      "vibePrompt": "Implement BoardUI Agent Limits block: 直观展示 Context Window 占用率与 Plan 用量限额的仪表卡, with smooth streaming state transitions."
+    },
+    {
+      "id": 206,
+      "slug": "questionnaire",
+      "name": "Questionnaire · 计划模式分步问卷",
+      "description": "Plan 模式下一次一题引导用户澄清需求的分步问卷卡片",
+      "category": "boardui-ai-blocks",
+      "interactionHint": "点选答案进入下一步",
+      "aliases": [
+        "Questionnaire",
+        "计划模式分步问卷"
+      ],
+      "vibePrompt": "Implement BoardUI Questionnaire block: Plan 模式下一次一题引导用户澄清需求的分步问卷卡片, with smooth streaming state transitions."
+    },
+    {
+      "id": 207,
+      "slug": "agent-creator",
+      "name": "Agent Creator · 智能体角色与声线创建器",
+      "description": "可自定义智能体身份、动态头像色与语音偏好的创建面板",
+      "category": "boardui-ai-blocks",
+      "interactionHint": "切换头像颜色与声线",
+      "aliases": [
+        "Agent Creator",
+        "智能体角色与声线创建器"
+      ],
+      "vibePrompt": "Implement BoardUI Agent Creator block: 可自定义智能体身份、动态头像色与语音偏好的创建面板, with smooth streaming state transitions."
+    },
+    {
+      "id": 208,
+      "slug": "agent-progress",
+      "name": "Agent Progress · 可折叠多步任务进度",
+      "description": "支持一键折叠详情的多步骤 AI 长任务进度面板",
+      "category": "boardui-ai-blocks",
+      "interactionHint": "点击展开/折叠任务步骤",
+      "aliases": [
+        "Agent Progress",
+        "可折叠多步任务进度"
+      ],
+      "vibePrompt": "Implement BoardUI Agent Progress block: 支持一键折叠详情的多步骤 AI 长任务进度面板, with smooth streaming state transitions."
+    },
+    {
+      "id": 209,
+      "slug": "auth-card",
+      "name": "Auth Card · 登录注册与社媒认证卡",
+      "description": "集成邮箱登录、注册切换与第三方 OAuth 入口的认证卡片",
+      "category": "boardui-app-blocks",
+      "interactionHint": "切换登录/注册视图",
+      "aliases": [
+        "Auth Card",
+        "登录注册与社媒认证卡"
+      ],
+      "vibePrompt": "Build BoardUI Auth Card block: 集成邮箱登录、注册切换与第三方 OAuth 入口的认证卡片, ready for SaaS dashboards."
+    },
+    {
+      "id": 210,
+      "slug": "calendar-board",
+      "name": "Calendar Board · 月视图日程事件板",
+      "description": "带彩色事件胶囊标签的整月日程看板",
+      "category": "boardui-app-blocks",
+      "interactionHint": "点击日期查看当天日程",
+      "aliases": [
+        "Calendar Board",
+        "月视图日程事件板"
+      ],
+      "vibePrompt": "Build BoardUI Calendar Board block: 带彩色事件胶囊标签的整月日程看板, ready for SaaS dashboards."
+    },
+    {
+      "id": 211,
+      "slug": "data-grid",
+      "name": "Data Grid · 可编辑电子表格",
+      "description": "支持单元格双击编辑、多选与实时汇总的类表格网格",
+      "category": "boardui-app-blocks",
+      "interactionHint": "点击单元格直接编辑",
+      "aliases": [
+        "Data Grid",
+        "可编辑电子表格"
+      ],
+      "vibePrompt": "Build BoardUI Data Grid block: 支持单元格双击编辑、多选与实时汇总的类表格网格, ready for SaaS dashboards."
+    },
+    {
+      "id": 212,
+      "slug": "data-table",
+      "name": "Data Table · 筛选分页数据表",
+      "description": "集成了关键词过滤、行勾选与分页器的完整业务数据表",
+      "category": "boardui-app-blocks",
+      "interactionHint": "输入筛选或勾选行",
+      "aliases": [
+        "Data Table",
+        "筛选分页数据表"
+      ],
+      "vibePrompt": "Build BoardUI Data Table block: 集成了关键词过滤、行勾选与分页器的完整业务数据表, ready for SaaS dashboards."
+    },
+    {
+      "id": 213,
+      "slug": "notification-center",
+      "name": "Notification Center · 分组消息通知中心",
+      "description": "按全部/未读/提及分标签页展示并支持一键已读的消息中心",
+      "category": "boardui-app-blocks",
+      "interactionHint": "切换标签或标记已读",
+      "aliases": [
+        "Notification Center",
+        "分组消息通知中心"
+      ],
+      "vibePrompt": "Build BoardUI Notification Center block: 按全部/未读/提及分标签页展示并支持一键已读的消息中心, ready for SaaS dashboards."
+    },
+    {
+      "id": 214,
+      "slug": "settings-modal",
+      "name": "Settings Modal · 多页签设置弹窗",
+      "description": "左侧分栏导航+右侧表单的多页签受控设置中心",
+      "category": "boardui-app-blocks",
+      "interactionHint": "切换通用/存储/工具页签",
+      "aliases": [
+        "Settings Modal",
+        "多页签设置弹窗"
+      ],
+      "vibePrompt": "Build BoardUI Settings Modal block: 左侧分栏导航+右侧表单的多页签受控设置中心, ready for SaaS dashboards."
+    },
+    {
+      "id": 215,
+      "slug": "floating-sidebar",
+      "name": "Floating Sidebar · 悬浮团队侧边栏",
+      "description": "带团队切换菜单与折叠状态的悬浮式应用侧边栏",
+      "category": "boardui-app-blocks",
+      "interactionHint": "点击切换团队或折叠",
+      "aliases": [
+        "Floating Sidebar",
+        "悬浮团队侧边栏"
+      ],
+      "vibePrompt": "Build BoardUI Floating Sidebar block: 带团队切换菜单与折叠状态的悬浮式应用侧边栏, ready for SaaS dashboards."
+    },
+    {
+      "id": 216,
+      "slug": "stat-cards",
+      "name": "Stat Cards · KPI 指标与环比卡",
+      "description": "带环比涨跌芯片与底部趋势说明的业务指标卡片组",
+      "category": "boardui-app-blocks",
+      "interactionHint": "点击切换统计周期",
+      "aliases": [
+        "Stat Cards",
+        "KPI 指标与环比卡"
+      ],
+      "vibePrompt": "Build BoardUI Stat Cards block: 带环比涨跌芯片与底部趋势说明的业务指标卡片组, ready for SaaS dashboards."
+    },
+    {
+      "id": 217,
+      "slug": "revenue-chart",
+      "name": "Revenue Chart · 同比面积虚线折线图",
+      "description": "今年实线面积与去年虚线同比对比的营收趋势图",
+      "category": "boardui-charts",
+      "interactionHint": "点击切换 Q1/Q2 数据",
+      "aliases": [
+        "Revenue Chart",
+        "同比面积虚线折线图"
+      ],
+      "vibePrompt": "Render BoardUI Revenue Chart card: 今年实线面积与去年虚线同比对比的营收趋势图 using crisp responsive SVG and semantic color tokens."
+    },
+    {
+      "id": 218,
+      "slug": "activity-rings",
+      "name": "Activity Rings · 苹果风同心圆环图",
+      "description": "三层高饱和渐变同心圆环展示目标完成度",
+      "category": "boardui-charts",
+      "interactionHint": "点击切换今日/本周",
+      "aliases": [
+        "Activity Rings",
+        "苹果风同心圆环图"
+      ],
+      "vibePrompt": "Render BoardUI Activity Rings card: 三层高饱和渐变同心圆环展示目标完成度 using crisp responsive SVG and semantic color tokens."
+    },
+    {
+      "id": 219,
+      "slug": "area-chart",
+      "name": "Area Chart · 堆叠面积图",
+      "description": "支持堆叠与叠加模式切换的多系列平滑面积图",
+      "category": "boardui-charts",
+      "interactionHint": "点击切换堆叠/叠加",
+      "aliases": [
+        "Area Chart",
+        "堆叠面积图"
+      ],
+      "vibePrompt": "Render BoardUI Area Chart card: 支持堆叠与叠加模式切换的多系列平滑面积图 using crisp responsive SVG and semantic color tokens."
+    },
+    {
+      "id": 220,
+      "slug": "bar-list",
+      "name": "Bar List · 排行占比条形列表",
+      "description": "带占比背景条与渠道切换标签的排行榜列表",
+      "category": "boardui-charts",
+      "interactionHint": "点击切换流量/转化",
+      "aliases": [
+        "Bar List",
+        "排行占比条形列表"
+      ],
+      "vibePrompt": "Render BoardUI Bar List card: 带占比背景条与渠道切换标签的排行榜列表 using crisp responsive SVG and semantic color tokens."
+    },
+    {
+      "id": 221,
+      "slug": "combo-chart",
+      "name": "Combo Chart · 柱线双轴组合图",
+      "description": "柱状图（成交量）与折线图（转化率）双轴组合展示",
+      "category": "boardui-charts",
+      "interactionHint": "悬停柱体查看双指标",
+      "aliases": [
+        "Combo Chart",
+        "柱线双轴组合图"
+      ],
+      "vibePrompt": "Render BoardUI Combo Chart card: 柱状图（成交量）与折线图（转化率）双轴组合展示 using crisp responsive SVG and semantic color tokens."
+    },
+    {
+      "id": 222,
+      "slug": "contributions-heatmap",
+      "name": "Contributions Heatmap · GitHub 活跃热力图",
+      "description": "52 周提交活跃度绿色色阶矩阵热力图",
+      "category": "boardui-charts",
+      "interactionHint": "悬停格子查看提交数",
+      "aliases": [
+        "Contributions Heatmap",
+        "GitHub 活跃热力图"
+      ],
+      "vibePrompt": "Render BoardUI Contributions Heatmap card: 52 周提交活跃度绿色色阶矩阵热力图 using crisp responsive SVG and semantic color tokens."
+    },
+    {
+      "id": 223,
+      "slug": "earnings-chart",
+      "name": "Earnings Chart · 周期对比柱状图",
+      "description": "带本期/上期双柱对比的收益柱状图卡片",
+      "category": "boardui-charts",
+      "interactionHint": "点击切换月/季对比",
+      "aliases": [
+        "Earnings Chart",
+        "周期对比柱状图"
+      ],
+      "vibePrompt": "Render BoardUI Earnings Chart card: 带本期/上期双柱对比的收益柱状图卡片 using crisp responsive SVG and semantic color tokens."
+    },
+    {
+      "id": 224,
+      "slug": "funnel-chart",
+      "name": "Funnel Chart · 漏斗转化率图",
+      "description": "阶梯渐变漏斗与各环节转化率胶囊标识",
+      "category": "boardui-charts",
+      "interactionHint": "点击高亮漏斗阶段",
+      "aliases": [
+        "Funnel Chart",
+        "漏斗转化率图"
+      ],
+      "vibePrompt": "Render BoardUI Funnel Chart card: 阶梯渐变漏斗与各环节转化率胶囊标识 using crisp responsive SVG and semantic color tokens."
+    },
+    {
+      "id": 225,
+      "slug": "heatmap-chart",
+      "name": "Heatmap Chart · 矩阵热力图",
+      "description": "随主题色阶变化的二维时段×星期矩阵热力图",
+      "category": "boardui-charts",
+      "interactionHint": "切换色阶主题",
+      "aliases": [
+        "Heatmap Chart",
+        "矩阵热力图"
+      ],
+      "vibePrompt": "Render BoardUI Heatmap Chart card: 随主题色阶变化的二维时段×星期矩阵热力图 using crisp responsive SVG and semantic color tokens."
+    },
+    {
+      "id": 226,
+      "slug": "most-active-days",
+      "name": "Most Active Days · 星期活跃柱状图",
+      "description": "周一至周日活跃柱状图，高亮峰值日",
+      "category": "boardui-charts",
+      "interactionHint": "点击柱状高亮峰值",
+      "aliases": [
+        "Most Active Days",
+        "星期活跃柱状图"
+      ],
+      "vibePrompt": "Render BoardUI Most Active Days card: 周一至周日活跃柱状图，高亮峰值日 using crisp responsive SVG and semantic color tokens."
+    },
+    {
+      "id": 227,
+      "slug": "radar-chart",
+      "name": "Radar Chart · 多维能力雷达图",
+      "description": "支持填充、描边与评分点的多维度雷达图",
+      "category": "boardui-charts",
+      "interactionHint": "点击切换对比模型",
+      "aliases": [
+        "Radar Chart",
+        "多维能力雷达图"
+      ],
+      "vibePrompt": "Render BoardUI Radar Chart card: 支持填充、描边与评分点的多维度雷达图 using crisp responsive SVG and semantic color tokens."
+    },
+    {
+      "id": 228,
+      "slug": "radial-gauge",
+      "name": "Radial Gauge · 半圆与环形仪表盘",
+      "description": "半圆堆叠仪表盘与环形进度读数卡片",
+      "category": "boardui-charts",
+      "interactionHint": "点击切换指标阈值",
+      "aliases": [
+        "Radial Gauge",
+        "半圆与环形仪表盘"
+      ],
+      "vibePrompt": "Render BoardUI Radial Gauge card: 半圆堆叠仪表盘与环形进度读数卡片 using crisp responsive SVG and semantic color tokens."
+    },
+    {
+      "id": 229,
+      "slug": "line-chart",
+      "name": "Line Chart · 平滑曲线面积图",
+      "description": "支持平滑曲线与折线模式切换的柔和面积折线图",
+      "category": "boardui-charts",
+      "interactionHint": "点击切换平滑/折线",
+      "aliases": [
+        "Line Chart",
+        "平滑曲线面积图"
+      ],
+      "vibePrompt": "Render BoardUI Line Chart card: 支持平滑曲线与折线模式切换的柔和面积折线图 using crisp responsive SVG and semantic color tokens."
+    },
+    {
+      "id": 230,
+      "slug": "sankey-chart",
+      "name": "Sankey Chart · 桑基流向占比图",
+      "description": "展示流量从来源到转化节点的带状流向与占比",
+      "category": "boardui-charts",
+      "interactionHint": "悬停流向带高亮路径",
+      "aliases": [
+        "Sankey Chart",
+        "桑基流向占比图"
+      ],
+      "vibePrompt": "Render BoardUI Sankey Chart card: 展示流量从来源到转化节点的带状流向与占比 using crisp responsive SVG and semantic color tokens."
+    },
+    {
+      "id": 231,
+      "slug": "scatter-chart",
+      "name": "Scatter & Bubble Chart · 散点气泡相关图",
+      "description": "展示两维相关性与第三维气泡大小的散点图",
+      "category": "boardui-charts",
+      "interactionHint": "点击切换气泡大小映射",
+      "aliases": [
+        "Scatter & Bubble Chart",
+        "散点气泡相关图"
+      ],
+      "vibePrompt": "Render BoardUI Scatter & Bubble Chart card: 展示两维相关性与第三维气泡大小的散点图 using crisp responsive SVG and semantic color tokens."
+    },
+    {
+      "id": 232,
+      "slug": "sleep-score-card",
+      "name": "Sleep Score Card · 睡眠评分环形图",
+      "description": "大字号总分环形图搭配深睡/浅睡/REM 拆解",
+      "category": "boardui-charts",
+      "interactionHint": "点击查看阶段拆解",
+      "aliases": [
+        "Sleep Score Card",
+        "睡眠评分环形图"
+      ],
+      "vibePrompt": "Render BoardUI Sleep Score Card card: 大字号总分环形图搭配深睡/浅睡/REM 拆解 using crisp responsive SVG and semantic color tokens."
+    },
+    {
+      "id": 233,
+      "slug": "stage-bars",
+      "name": "Stage Bars · 圆角胶囊阶段漏斗",
+      "description": "用圆角横向胶囊条直观呈现各阶段数量衰减",
+      "category": "boardui-charts",
+      "interactionHint": "点击阶段查看留存率",
+      "aliases": [
+        "Stage Bars",
+        "圆角胶囊阶段漏斗"
+      ],
+      "vibePrompt": "Render BoardUI Stage Bars card: 用圆角横向胶囊条直观呈现各阶段数量衰减 using crisp responsive SVG and semantic color tokens."
+    },
+    {
+      "id": 234,
+      "slug": "steps-chart",
+      "name": "Steps Chart · 每日步数目标线图",
+      "description": "每日柱状图叠加虚线目标基准线的健康图表",
+      "category": "boardui-charts",
+      "interactionHint": "点击切换目标基准线",
+      "aliases": [
+        "Steps Chart",
+        "每日步数目标线图"
+      ],
+      "vibePrompt": "Render BoardUI Steps Chart card: 每日柱状图叠加虚线目标基准线的健康图表 using crisp responsive SVG and semantic color tokens."
+    },
+    {
+      "id": 235,
+      "slug": "chat-starter",
+      "name": "Chat Starter · 极简 AI 对话启动模板",
+      "description": "开箱即用的单智能体对话界面，含预设提示词与流式回复",
+      "category": "boardui-templates",
+      "interactionHint": "点击预设问题体验对话",
+      "aliases": [
+        "Chat Starter",
+        "极简 AI 对话启动模板"
+      ],
+      "vibePrompt": "Compose BoardUI Chat Starter full-screen layout: 开箱即用的单智能体对话界面，含预设提示词与流式回复."
+    },
+    {
+      "id": 236,
+      "slug": "multi-agent-chat",
+      "name": "Multi-agent Chat · 多智能体群聊工作台",
+      "description": "多角色动态头像同屏协作、支持单聊与群聊切换的工作台",
+      "category": "boardui-templates",
+      "interactionHint": "点击切换群聊/单聊",
+      "aliases": [
+        "Multi-agent Chat",
+        "多智能体群聊工作台"
+      ],
+      "vibePrompt": "Compose BoardUI Multi-agent Chat full-screen layout: 多角色动态头像同屏协作、支持单聊与群聊切换的工作台."
+    },
+    {
+      "id": 237,
+      "slug": "ai-chat-studio",
+      "name": "AI Chat Studio · 对话+代码分屏工作台",
+      "description": "左侧多轮对话流 + 右侧实时代码预览面板的 AI Studio",
+      "category": "boardui-templates",
+      "interactionHint": "点击切换预览/代码",
+      "aliases": [
+        "AI Chat Studio",
+        "对话+代码分屏工作台"
+      ],
+      "vibePrompt": "Compose BoardUI AI Chat Studio full-screen layout: 左侧多轮对话流 + 右侧实时代码预览面板的 AI Studio."
+    },
+    {
+      "id": 238,
+      "slug": "ai-image-generation",
+      "name": "AI Image Generation · 提示词生图画廊",
+      "description": "提示词时间线搭配生成画框与历史作品画廊面板",
+      "category": "boardui-templates",
+      "interactionHint": "点击生成或切换画廊",
+      "aliases": [
+        "AI Image Generation",
+        "提示词生图画廊"
+      ],
+      "vibePrompt": "Compose BoardUI AI Image Generation full-screen layout: 提示词时间线搭配生成画框与历史作品画廊面板."
+    },
+    {
+      "id": 239,
+      "slug": "ai-profile",
+      "name": "AI Profile · AI 贡献热力个人主页",
+      "description": "整合热力图、Token 消耗统计与常用模型的个人主页",
+      "category": "boardui-templates",
+      "interactionHint": "点击切换统计维度",
+      "aliases": [
+        "AI Profile",
+        "AI 贡献热力个人主页"
+      ],
+      "vibePrompt": "Compose BoardUI AI Profile full-screen layout: 整合热力图、Token 消耗统计与常用模型的个人主页."
+    },
+    {
+      "id": 240,
+      "slug": "finance-dashboard",
+      "name": "Finance Dashboard · 财务现金流看板",
+      "description": "整合桑基现金流、支出圆环与交易明细表的财务总览",
+      "category": "boardui-templates",
+      "interactionHint": "点击切换收支视角",
+      "aliases": [
+        "Finance Dashboard",
+        "财务现金流看板"
+      ],
+      "vibePrompt": "Compose BoardUI Finance Dashboard full-screen layout: 整合桑基现金流、支出圆环与交易明细表的财务总览."
+    },
+    {
+      "id": 241,
+      "slug": "home-dashboard",
+      "name": "Home Dashboard · 业务营收与客户总览",
+      "description": "顶部 KPI 指标卡 + 营收趋势折线 + 客户表格首页",
+      "category": "boardui-templates",
+      "interactionHint": "点击刷新实时指标",
+      "aliases": [
+        "Home Dashboard",
+        "业务营收与客户总览"
+      ],
+      "vibePrompt": "Compose BoardUI Home Dashboard full-screen layout: 顶部 KPI 指标卡 + 营收趋势折线 + 客户表格首页."
+    },
+    {
+      "id": 242,
+      "slug": "marketing-dashboard",
+      "name": "Marketing Dashboard · 增长漏斗营销看板",
+      "description": "获客漏斗、投放花费图与活动效果列表营销看板",
+      "category": "boardui-templates",
+      "interactionHint": "点击切换投放渠道",
+      "aliases": [
+        "Marketing Dashboard",
+        "增长漏斗营销看板"
+      ],
+      "vibePrompt": "Compose BoardUI Marketing Dashboard full-screen layout: 获客漏斗、投放花费图与活动效果列表营销看板."
+    },
+    {
+      "id": 243,
+      "slug": "medical-profile",
+      "name": "Medical Profile · 医疗健康体征档案",
+      "description": "患者基础信息卡、周区间切换与重点健康告警面板",
+      "category": "boardui-templates",
+      "interactionHint": "点击切换患者体征",
+      "aliases": [
+        "Medical Profile",
+        "医疗健康体征档案"
+      ],
+      "vibePrompt": "Compose BoardUI Medical Profile full-screen layout: 患者基础信息卡、周区间切换与重点健康告警面板."
+    },
+    {
+      "id": 244,
+      "slug": "project-board",
+      "name": "Project Board · AI 项目看板与任务面板",
+      "description": "支持列间移动任务卡、评论计数与 Token 消耗的项目看板",
+      "category": "boardui-templates",
+      "interactionHint": "点击任务卡推进状态",
+      "aliases": [
+        "Project Board",
+        "AI 项目看板与任务面板"
+      ],
+      "vibePrompt": "Compose BoardUI Project Board full-screen layout: 支持列间移动任务卡、评论计数与 Token 消耗的项目看板."
+    }
+  ]
+}
