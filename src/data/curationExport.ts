@@ -1,5 +1,5 @@
 import { EFFECTS } from './effects'
-import { zipTextFile } from './zipTextFile'
+import { zipTextFiles } from './zipTextFile'
 import { compactRules, selectedAssets } from '../../bin/curation-rules.mjs'
 
 export const exportFiles = ['AGENTS.md', 'CLAUDE.md', '.cursorrules', 'vibe-library.json'] as const
@@ -22,7 +22,7 @@ export function exportCuration(
 
   const rules = compactRules(selection)
   if (filename === '.cursorrules') {
-    return new File(zipTextFile(filename, rules), 'cursor-rules.zip', { type: 'application/zip' })
+    return new File(zipTextFiles([[filename, rules]]), 'cursor-rules.zip', { type: 'application/zip' })
   }
   return new File([rules], filename, { type: 'text/markdown;charset=utf-8' })
 }

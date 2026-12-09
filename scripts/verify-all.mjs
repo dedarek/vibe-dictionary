@@ -9,6 +9,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import postcss from 'postcss'
 import ts from 'typescript'
 import { createServer } from 'vite'
+import { checkGalleryKit } from './verify-gallery-kit.mjs'
 import { checkGalleryPreferences } from './verify-gallery-preferences.mjs'
 import { checkMcpResources } from './verify-mcp-resources.mjs'
 import { checkRenderParity, renderExport } from './verify-rendered-exports.mjs'
@@ -172,6 +173,7 @@ async function checkStages(temp, renderedExports) {
     optimizeDeps: { noDiscovery: true, include: [] },
   })
   try {
+    await checkGalleryKit(vite, root, temp, effects)
     await checkBoardStyleStates(vite, temp)
     const { EFFECTS, searchAssets } = await vite.ssrLoadModule('/src/data/effects.ts')
     const { default: previewAssets } = await vite.ssrLoadModule('/src/data/catalog.json?preview-index')

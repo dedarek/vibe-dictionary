@@ -47,6 +47,8 @@ The offline CLI offers the same five presets. Run `vibe-dict preset list` to see
 
 Open **预设 → 导出当前策展** and click a filename. `AGENTS.md`, `CLAUDE.md`, and `.cursorrules` contain a snapshot of your current favorites with their implementation prompts, the banned assets, and the rule for remaining catalog entries. Extract `cursor-rules.zip` to get the exact `.cursorrules` filename. Place the rule file in your project root, or merge its design rules into your existing file. Export again after changing your curation.
 
+Choose **下载设计包 (.zip)** in the same menu to download the favorited TSX, dependency manifest, design rules, preferences and license notices. Extract the archive into an empty directory. Its contents match the default CLI `export-kit` for the same selection. With no favorites, the kit still includes your rules and bans.
+
 To keep an existing instructions file in sync with the active project preferences, run these commands from the project root. The second command is suitable for CI.
 
 ```sh

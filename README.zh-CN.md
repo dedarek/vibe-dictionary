@@ -36,6 +36,8 @@ vibe-dict curate changes.json
 
 MCP 对应工具为 `list_presets`、`preview_preset` 和 `apply_preset`。后两者均接受预设 `id`，把预览返回的 `revision` 传给 `apply_preset` 的 `expectedRevision` 即可核对变更。
 
+在「预设 → 导出当前策展」点击「下载设计包 (.zip)」，即可下载收藏组件的 TSX、依赖清单、设计规则、偏好和许可证。解压后的目录与同一策展下 CLI 默认导出的设计包一致。收藏为空时也可以导出规则和黑名单。
+
 在「导出当前策展」选择 `AGENTS.md`、`CLAUDE.md` 或 Cursor 规则。Cursor 下载包解压后得到 `.cursorrules`。将规则合并到项目已有指令，或把 JSON 放到项目根目录供 CLI 和 MCP 共用。本地画廊、CLI 和 MCP 共用项目偏好文件，启动 Vite 前可通过 `VIBE_LIBRARY_PATH` 指定文件。收藏或拉黑单个资产会保留其他资产的修改。同一资产出现冲突，或应用预设时列表已变，画廊会载入最新结果供你重新选择。在线画廊保存在当前浏览器，并同步同源标签页。
 
 项目已有 `AGENTS.md` 时，可在项目根目录运行下面两条命令。第一条把当前偏好写入标记段落，之后同步只更新该段，保留前后的项目指令。第二条适合放入 CI，文件缺失、规则过期或读取失败时退出码为 1，规则一致时为 0。

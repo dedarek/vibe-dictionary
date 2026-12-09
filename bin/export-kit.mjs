@@ -1,7 +1,8 @@
 import fs from 'node:fs'
 import path from 'node:path'
-import { componentBasename, readComponentSnippet } from './add-component.mjs'
-import { compactRules, selectedProjectAssets } from './curation-rules.mjs'
+import { readComponentSnippet } from './add-component.mjs'
+import { selectedProjectAssets } from './curation-rules.mjs'
+import { kitComponent, kitDocuments } from './kit-format.mjs'
 import { withSharedMedia } from './shared-media.mjs'
 
 const notices = [
@@ -13,10 +14,9 @@ const notices = [
 function emitKit(root, chosen, sharedMedia, { mkdir, write }) {
   mkdir('components')
   const writtenMedia = new Set()
-  const components = chosen.preferred.map(({ id, slug }) => {
-    const snippet = readComponentSnippet(root, slug)
-    const file = `components/${componentBasename(slug)}.tsx`
-    const component = { id, slug, file, componentName: snippet.componentName, dependencies: snippet.dependencies }
+  const components = chosen.preferred.map(asset => {
+    const snippet = readComponentSnippet(root, asset.slug)
+    const component = kitComponent(asset, snippet)
     let code = snippet.code
     if (sharedMedia) {
       const shared = withSharedMedia(code)
@@ -29,16 +29,11 @@ function emitKit(root, chosen, sharedMedia, { mkdir, write }) {
         writtenMedia.add(asset)
       }
     }
-    write(file, code)
+    write(component.file, code)
     return component
   })
-  const dependencies = [...new Set(components.flatMap(component => component.dependencies))].sort()
-  const writeJson = (file, value) => write(file, JSON.stringify(value, null, 2) + '\n')
-  writeJson('manifest.json', { version: 1, components, dependencies })
-  writeJson('vibe-library.json', {
-    version: 1, favorites: chosen.preferred.map(asset => asset.id), deleted: chosen.banned.map(asset => asset.id),
-  })
-  write('AGENTS.md', compactRules(chosen))
+  const { documents, dependencies } = kitDocuments(chosen, components)
+  for (const [file, text] of Object.entries(documents)) write(file, text)
   mkdir('licenses')
   for (const [source, target] of notices) write(target, fs.readFileSync(path.join(root, source)))
   return { components: components.length, banned: chosen.banned.length, dependencies,

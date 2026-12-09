@@ -1,3 +1,5 @@
+import { snippetIssue } from '../../bin/component-source.mjs'
+
 export interface Snippet {
   slug: string
   componentName: string
@@ -11,8 +13,7 @@ export async function getSnippet(slug: string, signal: AbortSignal): Promise<Sni
   const response = await fetch(url, { signal })
   if (!response.ok) throw new Error(`Source request failed (${response.status})`)
   const snippet = await response.json()
-  if (snippet?.slug !== slug || typeof snippet.code !== 'string' || !Array.isArray(snippet.dependencies)) {
-    throw new Error('Invalid component source')
-  }
+  const issue = snippetIssue(snippet, slug)
+  if (issue) throw new Error(issue)
   return snippet
 }

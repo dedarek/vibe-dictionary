@@ -1,6 +1,9 @@
 import fs from 'node:fs'
 import path from 'node:path'
+import { snippetIssue } from './component-source.mjs'
 import { createCurationStore } from './curation.mjs'
+
+export { snippetIssue }
 
 // These identifiers connect CLI lookups, curation entries and the snippet filenames.
 export function catalogIssues(effects) {
@@ -19,16 +22,6 @@ export function catalogIssues(effects) {
     slugs.add(slug)
   }
   return issues
-}
-
-export function snippetIssue(snippet, slug) {
-  if (snippet?.slug !== slug) return 'Snippet slug must match its filename.'
-  if (typeof snippet.code !== 'string' || !snippet.code.trim()) return 'Missing TSX source.'
-  if (typeof snippet.componentName !== 'string' || !snippet.componentName.trim()) return 'Missing component name.'
-  if (!['demo', 'boardui'].includes(snippet.sourceType)) return 'Unknown snippet source type.'
-  if (!Array.isArray(snippet.dependencies) || !snippet.dependencies.every(dep => typeof dep === 'string' && dep.trim())) {
-    return 'Invalid snippet dependencies.'
-  }
 }
 
 export function diagnose(root) {

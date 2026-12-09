@@ -34,12 +34,24 @@ function matchesPreset(active: ReadonlySet<string>, presetSlugs: string[]) {
   return active.size === presetSlugs.length && presetSlugs.every((slug) => active.has(slug))
 }
 
+function saveFile(file: File) {
+  const url = URL.createObjectURL(file)
+  const link = document.createElement('a')
+  link.href = url
+  link.download = file.name
+  link.click()
+  window.setTimeout(() => URL.revokeObjectURL(url), 0)
+}
+
 export function PresetSwitcherModal({
   isOpen, onClose, activeFavorites, activeDeleted, onApplyPreset, onResetCuration,
 }: PresetSwitcherModalProps) {
   const headingId = useId()
   const dialogRef = useRef<HTMLDialogElement>(null)
   const fileInputRef = useRef<HTMLInputElement>(null)
+  const kitRequest = useRef<AbortController | null>(null)
+  const [packing, setPacking] = useState(false)
+  const [kitError, setKitError] = useState<string | null>(null)
   const importRequest = useRef(0)
   const [importError, setImportError] = useState<string | null>(null)
 
@@ -48,9 +60,13 @@ export function PresetSwitcherModal({
     if (!isOpen || !dialog) return
 
     setImportError(null)
+    setKitError(null)
+    setPacking(false)
     dialog.showModal()
     return () => {
       importRequest.current += 1
+      kitRequest.current?.abort()
+      kitRequest.current = null
       dialog.close()
     }
   }, [isOpen])
@@ -60,6 +76,7 @@ export function PresetSwitcherModal({
 
   function close() {
     importRequest.current += 1
+    kitRequest.current?.abort()
     onClose()
   }
 
@@ -68,14 +85,26 @@ export function PresetSwitcherModal({
     close()
   }
 
-  function download(filename: typeof exportFiles[number]) {
-    const file = exportCuration(filename, favorites, deleted)
-    const url = URL.createObjectURL(file)
-    const link = document.createElement('a')
-    link.href = url
-    link.download = file.name
-    link.click()
-    window.setTimeout(() => URL.revokeObjectURL(url), 0)
+  async function downloadKit() {
+    if (kitRequest.current) return
+    const request = new AbortController()
+    kitRequest.current = request
+    setPacking(true)
+    setKitError(null)
+    try {
+      const { exportDesignKit } = await import('../data/designKit')
+      request.signal.throwIfAborted()
+      const file = await exportDesignKit(favorites, deleted, request.signal)
+      if (!request.signal.aborted) saveFile(file)
+    } catch {
+      if (!request.signal.aborted) setKitError('设计包下载失败，请重试。')
+    } finally {
+      request.abort()
+      if (kitRequest.current === request) {
+        kitRequest.current = null
+        setPacking(false)
+      }
+    }
   }
 
   async function importLibrary(event: ChangeEvent<HTMLInputElement>) {
@@ -150,12 +179,17 @@ export function PresetSwitcherModal({
             <legend className="mb-2 text-sm font-medium">导出当前策展</legend>
             <div className="grid grid-cols-2 gap-1.5 sm:flex">
               {exportFiles.map(filename => (
-                <button key={filename} type="button" onClick={() => download(filename)}
+                <button key={filename} type="button" onClick={() => saveFile(exportCuration(filename, favorites, deleted))}
                   className={`min-h-11 min-w-0 grow rounded-lg border border-zinc-200 px-1 font-mono text-xs hover:bg-zinc-100 active:bg-zinc-200 in-[.dark]:border-zinc-700 in-[.dark]:hover:bg-zinc-800 in-[.dark]:active:bg-zinc-700 ${focusClass}`}>
                   {filename}{filename === '.cursorrules' && ' (ZIP)'}
                 </button>
               ))}
             </div>
+            <button type="button" onClick={downloadKit} disabled={packing} aria-busy={packing}
+              className={`${actionClass} mt-1.5 w-full border border-zinc-200 disabled:opacity-60 in-[.dark]:border-zinc-700`}>
+              {packing ? '正在打包…' : '下载设计包 (.zip)'}
+            </button>
+            {kitError && <p role="alert" className="mt-2 px-3 text-sm text-red-700 in-[.dark]:text-red-400">{kitError}</p>}
           </fieldset>
           {importError && <p role="alert" className="mb-2 px-3 text-sm text-red-700 in-[.dark]:text-red-400">{importError}</p>}
           <div className="flex flex-wrap items-center gap-x-1">

@@ -1,13 +1,11 @@
 import { randomUUID } from 'node:crypto'
 import fs from 'node:fs'
 import path from 'node:path'
-import { snippetIssue } from './doctor.mjs'
+import { componentBasename, snippetIssue } from './component-source.mjs'
+
+export { componentBasename }
 
 export const defaultComponentDirectory = 'src/components/vibe'
-
-export function componentBasename(slug) {
-  return slug.split('-').map(word => word.replace(/^\d*[a-z]/, prefix => prefix.toUpperCase())).join('')
-}
 
 export function readComponentSnippet(root, slug) {
   const snippet = JSON.parse(fs.readFileSync(path.join(root, 'public/snippets', slug + '.json'), 'utf8'))

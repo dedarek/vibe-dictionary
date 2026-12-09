@@ -115,3 +115,6 @@ All 404 preview routes and snippets, offline CLI/MCP, TypeScript, production and
 Iteration 40 — Added `vibe-dict diff` to turn a gallery or design-kit snapshot into a list of status changes for CLI or MCP.
 Tests applied a gallery export and a full-catalog selection, preserved unrelated edits, rejected a conflicting batch and replayed an empty diff without rewriting preferences.
 All 404 snippets, offline CLI/MCP, TypeScript, production and Pages checks passed. Stats: 404 allowed, 0 favorites, 0 banned.
+Iteration 41 — The gallery now downloads a design-kit ZIP with favorited TSX, the dependency manifest, rules, preferences and license notices.
+Extracted ZIPs matched CLI exports byte-for-byte for all 404 favorites, mixed curation and bans alone. Desktop light and mobile dark downloads, retry and cancellation passed.
+All 404 snippets, offline CLI/MCP, TypeScript, production and Pages checks passed. Stats: 404 allowed, 0 favorites, 0 banned.
