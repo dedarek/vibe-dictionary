@@ -1,0 +1,31 @@
+# Contributing to Vibe Dictionary
+
+Use Node.js 22 and run `npm ci` from the checkout. Start the gallery with `npm run dev -- --port 5174`. The terminal prints the URL. [中文使用指南](README.zh-CN.md)
+
+## Add an authentic case
+
+1. Start with an interaction from the original product. Include a reference in the PR and describe one action a reviewer can take and the result they should see. Compare the density, control states and light/dark surfaces with [AppleControlCenter](src/demos/BigTechAuthenticCasesDemos.tsx).
+2. Choose an unused positive ID and a unique lowercase kebab-case slug. Add a record to [catalog.json](src/data/catalog.json) in the `big-tech-authentic` category. Use the same metadata in [bigTechAuthenticPack.ts](src/data/bigTechAuthenticPack.ts). IDs persist in project preferences and slugs appear in imports and agent rules, so preserve both when editing an existing case.
+3. Export the interactive component from its brand module. Register the slug and export in [BigTechAuthenticRegistry.tsx](src/demos/BigTechAuthenticRegistry.tsx), following `apple(m => m.AppleControlCenter)`. [DemoRegistry.tsx](src/demos/DemoRegistry.tsx) already includes that map. For a new brand, add its lazy pack, extend the pack’s brand type, and add the brand filter key and sidebar entry in [App.tsx](src/App.tsx).
+4. Give the card the available width and let its contents set its height. Use brand tokens in both themes. For photos, use `portraitPhoto`, `abstractArtwork` or `watchPhoto` from [studioImages.ts](src/data/studioImages.ts). Use CSS, SVG, Canvas or Lucide for drawn elements.
+5. Run `node scripts/generate-snippets.mjs` and include the generated changes. Open the case from the sidebar, exercise the interaction in the card and expanded preview, and inspect Code. Check desktop/light and mobile/dark for clipping and reachable controls.
+
+For an existing case, edit its original module and regenerate. For a non-brand demo, use its existing ID or pack registration in the main or community registry. BoardUI source mappings and preview registrations can point to different exports. Verify the public component named by the generated snippet.
+
+## Run the pull request checks
+
+```sh
+npm run verify
+npm run build -- --manifest --base=/vibe-dictionary/
+node scripts/verify-preview-packs.mjs dist
+node scripts/verify-pages-media.mjs dist /vibe-dictionary/
+node bin/vibe-dict.mjs stats
+```
+
+`verify` checks snippet freshness, catalog and registry coverage, authentic-pack metadata, standalone TSX, image references, and CLI/MCP behavior. It exercises curation writes in a temporary project. The production checks inspect the emitted import graph and resolve image paths against the built artifact.
+
+When reporting a failure, include the asset slug, action or command, and the actual result. A stale snippet can be regenerated. A metadata mismatch names the slug to compare in the catalog and typed pack. For visual changes, include the theme and viewport used to reproduce the behavior. [Issue templates](.github/ISSUE_TEMPLATE)
+
+## Reusing source
+
+Keep upstream copyright headers with copied source. Include the [project license](LICENSE) when sharing project code, the [BoardUI notice](src/boardui/LICENSE) with BoardUI code, and the [Apache license](src/boardui/components/base/token-input/LICENSE) with adapted token-input code. These notices also apply when sharing the corresponding generated TSX separately.

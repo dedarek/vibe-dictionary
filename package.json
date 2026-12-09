@@ -2,6 +2,7 @@
   "name": "vibe-dictionary",
   "private": true,
   "version": "1.0.0",
+  "license": "MIT",
   "type": "module",
   "bin": {
     "vibe-dict": "./bin/vibe-dict.mjs",

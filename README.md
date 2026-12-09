@@ -1,17 +1,21 @@
 # Vibe Dictionary (`VIBE.DICT`)
 
+[中文使用指南](README.zh-CN.md) · [Live gallery](https://dedarek.github.io/vibe-dictionary/) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
+
 Vibe Dictionary is a React gallery of interactive UI components, motion effects, UX patterns, and AI interfaces. Browse live demos, save the assets you want to reuse, and give your coding agent the same design rules.
 
 ## Light-First Gallery
 
 The gallery opens in a light theme and includes a dark mode switch. Browse the Big Tech style zones for Apple, Google Material, OpenAI, AWS, Tencent, Linear / Vercel, Figma, Notion, and Stripe, or filter by asset category and tag. Favorites are preferred assets. Removing an asset adds it to your ban list and marks it **NEVER USE** in the agent prompt.
 
+From the checkout, use Node.js 22 (the version used in CI).
+
 ```bash
 npm ci
-npm run dev
+npm run dev -- --port 5174
 ```
 
-The local Vite development server saves curation to `vibe-library.json`. The static GitHub Pages gallery saves curation in the current browser.
+Open the local URL printed by Vite. The development server saves curation to `vibe-library.json`. The static GitHub Pages gallery saves curation in the current browser.
 
 Three studies to try from the brand sidebar:
 
@@ -96,6 +100,22 @@ args = ["/absolute/path/to/vibe-dictionary/bin/vibe-dict-mcp.mjs"]
 
 ## Verifying a contribution
 
+For the complete path from a new catalog entry to its downloadable component, follow the [contribution guide](CONTRIBUTING.md).
+
+```mermaid
+flowchart LR
+    catalog["catalog.json"] --> gallery["Gallery"]
+    catalog --> tools["CLI and MCP"]
+    registry["Demo registry"] --> preview["Live preview"]
+    packs["Lazy demo packs"] --> preview
+    catalog --> generator["Snippet generator"]
+    registry --> generator
+    packs --> generator
+    generator --> snippets["public/snippets/*.json"]
+    snippets --> code["Gallery Code tab"]
+    snippets --> tools
+```
+
 Register a demo with its pack in `src/demos/`. For example, `apple(m => m.AppleControlCenter)` selects the same export for the live preview and the snippet generator. The gallery requests the pack when a card approaches the viewport and reuses it in the expanded preview and curation deck.
 
 BoardUI previews load in eight groups. A checkbox shares the form controls pack, while charts and chat load when their own cards approach the viewport. To check the production import graph locally, run `npm run build -- --manifest` and `node scripts/verify-preview-packs.mjs dist`. The Pages workflow runs the same check.
@@ -110,8 +130,8 @@ Large raster images can have a smaller WebP for embedding in standalone TSX. The
 
 ## GitHub Pages
 
-Set the Pages source to **GitHub Actions** in repository settings. The Deploy GitHub Pages workflow builds on pushes to `main` and supports manual runs from the Actions tab. After the first successful deployment, open the [online demo](https://dedarek.github.io/vibe-dictionary/). Before upload, the workflow checks that image URLs in the built JavaScript and CSS resolve to files under the configured Pages path. The CLI and MCP server run locally.
+Set the Pages source to **GitHub Actions** in repository settings. Pull requests targeting `main` build and verify the gallery under `/vibe-dictionary/`. Pushes to `main` and manual workflow runs build with the configured Pages path, verify the artifact and deploy it. The CLI and MCP server run locally. [Online gallery](https://dedarek.github.io/vibe-dictionary/)
 
-## Attribution
+## License and attribution
 
-Open-source UI foundation components under `src/boardui/` are vendored from [BoardUI/boardui](https://github.com/BoardUI/boardui) (MIT License).
+Project code uses the [MIT license](LICENSE). The vendored BoardUI components carry Mertcan Dundar Esmergul’s [BoardUI MIT notice](src/boardui/LICENSE). The token-input sources credit Vercel and identify the files adapted under [Apache-2.0](src/boardui/components/base/token-input/LICENSE). Include the applicable notices when redistributing source or standalone TSX. [BoardUI upstream](https://github.com/BoardUI/boardui)

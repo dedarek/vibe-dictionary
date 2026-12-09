@@ -1,0 +1,14 @@
+# Changelog
+
+## Unreleased
+
+- Pull requests to `main` now run the catalog, standalone TSX, CLI/MCP and production Pages checks. Verification identifies any authentic case whose typed pack entry differs from the public catalog.
+- Added Chinese and English entry points, asset contribution instructions, issue and PR templates, and project and vendored license files.
+
+## Earlier changes
+
+- Added 15 interactive Figma, Notion and Stripe studies, bringing the authentic collection to 45 cases across nine brand groups.
+- Split BoardUI previews into eight on-demand groups. Opening Checkbox now loads 311,587 uncompressed bytes of JavaScript in the recorded production comparison, down from 1,648,538.
+- The gallery, CLI and MCP now share per-asset TSX exports. Project-local preferences, paginated catalog queries and downloadable agent rules support reusing a curated library outside the gallery.
+
+Per-iteration measurements and verification results are in the [overnight log](OVERNIGHT_LOG.md).

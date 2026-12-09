@@ -68,6 +68,14 @@ async function checkStages(temp) {
     optimizeDeps: { noDiscovery: true, include: [] },
   })
   try {
+    const { BIGTECH_AUTHENTIC_EFFECTS } = await vite.ssrLoadModule('/src/data/bigTechAuthenticPack.ts')
+    const cases = new Map(effects.filter(asset => asset.category === 'big-tech-authentic').map(asset => [asset.slug, asset]))
+    for (const asset of BIGTECH_AUTHENTIC_EFFECTS) {
+      assert.deepEqual(asset, cases.get(asset.slug), `Authentic pack differs from catalog: ${asset.slug}`)
+      cases.delete(asset.slug)
+    }
+    assert.equal(cases.size, 0, `Missing from authentic pack: ${[...cases.keys()].join(', ')}`)
+    console.log(`All ${BIGTECH_AUTHENTIC_EFFECTS.length} authentic case records match the catalog.`)
     const { exportCuration } = await vite.ssrLoadModule('/src/data/curationExport.ts')
     const [favorite, banned, allowed] = effects
     const selected = new Set([favorite.slug, banned.slug])

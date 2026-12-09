@@ -1,0 +1,64 @@
+# Vibe Dictionary 使用指南
+
+[English](README.md) · [在线画廊](https://dedarek.github.io/vibe-dictionary/) · [贡献指南](CONTRIBUTING.md) · [更新记录](CHANGELOG.md)
+
+Vibe Dictionary 收录可交互的界面案例。你可以在画廊里试用组件，把喜欢的设计加入收藏，把项目禁用的效果放入黑名单，再把这套偏好交给编码工具。
+
+## 打开画廊
+
+在仓库根目录使用 Node.js 22 运行以下命令，打开 Vite 打印的本地地址。
+
+```sh
+npm ci
+npm run dev -- --port 5174
+```
+
+从侧栏进入 Apple，打开 macOS Control Center，拖动滑块。在同一张卡片的 Code 标签页可以复制独立 TSX、CLI 安装命令或设计提示词。Code 面板会列出组件依赖。
+
+## 为项目设定偏好
+
+在「预设」中选择 Apple、OpenAI、Google、AWS 或 Linear / Vercel 作为起点。应用预设会替换当前收藏和黑名单。需要保留原有选择时，先导出 `vibe-library.json`。
+
+在「导出当前策展」选择 `AGENTS.md`、`CLAUDE.md` 或 Cursor 规则。Cursor 下载包解压后得到 `.cursorrules`。将规则合并到项目已有指令，或把 JSON 放到项目根目录供 CLI 和 MCP 共用。本地开发画廊的偏好存入仓库根目录，在线画廊的偏好存入当前浏览器。
+
+## 在业务项目里使用 CLI
+
+在本仓库运行 `npm link`，然后在业务项目根目录执行以下命令。
+
+```sh
+vibe-dict init
+vibe-dict list --brand apple --limit 5 --json
+vibe-dict show case-apple-control-center
+vibe-dict favorite case-apple-control-center
+vibe-dict prompt --favorites
+vibe-dict add case-apple-control-center --out ./src/components/vibe
+vibe-dict stats
+```
+
+`init` 保留已有偏好。`delete` 拉黑，`restore` 恢复，`unfavorite` 取消收藏。`stats` 会打印实际读取的偏好文件路径。显式设置的 `VIBE_LIBRARY_PATH` 优先，其次是从工作目录向上找到的最近偏好文件，最后才使用本仓库的偏好。分页读取时，给 `list` 传入 `--offset` 和 `--limit`。
+
+## 接入 MCP
+
+服务通过标准输入输出通信。Claude Desktop、Cursor 等客户端可在 MCP 配置中添加以下服务，把两个示例路径替换为本机绝对路径。偏好文件可先用 `vibe-dict init` 创建。
+
+```json
+{
+  "mcpServers": {
+    "vibe-dict": {
+      "command": "node",
+      "args": ["/absolute/path/to/vibe-dictionary/bin/vibe-dict-mcp.mjs"],
+      "env": { "VIBE_LIBRARY_PATH": "/absolute/path/to/project/vibe-library.json" }
+    }
+  }
+}
+```
+
+用 `list_assets` 按品牌列出资产，传入 `status: "allowed"` 可只看项目允许使用的组件。`search_assets` 按文本搜索并返回策展状态，`get_asset_code` 读取指定 slug 的源码。`get_design_system_prompt` 输出项目设计规则，`toggle_favorite` 和 `ban_asset` 写回同一份偏好文件。[Codex 配置示例和工具参数](README.md#vibe-dict-mcp-mcp-server)
+
+## 从演示到源码
+
+画廊、CLI 和 MCP 共用 `src/data/catalog.json`。画廊按需加载注册表指向的演示模块。生成器把组件及其引用的本地素材打包到 `public/snippets/<slug>.json`，画廊 Code 标签、CLI 和 MCP 都从这里读源码。[架构图](README.md#verifying-a-contribution)
+
+修改演示后运行 `node scripts/generate-snippets.mjs`，再运行 `npm run verify` 和 `npm run build`。提交到 `main` 的 PR 还会检查 Pages 子路径下的图片和预览分包。[贡献指南](CONTRIBUTING.md)
+
+项目代码采用 MIT 许可证。分发 TSX 时一并保留适用的项目和第三方许可声明。[项目许可证及第三方署名](README.md#license-and-attribution)
