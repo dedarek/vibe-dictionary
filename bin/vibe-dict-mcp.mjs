@@ -1,16 +1,15 @@
 #!/usr/bin/env node
 import { execFileSync } from 'node:child_process'
-import { randomUUID } from 'node:crypto'
+import { createCurationStore } from './curation.mjs'
 import fs from 'node:fs'
 import path from 'node:path'
 import { createInterface } from 'node:readline'
 import { fileURLToPath } from 'node:url'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
-const localLibrary = path.resolve('vibe-library.json')
-const projectLibrary = path.join(root, 'vibe-library.json')
 const { effects } = JSON.parse(fs.readFileSync(path.join(root, 'src/data/catalog.json'), 'utf8'))
 const bySlug = new Map(effects.map((asset) => [asset.slug, asset]))
+const libraryStore = createCurationStore(root, bySlug)
 const versions = ['2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05']
 const statuses = ['all', 'favorite', 'allowed', 'deleted']
 
@@ -20,63 +19,6 @@ const inputSchema = (properties = {}, required = []) => ({
 })
 const slugInput = inputSchema({ slug: describeString('Exact catalog slug, such as bento-grid.') }, ['slug'])
 const isObject = (value) => value !== null && typeof value === 'object' && !Array.isArray(value)
-
-function preferencesPath() {
-  return fs.existsSync(localLibrary) ? localLibrary : projectLibrary
-}
-
-function assetIds(entries) {
-  if (!Array.isArray(entries)) throw new Error('vibe-library.json must contain favorites and deleted arrays.')
-  return new Set(entries.map((entry) => bySlug.get(entry)?.id ?? entry))
-}
-
-function readLibrary(file = preferencesPath()) {
-  let data
-  try {
-    data = JSON.parse(fs.readFileSync(file, 'utf8'))
-  } catch (error) {
-    if (error.code === 'ENOENT') data = { favorites: [], deleted: [] }
-    else if (error instanceof SyntaxError) throw new Error(`Invalid JSON in ${file}.`)
-    else throw error
-  }
-
-  const deleted = assetIds(data?.deleted)
-  const favorites = assetIds(data?.favorites)
-  for (const id of deleted) favorites.delete(id)
-  return { data, favorites, deleted }
-}
-
-function updateLibrary(change) {
-  const file = preferencesPath()
-  const lock = `${file}.lock`
-  let descriptor
-  try {
-    descriptor = fs.openSync(lock, 'wx')
-  } catch (error) {
-    if (error.code === 'EEXIST') throw new Error(`A curation write is in progress for ${file}. Retry the tool call.`)
-    throw error
-  }
-
-  const temporary = `${file}.${randomUUID()}.tmp`
-  try {
-    const { data, favorites, deleted } = readLibrary(file)
-    const result = change({ favorites, deleted })
-    const next = {
-      ...data,
-      version: data.version ?? 1,
-      updatedAt: new Date().toISOString(),
-      favorites: [...favorites],
-      deleted: [...deleted],
-    }
-    fs.writeFileSync(temporary, `${JSON.stringify(next, null, 2)}\n`, { flag: 'wx' })
-    fs.renameSync(temporary, file)
-    return { ...result, preferencesFile: file }
-  } finally {
-    fs.closeSync(descriptor)
-    fs.rmSync(lock)
-    fs.rmSync(temporary, { force: true })
-  }
-}
 
 function assetStatus(asset, library) {
   if (library.deleted.has(asset.id)) return 'deleted'
@@ -89,7 +31,7 @@ function assetSummary(asset, library) {
 }
 
 function listAssets({ category, brand, tag, status = 'all', limit }) {
-  const library = readLibrary()
+  const library = libraryStore.read()
   const matches = (value, filter) => filter === undefined || value.toLowerCase() === filter.trim().toLowerCase()
   const results = effects.map((asset) => assetSummary(asset, library)).filter((asset) => (
     matches(asset.category, category) &&
@@ -101,7 +43,7 @@ function listAssets({ category, brand, tag, status = 'all', limit }) {
 }
 
 function searchAssets({ query }) {
-  const library = readLibrary()
+  const library = libraryStore.read()
   const needle = query.trim().toLowerCase()
   return effects.filter((asset) => [
     asset.slug, asset.name, asset.description, asset.vibePrompt, asset.category,
@@ -110,7 +52,7 @@ function searchAssets({ query }) {
 }
 
 function designSystemPrompt() {
-  const library = readLibrary()
+  const library = libraryStore.read()
   const favorites = []
   const allowed = []
   const banned = []
@@ -171,12 +113,12 @@ function readComponentSource(asset) {
 
 function getAssetCode({ slug }) {
   const asset = requireAsset(slug)
-  return { ...asset, status: assetStatus(asset, readLibrary()), ...(readSnippet(asset) ?? readComponentSource(asset)) }
+  return { ...asset, status: assetStatus(asset, libraryStore.read()), ...(readSnippet(asset) ?? readComponentSource(asset)) }
 }
 
 function toggleFavorite({ slug }) {
   const asset = requireAsset(slug)
-  return updateLibrary((library) => {
+  return libraryStore.update((library) => {
     if (library.deleted.has(asset.id)) throw new Error(`Restore the banned asset before favoriting it: ${asset.slug}`)
     const favorite = !library.favorites.delete(asset.id)
     if (favorite) library.favorites.add(asset.id)
@@ -186,7 +128,7 @@ function toggleFavorite({ slug }) {
 
 function banAsset({ slug }) {
   const asset = requireAsset(slug)
-  return updateLibrary((library) => {
+  return libraryStore.update((library) => {
     library.deleted.add(asset.id)
     library.favorites.delete(asset.id)
     return { slug: asset.slug, status: 'deleted' }

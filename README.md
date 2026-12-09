@@ -38,20 +38,27 @@ vibe-dict export-skill ./SKILL.md
 vibe-dict add button --out ./src/components/vibe
 ```
 
-Use `favorite`, `unfavorite`, `delete`, and `restore` with a slug to edit the checkout's curation. The gallery’s Code tab, CLI `add`, and MCP `get_asset_code` share the generated files in `public/snippets/<slug>.json`. Opening Code fetches only the selected asset. The CLI and MCP read it from disk. After editing a demo, run `node scripts/generate-snippets.mjs` to refresh the exports.
+Run `vibe-dict init` from a project's root to create an empty `vibe-library.json`. You can also place a gallery export there. Running `init` again preserves the existing file. Use `favorite`, `unfavorite`, `delete`, and `restore` with a slug to edit the active library. `vibe-dict stats` prints its path.
+
+The CLI and MCP use the same lookup order. An explicit `VIBE_LIBRARY_PATH` takes priority, followed by the nearest `vibe-library.json` in the working directory or its ancestors, then the dictionary checkout. For a desktop MCP client with a different working directory, set `VIBE_LIBRARY_PATH` to the project's absolute file path in the server environment. The catalog and snippet sources always come from the dictionary checkout.
+
+在业务项目根目录运行 `vibe-dict init`，或将画廊导出的 `vibe-library.json` 放到该目录。随后在项目子目录运行 `vibe-dict stats` 即可核对生效的文件。给桌面 MCP 客户端配置同一路径后，它和 CLI 就会共用收藏与黑名单。
+
+The gallery’s Code tab, CLI `add`, and MCP `get_asset_code` share the generated files in `public/snippets/<slug>.json`. Opening Code fetches only the selected asset. The CLI and MCP read it from disk. After editing a demo, run `node scripts/generate-snippets.mjs` to refresh the exports.
 
 ## `vibe-dict-mcp` MCP server
 
-The server requires Node.js and runs over stdio with no npm dependencies. It reads the catalog and optional snippets from the checkout. It uses `vibe-library.json` in its working directory when that file exists, then falls back to the checkout's file. If neither exists, the first curation write creates the checkout's file.
+The server requires Node.js and runs over stdio with no npm dependencies. It reads the catalog and optional snippets from the checkout. Its curation follows the CLI lookup order above.
 
-Use this JSON in `claude_desktop_config.json` for Claude Desktop or `.cursor/mcp.json` for Cursor. Replace the script path with the absolute path to your checkout. If your desktop client cannot resolve `node`, set `command` to the absolute path to the Node binary. [Claude Desktop setup](https://modelcontextprotocol.io/docs/develop/connect-local-servers)
+Use this JSON in `claude_desktop_config.json` for Claude Desktop or `.cursor/mcp.json` for Cursor. Replace the example paths with the server script and the library created by `vibe-dict init`. Omit `env` to use directory lookup. If your desktop client cannot resolve `node`, set `command` to the absolute path to the Node binary. [Claude Desktop setup](https://modelcontextprotocol.io/docs/develop/connect-local-servers)
 
 ```json
 {
   "mcpServers": {
     "vibe-dict": {
       "command": "node",
-      "args": ["/absolute/path/to/vibe-dictionary/bin/vibe-dict-mcp.mjs"]
+      "args": ["/absolute/path/to/vibe-dictionary/bin/vibe-dict-mcp.mjs"],
+      "env": { "VIBE_LIBRARY_PATH": "/absolute/path/to/your-project/vibe-library.json" }
     }
   }
 }
@@ -78,7 +85,7 @@ args = ["/absolute/path/to/vibe-dictionary/bin/vibe-dict-mcp.mjs"]
 
 Register a demo with its pack in `src/demos/`. For example, `apple(m => m.AppleControlCenter)` selects the same export for the live preview and the snippet generator. The gallery requests the pack when a card approaches the viewport and reuses it in the expanded preview and curation deck.
 
-After `npm ci`, run `npm run verify` to check catalog IDs and slugs, gallery registrations, packaged snippets, and literal external image URLs. The check compiles every exported TSX file outside the gallery source tree and verifies that its advertised component is exported. It also compares the Apple Control Center source returned by CLI and MCP, then checks that a favorite saved by MCP is visible to the CLI. These smoke tests use temporary preferences.
+After `npm ci`, run `npm run verify` to check catalog IDs and slugs, gallery registrations, packaged snippets, and literal external image URLs. The check compiles every exported TSX file outside the gallery source tree and verifies that its advertised component is exported. It also compares the Apple Control Center source returned by CLI and MCP, then checks that a favorite saved by MCP is visible to the CLI. The smoke tests also cover nested project lookup, conflicting slug and numeric entries, repeated initialization, and writes against locked or invalid libraries. They use temporary preferences.
 
 修改演示后先运行 `node scripts/generate-snippets.mjs` 同步源码，再运行 `npm run verify` 和 `npm run build`。GitHub Pages 在构建前执行同一套校验。
 

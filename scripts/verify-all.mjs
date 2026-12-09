@@ -125,26 +125,46 @@ function checkExports(temp) {
 }
 
 function checkTools(temp) {
-  // Give both entry points disposable preferences, including the checkout-relative CLI.
-  fs.cpSync(path.join(root, 'bin'), path.join(temp, 'bin'), { recursive: true })
-  fs.mkdirSync(path.join(temp, 'src/data'), { recursive: true })
-  fs.copyFileSync(path.join(root, 'src/data/catalog.json'), path.join(temp, 'src/data/catalog.json'))
-  fs.mkdirSync(path.join(temp, 'public/snippets'), { recursive: true })
+  const checkout = path.join(temp, 'tool-checkout')
+  const project = path.join(temp, 'consumer project')
+  const nested = path.join(project, 'src', 'nested')
+  fs.mkdirSync(nested, { recursive: true })
+  fs.cpSync(path.join(root, 'bin'), path.join(checkout, 'bin'), { recursive: true })
+  fs.mkdirSync(path.join(checkout, 'src/data'), { recursive: true })
+  fs.copyFileSync(path.join(root, 'src/data/catalog.json'), path.join(checkout, 'src/data/catalog.json'))
+  fs.mkdirSync(path.join(checkout, 'public/snippets'), { recursive: true })
   const slug = 'case-apple-control-center'
   const fixture = slug + '.json'
-  fs.copyFileSync(path.join(snippetsDir, fixture), path.join(temp, 'public/snippets', fixture))
-  fs.writeFileSync(path.join(temp, 'vibe-library.json'), JSON.stringify({ favorites: [], deleted: [] }))
-  const run = (script, args, input) => execFileSync(process.execPath, [path.join(temp, 'bin', script), ...args], {
-    cwd: temp, encoding: 'utf8', input, timeout: 15_000,
+  fs.copyFileSync(path.join(snippetsDir, fixture), path.join(checkout, 'public/snippets', fixture))
+  const defaults = JSON.stringify({ favorites: [slug], deleted: [] })
+  const checkoutFile = path.join(checkout, 'vibe-library.json')
+  const projectFile = path.join(project, 'vibe-library.json')
+  fs.writeFileSync(checkoutFile, defaults)
+  // A contributor's real environment override must never reach these disposable processes.
+  const env = { ...process.env }
+  delete env.VIBE_LIBRARY_PATH
+  const run = (script, args, input, cwd = nested, override) => execFileSync(process.execPath, [path.join(checkout, 'bin', script), ...args], {
+    cwd, encoding: 'utf8', input, timeout: 15_000, stdio: 'pipe',
+    env: override ? { ...env, VIBE_LIBRARY_PATH: override } : env,
   })
   const cli = (...args) => run('vibe-dict.mjs', args)
+  const mcp = (name, args, override) => {
+    const request = { jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name, arguments: args } }
+    return JSON.parse(run('vibe-dict-mcp.mjs', [], JSON.stringify(request) + '\n', nested, override)).result
+  }
+  const fallback = JSON.parse(cli('stats', '--json'))
+  assert.equal(fallback.favorites, 1)
+  assert.equal(fallback.preferencesFile, checkoutFile)
+  run('vibe-dict.mjs', ['init'], undefined, project)
   const stats = JSON.parse(cli('stats', '--json'))
   assert.equal(stats.total, effects.length)
   assert.equal(stats.allowed, effects.length)
+  assert.equal(stats.favorites, 0)
+  assert.equal(stats.preferencesFile, projectFile)
   cli('add', slug, '--out', 'export')
-  const [exportFile] = fs.readdirSync(path.join(temp, 'export'))
+  const [exportFile] = fs.readdirSync(path.join(nested, 'export'))
   const code = readJson(path.join(snippetsDir, fixture)).code
-  assert.ok(read(path.join(temp, 'export', exportFile)) === code, `CLI source mismatch: ${slug}`)
+  assert.ok(read(path.join(nested, 'export', exportFile)) === code, `CLI source mismatch: ${slug}`)
 
   const messages = [
     { id: 1, method: 'initialize', params: { protocolVersion: '2025-03-26', capabilities: {}, clientInfo: { name: 'verify', version: '1' } } },
@@ -165,20 +185,55 @@ function checkTools(temp) {
   assert.ok(JSON.parse(source.content[0].text).code === code, `MCP source mismatch: ${slug}`)
   assert.equal(JSON.parse(favorite.content[0].text).favorite, true)
   assert.equal(JSON.parse(cli('show', slug)).favorite, true, 'CLI did not see the MCP favorite')
+  const id = effects.find(asset => asset.slug === slug).id
+  const imported = JSON.stringify({ version: 1, favorites: [id], deleted: [slug], label: 'Studio' })
+  fs.writeFileSync(projectFile, imported)
+  run('vibe-dict.mjs', ['init'], undefined, project)
+  assert.equal(read(projectFile), imported, 'init changed an existing library')
+  assert.equal(JSON.parse(cli('show', slug)).favorite, false)
+  assert.equal(JSON.parse(cli('show', slug)).deleted, true)
+  assert.throws(() => cli('add', slug, '--out', 'blocked'), /已被用户拉黑/)
+  assert.ok(!fs.existsSync(path.join(nested, 'blocked')))
+  cli('restore', slug)
+  assert.equal(JSON.parse(mcp('get_asset_code', { slug }).content[0].text).status, 'allowed')
+  assert.equal(readJson(projectFile).label, 'Studio')
+
+  const beforeLock = read(projectFile)
+  fs.writeFileSync(projectFile + '.lock', '')
+  assert.throws(() => cli('delete', slug), /Curation is locked/)
+  assert.match(mcp('toggle_favorite', { slug }).content[0].text, /Curation is locked/)
+  assert.equal(read(projectFile), beforeLock)
+  fs.unlinkSync(projectFile + '.lock')
+
+  for (const invalid of ['{', '{"favorites": []}']) {
+    fs.writeFileSync(projectFile, invalid)
+    assert.throws(() => cli('favorite', slug), /Invalid JSON|must be an array/)
+    assert.equal(mcp('ban_asset', { slug }).isError, true)
+    assert.equal(read(projectFile), invalid)
+  }
+  const customFile = path.join(project, 'client.json')
+  assert.throws(() => run('vibe-dict.mjs', ['stats'], undefined, nested, customFile), /Run vibe-dict init/)
+  run('vibe-dict.mjs', ['init'], undefined, nested, customFile)
+  assert.equal(JSON.parse(mcp('toggle_favorite', { slug }, customFile).content[0].text).favorite, true)
+  assert.equal(readJson(customFile).favorites[0], id)
+  const pinned = JSON.parse(run('vibe-dict.mjs', ['stats', '--json'], undefined, nested, checkoutFile))
+  assert.equal(pinned.preferencesFile, checkoutFile)
+  assert.equal(JSON.parse(mcp('get_asset_code', { slug }, checkoutFile).content[0].text).status, 'favorite')
+  assert.equal(read(checkoutFile), defaults, 'Project commands modified the checkout library')
 }
 
 checkCatalog()
 checkImageUrls('index.html', read(path.join(root, 'index.html')))
 checkSourceImages(path.join(root, 'src'))
 checkSourceImages(path.join(root, 'public'))
-const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'vibe-verify-'))
+const temp = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'vibe-verify-')))
 try {
   await checkStages(temp)
   console.log(`Gallery registry covers all ${effects.length} catalog assets.`)
   checkExports(temp)
   console.log(`All ${effects.length} standalone TSX exports passed type and image checks.`)
   checkTools(temp)
-  console.log('CLI and MCP passed source parity and shared curation checks.')
+  console.log('CLI and MCP passed source parity, project isolation, and curation write checks.')
 } finally {
   fs.rmSync(temp, { recursive: true, force: true })
 }

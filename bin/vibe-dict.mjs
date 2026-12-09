@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 import fs from 'node:fs'
+import { createCurationStore } from './curation.mjs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const ROOT = path.resolve(__dirname, '..')
 const CATALOG_PATH = path.join(ROOT, 'src', 'data', 'catalog.json')
-const PREFS_PATH = path.join(ROOT, 'vibe-library.json')
 
 const BOARDUI_SOURCE_MAP = {
   71: 'src/boardui/components/base/drawer/drawer.tsx',
@@ -75,34 +75,6 @@ function loadCatalog() {
   return JSON.parse(fs.readFileSync(CATALOG_PATH, 'utf8'))
 }
 
-function loadPrefs() {
-  try {
-    if (fs.existsSync(PREFS_PATH)) {
-      const data = JSON.parse(fs.readFileSync(PREFS_PATH, 'utf8'))
-      return {
-        version: 1,
-        updatedAt: data.updatedAt || new Date().toISOString(),
-        favorites: Array.isArray(data.favorites) ? data.favorites.filter(Number.isInteger) : [],
-        deleted: Array.isArray(data.deleted) ? data.deleted.filter(Number.isInteger) : [],
-      }
-    }
-  } catch {
-    // ignore
-  }
-  return { version: 1, updatedAt: new Date().toISOString(), favorites: [], deleted: [] }
-}
-
-function savePrefs(prefs) {
-  const next = {
-    version: 1,
-    updatedAt: new Date().toISOString(),
-    favorites: Array.from(new Set(prefs.favorites)).sort((a, b) => a - b),
-    deleted: Array.from(new Set(prefs.deleted)).sort((a, b) => a - b),
-  }
-  fs.writeFileSync(PREFS_PATH, JSON.stringify(next, null, 2) + '\n', 'utf8')
-  return next
-}
-
 function resolveEffect(catalog, target) {
   if (!target) return null
   const num = Number(target)
@@ -121,6 +93,7 @@ function printHelp() {
   console.log(`vibe-dict — 个人设计系统与 AI 素材库 CLI (共 ${loadCatalog().effects.length} 个资产)
 
 用法:
+  vibe-dict init                       在当前项目创建 vibe-library.json（保留已有偏好）
   vibe-dict list [--favorites] [--brand <name>] [--tag <tag>] [--category <id>] [--search <q>] [--json]
   vibe-dict prompt [--favorites]        输出给 AI 读取的「★ 喜爱 / ✓ 允许 / ✕ 严禁」规范
   vibe-dict export-skill [output-file] 导出可挂载到任意 Agent 的 SKILL.md 约束文件
@@ -149,9 +122,48 @@ const getOpt = (opt) => {
 }
 
 const catalog = loadCatalog()
-const prefs = loadPrefs()
-const favSet = new Set(prefs.favorites)
-const delSet = new Set(prefs.deleted)
+const store = createCurationStore(ROOT, new Map(catalog.effects.map(effect => [effect.slug, effect])))
+
+function curationAction(action) {
+  try {
+    return action()
+  } catch (error) {
+    console.error(error.message)
+    process.exit(1)
+  }
+}
+
+if (cmd === 'init') {
+  const { created, preferencesFile } = curationAction(() => store.init())
+  console.log(`${created ? '已创建' : '已存在'}: ${preferencesFile}`)
+  process.exit(0)
+}
+
+if (cmd === 'favorite' || cmd === 'unfavorite' || cmd === 'delete' || cmd === 'restore') {
+  const eff = resolveEffect(catalog, args[1])
+  if (!eff) {
+    console.error(`未找到词条: ${args[1]}`)
+    process.exit(1)
+  }
+  const saved = curationAction(() => store.update(({ favorites, deleted }) => {
+    if (cmd === 'favorite') {
+      favorites.add(eff.id)
+      deleted.delete(eff.id)
+    } else if (cmd === 'unfavorite') {
+      favorites.delete(eff.id)
+    } else if (cmd === 'delete') {
+      deleted.add(eff.id)
+      favorites.delete(eff.id)
+    } else {
+      deleted.delete(eff.id)
+    }
+    return { favorites: favorites.size, banned: deleted.size }
+  }))
+  console.log(`已更新 #${eff.id} ${eff.name} (${cmd}) → favorites=${saved.favorites}, banned=${saved.banned}`)
+  process.exit(0)
+}
+
+const { data, favorites: favSet, deleted: delSet, preferencesFile } = curationAction(() => store.read())
 const allowedEffects = catalog.effects.filter((e) => !delSet.has(e.id))
 const bannedEffects = catalog.effects.filter((e) => delSet.has(e.id))
 
@@ -162,8 +174,8 @@ if (cmd === 'stats') {
     allowed: allowedEffects.length,
     favorites: favAllowed.length,
     banned: bannedEffects.length,
-    updatedAt: prefs.updatedAt,
-    preferencesFile: PREFS_PATH,
+    updatedAt: data.updatedAt || new Date().toISOString(),
+    preferencesFile,
   }
   if (hasFlag('--json')) {
     console.log(JSON.stringify(out, null, 2))
@@ -171,7 +183,7 @@ if (cmd === 'stats') {
     console.log(
       `总资产: ${out.total} | 允许使用: ${out.allowed} | ★ 已收藏: ${out.favorites} | ✕ 已拉黑: ${out.banned}`
     )
-    console.log(`偏好文件: ${PREFS_PATH}`)
+    console.log(`偏好文件: ${preferencesFile}`)
   }
   process.exit(0)
 }
@@ -333,28 +345,6 @@ if (cmd === 'show') {
       2
     )
   )
-  process.exit(0)
-}
-
-if (cmd === 'favorite' || cmd === 'unfavorite' || cmd === 'delete' || cmd === 'restore') {
-  const eff = resolveEffect(catalog, args[1])
-  if (!eff) {
-    console.error(`未找到词条: ${args[1]}`)
-    process.exit(1)
-  }
-  if (cmd === 'favorite') {
-    prefs.favorites.push(eff.id)
-    prefs.deleted = prefs.deleted.filter((x) => x !== eff.id)
-  } else if (cmd === 'unfavorite') {
-    prefs.favorites = prefs.favorites.filter((x) => x !== eff.id)
-  } else if (cmd === 'delete') {
-    prefs.deleted.push(eff.id)
-    prefs.favorites = prefs.favorites.filter((x) => x !== eff.id)
-  } else if (cmd === 'restore') {
-    prefs.deleted = prefs.deleted.filter((x) => x !== eff.id)
-  }
-  const saved = savePrefs(prefs)
-  console.log(`已更新 #${eff.id} ${eff.name} (${cmd}) → favorites=${saved.favorites.length}, banned=${saved.deleted.length}`)
   process.exit(0)
 }
 
