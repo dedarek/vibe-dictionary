@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Run `vibe-dict verify-kit ./vibe-design-kit.zip` to check a gallery download or CLI ZIP against the local dictionary and receiving project’s bans before extraction.
+
 - Recipients can run `vibe-dict verify-kit ./design-kit.tgz` before installing a tarball from `export-kit`. It compares the enclosed files in memory and reports project bans.
 
 - `vibe-dict verify-kit <dir>` lets recipients check an extracted design kit against the local dictionary and their project bans using the selection and format enclosed in the kit.

@@ -36,3 +36,20 @@ export function checkExportDirectory(directory, emit) {
   issues.sort((a, b) => a.file < b.file ? -1 : a.file > b.file ? 1 : 0)
   return { ...summary, ok: !issues.length, issues }
 }
+
+export function checkArchiveEntries(entries, emit) {
+  const remaining = new Set(entries.keys())
+  const issues = []
+  function compare(file, expected) {
+    if (!remaining.delete(file)) issues.push({ file, issue: 'missing' })
+    else {
+      const actual = entries.get(file)
+      if ((expected === null) !== (actual === null)) issues.push({ file, issue: 'wrong-type' })
+      else if (actual && !actual.equals(Buffer.from(expected))) issues.push({ file, issue: 'different' })
+    }
+  }
+  const summary = emit({ mkdir: file => compare(file, null), write: compare })
+  for (const file of remaining) issues.push({ file, issue: 'unexpected' })
+  issues.sort((a, b) => a.file < b.file ? -1 : a.file > b.file ? 1 : 0)
+  return { ...summary, issues, ok: !issues.length }
+}

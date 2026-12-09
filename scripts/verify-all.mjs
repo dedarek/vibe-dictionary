@@ -20,6 +20,7 @@ import { checkSharedMedia, checkSharedMediaAdd } from './verify-shared-media.mjs
 import { checkComponentStyles, checkPackageInstall } from './verify-package-kit.mjs'
 import { checkDependencyFilter } from './verify-dependency-filter.mjs'
 import { componentBasename } from '../bin/add-component.mjs'
+import { storedEntry, zipFileParts } from '../bin/zip-format.mjs'
 import { catalogIssues } from '../bin/doctor.mjs'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
@@ -1884,6 +1885,7 @@ async function checkExportKit({ project, nested, run, installedSnippets, gallery
   assert.equal(renamed.packageName, 'studio-controls')
   assert.notEqual(renamed.packageVersion, sample.packageVersion)
   assert.ok(check('Controls.zip', '--zip', '--package-name', 'studio-controls', ...lazyFlags).ok)
+  assert.equal(verifyReceived('Controls.zip').packageVersion, renamed.packageVersion)
 
   setSelection(['bento-grid'], [])
   const layoutName = ['--package-name', '@studio/layout', '--component-styles']
@@ -1940,13 +1942,15 @@ async function checkExportKit({ project, nested, run, installedSnippets, gallery
   assert.equal(received.mediaFiles, fullTar.mediaFiles)
   const { directory: extractedDirectory, ...directoryReport } = received
   assert.equal(extractedDirectory, path.join(untarred, 'package'))
+  const zip = exportTo('Catalog.zip', '--zip', ...flags)
   const beforeArchiveCheck = fs.readdirSync(output)
+  assert.deepEqual(verifyReceived('Catalog.zip'), { archive: zip.archive, ...directoryReport })
   assert.deepEqual(verifyReceived('Catalog.tgz'), { archive: fullTar.archive, ...directoryReport })
   assert.deepEqual(fs.readdirSync(output), beforeArchiveCheck)
   assert.equal(verifyReceived('Layout.tgz').packageName, '@studio/layout')
   setSelection([], ['case-apple-control-center'])
   const beforeVerify = read(prefs)
-  for (const target of ['Extracted tarball/package', 'Catalog.tgz']) {
+  for (const target of ['Extracted tarball/package', 'Catalog.tgz', 'Catalog.zip']) {
     assert.throws(() => verifyReceived(target), error => {
       const result = JSON.parse(error.stdout)
       assert.equal(error.status, 1)
@@ -2018,7 +2022,6 @@ async function checkExportKit({ project, nested, run, installedSnippets, gallery
   assert.ok(verifyReceived('Empty.tgz').ok)
   assert.ok(check('Empty.tgz', '--tarball').ok)
   console.log(`Offline npm tarball: ${fullTar.bytes} bytes for ${fullTar.components} components and ${fullTar.mediaFiles} shared images. Extracted files matched the npm kit.`)
-  const zip = exportTo('Catalog.zip', '--zip', ...flags)
   assert.equal(zip.components, effects.length)
   assert.equal(zip.bytes, fs.statSync(zip.archive).size)
   assert.ok(check('Catalog.zip', '--zip', ...flags).ok)
@@ -2038,8 +2041,37 @@ async function checkExportKit({ project, nested, run, installedSnippets, gallery
   assert.ok(!fs.existsSync(kit('Absent')))
   const emptyZip = exportTo('Empty.zip', '--zip')
   assert.equal(emptyZip.components, 0)
+  assert.ok(verifyReceived('Empty.zip').ok)
+  // A well-formed archive with edited contents reports the affected file.
+  const entries = fs.readdirSync(kit('Mixed'), { recursive: true }).map(relative => {
+    const file = path.join(kit('Mixed'), relative)
+    const name = relative.split(path.sep).join('/')
+    if (fs.statSync(file).isDirectory()) return storedEntry(name + '/', Buffer.alloc(0))
+    return storedEntry(name, name === 'LICENSE' ? Buffer.from('changed') : fs.readFileSync(file))
+  })
+  const alteredZip = kit('Altered.zip')
+  const encode = items => Buffer.concat(zipFileParts(items))
+  fs.writeFileSync(alteredZip, encode(entries))
+  assert.throws(() => verifyReceived('Altered.zip'), error => {
+    assert.equal(error.status, 1)
+    assert.deepEqual(JSON.parse(error.stdout).issues, [{ file: 'LICENSE', issue: 'different' }])
+    return true
+  })
+  const disagreement = encode(entries)
+  const centralStart = disagreement.readUInt32LE(disagreement.length - 6)
+  disagreement[centralStart + 46] ^= 1
+  for (const [invalid, reason] of [
+    [encode([...entries, entries[0]]), /Duplicate/],
+    [disagreement, /headers/],
+    [encode([{ ...storedEntry('bad-crc', Buffer.from('original')), data: Buffer.from('modified') }]), /checksum/],
+    [encode(entries).subarray(0, -1), /headers/],
+    [encode([{ ...storedEntry('entry', Buffer.alloc(0)), size: 129 * 1024 * 1024 }]), /128 MiB/],
+  ]) {
+    fs.writeFileSync(alteredZip, invalid)
+    assert.throws(() => verifyReceived('Altered.zip'), error => error.status === 1 && reason.test(JSON.parse(error.stdout).error))
+  }
   assert.ok(check('Empty.zip', '--zip').ok)
-  console.log(`Offline ZIP: ${zip.bytes} bytes, ${zip.components} components and ${zip.mediaFiles} shared images. Extracted package passed directory verification.`)
+  console.log(`Offline ZIP: ${zip.bytes} bytes, ${zip.components} components and ${zip.mediaFiles} shared images. Direct and extracted verification matched. Modified contents, malformed headers and over-limit entries were detected.`)
   console.log(`Kit check matched all ${effects.length} embedded and shared-media components and detected selection, file, directory and image drift.`)
   console.log(`Offline kit exported all ${all.components} sources byte-for-byte with ${all.dependencies.length} distinct dependencies. Ban precedence, rules, notices and failed exports passed.`)
 }

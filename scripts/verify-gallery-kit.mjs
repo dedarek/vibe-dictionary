@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
 import fs from 'node:fs'
 import path from 'node:path'
-import { checkKit } from '../bin/export-kit.mjs'
+import { checkKit, verifyKit } from '../bin/export-kit.mjs'
 
 export async function checkGalleryKit(vite, root, temp, effects) {
   const { exportDesignKit } = await vite.ssrLoadModule('/src/data/designKit.ts')
@@ -48,6 +48,9 @@ export async function checkGalleryKit(vite, root, temp, effects) {
         favorites: new Set(preferred.filter(asset => !deleted.includes(asset)).map(a => a.id)),
         deleted: new Set(deleted.map(a => a.id)),
       }
+      const report = verifyKit(root, effects, library, zip)
+      assert.equal(report.ok, true)
+      assert.equal(report.components, requested.length)
       assert.deepEqual(checkKit(root, effects, library, directory).issues, [])
     }
     assert.ok(sizes.all < sizes.stored / 2, 'Expected native compression to at least halve the full design kit')

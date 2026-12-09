@@ -5,9 +5,10 @@ import { isBuiltin } from 'node:module'
 import path from 'node:path'
 import { readComponentSnippet } from './add-component.mjs'
 import { integrityFile, readIntegrityManifest, readVerifiedAsset } from './asset-integrity.mjs'
-import { checkExportDirectory } from './check-export.mjs'
+import { checkArchiveEntries, checkExportDirectory } from './check-export.mjs'
 import { checkExportFile, publishExportFile } from './export-file.mjs'
-import { checkTarballEntries, createNpmTarball, readKitTarball } from './npm-tarball.mjs'
+import { createNpmTarball, readKitTarball } from './npm-tarball.mjs'
+import { readKitZip } from './read-kit-zip.mjs'
 import { storedEntry, zipFileParts } from './zip-format.mjs'
 import { hostPackages } from './component-source.mjs'
 import { selectedProjectAssets } from './curation-rules.mjs'
@@ -165,9 +166,11 @@ export function checkKit(root, effects, library, output, options = {}) {
 export function verifyKit(root, effects, library, output) {
   const location = path.resolve(output)
   const stat = fs.lstatSync(location, { throwIfNoEntry: false })
-  const archive = stat?.isFile() && path.extname(location).toLowerCase() === '.tgz'
-  if (!archive && !stat?.isDirectory()) throw new Error(`请指定设计包目录或 export-kit 生成的 .tgz: ${location}`)
-  const entries = archive ? readKitTarball(location) : undefined
+  const extension = path.extname(location).toLowerCase()
+  let entries
+  if (stat?.isFile() && extension === '.tgz') entries = readKitTarball(location)
+  else if (stat?.isFile() && extension === '.zip') entries = readKitZip(location)
+  else if (!stat?.isDirectory()) throw new Error(`请指定设计包目录、.zip 或 .tgz: ${location}`)
   function metadata(name, optional = false) {
     const file = path.join(location, name)
     let bytes
@@ -194,7 +197,7 @@ export function verifyKit(root, effects, library, output) {
   chosen.preferred = Array.from(selection.favorites, id => byId.get(id))
   const manifest = metadata('manifest.json')
   if (!Array.isArray(manifest.components)) throw new Error('manifest.json: 缺少组件列表')
-  const pkg = metadata('package.json', !archive)
+  const pkg = metadata('package.json', !entries || extension !== '.tgz')
   if (pkg && typeof pkg.name !== 'string') throw new Error('package.json: 缺少 npm 包名')
   const options = {
     sharedMedia: manifest.components.some(component => Array.isArray(component?.media)),
@@ -203,9 +206,9 @@ export function verifyKit(root, effects, library, output) {
     componentStyles: Object.hasOwn(pkg?.exports ?? {}, './styles/*.css'),
   }
   const emit = target => emitKit(root, chosen, options, target)
-  const report = entries ? checkTarballEntries(entries, emit) : checkExportDirectory(location, emit)
+  const report = entries ? checkArchiveEntries(entries, emit) : checkExportDirectory(location, emit)
   const bannedSlugs = chosen.preferred.filter(asset => library.deleted.has(asset.id)).map(asset => asset.slug)
-  return { ...(archive ? { archive: location } : { directory: location }), preferencesFile: library.preferencesFile, ...report, bannedSlugs, ok: report.ok && !bannedSlugs.length }
+  return { ...(entries ? { archive: location } : { directory: location }), preferencesFile: library.preferencesFile, ...report, bannedSlugs, ok: report.ok && !bannedSlugs.length }
 }
 
 export function exportKit(root, effects, library, output, options = {}) {
