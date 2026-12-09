@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- `vibe-dict export-kit --tarball` writes a local npm-installable `.tgz` from favorites or a ranked shortlist. It supports shared images and byte-for-byte verification.
+
 - The offline CLI can export favorites or a shortlist to a ZIP with `export-kit --zip`. Shared images and private npm package files use the same layout as directory exports.
 
 - Gallery cards share one viewport observer. Each demo loads within 500 px of the viewport, and filtering releases pending cards from observation.

@@ -6,6 +6,7 @@ import { readComponentSnippet } from './add-component.mjs'
 import { integrityFile, readIntegrityManifest, readVerifiedAsset } from './asset-integrity.mjs'
 import { checkExportDirectory } from './check-export.mjs'
 import { checkExportFile, publishExportFile } from './export-file.mjs'
+import { createNpmTarball } from './npm-tarball.mjs'
 import { storedEntry, zipFileParts } from './zip-format.mjs'
 import { hostPackages } from './component-source.mjs'
 import { selectedProjectAssets } from './curation-rules.mjs'
@@ -95,26 +96,36 @@ function kitSelection(effects, library, shortlist) {
   return { preferred: shortlist, banned: chosen.banned }
 }
 
-export function exportKitZip(root, effects, library, output, options = {}) {
-  const archive = path.resolve(output)
-  if (path.extname(archive).toLowerCase() !== '.zip') throw new Error('ZIP 文件名需要以 .zip 结尾')
-  if (!options.check && fs.lstatSync(archive, { throwIfNoEntry: false })) throw new Error(`目标路径已存在: ${archive}`)
-
+function createKitZip() {
   const entries = []
-  const summary = emitKit(root, kitSelection(effects, library, options.shortlist), options, {
+  return {
     mkdir: file => entries.push(storedEntry(file + '/', Buffer.alloc(0))),
     write(file, content) {
       const entry = storedEntry(file, Buffer.from(content))
       const compressed = deflateRawSync(entry.data)
       entries.push(compressed.length < entry.size ? { ...entry, method: 8, data: compressed } : entry)
     },
-  })
-  const bytes = Buffer.concat(zipFileParts(entries))
+    finish: () => Buffer.concat(zipFileParts(entries)),
+  }
+}
+
+export function exportKitArchive(root, effects, library, output, options = {}) {
+  const archive = path.resolve(output)
+  const extension = options.tarball ? '.tgz' : '.zip'
+  if (path.extname(archive).toLowerCase() !== extension) throw new Error(`压缩包文件名需要以 ${extension} 结尾`)
+  if (!options.check && fs.lstatSync(archive, { throwIfNoEntry: false })) throw new Error(`目标路径已存在: ${archive}`)
+
+  const writer = options.tarball ? createNpmTarball() : createKitZip()
+  const chosen = kitSelection(effects, library, options.shortlist)
+  const summary = emitKit(root, chosen, { ...options, npmPackage: options.tarball || options.npmPackage }, writer)
+  const bytes = writer.finish()
   const report = { archive, ...summary, bytes: bytes.length }
   if (options.check) return { ...report, preferencesFile: library.preferencesFile, ...checkExportFile(archive, bytes) }
   publishExportFile(archive, bytes)
   return report
 }
+
+export { exportKitArchive as exportKitZip }
 
 export function checkKit(root, effects, library, output, options = {}) {
   const directory = path.resolve(output)

@@ -1817,6 +1817,7 @@ async function checkExportKit({ project, nested, run, installedSnippets, gallery
     rejects(() => exportTo('Interrupted', '--shared-media', '--package'))
     rejects(() => check('All'))
     rejects(() => exportTo('Interrupted.zip', '--zip'))
+    rejects(() => exportTo('Interrupted.tgz', '--tarball'))
     assert.deepEqual(fs.readdirSync(output).sort(), ['All', 'Bans only', 'Mixed'])
   })
   setSelection(effects.map(asset => asset.id), effects.map(asset => asset.id))
@@ -1857,7 +1858,10 @@ async function checkExportKit({ project, nested, run, installedSnippets, gallery
   const sample = exportTo('Installable', '--package', '--shared-media')
   assert.ok(check('Installable', '--package', '--shared-media').ok)
   assert.notEqual(complete.packageVersion, sample.packageVersion)
-  await checkPackageInstall(root, kit('Installable'), path.join(project, 'package-consumer'))
+  const tarball = exportTo('Installable.tgz', '--tarball', '--shared-media')
+  assert.equal(tarball.packageVersion, sample.packageVersion)
+  assert.ok(check('Installable.tgz', '--tarball', '--shared-media').ok)
+  await checkPackageInstall(root, kit('Installable'), path.join(project, 'package-consumer'), tarball.archive)
   setSelection([], ['bento-grid'])
   exportTo('Empty package', '--package')
   const empty = readJson(kit('Empty package/package.json'))
@@ -1873,7 +1877,36 @@ async function checkExportKit({ project, nested, run, installedSnippets, gallery
   assert.throws(() => exportTo('Banned.zip', '--zip', ...flags),
     error => error.status === 1 && JSON.parse(error.stdout).error.includes('bento-grid'))
   assert.ok(!fs.existsSync(kit('Banned.zip')))
+  assert.throws(() => exportTo('Banned.tgz', '--tarball', ...flags),
+    error => error.status === 1 && JSON.parse(error.stdout).error.includes('bento-grid'))
+  assert.ok(!fs.existsSync(kit('Banned.tgz')))
   setSelection([], [])
+  const fullTar = exportTo('Catalog.tgz', '--tarball', ...flags)
+  assert.equal(fullTar.components, effects.length)
+  assert.equal(fullTar.bytes, fs.statSync(fullTar.archive).size)
+  assert.ok(check('Catalog.tgz', '--tarball', ...flags).ok)
+  const untarred = kit('Extracted tarball')
+  fs.mkdirSync(untarred)
+  execFileSync('tar', ['-xzf', fullTar.archive, '-C', untarred])
+  assert.deepEqual(fs.readdirSync(untarred), ['package'])
+  assert.ok(check('Extracted tarball/package', ...flags).ok)
+  assert.throws(() => exportTo('Catalog.tgz', '--tarball'), error => error.status === 1 && /已存在/.test(error.stdout))
+  const changed = fs.readFileSync(fullTar.archive)
+  changed[changed.length - 1] ^= 1
+  fs.writeFileSync(fullTar.archive, changed)
+  assert.deepEqual(drift('Catalog.tgz', ['--tarball', ...flags]), [{ file: 'Catalog.tgz', issue: 'different' }])
+  assert.deepEqual(drift('Missing.tgz', ['--tarball']), [{ file: 'Missing.tgz', issue: 'missing' }])
+  for (const [file, flags, reason] of [
+    ['Wrong.zip', ['--tarball'], /\.tgz/],
+    ['Ambiguous.tgz', ['--tarball', '--zip'], /--zip.*--tarball/],
+  ]) {
+    assert.throws(() => exportTo(file, ...flags), error => error.status === 1 && reason.test(error.stdout))
+    assert.ok(!fs.existsSync(kit(file)))
+  }
+  const emptyTar = exportTo('Empty.tgz', '--tarball')
+  assert.equal(emptyTar.components, 0)
+  assert.ok(check('Empty.tgz', '--tarball').ok)
+  console.log(`Offline npm tarball: ${fullTar.bytes} bytes for ${fullTar.components} components and ${fullTar.mediaFiles} shared images. Extracted files matched the npm kit.`)
   const zip = exportTo('Catalog.zip', '--zip', ...flags)
   assert.equal(zip.components, effects.length)
   assert.equal(zip.bytes, fs.statSync(zip.archive).size)

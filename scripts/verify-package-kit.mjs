@@ -5,7 +5,7 @@ import path from 'node:path'
 import tailwindcss from '@tailwindcss/vite'
 import { build, createServer } from 'vite'
 
-export async function checkPackageInstall(root, directory, app) {
+export async function checkPackageInstall(root, directory, app, tarball) {
   fs.mkdirSync(app)
   const cli = process.env.npm_execpath
   const npm = args => execFileSync(cli ? process.execPath : 'npm', cli ? [cli, ...args] : args, {
@@ -24,7 +24,11 @@ export async function checkPackageInstall(root, directory, app) {
   assert.ok(files.includes('licenses/BoardUI-MIT.txt') && files.includes('AGENTS.md'))
   assert.ok(!files.includes('components/BentoGrid.tsx'))
   fs.writeFileSync(path.join(app, 'package.json'), '{"name":"kit-consumer","private":true,"type":"module"}')
-  npm(['install', '--ignore-scripts', '--no-audit', '--no-fund', ...[kit.filename, ...dependencies].map(name => './' + name)])
+  npm(['install', '--ignore-scripts', '--no-audit', '--no-fund', tarball, ...dependencies.map(name => './' + name)])
+  const installed = path.join(app, 'node_modules', kit.name)
+  for (const file of files) {
+    assert.deepEqual(fs.readFileSync(path.join(installed, file)), fs.readFileSync(path.join(directory, file)), file)
+  }
   execFileSync(process.execPath, ['--input-type=module', '-e',
     'import assert from "node:assert/strict"; assert.throws(() => import.meta.resolve("@vibe-dictionary/kit/bento-grid"), {code:"ERR_PACKAGE_PATH_NOT_EXPORTED"})',
   ], { cwd: app })
@@ -68,5 +72,5 @@ export async function checkPackageInstall(root, directory, app) {
   } finally {
     await server.close()
   }
-  console.log('Offline npm kit installed Apple Control Center and Duotone. Slug imports, ban exclusion, Tailwind and shared media passed consumer checks.')
+  console.log('Direct offline npm tarball installed Apple Control Center and Duotone. Slug imports, ban exclusion, Tailwind and shared media passed consumer checks.')
 }

@@ -192,15 +192,14 @@ vibe-dict export-kit ./apple-kit --from shortlist.json --package --shared-media 
 
 Use `--from -` for stdin. The kit records each slug once in first-seen order. Its portable favorites and design rules reflect that selection and carry over the project's bans. The source preferences stay intact. An empty list creates a kit with zero components. A banned selection stops export or verification.
 
-To install the favorites as a private npm package in a React 19 app that compiles TSX, export and pack them in the curated project.
+To install your favorites as a private npm package in a React 19 app that compiles TSX, export an installable tarball from the curated project.
 
 ```sh
-vibe-dict export-kit ./design-kit --package
-vibe-dict export-kit ./design-kit --package --check
-npm pack ./design-kit
+vibe-dict export-kit ./design-kit.tgz --tarball
+vibe-dict export-kit ./design-kit.tgz --tarball --check
 ```
 
-Copy the resulting `.tgz` to the receiving app and pass its local path to `npm install`. The filename includes a version derived from the kit contents. The package declares version ranges for the selected components’ dependencies. A kit containing Apple Control Center provides this import path.
+Copy the file to the receiving app and run `npm install ./design-kit.tgz`. The tarball includes the same package manifest and content-derived version as a directory export with `--package`. Use `--from` for a ranked shortlist and `--shared-media` for deduplicated images. Pass the same options and use the same Node.js toolchain for a byte-for-byte `--check`. The package declares version ranges for the selected components’ dependencies. A kit containing Apple Control Center provides this import path.
 
 ```tsx
 import { AppleControlCenter } from '@vibe-dictionary/kit/case-apple-control-center'

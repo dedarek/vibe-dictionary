@@ -172,15 +172,14 @@ vibe-dict export-kit ./apple-kit --from shortlist.json --package --shared-media 
 
 用 `--from -` 可从标准输入读取。设计包按 slug 首次出现的顺序收录组件，包内收藏与设计规则使用这份清单，并保留项目禁用项。源项目偏好保持原样。空清单会生成含零个组件的设计包。清单命中禁用项时，导出和核对都会报错。
 
-接收方使用支持编译 TSX 的 React 19 项目时，也可以通过本地 npm 包安装。先在保存收藏的项目中导出并打包。
+接收方使用支持编译 TSX 的 React 19 项目时，也可以通过本地 npm 包安装。在保存收藏的项目中直接生成可安装的压缩包。
 
 ```sh
-vibe-dict export-kit ./design-kit --package
-vibe-dict export-kit ./design-kit --package --check
-npm pack ./design-kit
+vibe-dict export-kit ./design-kit.tgz --tarball
+vibe-dict export-kit ./design-kit.tgz --tarball --check
 ```
 
-将生成的压缩包复制到接收项目，用 `npm install ./文件名.tgz` 安装。取 `npm pack` 输出的实际文件名，其中的版本号由设计包内容生成。包内声明了所选组件的依赖版本范围，可按 slug 导入。例如，收藏 Apple 控制中心后，使用 `import { AppleControlCenter } from '@vibe-dictionary/kit/case-apple-control-center'`。
+将生成的压缩包复制到接收项目，运行 `npm install ./design-kit.tgz` 安装。压缩包使用与 `--package` 目录导出相同的包清单和版本号。可用 `--from` 指定排序清单，用 `--shared-media` 对图片去重。核对时使用相同选项和 Node.js 工具链，`--check` 会逐字节比对压缩包。包内声明了所选组件的依赖版本范围，可按 slug 导入。例如，收藏 Apple 控制中心后，使用 `import { AppleControlCenter } from '@vibe-dictionary/kit/case-apple-control-center'`。
 
 在应用的 Tailwind v4 样式表中，紧跟 Tailwind 的导入添加 `@import "@vibe-dictionary/kit/tailwind.css";`，让 Tailwind 扫描包内的 TSX，并沿用上文的 `.dark` 配置。Vite 项目同时使用 `--package` 和 `--shared-media` 时，在 Vite 配置中加入 `optimizeDeps: { exclude: ['@vibe-dictionary/kit'] }`，开发服务器即可按组件位置解析图片。
 
