@@ -2,6 +2,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { componentBasename, defaultComponentDirectory, readComponentSnippet } from './add-component.mjs'
 import { assetStatus } from './catalog-query.mjs'
+import { componentNotices } from './component-notices.mjs'
 import { selectedProjectAssets } from './curation-rules.mjs'
 import { manifestDependencies } from './dependency-filter.mjs'
 import { withSharedMedia } from './shared-media.mjs'
@@ -27,15 +28,31 @@ function compareSource(directory, file, expected) {
   return { source: 'different' }
 }
 
+function checkNotice(root, directory, { source, file }) {
+  try {
+    const target = path.join(directory, file)
+    const folder = fs.lstatSync(path.dirname(target), { throwIfNoEntry: false })
+    if (!folder) return { issue: 'missing' }
+    if (!folder.isDirectory()) return { issue: 'wrong-type' }
+    const stat = fs.lstatSync(target, { throwIfNoEntry: false })
+    if (!stat) return { issue: 'missing' }
+    if (!stat.isFile()) return { issue: 'wrong-type' }
+    if (!fs.readFileSync(target).equals(fs.readFileSync(path.join(root, source)))) return { issue: 'different' }
+  } catch (error) {
+    return { issue: 'unavailable', error: error.message }
+  }
+}
+
 export function auditComponents(root, effects, library, args) {
   let directory = path.resolve(defaultComponentDirectory)
   let packageJson
   const requireFavorites = args.includes('--require-favorites')
+  const requireNotices = args.includes('--require-notices')
   for (let i = 0; i < args.length; i++) {
-    if (args[i] === '--json' || args[i] === '--require-favorites') continue
+    if (['--json', '--require-favorites', '--require-notices'].includes(args[i])) continue
     const option = args[i]
     if (!['--out', '--package-json'].includes(option) || !args[i + 1] || args[i + 1].startsWith('--')) {
-      throw new Error('用法: vibe-dict audit [--require-favorites] [--out <dir>] [--package-json <file>] [--json]')
+      throw new Error('用法: vibe-dict audit [--require-favorites] [--require-notices] [--out <dir>] [--package-json <file>] [--json]')
     }
     const target = path.resolve(args[++i])
     if (option === '--out') directory = target
@@ -44,6 +61,7 @@ export function auditComponents(root, effects, library, args) {
 
   const declared = packageJson && new Set(manifestDependencies(packageJson))
   const requiredBy = new Map()
+  const noticeUsers = new Map()
   const preferred = requireFavorites ? selectedProjectAssets(effects, library).preferred : null
   // An empty favorites install can legitimately leave the output directory absent.
   const files = requireFavorites && !fs.lstatSync(directory, { throwIfNoEntry: false })
@@ -63,6 +81,12 @@ export function auditComponents(root, effects, library, args) {
     try {
       if (!entry.isFile()) throw new Error('目标不是普通文件')
       const expected = readComponentSnippet(root, asset.slug)
+      if (requireNotices) {
+        for (const notice of componentNotices(expected)) {
+          if (!noticeUsers.has(notice)) noticeUsers.set(notice, [])
+          noticeUsers.get(notice).push(asset.slug)
+        }
+      }
       if (declared) {
         for (const name of expected.dependencies) {
           if (declared.has(name)) continue
@@ -77,6 +101,14 @@ export function auditComponents(root, effects, library, args) {
   }
   const ok = !missingFavorites?.length && requiredBy.size === 0 && components.every(item => item.source === 'identical' && !item.mediaIssues && item.status !== 'deleted')
   const report = { ok, directory, preferencesFile: library.preferencesFile, components, unrecognized: [...entries.keys()].sort() }
+  if (requireNotices) {
+    report.noticeIssues = []
+    for (const [notice, requiredBy] of noticeUsers) {
+      const problem = checkNotice(root, directory, notice)
+      if (problem) report.noticeIssues.push({ file: notice.file, ...problem, requiredBy })
+    }
+    if (report.noticeIssues.length) report.ok = false
+  }
   if (requireFavorites) report.missingFavorites = missingFavorites
   if (packageJson) {
     const { devDependencies } = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'))
@@ -98,6 +130,10 @@ export function printAudit(report) {
     for (const media of item.mediaIssues ?? []) console.log(`  ${media.file}: ${media.issue === 'missing' ? '缺少图片' : '图片有差异'}`)
   }
   for (const file of report.unrecognized) console.log(`未识别的 TSX: ${file}`)
+  const noticeLabels = { missing: '缺失', different: '内容有差异', 'wrong-type': '类型不符', unavailable: '无法读取' }
+  for (const notice of report.noticeIssues ?? []) {
+    console.log(`许可声明${noticeLabels[notice.issue]}: ${notice.file} · ${notice.requiredBy.join(', ')}${notice.error ? ' · ' + notice.error : ''}`)
+  }
   if (report.packageJson) {
     console.log(`依赖清单: ${report.packageJson}`)
     for (const dep of report.missingDependencies) {

@@ -98,6 +98,7 @@ function checkFavoriteInstall({ project, nested, run }) {
   assert.deepEqual(empty.notices, [])
   const auditFavorites = (...args) => cli('audit', '--require-favorites', ...args)
   assert.deepEqual(auditFavorites().missingFavorites, [])
+  assert.deepEqual(auditFavorites('--require-notices').noticeIssues, [])
   assert.ok(!fs.existsSync(directory))
   const [first, second] = effects
   select([second.slug, first.id], [second.id])
@@ -160,6 +161,34 @@ function checkFavoriteInstall({ project, nested, run }) {
   const audit = cli('audit')
   assert.ok(audit.ok && audit.components.length === effects.length)
   assert.deepEqual(auditFavorites(), { ...audit, missingFavorites: [] })
+  const auditNotices = () => auditFavorites('--require-notices')
+  assert.deepEqual(auditNotices(), { ...audit, missingFavorites: [], noticeIssues: [] })
+  const dictionary = path.join(directory, licenses[0][0])
+  const board = path.join(directory, licenses[1][0])
+  fs.unlinkSync(dictionary)
+  fs.writeFileSync(board, 'edited')
+  fs.unlinkSync(apache)
+  fs.symlinkSync(path.join(root, licenses[2][1]), apache)
+  const boardSlugs = effects.map(asset => asset.slug)
+    .filter(slug => readJson(path.join(snippetsDir, slug + '.json')).sourceType === 'boardui')
+  assert.throws(auditNotices, error => {
+    assert.equal(error.status, 1)
+    const report = JSON.parse(error.stdout)
+    assert.equal(report.ok, false)
+    assert.deepEqual(report.noticeIssues, [
+      { file: licenses[0][0], issue: 'missing', requiredBy: effects.map(asset => asset.slug) },
+      { file: licenses[1][0], issue: 'different', requiredBy: boardSlugs },
+      { file: licenses[2][0], issue: 'wrong-type', requiredBy: ['token-input'] },
+    ])
+    return true
+  })
+  assert.equal(fs.existsSync(dictionary), false)
+  assert.equal(read(board), 'edited')
+  assert.ok(fs.lstatSync(apache).isSymbolicLink())
+  fs.unlinkSync(apache)
+  assert.ok(install('--force').ok)
+  assert.ok(auditNotices().ok)
+  console.log(`Notice audit verified ${licenses.length} notices across ${audit.components.length} installs, detected three simultaneous issues, and passed after repair.`)
   assert.ok(audit.components.every(item => item.status === 'favorite'))
   assert.deepEqual(fs.readdirSync(path.join(directory, 'media')).sort(), plan.media.map(item => path.basename(item.file)).sort())
   const replay = install()

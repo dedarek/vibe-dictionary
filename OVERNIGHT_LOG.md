@@ -166,3 +166,6 @@ All 404 snippets, offline CLI/MCP, TypeScript, production and Pages checks passe
 Iteration 57 — `vibe-dict add` installs a shortlist of IDs and slugs in one offline command, preserving request order and project preferences.
 One command installed all 404 components with 21 shared images and three license notices, and the audit passed. A ban or pre-existing conflict on the last selection blocked all writes.
 All 404 snippets, offline CLI/MCP, TypeScript, production and Pages checks passed. Stats: 404 allowed, 0 favorites, 0 banned.
+Iteration 58 — `vibe-dict audit --require-notices` verifies license files installed by `add` and lists the component slugs that require each affected file.
+A 404-component install exposed three simultaneous issues: a missing dictionary MIT notice (404 components), an edited BoardUI MIT notice (62), and a symlinked Token Input Apache notice (1). The audit passed after repair.
+All 404 snippets, offline CLI/MCP, TypeScript, production and Pages checks passed. Stats: 404 allowed, 0 favorites, 0 banned.
