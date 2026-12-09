@@ -173,6 +173,7 @@ export function App() {
 
   const [favorites, setFavorites] = useState<number[]>([])
   const [deleted, setDeleted] = useState<number[]>([])
+  const [preferencesReady, setPreferencesReady] = useState(false)
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', darkMode)
@@ -192,6 +193,7 @@ export function App() {
     }
     if (import.meta.env.PROD) {
       readCachedPreferences()
+      setPreferencesReady(true)
       return
     }
     fetch('/api/preferences')
@@ -205,6 +207,7 @@ export function App() {
         localStorage.setItem(LS_KEY, JSON.stringify({ favorites: favs, deleted: dels }))
       })
       .catch(readCachedPreferences)
+      .finally(() => { if (active) setPreferencesReady(true) })
     return () => {
       active = false
     }
@@ -624,7 +627,10 @@ export function App() {
 
             <button
               onClick={() => setPresetModalOpen(true)}
-              title="风格预设与配置导入导出"
+              disabled={!preferencesReady}
+              title="风格预设与策展导出"
+              aria-label="风格预设与策展导出"
+              aria-haspopup="dialog"
               className="shrink-0 flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-900 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-white/[0.08] text-xs text-zinc-700 dark:text-zinc-300 cursor-pointer"
             >
               <SlidersHorizontal className="w-3.5 h-3.5 text-zinc-500 dark:text-zinc-400" />

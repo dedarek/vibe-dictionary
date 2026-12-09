@@ -17,6 +17,8 @@ The local Vite development server saves curation to `vibe-library.json`. The sta
 
 Each preset supplies a curated starting set of favorites and banned assets. In the preset picker, selecting a preset replaces both lists. Export `vibe-library.json` to move your curation between the browser and local tools, import it to restore the lists, or reset to clear both lists.
 
+Open **预设 → 导出当前策展** and click a filename. `AGENTS.md`, `CLAUDE.md`, and `.cursorrules` contain a snapshot of your current favorites with their implementation prompts, the banned assets, and the rule for remaining catalog entries. Extract `cursor-rules.zip` to get the exact `.cursorrules` filename. Place the rule file in your project root, or merge its design rules into your existing file. Export again after changing your curation.
+
 | Preset | Focus |
 | --- | --- |
 | Apple Minimalist Studio | Bento layouts, optical alignment, and spring motion |

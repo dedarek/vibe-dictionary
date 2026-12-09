@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState, type ChangeEvent } from 'react'
 import { Check, X } from 'lucide-react'
 import { EFFECTS } from '../data/effects'
+import { exportCuration, exportFiles } from '../data/curationExport'
 import { DESIGN_PRESETS } from '../data/presets'
 
 export interface PresetSwitcherModalProps {
@@ -67,18 +68,12 @@ export function PresetSwitcherModal({
     close()
   }
 
-  function exportLibrary() {
-    const library = {
-      version: 1,
-      updatedAt: new Date().toISOString(),
-      favorites: [...favorites].map((slug) => idBySlug.get(slug) ?? slug),
-      deleted: [...deleted].map((slug) => idBySlug.get(slug) ?? slug),
-    }
-    const file = new Blob([`${JSON.stringify(library, null, 2)}\n`], { type: 'application/json' })
+  function download(filename: typeof exportFiles[number]) {
+    const file = exportCuration(filename, favorites, deleted)
     const url = URL.createObjectURL(file)
     const link = document.createElement('a')
     link.href = url
-    link.download = 'vibe-library.json'
+    link.download = file.name
     link.click()
     window.setTimeout(() => URL.revokeObjectURL(url), 0)
   }
@@ -151,11 +146,21 @@ export function PresetSwitcherModal({
           })}
         </ul>
         <footer className="mt-3 border-t border-zinc-200 py-2 in-[.dark]:border-zinc-700">
+          <fieldset className="my-2">
+            <legend className="mb-2 text-sm font-medium">导出当前策展</legend>
+            <div className="grid grid-cols-2 gap-1.5 sm:flex">
+              {exportFiles.map(filename => (
+                <button key={filename} type="button" onClick={() => download(filename)}
+                  className={`min-h-11 min-w-0 grow rounded-lg border border-zinc-200 px-1 font-mono text-xs hover:bg-zinc-100 active:bg-zinc-200 in-[.dark]:border-zinc-700 in-[.dark]:hover:bg-zinc-800 in-[.dark]:active:bg-zinc-700 ${focusClass}`}>
+                  {filename}{filename === '.cursorrules' && ' (ZIP)'}
+                </button>
+              ))}
+            </div>
+          </fieldset>
           {importError && <p role="alert" className="mb-2 px-3 text-sm text-red-700 in-[.dark]:text-red-400">{importError}</p>}
           <div className="flex flex-wrap items-center gap-x-1">
             <input ref={fileInputRef} type="file" accept=".json" hidden onChange={importLibrary} />
             <button type="button" onClick={() => fileInputRef.current?.click()} className={actionClass}>导入 JSON</button>
-            <button type="button" onClick={exportLibrary} className={actionClass}>导出 JSON</button>
             <button
               type="button"
               disabled={favorites.size === 0 && deleted.size === 0}
