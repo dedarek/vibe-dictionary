@@ -6,9 +6,12 @@ import { fileURLToPath } from 'node:url'
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const ROOT = path.resolve(__dirname, '..')
 const CATALOG_PATH = path.join(ROOT, 'src', 'data', 'catalog.json')
+const SNIPPETS_PATH = path.join(ROOT, 'src', 'snippets', 'snippets.json')
 const PREFS_PATH = path.join(ROOT, 'vibe-library.json')
 
 const BOARDUI_SOURCE_MAP = {
+  71: 'src/boardui/components/base/drawer/drawer.tsx',
+  73: 'src/boardui/components/base/command-palette/command-palette.tsx',
   152: 'src/boardui/components/base/accordion/accordion.tsx',
   153: 'src/boardui/components/base/announcement/announcement.tsx',
   154: 'src/boardui/components/base/avatar/avatar.tsx',
@@ -122,7 +125,7 @@ function printHelp() {
   vibe-dict list [--favorites] [--brand <name>] [--tag <tag>] [--category <id>] [--search <q>] [--json]
   vibe-dict prompt [--favorites]        输出给 AI 读取的「★ 喜爱 / ✓ 允许 / ✕ 严禁」规范
   vibe-dict export-skill [output-file] 导出可挂载到任意 Agent 的 SKILL.md 约束文件
-  vibe-dict add <id-or-slug> [--out <dir>]  复制组件真实源码到目标目录 (默认 ./components/vibe)
+  vibe-dict add <id-or-slug> [--out <dir>]  复制组件真实源码到目标目录 (默认 ./src/components/vibe)
   vibe-dict show <id-or-slug>           查看单个资产详情与 Prompt
   vibe-dict stats [--json]              查看总数 / 允许数 / 收藏数 / 黑名单数
   vibe-dict favorite <id-or-slug>       收藏效果
@@ -294,18 +297,24 @@ if (cmd === 'add') {
     console.error(`拒绝安装: #${eff.id} ${eff.name} 已被用户拉黑删除`)
     process.exit(1)
   }
-  const srcRel = BOARDUI_SOURCE_MAP[eff.id]
-  if (!srcRel) {
-    console.log(`#${eff.id} ${eff.name} 属于动效/UX 规范类资产，无独立组件文件。请直接遵循其 Spec:`)
-    console.log(eff.vibePrompt)
-    process.exit(0)
+  try {
+    // The generated registry prefers vendored BoardUI and inlines its local imports.
+    const snippets = JSON.parse(fs.readFileSync(SNIPPETS_PATH, 'utf8'))
+    const snippet = Object.hasOwn(snippets, eff.slug) && snippets[eff.slug]
+    if (!snippet?.code) throw new Error(`源码缺失，请运行 node scripts/generate-snippets.mjs`)
+
+    const output = getOpt('--out')
+    if (hasFlag('--out') && (!output || output.startsWith('--'))) throw new Error('--out 需要指定目录')
+    const outDir = path.resolve(process.cwd(), output || 'src/components/vibe')
+    const componentFile = eff.slug.split('-').map((word) => word.replace(/^\d*[a-z]/, (prefix) => prefix.toUpperCase())).join('')
+    const destAbs = path.join(outDir, `${componentFile}.tsx`)
+    fs.mkdirSync(outDir, { recursive: true })
+    fs.writeFileSync(destAbs, snippet.code, 'utf8')
+    console.log(`已复制 #${eff.id} ${eff.name} 源码 → ${destAbs}`)
+  } catch (error) {
+    console.error(`安装 #${eff.id} ${eff.name} 失败: ${error.message}`)
+    process.exit(1)
   }
-  const srcAbs = path.join(ROOT, srcRel)
-  const outDir = path.resolve(process.cwd(), getOpt('--out') || 'components/vibe')
-  fs.mkdirSync(outDir, { recursive: true })
-  const destAbs = path.join(outDir, path.basename(srcAbs))
-  fs.copyFileSync(srcAbs, destAbs)
-  console.log(`已复制 #${eff.id} ${eff.name} 源码 → ${destAbs}`)
   process.exit(0)
 }
 
