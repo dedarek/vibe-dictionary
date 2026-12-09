@@ -35,6 +35,15 @@ npx shadcn@latest add https://dedarek.github.io/vibe-dictionary/r/case-apple-con
 
 画廊地址下的 `r/registry.json` 列出全部公开词条，本地开发时可访问 `http://localhost:5174/r/<slug>.json`。项目需要按黑名单过滤安装时，使用 `vibe-dict add`。
 
+要把项目的收藏作为一个 shadcn 条目分享，先在已收藏组件的项目里运行第一条命令，再把 JSON 复制到接收方的 shadcn 项目，运行第二条。[shadcn add 命令说明](https://ui.shadcn.com/docs/cli#add)
+
+```sh
+vibe-dict export-shadcn ./vibe-favorites.json
+npx shadcn@latest add ./vibe-favorites.json
+```
+
+文件内含收藏组件的 TSX、命名导出说明、依赖版本范围和许可文件。导出时黑名单优先，接收方安装的是导出当时的快照。请至少收藏一个可用组件，每次导出使用新的文件名。
+
 ## 在业务项目里使用 CLI
 
 在本仓库运行 `npm link`，即可在业务项目中直接使用 `vibe-dict`。离线安装时，在词典仓库运行 `npm pack`，把生成的压缩包复制到业务项目，在项目根目录执行下面的命令。

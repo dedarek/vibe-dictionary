@@ -496,6 +496,7 @@ function checkTools(temp, galleryRules) {
   const board = JSON.parse(cli('show', '159'))
   checkMcpAssetAccess({ project, nested, run })
   checkExportKit({ project, nested, run, installedSnippets, galleryRules })
+  checkShadcnExport({ project, nested, run, installedSnippets })
   checkInstalledAudit({ checkout, project, nested, run, mcp })
   checkBatchCuration({ project, nested, run, mcp })
   assert.equal(board.sourceFile, null)
@@ -729,6 +730,71 @@ function checkTools(temp, galleryRules) {
   assert.ok(incomplete.issues.some(issue => issue.path === catalogFile))
   assert.ok(incomplete.issues.some(issue => issue.path === projectFile))
   console.log('CLI doctor located the active library and reported damaged files without changing them.')
+}
+
+function checkShadcnExport({ project, nested, run, installedSnippets }) {
+  const preferences = path.join(project, 'shadcn-selection.json')
+  const directory = path.join(project, 'shadcn exports')
+  const file = name => path.join(directory, name + '.json')
+  const select = (favorites, deleted = []) => fs.writeFileSync(preferences, JSON.stringify({ favorites, deleted }))
+  const exportTo = name => JSON.parse(run('vibe-dict.mjs', ['export-shadcn', file(name), '--json'], undefined, nested, preferences))
+  const fails = (name, message) => assert.throws(() => exportTo(name), error =>
+    error.status === 1 && message.test(JSON.parse(error.stdout).error))
+
+  const apple = 'case-apple-control-center'
+  select(['token-input', apple], ['token-input'])
+  exportTo('Apple')
+  const mixed = readJson(file('Apple'))
+  assert.deepEqual(mixed.files.map(f => f.path), ['vibe/CaseAppleControlCenter.tsx', 'vibe/licenses/vibe-dictionary-MIT.txt'])
+  assert.deepEqual(mixed.dependencies, ['lucide-react@' + readJson(path.join(root, 'package.json')).devDependencies['lucide-react']])
+  const original = read(file('Apple'))
+  fails('Apple', /已存在/)
+  assert.equal(read(file('Apple')), original)
+
+  select(effects.map(asset => asset.id).reverse())
+  const report = exportTo('All')
+  const block = readJson(file('All'))
+  assert.equal(block.$schema, 'https://ui.shadcn.com/schema/registry-item.json')
+  assert.equal(block.type, 'registry:block')
+  assert.equal(report.components, effects.length)
+  const packages = readJson(path.join(root, 'package.json')).devDependencies
+  const dependencies = new Set()
+  for (const [index, { slug }] of effects.entries()) {
+    const snippet = readJson(path.join(installedSnippets, slug + '.json'))
+    const componentPath = 'vibe/' + componentBasename(slug) + '.tsx'
+    assert.deepEqual(block.files[index], {
+      type: 'registry:component', path: componentPath, target: '@components/' + componentPath, content: snippet.code,
+    })
+    assert.ok(block.docs.includes(snippet.componentName + ' from ' + componentPath))
+    for (const dep of snippet.dependencies) {
+      if (!['react', 'react-dom', 'tailwindcss'].includes(dep)) dependencies.add(dep + '@' + packages[dep])
+    }
+  }
+  assert.deepEqual(block.dependencies, [...dependencies].sort())
+  assert.deepEqual(report.dependencies, block.dependencies)
+  const notices = block.files.slice(effects.length)
+  assert.deepEqual(notices.map(f => f.content), [
+    read(path.join(root, 'LICENSE')), read(path.join(root, 'src/boardui/LICENSE')),
+    read(path.join(root, 'src/boardui/components/base/token-input/LICENSE')),
+  ])
+  assert.equal(new Set(block.files.map(f => f.target)).size, block.files.length)
+  assert.ok(notices.every(f => f.type === 'registry:file' && f.target === '@components/' + f.path))
+
+  select([apple], [apple])
+  fails('Empty', /favorite/)
+  select(['unknown-future-slug'])
+  fails('Unknown', /doctor/)
+  select([apple, 'token-input'])
+  const snippetFile = path.join(installedSnippets, 'token-input.json')
+  const saved = read(snippetFile)
+  try {
+    fs.writeFileSync(snippetFile, '{}')
+    fails('Incomplete', /token-input/)
+  } finally {
+    fs.writeFileSync(snippetFile, saved)
+  }
+  assert.deepEqual(fs.readdirSync(directory).sort(), ['All.json', 'Apple.json'])
+  console.log(`Offline shadcn block matched ${effects.length} TSX files, ${dependencies.size} dependency ranges and ${notices.length} distinct notices.`)
 }
 
 function checkExportKit({ project, nested, run, installedSnippets, galleryRules }) {

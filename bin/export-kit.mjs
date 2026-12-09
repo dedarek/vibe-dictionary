@@ -1,7 +1,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { componentBasename, readComponentSnippet } from './add-component.mjs'
-import { compactRules, selectedAssets } from './curation-rules.mjs'
+import { compactRules, selectedProjectAssets } from './curation-rules.mjs'
 
 const notices = [
   ['LICENSE', 'LICENSE'],
@@ -13,10 +13,7 @@ export function exportKit(root, effects, library, output) {
   const directory = path.resolve(output)
   if (fs.lstatSync(directory, { throwIfNoEntry: false })) throw new Error(`目标路径已存在: ${directory}`)
 
-  const chosen = selectedAssets(effects, library.favorites, library.deleted)
-  if (chosen.preferred.length !== library.favorites.size || chosen.banned.length !== library.deleted.size) {
-    throw new Error('偏好文件含有当前词典无法识别的资产。运行 vibe-dict doctor 查看详情。')
-  }
+  const chosen = selectedProjectAssets(effects, library)
   const parent = path.dirname(directory)
   fs.mkdirSync(parent, { recursive: true })
   const staged = fs.mkdtempSync(path.join(parent, '.vibe-kit-'))

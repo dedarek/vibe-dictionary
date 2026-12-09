@@ -82,3 +82,6 @@ All 778 routes, snippet regeneration, standalone TSX, offline CLI/MCP, TypeScrip
 Iteration 29 — MCP search now filters by project status. Reading Chat Starter with get_asset_details returns its design prompt in 552 bytes of metadata, versus 562,579 bytes with source.
 All 389 banned assets remained inspectable and returned zero source bytes. The Apple Control Center cursor stopped at the ban and resumed at the same offset after restoration.
 All 389 snippets matched regeneration. Registry, standalone TSX, offline CLI/MCP, TypeScript, production build and stats passed (389 allowed, 0 favorites, 0 banned).
+Iteration 30 — Added `vibe-dict export-shadcn <file.json>` to share project favorites as one registry block. Project bans take precedence.
+The full block matched 389 production TSX files, 9 dependency ranges and 3 license notices. It and the Apple Control Center block passed the official schema. The shadcn client install remained untested (ENOTCACHED, registry connection EPERM).
+Snippet freshness, standalone TSX, offline Vibe CLI/MCP, TypeScript, production and Pages builds passed. Stats: 389 allowed, 0 favorites, 0 banned.

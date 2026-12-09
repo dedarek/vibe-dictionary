@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- `vibe-dict export-shadcn <file.json>` bundles project favorites into a single shadcn registry block with named export instructions, versioned dependencies and license notices.
+
 - MCP clients can filter search results by curation status and read a component’s design prompt with `get_asset_details`. Project bans now block both full source reads and subsequent pages from an existing cursor.
 
 - Gallery cards link to shareable Preview and Code tabs. Direct links respect local bans, and browser Back returns to the filtered gallery.

@@ -19,3 +19,12 @@ export function compactRules({ preferred, banned }) {
     preferred.map(asset => `- ${asset.name} (\`${asset.slug}\`) — ${asset.vibePrompt}`).join('\n') || 'None.',
   ].join('\n\n') + '\n'
 }
+
+// Offline exports must account for every preference, including entries from newer catalogs.
+export function selectedProjectAssets(effects, library) {
+  const chosen = selectedAssets(effects, library.favorites, library.deleted)
+  if (chosen.preferred.length !== library.favorites.size || chosen.banned.length !== library.deleted.size) {
+    throw new Error('偏好文件含有当前词典无法识别的资产。运行 vibe-dict doctor 查看详情。')
+  }
+  return chosen
+}

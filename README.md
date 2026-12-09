@@ -53,6 +53,15 @@ Import `AppleControlCenter` from `@/components/vibe/CaseAppleControlCenter` (adj
 
 Browse the slugs at `r/registry.json` under the gallery URL. For local development, use `http://localhost:5174/r/<slug>.json`. The registry serves the public catalog. Use `vibe-dict add` for installs that enforce project bans.
 
+To share a project's favorites as one installable item, export a new JSON file from the curated project. Copy the file into the receiving shadcn project and run the second command there. [shadcn add reference](https://ui.shadcn.com/docs/cli#add)
+
+```sh
+vibe-dict export-shadcn ./vibe-favorites.json
+npx shadcn@latest add ./vibe-favorites.json
+```
+
+The file contains the selected TSX, named export instructions, versioned dependencies and license notices. Bans take precedence at export time. The recipient installs that snapshot. Select at least one favorite and use a fresh filename for each export.
+
 ## `vibe-dict` CLI
 
 Run the CLI from the checkout with `node bin/vibe-dict.mjs`, or run `npm link` to make `vibe-dict` available from other directories.
