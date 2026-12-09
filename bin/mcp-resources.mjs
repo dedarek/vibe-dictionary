@@ -31,6 +31,7 @@ const license = {
   uriTemplate: 'vibe://licenses/{filename}', name: 'Component license notice', mimeType: 'text/plain',
   description: 'Packaged license text. Use the URI and destination file returned in get_asset_code notices.',
 }
+export const resourceTemplates = [source, image, license, sharedInstallSource]
 export function noticeReference({ file }) {
   return { file, uri: 'vibe://' + file }
 }
@@ -43,6 +44,8 @@ export class ResourceError extends Error {
     this.code = code
   }
 }
+
+export { ResourceError as McpError }
 
 export function contentPage(key, content, pageBytes, cursor) {
   const text = typeof content === 'string'
@@ -145,7 +148,7 @@ export function createProjectResources(root, effects, store) {
     'resources/list': list,
     'resources/templates/list': ({ cursor }) => {
       if (cursor !== undefined) throw new ResourceError(-32602, 'Invalid resource template list cursor.')
-      return { resourceTemplates: [source, image, license, sharedInstallSource] }
+      return { resourceTemplates }
     },
     'resources/read': ({ uri }) => {
       const { mimeType, content } = resourceContent(uri)

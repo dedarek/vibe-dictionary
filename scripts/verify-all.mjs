@@ -1451,6 +1451,8 @@ async function checkTools(temp, { rules: galleryRules, backup }) {
   const [hello, list, source, favorite] = replies.map((msg) => msg.result)
   assert.equal(hello.protocolVersion, '2025-03-26')
   assert.deepEqual(hello.capabilities.resources, {})
+  assert.deepEqual(hello.capabilities.prompts, {})
+  assert.deepEqual(hello.capabilities.completions, {})
   assert.ok(list.tools.some((tool) => tool.name === 'get_asset_code'))
   assert.equal(list.tools.find(tool => tool.name === 'get_asset_details').annotations.readOnlyHint, true)
   const batch = list.tools.find(tool => tool.name === 'curate_assets')

@@ -281,6 +281,8 @@ CI 可运行 `vibe-dict audit --json`。每个已识别组件分别报告源码�
 
 ## 接入 MCP
 
+在支持 MCP 提示词的客户端里，选择 **design-system** 可插入与 `vibe-dict prompt --compact` 相同的项目规则。选择 **implement-component**，输入 `case-apple-control-center` 等 slug，即可取得设计规格、要验证的交互和源码 URI。客户端支持参数补全时，也可按名称、品牌、标签或编号（如 `#403`）查找组件。补全和读取每次都检查当前项目的禁用项。
+
 通过 MCP 批量安装组件时，把 `search_assets` 或 `list_assets` 返回的行传给 `get_install_manifest`，例如 `{"assets":[{"slug":"token-input"},{"slug":"case-apple-control-center"}]}`。它会核对当前项目的黑名单、组件源码和许可文件，按首次出现的顺序返回每个组件的文件名、具名导出，以及整批所需的依赖和许可。对 `components` 和 `notices` 中的每个 `uri` 调用 `resources/read`，把 `contents[0].text` 写到组件目录下对应的 `file`。图片已嵌入 TSX。将搜索结果另存为 `shortlist.json` 后，可运行 `vibe-dict audit --out <dir> --require-from shortlist.json --require-notices` 核对安装结果。
 
 批量安装时，在 `assets` 同级传入 `"mediaMode":"shared"`，清单的 `media` 数组会按图片内容去重。读取每个图片 URI，将 `contents[0].blob` 按 base64 解码，保存到组件目录下对应的 `file`。从同一份清单的组件 URI 读取 TSX，源码里的 `./media/` 路径与 `vibe-dict add --shared-media` 一致。

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- The MCP prompt picker offers current project rules and a component implementation brief. Slug completion searches the permitted catalog and respects changes to project bans.
+
 - `vibe-dict audit --exact` detects stale catalog components and unrecognized top-level TSX files in a dedicated installation directory. Use a verified kit, a shortlist or project favorites to define the expected set.
 
 - `vibe-dict audit --require-kit` checks an app's installed components against a received directory, ZIP or tarball. It reports missing components in kit order and verifies referenced images and required licenses.

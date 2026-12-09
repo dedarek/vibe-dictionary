@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto'
 import fs from 'node:fs'
 import path from 'node:path'
 import { componentBasename } from '../bin/add-component.mjs'
+import { checkMcpPrompts } from './verify-mcp-prompts.mjs'
 
 export function checkMcpResources({ effects, project, nested, run, installedSnippets }) {
   const prefs = path.join(project, 'resource-library.json')
@@ -30,6 +31,8 @@ export function checkMcpResources({ effects, project, nested, run, installedSnip
   const fingerprint = content => ({
     bytes: Buffer.byteLength(content), sha256: createHash('sha256').update(content).digest('hex'),
   })
+  select(['case-apple-control-center'], [])
+  checkMcpPrompts({ effects, session, compactRules: run('vibe-dict.mjs', ['prompt', '--compact'], undefined, nested, prefs) })
   select(slugs, [])
   const [template, imageTemplate, licenseTemplate, installTemplate] = call('resources/templates/list').result.resourceTemplates
   assert.equal(template.uriTemplate, uriFor('{slug}'))

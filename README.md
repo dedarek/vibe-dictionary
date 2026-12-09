@@ -338,6 +338,8 @@ The gallery’s Code tab, CLI `add`, and MCP `get_asset_code` share the generate
 
 The server requires Node.js and runs over stdio with no npm dependencies. It reads the catalog and optional snippets from the checkout. Its curation follows the CLI lookup order above.
 
+In a client with an MCP prompt picker, choose **design-system** to insert the same rules as `vibe-dict prompt --compact`. Choose **implement-component** and enter a slug such as `case-apple-control-center` to insert its design specification, interaction to verify, and source URI. Clients with argument completion can find slugs by name, brand, tag or catalog ID (for example `#403`). Each request uses the current project's bans. [MCP prompts](https://modelcontextprotocol.io/specification/2025-11-25/server/prompts)
+
 MCP verifies the selected snippet against the packaged SHA-256 manifest on every source or image read, including resumed pages. Reading a license URI verifies that notice. If a file is missing or its digest differs, the request returns an error naming the file. Run `vibe-dict doctor` to check the rest of the installation.
 
 In a client's MCP resource picker, attach **Project design rules** (`vibe://project/rules.md`) to use the current compact Markdown rules. Favorite a component to put its TSX in the same picker. Refresh the list after changing your selection.

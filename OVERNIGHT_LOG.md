@@ -265,3 +265,6 @@ All 404 snippets, offline CLI/MCP, TypeScript, production build and Pages checks
 Iteration 90 — `vibe-dict audit --exact` detects extra top-level TSX files against a verified kit, reviewed shortlist or project favorites.
 Auditing a 404-component install against a 403-component ZIP identified the stale Apple Control Center and an unrecognized LocalWidget.tsx. After removing both, all 403 passed.
 All 404 snippets, offline CLI/MCP regressions, TypeScript, production build and Pages checks passed. Stats: 404 allowed, 0 favorites, 0 banned.
+Iteration 91 — MCP prompt pickers now offer `design-system` for current project rules and `implement-component` for a component’s design spec, interaction and source URI.
+The packaged server returned matching briefs for all 404 components. Banning Apple Control Center immediately removed its slug from completion and blocked retrieval of its brief.
+All 404 snippets, offline CLI/MCP regressions, TypeScript, production build and Pages checks passed. Stats: 404 allowed, 0 favorites, 0 banned.

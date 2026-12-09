@@ -5,7 +5,8 @@ import { createCurationStore } from './curation.mjs'
 import { batchInput } from './curation-batch.mjs'
 import { compactRules, selectedAssets } from './curation-rules.mjs'
 import { listPresets, usePreset } from './presets.mjs'
-import { componentMediaUri, componentSourceUri, contentPage, createProjectResources, noticeReference, readMcpSnippet, ResourceError } from './mcp-resources.mjs'
+import { componentMediaUri, componentSourceUri, contentPage, createProjectResources, McpError, noticeReference, readMcpSnippet } from './mcp-resources.mjs'
+import { createProjectPrompts } from './mcp-prompts.mjs'
 import { componentBasename } from './component-source.mjs'
 import { integrityFile, readIntegrityManifest, readVerifiedAsset, sha256 } from './asset-integrity.mjs'
 import { resolveShortlist } from './shortlist.mjs'
@@ -23,6 +24,7 @@ const searchAssets = createCatalogSearch(categories)
 const bySlug = new Map(effects.map((asset) => [asset.slug, asset]))
 const libraryStore = createCurationStore(root, bySlug)
 const resourceMethods = createProjectResources(root, effects, libraryStore)
+const projectMethods = { ...resourceMethods, ...createProjectPrompts(effects, bySlug, libraryStore, searchAssets) }
 const versions = ['2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05']
 const statuses = ['all', 'favorite', 'allowed', 'deleted']
 
@@ -372,7 +374,7 @@ for await (const line of lines) {
     case 'initialize':
       send({ id, result: {
         protocolVersion: versions.includes(params?.protocolVersion) ? params.protocolVersion : versions[0],
-        capabilities: { tools: {}, resources: {} },
+        capabilities: { tools: {}, resources: {}, prompts: {}, completions: {} },
         serverInfo: { name: 'vibe-dict-mcp', version: '1.0.0' },
       } })
       break
@@ -382,10 +384,13 @@ for await (const line of lines) {
     case 'resources/list':
     case 'resources/templates/list':
     case 'resources/read':
+    case 'prompts/list':
+    case 'prompts/get':
+    case 'completion/complete':
       try {
-        send({ id, result: resourceMethods[method](params ?? {}) })
+        send({ id, result: projectMethods[method](params ?? {}) })
       } catch (error) {
-        rpcError(id, error instanceof ResourceError ? error.code : -32603, error.message)
+        rpcError(id, error instanceof McpError ? error.code : -32603, error.message)
       }
       break
     case 'tools/list':
