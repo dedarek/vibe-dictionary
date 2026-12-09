@@ -515,7 +515,6 @@ textarea.bt-field { resize: vertical; }
 `
 
 type Family = 'apple' | 'google' | 'openai' | 'aws' | 'tencent' | 'wechat' | 'linear' | 'vercel'
-const assets = import.meta.env.BASE_URL
 
 function Study({ family, children }: { family: Family; children: ReactNode }) {
   return (
@@ -839,10 +838,15 @@ export function AppleStorePicker() {
   )
 }
 
+const visionPhotos = {
+  portrait: `${import.meta.env.BASE_URL}images/portrait.jpg`,
+  artwork: `${import.meta.env.BASE_URL}images/abstract-art.jpg`,
+  watch: `${import.meta.env.BASE_URL}images/macro-watch.jpg`,
+}
 const visionDestinations = [
-  { label: 'Library', icon: LayoutGrid, title: 'Spatial library', items: [['Spatial photos', 'architecture.jpg'], ['Panoramas', 'mountain-aurora.jpg']] },
-  { label: 'Explore', icon: Image, title: 'Explore in space', items: [['Architecture', 'architecture.jpg'], ['Night sky', 'mountain-aurora.jpg']] },
-  { label: 'Sessions', icon: Clock, title: 'Recent sessions', items: [['Design review', 'abstract-art.jpg'], ['Focus room', 'architecture.jpg']] },
+  { label: 'Library', icon: LayoutGrid, title: 'Spatial library', items: [['Portraits', visionPhotos.portrait], ['Abstract art', visionPhotos.artwork]] },
+  { label: 'Explore', icon: Image, title: 'Explore in space', items: [['Watchmaking', visionPhotos.watch], ['Color studies', visionPhotos.artwork]] },
+  { label: 'Sessions', icon: Clock, title: 'Recent sessions', items: [['Design review', visionPhotos.artwork], ['Studio session', visionPhotos.portrait]] },
 ]
 
 export function AppleVisionOrnament() {
@@ -851,11 +855,11 @@ export function AppleVisionOrnament() {
   return (
     <Study family="apple">
       <div className="bt-panel bt-vision">
-        <img className="bt-vision-backdrop" src={`${assets}images/mountain-aurora.jpg`} alt="" />
+        <img className="bt-vision-backdrop" src={visionPhotos.artwork} alt="" />
         <section className="bt-panel bt-vision-window bt-stack" aria-live="polite">
           <h2>{destination.title}</h2>
           <ul className="bt-vision-content">
-            {destination.items.map(([name, image]) => <li key={name}><img src={`${assets}images/${image}`} alt="" />{name}</li>)}
+            {destination.items.map(([name, image]) => <li key={name}><img src={image} alt="" />{name}</li>)}
           </ul>
         </section>
         <nav className="bt-ornament bt-row" aria-label="Spatial library navigation">
@@ -993,14 +997,14 @@ export function GoogleWorkspaceShare() {
           <h3>People with access</h3>
           <div className="bt-row bt-between">
             <span className="bt-row bt-share-person">
-              <span className="bt-avatar"><img src={`${assets}avatars/aspen-lubin.webp`} alt="" /></span>
+              <span className="bt-avatar"><img src={`${import.meta.env.BASE_URL}avatars/aspen-lubin.webp`} alt="" /></span>
               <span>Jamie Lee (you)<small className="bt-muted">jamie@example.com</small></span>
             </span>
             <span className="bt-muted">Owner</span>
           </div>
           <div className="bt-row bt-between">
             <span className="bt-row bt-share-person">
-              <span className="bt-avatar"><img src={`${assets}avatars/kianna-vaccaro.webp`} alt="" /></span>
+              <span className="bt-avatar"><img src={`${import.meta.env.BASE_URL}avatars/kianna-vaccaro.webp`} alt="" /></span>
               <span>Mira Park<small className="bt-muted">mira@example.com</small></span>
             </span>
             <select className="bt-select" aria-label="Mira Park role" value={memberRole} onChange={event => setMemberRole(event.target.value)}>

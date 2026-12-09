@@ -403,12 +403,17 @@ function render(entry, slug) {
         if (shorthand.has(node)) replace(node, `${node.text}: ${shorthand.get(node)}`)
         else if (bindings.has(node)) replace(node, bindings.get(node))
       }
-      if (ts.isStringLiteral(node)) {
-        const url = node.text.match(/\/(?:images|avatars|brand|ai-chat|templates)\/[\w-]+\.(?:jpg|png|webp|svg)/)?.[0]
+      // A Vite public asset may include the deployment base in the gallery.
+      // The exported component instead carries the same image wherever it runs.
+      const baseAsset = ts.isTemplateExpression(node) && !node.head.text && node.templateSpans.length === 1
+        && node.templateSpans[0].expression.getText() === 'import.meta.env.BASE_URL'
+      if (ts.isStringLiteral(node) || baseAsset) {
+        const literal = baseAsset ? '/' + node.templateSpans[0].literal.text : node.text
+        const url = literal.match(/\/(?:images|avatars|brand|ai-chat|templates)\/[\w-]+\.(?:jpg|png|webp|svg)/)?.[0]
         if (url && readAsset(url)) {
           if (!assetNames.has(url)) assetNames.set(url, `vibeImage${assetNames.size + 1}`)
           const asset = assetNames.get(url) + '()'
-          const value = url === node.text ? asset : JSON.stringify(node.text).replace(url, `" + ${asset} + "`)
+          const value = url === literal ? asset : JSON.stringify(literal).replace(url, `" + ${asset} + "`)
           replace(node, ts.isJsxAttribute(node.parent) ? `{${value}}` : value)
         }
       }

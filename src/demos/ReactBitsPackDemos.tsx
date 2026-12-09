@@ -341,7 +341,11 @@ export function BitsImageComparison() {
 }
 
 export function BitsSwipeGallery() {
-  const images = [{ file: 'abstract-art.jpg', label: 'Abstract art' }, { file: 'macro-watch.jpg', label: 'Watch dial' }, { file: 'portrait.jpg', label: 'Portrait' }]
+  const images = [
+    { src: `${import.meta.env.BASE_URL}images/abstract-art.jpg`, label: 'Abstract art' },
+    { src: `${import.meta.env.BASE_URL}images/macro-watch.jpg`, label: 'Watch dial' },
+    { src: `${import.meta.env.BASE_URL}images/portrait.jpg`, label: 'Portrait' },
+  ]
   const [index, setIndex] = useState(0)
   const reduce = useReducedMotion()
   const advance = (direction: number) => setIndex((current) => (current + direction + images.length) % images.length)
@@ -349,7 +353,7 @@ export function BitsSwipeGallery() {
     <div className="overflow-hidden rounded-2xl border border-zinc-200 dark:border-zinc-700">
       <motion.img key={index} drag="x" dragConstraints={{ left: 0, right: 0 }} dragElastic={reduce ? 0 : 0.38} draggable={false}
         onDragEnd={(_, info) => { if (Math.abs(info.offset.x) > 28) advance(info.offset.x > 0 ? -1 : 1) }}
-        src={`/images/${images[index].file}`} alt={images[index].label} className="aspect-[16/9] max-h-64 min-h-32 w-full touch-pan-y cursor-grab object-cover active:cursor-grabbing" />
+        src={images[index].src} alt={images[index].label} className="aspect-[16/9] max-h-64 min-h-32 w-full touch-pan-y cursor-grab object-cover active:cursor-grabbing" />
     </div>
     <div className="mt-2 flex items-center justify-between">
       <button className={control} aria-label="Previous image" onClick={() => advance(-1)}><ChevronLeft size={15} /></button>
