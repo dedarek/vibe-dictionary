@@ -1,6 +1,6 @@
 import fs from 'node:fs'
 import path from 'node:path'
-import { spawnSync } from 'node:child_process'
+import { createHash } from 'node:crypto'
 import { fileURLToPath } from 'node:url'
 import ts from 'typescript'
 import postcss from 'postcss'
@@ -8,6 +8,11 @@ import { Scanner } from '@tailwindcss/oxide'
 import { __unstable__loadDesignSystem as loadDesignSystem } from 'tailwindcss'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
+const args = process.argv.slice(2)
+if (args.length && !(args.length === 1 && args[0] === '--check')) {
+  throw new Error('Usage: node scripts/generate-snippets.mjs [--check]')
+}
+const checkOnly = args[0] === '--check'
 const read = (file) => fs.readFileSync(path.resolve(root, file), 'utf8')
 const catalog = JSON.parse(read('src/data/catalog.json'))
 const configPath = path.join(root, 'tsconfig.app.json')
@@ -16,7 +21,7 @@ const { fileNames, options } = ts.parseJsonConfigFileContent(config.config, ts.s
 const program = ts.createProgram(fileNames, options)
 const checker = program.getTypeChecker()
 const source = (file) => program.getSourceFile(path.join(root, file))
-const isRepoSource = (file) => file.fileName.startsWith(path.join(root, 'src') + path.sep)
+const isRepoSource = (file) => path.resolve(file.fileName).startsWith(path.join(root, 'src') + path.sep)
 const hasModifier = (node, kind) => node.modifiers?.some((modifier) => modifier.kind === kind)
 const pascalCase = (slug) => slug.split('-').map((word) => word[0].toUpperCase() + word.slice(1)).join('')
 
@@ -36,7 +41,7 @@ const boardMap = new Map(objectInitializer(cli, 'BOARDUI_SOURCE_MAP').properties
 ))
 const boardComponents = new Map()
 for (const file of program.getSourceFiles()) {
-  if (!file.fileName.startsWith(path.join(root, 'src/boardui/components') + path.sep)) continue
+  if (!path.resolve(file.fileName).startsWith(path.join(root, 'src/boardui/components') + path.sep)) continue
   if (!file.fileName.endsWith('.tsx')) continue
   const slug = path.basename(file.fileName, '.tsx')
   const matches = boardComponents.get(slug) ?? []
@@ -276,7 +281,7 @@ function renderImports(imports) {
     group.push(item)
     groups.set(item.specifier, group)
   }
-  return [...groups].sort(([a], [b]) => a.localeCompare(b)).flatMap(([specifier, group]) => {
+  return [...groups].sort(([a], [b]) => a.localeCompare(b, 'en')).flatMap(([specifier, group]) => {
     const from = ` from ${JSON.stringify(specifier)};`
     const defaults = group.filter((item) => item.kind === 'default')
     const namespace = group.filter((item) => item.kind === 'namespace')
@@ -366,10 +371,11 @@ function readAsset(url) {
     let mime = mimeTypes[path.extname(url)]
     let bytes = fs.readFileSync(file)
     if (bytes.length > 16_384 && mime !== 'image/svg+xml') {
-      // Keep embedded preview media small when the WebP encoder is available.
-      const result = spawnSync('cwebp', ['-quiet', '-q', '72', '-resize', '480', '0', file, '-o', '-'])
-      if (result.status === 0 && result.stdout.length && result.stdout.length < bytes.length) {
-        bytes = result.stdout
+      // Reuse the reviewed preview only while it matches this exact source image.
+      const digest = createHash('sha256').update(bytes).digest('hex')
+      const preview = path.join(root, 'scripts/snippet-media', `${path.basename(file)}.${digest}.webp`)
+      if (fs.existsSync(preview)) {
+        bytes = fs.readFileSync(preview)
         mime = 'image/webp'
       }
     }
@@ -520,18 +526,26 @@ const snippets = Object.fromEntries(catalog.effects.map((effect) => {
 }))
 if (Object.keys(snippets).length !== catalog.effects.length) throw new Error('Duplicate catalog slug')
 const outputDir = path.join(root, 'public/snippets')
-fs.mkdirSync(outputDir, { recursive: true })
+if (!checkOnly) fs.mkdirSync(outputDir, { recursive: true })
+const differences = []
 for (const snippet of Object.values(snippets)) {
   const file = path.join(outputDir, snippet.slug + '.json')
-  const json = JSON.stringify(snippet, null, 2) + '\n'
-  if (!fs.existsSync(file) || fs.readFileSync(file, 'utf8') !== json) {
-    fs.writeFileSync(file, json)
+  const json = Buffer.from(JSON.stringify(snippet, null, 2) + '\n')
+  const exists = fs.existsSync(file)
+  if (exists && fs.readFileSync(file).equals(json)) continue
+  if (checkOnly) differences.push(`${exists ? 'Stale' : 'Missing'} snippet: ${snippet.slug}.json`)
+  else fs.writeFileSync(file, json)
+}
+for (const file of fs.existsSync(outputDir) ? fs.readdirSync(outputDir, { withFileTypes: true }) : []) {
+  if (file.isFile() && file.name.endsWith('.json') && !Object.hasOwn(snippets, file.name.slice(0, -5))) {
+    if (checkOnly) differences.push(`Orphan snippet: ${file.name}`)
+    else fs.unlinkSync(path.join(outputDir, file.name))
   }
 }
-for (const file of fs.readdirSync(outputDir, { withFileTypes: true })) {
-  if (file.isFile() && file.name.endsWith('.json') && !Object.hasOwn(snippets, file.name.slice(0, -5))) {
-    fs.unlinkSync(path.join(outputDir, file.name))
-  }
+if (differences.length) {
+  console.error(differences.join('\n'))
+  console.error('Run node scripts/generate-snippets.mjs to sync the exports.')
+  process.exit(1)
 }
 const boardCount = Object.values(snippets).filter(({ sourceType }) => sourceType === 'boardui').length
-console.log(`Generated ${catalog.effects.length} snippets (${boardCount} BoardUI, ${catalog.effects.length - boardCount} studio demos)`)
+console.log(`${checkOnly ? 'Verified' : 'Generated'} ${catalog.effects.length} snippets (${boardCount} BoardUI, ${catalog.effects.length - boardCount} studio demos)`)

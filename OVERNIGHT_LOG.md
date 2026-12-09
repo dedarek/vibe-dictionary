@@ -19,3 +19,6 @@ Regenerated all 374 snippets. Registry/export verification, CLI/MCP, TypeScript,
 Iteration 8 — Added one-click AGENTS.md, CLAUDE.md and Cursor rule exports beside the JSON backup. Cursor downloads as a ZIP to preserve the exact .cursorrules filename.
 Desktop light and mobile dark downloads, keyboard access and delayed preference loading passed. The three rule files and the rules exported after a JSON round trip matched byte-for-byte.
 All 374 snippets regenerated without changes. Registry, standalone exports, CLI/MCP, TypeScript, build and stats passed (374 allowed, 0 favorites, 0 banned). Vite flagged the 1.15 MB BoardUI bridge.
+Iteration 9 — Added a read-only snippet freshness check to npm run verify and the Pages build. It caught stale Apple Control Center code, a missing export and an orphan in one run.
+With cwebp absent, all 374 regenerated files matched the checkout byte for byte (5.94 MB total, down from 64.69 MB with the previous generator in that environment).
+Registry, standalone TSX, CLI/MCP, TypeScript, build and stats passed (374 allowed, 0 favorites, 0 banned). Vite still flagged the 1.15 MB BoardUI bridge.

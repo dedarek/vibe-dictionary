@@ -87,7 +87,11 @@ args = ["/absolute/path/to/vibe-dictionary/bin/vibe-dict-mcp.mjs"]
 
 Register a demo with its pack in `src/demos/`. For example, `apple(m => m.AppleControlCenter)` selects the same export for the live preview and the snippet generator. The gallery requests the pack when a card approaches the viewport and reuses it in the expanded preview and curation deck.
 
-After `npm ci`, run `npm run verify` to check catalog IDs and slugs, gallery registrations, packaged snippets, and literal external image URLs. The check compiles every exported TSX file outside the gallery source tree and verifies that its advertised component is exported. It also compares the Apple Control Center source returned by CLI and MCP, then checks that a favorite saved by MCP is visible to the CLI. The smoke tests also cover nested project lookup, conflicting slug and numeric entries, repeated initialization, and writes against locked or invalid libraries. They use temporary preferences.
+After `npm ci`, run `npm run verify`. It first regenerates the expected snippets in memory and compares each file in `public/snippets/` byte for byte. To run just this read-only check, use `node scripts/generate-snippets.mjs --check`. To fix stale, missing, or orphaned exports, run the same command without `--check` and review the diff.
+
+The suite also checks catalog IDs and slugs, gallery registrations, and literal external image URLs. It compiles every exported TSX file outside the gallery source tree and verifies that its advertised component is exported. It compares the Apple Control Center source returned by CLI and MCP, then checks that a favorite saved by MCP is visible to the CLI. The smoke tests also cover nested project lookup, conflicting slug and numeric entries, repeated initialization, and writes against locked or invalid libraries. They use temporary preferences.
+
+Large raster images can have a smaller WebP for embedding in standalone TSX. The generator uses `scripts/snippet-media/<original filename>.<SHA-256 of original bytes>.webp` for images larger than 16 KiB when that file exists. Otherwise it embeds the original bytes. To refresh a preview after replacing a photo, encode it with `cwebp -quiet -q 72 -resize 480 0 INPUT -o OUTPUT`, save it under the new digest, and remove the old preview. Normal generation and verification use the committed bytes and require only the project dependencies.
 
 修改演示后先运行 `node scripts/generate-snippets.mjs` 同步源码，再运行 `npm run verify` 和 `npm run build`。GitHub Pages 在构建前执行同一套校验。
 

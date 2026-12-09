@@ -11,7 +11,7 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
-    "verify": "node scripts/verify-all.mjs"
+    "verify": "node scripts/generate-snippets.mjs --check && node scripts/verify-all.mjs"
   },
   "dependencies": {
     "@internationalized/date": "^3.12.4",

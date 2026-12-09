@@ -1,0 +1,6 @@
+# The snippet generator embeds source text, CSS and SVG bytes verbatim.
+src/**/*.ts text eol=lf
+src/**/*.tsx text eol=lf
+src/**/*.css text eol=lf
+public/**/*.svg text eol=lf
+public/snippets/*.json text eol=lf
