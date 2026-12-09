@@ -49,7 +49,9 @@ function checkFavoriteInstall({ project, nested, run }) {
   const install = (...flags) => cli('add', '--favorites', '--shared-media', ...flags)
 
   select([])
-  assert.deepEqual(install().components, [])
+  const empty = install()
+  assert.deepEqual(empty.components, [])
+  assert.deepEqual(empty.notices, [])
   const auditFavorites = (...args) => cli('audit', '--require-favorites', ...args)
   assert.deepEqual(auditFavorites().missingFavorites, [])
   assert.ok(!fs.existsSync(directory))
@@ -58,6 +60,12 @@ function checkFavoriteInstall({ project, nested, run }) {
   assert.deepEqual(install('--dry-run').components.map(item => item.slug), [first.slug])
   select(effects.map(item => item.slug).reverse())
   const plan = install('--dry-run')
+  const licenses = [
+    ['licenses/vibe-dictionary-MIT.txt', 'LICENSE'],
+    ['licenses/BoardUI-MIT.txt', 'src/boardui/LICENSE'],
+    ['licenses/token-input-Apache-2.0.txt', 'src/boardui/components/base/token-input/LICENSE'],
+  ]
+  assert.deepEqual(plan.notices, licenses.map(([file]) => ({ file, action: 'create' })))
   assert.deepEqual(plan.components.map(item => item.slug), effects.map(item => item.slug))
   assert.equal(new Set(plan.media.map(image => image.file)).size, plan.media.length)
   const missing = plan.components.map(({ slug, destination }) => ({ slug, file: path.basename(destination) }))
@@ -83,18 +91,35 @@ function checkFavoriteInstall({ project, nested, run }) {
       && report.media.every(item => item.action === 'blocked')
   })
   assert.deepEqual(fs.readdirSync(directory).sort(), [path.basename(last.destination), 'local.txt'].sort())
+  fs.unlinkSync(last.destination)
+  const apache = path.join(directory, licenses[2][0])
+  fs.mkdirSync(path.dirname(apache))
+  fs.writeFileSync(apache, 'local notice')
+  assert.throws(install, error => {
+    const report = JSON.parse(error.stdout)
+    return error.status === 1 && report.notices[2].action === 'conflict'
+      && report.notices.slice(0, 2).every(file => file.action === 'blocked')
+      && [...report.components, ...report.media].every(file => file.action === 'blocked')
+  })
+  assert.deepEqual(fs.readdirSync(directory).sort(), ['licenses', 'local.txt'])
+  fs.writeFileSync(last.destination, 'local edit')
   const forced = install('--dry-run', '--force')
   assert.equal(forced.components.at(-1).action, 'replace')
+  assert.equal(forced.notices[2].action, 'replace')
+  assert.equal(read(apache), 'local notice')
   assert.equal(read(last.destination), 'local edit')
   assert.deepEqual(install('--force'), { ...forced, dryRun: false })
   assert.equal(read(unrelated), 'keep')
+  for (const [file, source] of licenses) {
+    assert.deepEqual(fs.readFileSync(path.join(directory, file)), fs.readFileSync(path.join(root, source)))
+  }
   const audit = cli('audit')
   assert.ok(audit.ok && audit.components.length === effects.length)
   assert.deepEqual(auditFavorites(), { ...audit, missingFavorites: [] })
   assert.ok(audit.components.every(item => item.status === 'favorite'))
   assert.deepEqual(fs.readdirSync(path.join(directory, 'media')).sort(), plan.media.map(item => path.basename(item.file)).sort())
   const replay = install()
-  assert.ok(replay.ok && [...replay.components, ...replay.media].every(file => file.action === 'skip'))
+  assert.ok(replay.ok && [...replay.components, ...replay.media, ...replay.notices].every(file => file.action === 'skip'))
   fs.unlinkSync(plan.components[0].destination)
   assert.equal(cli('audit').ok, true)
   select([first.slug, second.slug], [second.id])
@@ -928,6 +953,7 @@ async function checkTools(temp, { rules: galleryRules, backup }) {
   const plan = add('--dry-run')
   assert.deepEqual(plan, {
     slug, dryRun: true, destination: dest, action: 'create', componentName: snippet.componentName,
+    notices: [{ file: 'licenses/vibe-dictionary-MIT.txt', action: 'create' }],
     importStatement: "import { AppleControlCenter } from './CaseAppleControlCenter'", dependencies: snippet.dependencies,
   })
   assert.ok(!fs.existsSync(outputDir), 'Preview created a directory')
@@ -945,7 +971,24 @@ async function checkTools(temp, { rules: galleryRules, backup }) {
   assert.equal(read(dest), '// local edits')
   assert.equal(add('--force').action, 'replace')
   assert.equal(read(dest), code)
-  assert.deepEqual(fs.readdirSync(outputDir), [path.basename(dest)])
+  assert.deepEqual(fs.readdirSync(outputDir).sort(), [path.basename(dest), 'licenses'])
+  const noticesDir = path.join(outputDir, 'licenses')
+  fs.rmSync(noticesDir, { recursive: true })
+  fs.symlinkSync(project, noticesDir, 'junction')
+  assert.throws(() => add('--force'), error => error.status === 1 && /普通目录/.test(JSON.parse(error.stdout).error))
+  assert.ok(!fs.existsSync(path.join(project, 'vibe-dictionary-MIT.txt')))
+  fs.unlinkSync(noticesDir)
+  assert.deepEqual(add().notices, plan.notices)
+  const noticeFile = path.join(outputDir, plan.notices[0].file)
+  fs.writeFileSync(noticeFile, 'edited notice')
+  assert.throws(add, error => {
+    const report = JSON.parse(error.stdout)
+    return error.status === 1 && report.action === 'conflict' && report.sourceAction === 'skip'
+      && report.notices[0].action === 'conflict'
+  })
+  assert.equal(read(noticeFile), 'edited notice')
+  assert.equal(add('--force').action, 'skip')
+  assert.equal(read(noticeFile), read(path.join(root, 'LICENSE')))
   fs.unlinkSync(dest)
   fs.symlinkSync(projectFile, dest)
   const beforeLink = read(projectFile)

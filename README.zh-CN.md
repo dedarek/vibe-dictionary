@@ -122,6 +122,8 @@ vibe-dict stats
 
 运行 `vibe-dict add --favorites --dry-run --json` 可预览当前项目的全部收藏，查看每个组件的目标路径、导入语句和整批所需的依赖。加上 `--shared-media` 后，每张共用图片只列一次。去掉 `--dry-run` 即可安装到已有组件目录。CLI 会在写入前检查所有目标文件，发现已有文件冲突时整批停止，退出码为 1。用 `--force` 可替换本次安装中有冲突的文件。重复安装会跳过相同文件，取消收藏会保留已安装的副本。
 
+`vibe-dict add` 会在输出目录的 `licenses/` 下写入词典的 MIT 声明。BoardUI 组件另附 BoardUI 的 MIT 声明，`token-input` 还附 Apache 2.0 声明。分发组件时请带上这些文件。对旧版 CLI 装过的组件再次运行安装命令，即可补齐缺失声明。加上 `--dry-run --json` 可在 `notices` 中预览每个文件的路径和写入动作。
+
 在 Vite 项目中运行 `vibe-dict add masonry-layout --shared-media`，即可把 TSX 和本地图片分开安装。图片保存在组件输出目录下的 `media/`，多个组件用到的同一张图只写一份。移动组件时请一起复制该目录。加上 `--dry-run --json` 可预览每张图的路径和写入动作。再次安装会补回缺图，运行 `vibe-dict audit` 可核对源码和图片内容。
 
 要把收藏组件交给另一个项目，运行 `vibe-dict export-kit ./design-kit`，使用新的目录名。每个收藏的 TSX 都在 `components/` 下。`manifest.json` 列出文件、命名导出和合并去重的依赖。接收方按清单安装依赖，沿用上面的 Tailwind 配置即可使用组件。

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Offline `vibe-dict add` installs the same license notices as the shadcn registry. Batch installs share one copy of each applicable notice and check for conflicts before writing components.
+
 - `vibe-dict audit --require-favorites` reports missing favorite components and exits 1 when a project has a partial favorites install.
 
 - `vibe-dict add --favorites` installs all project favorites into an existing app directory in one command, with batch conflict checks and optional shared images.

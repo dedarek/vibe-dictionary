@@ -2,6 +2,7 @@ import { randomUUID } from 'node:crypto'
 import fs from 'node:fs'
 import path from 'node:path'
 import { componentBasename, snippetIssue } from './component-source.mjs'
+import { componentNotices } from './component-notices.mjs'
 import { withSharedMedia } from './shared-media.mjs'
 
 export { componentBasename }
@@ -78,6 +79,12 @@ export function addComponents(root, assets, args) {
   const { out, dryRun, force, sharedMedia } = addOptions(args)
   const directory = path.resolve(out)
   const images = new Map()
+  const requiredNotices = new Set()
+  function checkDirectory(name) {
+    const target = path.join(directory, name)
+    const stat = fs.lstatSync(target, { throwIfNoEntry: false })
+    if (stat && !stat.isDirectory()) throw new Error(`目标不是普通目录: ${target}`)
+  }
   function plan(file, bytes) {
     const destination = path.join(directory, file)
     return { file, destination, bytes, ...inspect(destination, bytes, force) }
@@ -86,13 +93,10 @@ export function addComponents(root, assets, args) {
   // Inspect the entire selection before publishing even its first image.
   const components = assets.map(asset => {
     const snippet = readComponentSnippet(root, asset.slug)
+    for (const notice of componentNotices(snippet)) requiredNotices.add(notice)
     const basename = componentBasename(asset.slug)
     const { code, media } = sharedMedia ? withSharedMedia(snippet.code, '.') : { code: snippet.code }
-    if (media?.size && !images.size) {
-      const mediaDir = path.join(directory, 'media')
-      const stat = fs.lstatSync(mediaDir, { throwIfNoEntry: false })
-      if (stat && !stat.isDirectory()) throw new Error(`图片目标不是普通目录: ${mediaDir}`)
-    }
+    if (media?.size && !images.size) checkDirectory('media')
     for (const [file, bytes] of media ?? []) {
       if (!images.has(file)) images.set(file, plan(file, bytes))
     }
@@ -104,9 +108,12 @@ export function addComponents(root, assets, args) {
     }
   })
 
-  // Publish shared files first so every published TSX has its images. A retry
+  if (requiredNotices.size) checkDirectory('licenses')
+  const notices = Array.from(requiredNotices, ({ file, source }) => plan(file, fs.readFileSync(path.join(root, source))))
+
+  // Publish shared files first so every published TSX has its notices and images. A retry
   // after interruption reuses complete files via the same single-file installer.
-  const files = [...images.values(), ...components.map(component => component.source)]
+  const files = [...notices, ...images.values(), ...components.map(component => component.source)]
   let ok = files.every(file => file.action !== 'conflict')
   if (!dryRun) {
     for (const file of files) {
@@ -119,11 +126,17 @@ export function addComponents(root, assets, args) {
     ok, directory, dryRun,
     components: components.map(({ source, ...metadata }) => ({ ...metadata, destination: source.destination, action: source.action })),
     dependencies: [...new Set(components.flatMap(component => component.dependencies))].sort(),
+    notices: notices.map(({ file, action }) => ({ file, action })),
     ...(sharedMedia && { media: Array.from(images.values(), ({ file, action }) => ({ file, action })) }),
   }
 }
 
 export function addComponent(root, asset, args) {
-  const { components: [component], dryRun, media, ok } = addComponents(root, [asset], args)
-  return { ...component, dryRun, ...(media && { media }), action: ok ? component.action : 'conflict' }
+  const { components: [component], dryRun, notices, media, ok } = addComponents(root, [asset], args)
+  const report = { ...component, dryRun, notices, ...(media && { media }) }
+  if (!ok && component.action !== 'conflict') {
+    report.sourceAction = component.action
+    report.action = 'conflict'
+  }
+  return report
 }

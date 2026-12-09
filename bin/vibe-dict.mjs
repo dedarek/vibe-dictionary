@@ -501,10 +501,10 @@ Before writing any frontend/UI code, you MUST query the user's curated design li
       const components = batch ? report.components : [report]
       if (batch) console.log(`收藏组件: ${components.length} · ${report.directory}`)
       for (const item of components) {
-        console.log(`${report.dryRun ? '预览' : '安装'} · ${labels[item.action]}: ${item.destination}`)
+        console.log(`${report.dryRun ? '预览' : '安装'} · ${labels[item.sourceAction ?? item.action]}: ${item.destination}`)
         if (ok) console.log(item.importStatement)
       }
-      for (const image of report.media ?? []) console.log(`  ${image.file} · ${labels[image.action]}`)
+      for (const { file, action } of [...report.notices, ...(report.media ?? [])]) console.log(`  ${file} · ${labels[action]}`)
       if (!ok) console.error('目标文件内容不同。指定 --force 可替换文件。')
       else if (components.length) console.log(`依赖: ${report.dependencies.join(', ')}`)
     }

@@ -160,3 +160,6 @@ All 404 snippets, offline CLI/MCP, TypeScript, production and Pages checks passe
 Iteration 55 — `vibe-dict audit --require-favorites` reports each missing favorite by slug and expected TSX filename for CI.
 The offline audit found all 404 missing before installation, passed after installation, then reported a single removed file alongside a banned component and missing package declarations.
 Snippet sync, CLI/MCP, TypeScript, production and Pages checks passed. Stats: 404 allowed, 0 favorites, 0 banned.
+Iteration 56 — Offline CLI installs now include the same component license notices as the shadcn registry. Re-running add restores missing notices in older installs.
+Installing all 404 components wrote three notices, each matching its source byte-for-byte. A conflicting notice blocked the batch, and four concurrent Token Input installs created each file once.
+All 404 snippets, offline CLI/MCP, TypeScript, production and Pages checks passed. Stats: 404 allowed, 0 favorites, 0 banned.
