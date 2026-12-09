@@ -178,3 +178,6 @@ All 404 snippets, offline CLI/MCP, TypeScript, production and Pages checks passe
 Iteration 61 — The default Apple gallery loads its shared Lucide icons first and fetches the other shared glyphs when a demo needs them.
 The initial icon bundle fell from 6,396 to 3,116 gzip bytes (51.3%). The desktop landing view loaded 11 JS files in both builds, and mobile dark Control Center toggled Wi-Fi using only the initial icon bundle.
 All 404 snippets, offline CLI/MCP, TypeScript, production and Pages checks passed. Stats: 404 allowed, 0 favorites, 0 banned.
+Iteration 62 — Offline `vibe-dict doctor` checks all 404 packaged snippets and three license notices against the SHA-256 manifest shipped with the CLI.
+One run identified a replaced Control Center implementation, an incorrect export name in Token Input metadata, an edited MIT notice and a missing Apache notice. Restoring the four files cleared every issue.
+Snippet sync, offline CLI/MCP, TypeScript, production and Pages checks passed. Stats: 404 allowed, 0 favorites, 0 banned.

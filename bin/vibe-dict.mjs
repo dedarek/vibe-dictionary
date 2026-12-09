@@ -123,7 +123,7 @@ function printHelp() {
   vibe-dict preset list [--json]        列出画廊风格预设
   vibe-dict preset preview <id> [--json] 查看当前项目将发生的状态变化
   vibe-dict preset apply <id> [--expect <revision>] [--json] 用预设替换当前词典的收藏和黑名单
-  vibe-dict doctor [--json]             检查资产目录、源码包与当前项目偏好
+  vibe-dict doctor [--json]             检查资产目录、源码包、许可文件与当前项目偏好
   vibe-dict audit [--out <dir>] [--require-favorites] [--require-notices] [--package-json <file>] [--json]
                                        检查已安装组件，可核对收藏、安装时附带的许可声明和包依赖
   vibe-dict diff <library.json|-> [--json]  对比项目与目标策展，生成可应用的变更清单
@@ -163,8 +163,8 @@ function main(args) {
       console.log(`有效源码文件: ${report.validSnippets ?? '读取失败'} — ${report.snippetsDir}`)
       console.log(`偏好文件: ${report.preferencesFile ?? '路径解析失败'}${report.usingEmptyDefaults ? '（使用空偏好）' : ''}`)
       for (const issue of report.issues) console.log(`[${issue.area}] ${issue.path}: ${issue.message}`)
-      if (report.issues.some(issue => issue.area === 'snippets')) {
-        console.log('修复源码包: 在词典仓库运行 node scripts/generate-snippets.mjs')
+      if (report.issues.some(issue => ['snippets', 'notices', 'integrity'].includes(issue.area))) {
+        console.log('离线安装损坏时，请从原始安装包重新安装。')
       }
       console.log(report.ok ? '检查通过' : `发现 ${report.issues.length} 个问题`)
     }

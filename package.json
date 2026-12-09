@@ -39,6 +39,7 @@
     "src/data/catalog.json",
     "src/data/design-presets.json",
     "src/data/snippet-dependencies.json",
+    "src/data/asset-integrity.json",
     "public/snippets/*.json",
     "src/boardui/LICENSE",
     "src/boardui/components/base/token-input/LICENSE",

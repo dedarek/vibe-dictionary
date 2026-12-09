@@ -2,6 +2,8 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { embeddedAsset } from './embedded-asset.mjs'
 import { groupSnippetDependencies } from '../bin/dependency-filter.mjs'
+import { integrityFile, sha256 } from '../bin/asset-integrity.mjs'
+import { allComponentNotices } from '../bin/component-notices.mjs'
 import { fileURLToPath } from 'node:url'
 import ts from 'typescript'
 import postcss from 'postcss'
@@ -517,20 +519,24 @@ if (Object.keys(snippets).length !== catalog.effects.length) throw new Error('Du
 const outputDir = path.join(root, 'public/snippets')
 if (!checkOnly) fs.mkdirSync(outputDir, { recursive: true })
 const differences = []
+const digests = Object.fromEntries(allComponentNotices.map(({ source }) =>
+  [source, sha256(fs.readFileSync(path.join(root, source)))]))
 for (const snippet of Object.values(snippets)) {
   const file = path.join(outputDir, snippet.slug + '.json')
   const json = Buffer.from(JSON.stringify(snippet, null, 2) + '\n')
+  digests[`public/snippets/${snippet.slug}.json`] = sha256(json)
   const exists = fs.existsSync(file)
   if (exists && fs.readFileSync(file).equals(json)) continue
   if (checkOnly) differences.push(`${exists ? 'Stale' : 'Missing'} snippet: ${snippet.slug}.json`)
   else fs.writeFileSync(file, json)
 }
-const dependencyFile = path.join(root, 'src/data/snippet-dependencies.json')
 const dependencyGroups = groupSnippetDependencies(catalog.effects.map(({ slug }) => snippets[slug]))
-const dependencyJson = JSON.stringify(dependencyGroups, null, 2) + '\n'
-if (!fs.existsSync(dependencyFile) || fs.readFileSync(dependencyFile, 'utf8') !== dependencyJson) {
-  if (checkOnly) differences.push('Missing or stale snippet dependency index.')
-  else fs.writeFileSync(dependencyFile, dependencyJson)
+for (const [relative, data] of [['src/data/snippet-dependencies.json', dependencyGroups], [integrityFile, digests]]) {
+  const file = path.join(root, relative)
+  const json = JSON.stringify(data, null, 2) + '\n'
+  if (fs.existsSync(file) && fs.readFileSync(file, 'utf8') === json) continue
+  if (checkOnly) differences.push(`Missing or stale ${relative}.`)
+  else fs.writeFileSync(file, json)
 }
 for (const file of fs.existsSync(outputDir) ? fs.readdirSync(outputDir, { withFileTypes: true }) : []) {
   if (file.isFile() && file.name.endsWith('.json') && !Object.hasOwn(snippets, file.name.slice(0, -5))) {

@@ -4,3 +4,8 @@ src/**/*.tsx text eol=lf
 src/**/*.css text eol=lf
 public/**/*.svg text eol=lf
 public/snippets/*.json text eol=lf
+# The offline doctor verifies the original bytes of the packaged notices.
+/LICENSE text eol=lf
+src/boardui/LICENSE text eol=lf
+src/boardui/components/base/token-input/LICENSE text eol=lf
+src/data/asset-integrity.json text eol=lf

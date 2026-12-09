@@ -162,7 +162,7 @@ CI 可运行 `vibe-dict audit --json`。每个已识别组件分别报告源码�
 
 `init` 保留已有偏好。`delete` 拉黑，`restore` 恢复，`unfavorite` 取消收藏。`stats` 会打印实际读取的偏好文件路径。显式设置的 `VIBE_LIBRARY_PATH` 优先，其次是从工作目录向上找到的最近偏好文件，再其次是词典仓库已有的偏好文件。离线包以空偏好开始，首次编辑时写入最近的 `package.json` 所在目录。没有项目清单时写入工作目录。分页读取时，给 `list` 传入 `--offset` 和 `--limit`。
 
-在业务项目中运行 `vibe-dict doctor` 可检查当前偏好文件、资产 ID 与 slug，以及各组件源码包的内容和元数据。命令只读，通过时退出码为 0。失败时退出码为 1，用 `doctor --json` 可在 `issues` 中读取每个问题的文件路径和原因。源码包损坏时，在词典仓库运行 `node scripts/generate-snippets.mjs` 重新生成，再用 `npm run verify` 核对文件并编译导出组件。
+在业务项目中运行 `vibe-dict doctor` 可检查当前偏好文件、资产 ID 与 slug、依赖索引，并用离线包自带的 SHA-256 清单逐文件核对组件 TSX、元数据和三份许可声明。命令只读，通过时退出码为 0。失败时退出码为 1，用 `doctor --json` 可在 `issues` 中读取每个问题的文件路径和原因。已安装的文件损坏时，从原始离线包重新安装。在词典仓库修改组件源码后，运行 `node scripts/generate-snippets.mjs` 同步导出文件和校验清单，再用 `npm run verify` 核对文件并编译导出组件。
 
 批量调整时，把下面的内容保存为 `changes.json`，运行 `vibe-dict curate changes.json --json`。通过管道传入时用 `vibe-dict curate - --json`。MCP 工具 `curate_assets` 接受同一个 JSON 对象。
 

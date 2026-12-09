@@ -505,7 +505,7 @@ function installTools(temp, project, env) {
   }
   const [archive] = JSON.parse(npm(['pack', '--json', '--ignore-scripts', '--pack-destination', temp], root))
   const expected = [
-    'package.json', 'src/data/catalog.json', 'src/data/design-presets.json', 'src/data/snippet-dependencies.json', 'LICENSE', 'src/boardui/LICENSE',
+    'package.json', 'src/data/catalog.json', 'src/data/design-presets.json', 'src/data/snippet-dependencies.json', 'src/data/asset-integrity.json', 'LICENSE', 'src/boardui/LICENSE',
     'src/boardui/components/base/token-input/LICENSE', 'README.md', 'README.zh-CN.md', 'CHANGELOG.md', 'CONTRIBUTING.md',
     ...fs.readdirSync(path.join(root, 'bin')).filter(name => name.endsWith('.mjs')).map(name => 'bin/' + name),
     ...effects.map(({ slug }) => `public/snippets/${slug}.json`),
@@ -1172,6 +1172,34 @@ async function checkTools(temp, { rules: galleryRules, backup }) {
     }
     assert.fail('doctor accepted a damaged installation')
   }
+  const integrityFile = path.join(checkout, 'src/data/asset-integrity.json')
+  const originalIntegrity = read(integrityFile)
+  const checksums = JSON.parse(originalIntegrity)
+  delete checksums['LICENSE']
+  for (const invalid of [null, '{', JSON.stringify(checksums), JSON.stringify({ ...checksums, LICENSE: 'invalid' })]) {
+    if (invalid === null) fs.unlinkSync(integrityFile)
+    else fs.writeFileSync(integrityFile, invalid)
+    const report = failedDoctor()
+    assert.equal(report.validSnippets, 0)
+    assert.deepEqual(report.issues.map(issue => issue.path), [integrityFile])
+  }
+  fs.writeFileSync(integrityFile, originalIntegrity)
+  const appleFile = path.join(installedSnippets, 'case-apple-control-center.json')
+  const tokenFile = path.join(installedSnippets, 'token-input.json')
+  const boardNotice = path.join(checkout, 'src/boardui/LICENSE')
+  const apacheNotice = path.join(checkout, 'src/boardui/components/base/token-input/LICENSE')
+  const originals = [appleFile, tokenFile, boardNotice, apacheNotice].map(file => [file, read(file)])
+  fs.writeFileSync(appleFile, JSON.stringify({ ...readJson(appleFile), code: 'export function AppleControlCenter() { return null }' }, null, 2) + '\n')
+  fs.writeFileSync(tokenFile, JSON.stringify({ ...readJson(tokenFile), componentName: 'OtherExport' }, null, 2) + '\n')
+  fs.appendFileSync(boardNotice, '\nEdited notice\n')
+  fs.unlinkSync(apacheNotice)
+  const mismatch = failedDoctor()
+  assert.equal(mismatch.validSnippets, effects.length - 2)
+  assert.deepEqual(mismatch.issues.map(issue => issue.path).sort(), originals.map(([file]) => file).sort())
+  assert.ok(mismatch.issues.filter(issue => issue.path !== apacheNotice).every(issue => issue.message.includes('SHA-256')))
+  for (const [file, original] of originals) fs.writeFileSync(file, original)
+  assert.deepEqual(JSON.parse(cli('doctor', '--json')), healthy)
+  console.log(`Offline doctor verified ${effects.length} snippet checksums and all three notices, detected edited source, metadata and notices, and passed after restoration.`)
   const foreignLibrary = JSON.stringify({ favorites: ['retired-demo'], deleted: [999999] })
   const indexFile = path.join(checkout, 'src/data/snippet-dependencies.json')
   const originalIndex = read(indexFile)

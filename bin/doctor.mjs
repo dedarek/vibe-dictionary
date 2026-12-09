@@ -4,6 +4,8 @@ import { isDeepStrictEqual } from 'node:util'
 import { groupSnippetDependencies } from './dependency-filter.mjs'
 import { snippetIssue } from './component-source.mjs'
 import { createCurationStore } from './curation.mjs'
+import { allComponentNotices } from './component-notices.mjs'
+import { integrityFile, readIntegrityManifest, sha256 } from './asset-integrity.mjs'
 
 export { snippetIssue }
 
@@ -45,6 +47,25 @@ export function diagnose(root) {
     issues.push({ area: 'catalog', path: catalogFile, message: error.message })
   }
 
+  const manifest = path.join(root, integrityFile)
+  let digests
+  try {
+    digests = readIntegrityManifest(manifest, bySlug?.keys())
+  } catch (error) {
+    issues.push({ area: 'integrity', path: manifest, message: error.message })
+  }
+
+  function checkDigest(file, bytes) {
+    if (digests && digests[file] !== sha256(bytes)) throw new Error('SHA-256 differs from the packaged integrity manifest.')
+  }
+  for (const { source } of allComponentNotices) {
+    const file = path.join(root, source)
+    try {
+      checkDigest(source, fs.readFileSync(file))
+    } catch (error) {
+      issues.push({ area: 'notices', path: file, message: error.message })
+    }
+  }
   try {
     const files = fs.readdirSync(snippetsDir).filter(name => name.endsWith('.json'))
     const missing = new Set(bySlug?.keys())
@@ -57,12 +78,14 @@ export function diagnose(root) {
         continue
       }
       try {
-        const snippet = JSON.parse(fs.readFileSync(file, 'utf8'))
+        const bytes = fs.readFileSync(file)
+        const snippet = JSON.parse(bytes.toString('utf8'))
         const message = snippetIssue(snippet, slug)
         if (message) issues.push({ area: 'snippets', path: file, message })
         else {
-          report.validSnippets++
           requirements.set(slug, { slug, dependencies: snippet.dependencies })
+          checkDigest('public/snippets/' + name, bytes)
+          if (digests) report.validSnippets++
         }
       } catch (error) {
         issues.push({ area: 'snippets', path: file, message: error.message })
