@@ -6,7 +6,7 @@ import { RotateCcw, Shuffle, Swords, Zap } from 'lucide-react'
 export const StaggeredAnimationDemo = React.memo(() => {
   const [key, setKey] = useState(0)
   return (
-    <div className="h-full w-full bg-zinc-950 p-3 flex flex-col justify-between">
+    <div className="h-full w-full bg-zinc-50 dark:bg-zinc-950 [html:not(.dark)_&]:bg-zinc-50 [html.dark_&]:bg-zinc-950 text-zinc-900 in-[html.dark]:text-zinc-100 p-3 flex flex-col justify-between">
       <motion.div
         key={key}
         initial="hidden"
@@ -25,7 +25,7 @@ export const StaggeredAnimationDemo = React.memo(() => {
               show: { opacity: 1, y: 0, scale: 1 },
             }}
             transition={{ type: 'spring', stiffness: 320, damping: 20 }}
-            className="h-12 rounded-xl bg-indigo-500/15 border border-indigo-400/30 flex items-center justify-center text-xs font-mono text-indigo-200"
+            className="h-12 rounded-xl bg-indigo-500/15 border border-indigo-400/30 flex items-center justify-center text-xs font-mono text-indigo-700 in-[html.dark]:text-indigo-300"
           >
             #{n}
           </motion.div>
@@ -33,7 +33,7 @@ export const StaggeredAnimationDemo = React.memo(() => {
       </motion.div>
       <button
         onClick={() => setKey((k) => k + 1)}
-        className="self-end flex items-center gap-1 text-[11px] px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/15 text-zinc-200 cursor-pointer"
+        className="self-end flex items-center gap-1 text-[11px] px-2.5 py-1 rounded-lg bg-zinc-100 in-[html.dark]:bg-white/10 hover:bg-zinc-200/80 in-[html.dark]:hover:bg-white/15 text-zinc-800 in-[html.dark]:text-zinc-200 cursor-pointer"
       >
         <RotateCcw className="w-3 h-3" /> Replay
       </button>
@@ -46,7 +46,7 @@ export const SpringAnimationDemo = React.memo(() => {
   const [pos, setPos] = useState<'left' | 'right'>('left')
   const [bouncy, setBouncy] = useState(true)
   return (
-    <div className="h-full w-full bg-zinc-950 p-3 flex flex-col justify-between">
+    <div className="h-full w-full bg-zinc-50 dark:bg-zinc-950 [html:not(.dark)_&]:bg-zinc-50 [html.dark_&]:bg-zinc-950 text-zinc-900 in-[html.dark]:text-zinc-100 p-3 flex flex-col justify-between">
       <div className="flex-1 flex items-center justify-center px-6">
         <motion.button
           onClick={() => setPos((p) => (p === 'left' ? 'right' : 'left'))}
@@ -64,11 +64,11 @@ export const SpringAnimationDemo = React.memo(() => {
       <div className="flex items-center justify-between">
         <button
           onClick={() => setBouncy((b) => !b)}
-          className="text-[11px] px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/15 text-zinc-200 cursor-pointer"
+          className="text-[11px] px-2.5 py-1 rounded-lg bg-zinc-100 in-[html.dark]:bg-white/10 hover:bg-zinc-200/80 in-[html.dark]:hover:bg-white/15 text-zinc-800 in-[html.dark]:text-zinc-200 cursor-pointer"
         >
           Mode: {bouncy ? 'Bouncy (damping:10)' : 'Snappy (damping:32)'}
         </button>
-        <span className="text-[10px] text-zinc-400">点击球体弹跳</span>
+        <span className="text-[10px] text-zinc-600 in-[html.dark]:text-zinc-400">点击球体弹跳</span>
       </div>
     </div>
   )
@@ -84,12 +84,12 @@ export const EasingDemo = React.memo(() => {
     { label: 'expoOut', ease: [0.16, 1, 0.3, 1] as const, color: 'bg-indigo-400' },
   ]
   return (
-    <div className="h-full w-full bg-zinc-950 p-3 flex flex-col justify-between">
+    <div className="h-full w-full bg-zinc-50 dark:bg-zinc-950 [html:not(.dark)_&]:bg-zinc-50 [html.dark_&]:bg-zinc-950 text-zinc-900 in-[html.dark]:text-zinc-100 p-3 flex flex-col justify-between">
       <div className="space-y-2.5 my-auto">
         {curves.map((c) => (
           <div key={c.label} className="flex items-center gap-2">
-            <span className="w-14 text-[10px] font-mono text-zinc-400">{c.label}</span>
-            <div className="flex-1 h-4 rounded-full bg-white/5 relative overflow-hidden p-0.5">
+            <span className="w-14 text-[10px] font-mono text-zinc-600 in-[html.dark]:text-zinc-400">{c.label}</span>
+            <div className="flex-1 h-4 rounded-full bg-zinc-100/80 in-[html.dark]:bg-white/5 relative overflow-hidden p-0.5">
               <motion.div
                 key={`${c.label}-${run}`}
                 initial={{ x: 0 }}
@@ -103,7 +103,7 @@ export const EasingDemo = React.memo(() => {
       </div>
       <button
         onClick={() => setRun((r) => r + 1)}
-        className="self-end flex items-center gap-1 text-[11px] px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/15 text-zinc-200 cursor-pointer"
+        className="self-end flex items-center gap-1 text-[11px] px-2.5 py-1 rounded-lg bg-zinc-100 in-[html.dark]:bg-white/10 hover:bg-zinc-200/80 in-[html.dark]:hover:bg-white/15 text-zinc-800 in-[html.dark]:text-zinc-200 cursor-pointer"
       >
         <RotateCcw className="w-3 h-3" /> Race Again
       </button>
@@ -115,20 +115,20 @@ export const EasingDemo = React.memo(() => {
 export const FadeInDemo = React.memo(() => {
   const [key, setKey] = useState(0)
   return (
-    <div className="h-full w-full bg-zinc-950 p-3 flex flex-col justify-between">
+    <div className="h-full w-full bg-zinc-50 dark:bg-zinc-950 [html:not(.dark)_&]:bg-zinc-50 [html.dark_&]:bg-zinc-950 text-zinc-900 in-[html.dark]:text-zinc-100 p-3 flex flex-col justify-between">
       <motion.div
         key={key}
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.9, ease: 'easeOut' }}
-        className="m-auto px-5 py-4 rounded-2xl bg-gradient-to-br from-zinc-800 to-zinc-900 border border-white/10 text-center"
+        className="m-auto px-5 py-4 rounded-2xl bg-gradient-to-br from-zinc-200 in-[html.dark]:from-zinc-800 to-zinc-50 in-[html.dark]:to-zinc-900 border border-zinc-200 in-[html.dark]:border-white/10 text-center"
       >
-        <div className="text-sm font-semibold text-white">Opacity 0 → 1</div>
-        <div className="text-[11px] text-zinc-400 mt-0.5">Smooth 900ms Fade</div>
+        <div className="text-sm font-semibold text-zinc-900 in-[html.dark]:text-zinc-100">Opacity 0 → 1</div>
+        <div className="text-[11px] text-zinc-600 in-[html.dark]:text-zinc-400 mt-0.5">Smooth 900ms Fade</div>
       </motion.div>
       <button
         onClick={() => setKey((k) => k + 1)}
-        className="self-end flex items-center gap-1 text-[11px] px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/15 text-zinc-200 cursor-pointer"
+        className="self-end flex items-center gap-1 text-[11px] px-2.5 py-1 rounded-lg bg-zinc-100 in-[html.dark]:bg-white/10 hover:bg-zinc-200/80 in-[html.dark]:hover:bg-white/15 text-zinc-800 in-[html.dark]:text-zinc-200 cursor-pointer"
       >
         <RotateCcw className="w-3 h-3" /> Replay
       </button>
@@ -147,14 +147,14 @@ export const SlideInDemo = React.memo(() => {
     bottom: { x: 0, y: 50 },
   }
   return (
-    <div className="h-full w-full bg-zinc-950 p-3 flex flex-col justify-between overflow-hidden">
+    <div className="h-full w-full bg-zinc-50 dark:bg-zinc-950 [html:not(.dark)_&]:bg-zinc-50 [html.dark_&]:bg-zinc-950 text-zinc-900 in-[html.dark]:text-zinc-100 p-3 flex flex-col justify-between overflow-hidden">
       <div className="flex-1 flex items-center justify-center">
         <motion.div
           key={`${dir}-${key}`}
           initial={{ ...offsets[dir], opacity: 0 }}
           animate={{ x: 0, y: 0, opacity: 1 }}
           transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-          className="px-4 py-2.5 rounded-xl bg-sky-500/20 border border-sky-400/40 text-sky-100 text-xs font-semibold"
+          className="px-4 py-2.5 rounded-xl bg-sky-500/20 border border-sky-400/40 text-sky-700 in-[html.dark]:text-sky-300 text-xs font-semibold"
         >
           Slide from {dir.toUpperCase()}
         </motion.div>
@@ -168,7 +168,7 @@ export const SlideInDemo = React.memo(() => {
               setKey((k) => k + 1)
             }}
             className={`px-2 py-1 rounded text-[10px] font-mono uppercase cursor-pointer ${
-              dir === d ? 'bg-sky-500 text-zinc-950 font-bold' : 'bg-white/10 text-zinc-300'
+              dir === d ? 'bg-sky-500 text-zinc-950 font-bold' : 'bg-zinc-100 in-[html.dark]:bg-white/10 text-zinc-700 in-[html.dark]:text-zinc-300'
             }`}
           >
             {d}
@@ -183,17 +183,17 @@ export const SlideInDemo = React.memo(() => {
 export const ScaleAnimationDemo = React.memo(() => {
   const [big, setBig] = useState(false)
   return (
-    <div className="h-full w-full bg-zinc-950 flex flex-col items-center justify-center gap-3 p-4">
+    <div className="h-full w-full bg-zinc-50 dark:bg-zinc-950 [html:not(.dark)_&]:bg-zinc-50 [html.dark_&]:bg-zinc-950 text-zinc-900 in-[html.dark]:text-zinc-100 flex flex-col items-center justify-center gap-3 p-4">
       <motion.button
         onClick={() => setBig((b) => !b)}
         animate={{ scale: big ? 1.25 : 0.85 }}
         whileTap={{ scale: 0.78 }}
         transition={{ type: 'spring', stiffness: 360, damping: 16 }}
-        className="w-20 h-20 rounded-2xl bg-gradient-to-tr from-violet-500 to-fuchsia-500 text-white font-bold text-xs shadow-lg shadow-fuchsia-500/30 cursor-pointer"
+        className="w-20 h-20 rounded-2xl bg-gradient-to-tr from-violet-700 to-fuchsia-700 text-white font-bold text-xs shadow-lg shadow-fuchsia-500/30 cursor-pointer"
       >
         {big ? '1.25x' : '0.85x'}
       </motion.button>
-      <span className="text-[11px] text-zinc-400">点击切换缩放</span>
+      <span className="text-[11px] text-zinc-600 in-[html.dark]:text-zinc-400">点击切换缩放</span>
     </div>
   )
 })
@@ -228,7 +228,7 @@ export const MorphingDemo = React.memo(() => {
   return (
     <div
       onClick={() => setIdx((i) => (i + 1) % shapes.length)}
-      className="h-full w-full bg-zinc-950 flex flex-col items-center justify-center gap-2 cursor-pointer"
+      className="h-full w-full bg-zinc-50 dark:bg-zinc-950 [html:not(.dark)_&]:bg-zinc-50 [html.dark_&]:bg-zinc-950 text-zinc-900 in-[html.dark]:text-zinc-100 flex flex-col items-center justify-center gap-2 cursor-pointer"
     >
       <svg viewBox="0 0 100 100" className="w-28 h-28">
         <motion.path
@@ -238,7 +238,7 @@ export const MorphingDemo = React.memo(() => {
           transition={{ type: 'spring', stiffness: 220, damping: 18 }}
         />
       </svg>
-      <span className="text-[11px] font-mono text-zinc-300">
+      <span className="text-[11px] font-mono text-zinc-700 in-[html.dark]:text-zinc-300">
         Shape: {s.name} · 点击变形
       </span>
     </div>
@@ -255,14 +255,14 @@ export const SharedElementDemo = React.memo(() => {
   ]
 
   return (
-    <div className="relative h-full w-full bg-zinc-950 p-3 flex items-center justify-center">
+    <div className="relative h-full w-full bg-zinc-50 dark:bg-zinc-950 [html:not(.dark)_&]:bg-zinc-50 [html.dark_&]:bg-zinc-950 text-zinc-900 in-[html.dark]:text-zinc-100 p-3 flex items-center justify-center">
       <div className="grid grid-cols-3 gap-2 w-full">
         {cards.map((c) => (
           <motion.button
             key={c.id}
             layoutId={`shared-card-${c.id}`}
             onClick={() => setSelected(c.id)}
-            className="relative h-24 rounded-xl overflow-hidden p-2 text-left flex items-end text-white font-bold text-xs cursor-pointer border border-white/15"
+            className="relative h-24 rounded-xl overflow-hidden p-2 text-left flex items-end text-white font-bold text-xs cursor-pointer border border-zinc-200 in-[html.dark]:border-white/15"
           >
             <img src={c.img} alt={c.title} className="absolute inset-0 w-full h-full object-cover" />
             <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
@@ -286,7 +286,7 @@ export const SharedElementDemo = React.memo(() => {
                 <motion.div
                   key={c.id}
                   layoutId={`shared-card-${c.id}`}
-                  className="relative w-full h-full rounded-xl overflow-hidden p-4 flex flex-col justify-between text-white cursor-pointer border border-white/20"
+                  className="relative w-full h-full rounded-xl overflow-hidden p-4 flex flex-col justify-between text-white cursor-pointer border border-zinc-300 in-[html.dark]:border-white/20"
                 >
                   <img src={c.img} alt={c.title} className="absolute inset-0 w-full h-full object-cover" />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-black/40" />
@@ -296,7 +296,7 @@ export const SharedElementDemo = React.memo(() => {
                       点击关闭
                     </span>
                   </div>
-                  <p className="relative z-10 text-xs text-white/90">
+                  <p className="relative z-10 text-xs text-zinc-100">
                     Seamless layoutId transition from photo thumbnail to expanded detail view.
                   </p>
                 </motion.div>
@@ -324,14 +324,14 @@ export const FlipAnimationDemo = React.memo(() => {
   }
 
   return (
-    <div className="h-full w-full bg-zinc-950 p-3 flex flex-col justify-between">
+    <div className="h-full w-full bg-zinc-50 dark:bg-zinc-950 [html:not(.dark)_&]:bg-zinc-50 [html.dark_&]:bg-zinc-950 text-zinc-900 in-[html.dark]:text-zinc-100 p-3 flex flex-col justify-between">
       <div className="grid grid-cols-3 gap-2 my-auto">
         {items.map((item) => (
           <motion.div
             key={item.id}
             layout
             transition={{ type: 'spring', stiffness: 350, damping: 24 }}
-            className={`h-12 rounded-xl ${item.color} flex items-center justify-center font-bold text-white text-sm shadow`}
+            className={`h-12 rounded-xl ${item.color} flex items-center justify-center font-bold text-zinc-900 in-[html.dark]:text-zinc-100 text-sm shadow`}
           >
             {item.id}
           </motion.div>
@@ -339,7 +339,7 @@ export const FlipAnimationDemo = React.memo(() => {
       </div>
       <button
         onClick={shuffle}
-        className="self-end flex items-center gap-1 text-[11px] px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/15 text-zinc-200 cursor-pointer"
+        className="self-end flex items-center gap-1 text-[11px] px-2.5 py-1 rounded-lg bg-zinc-100 in-[html.dark]:bg-white/10 hover:bg-zinc-200/80 in-[html.dark]:hover:bg-white/15 text-zinc-800 in-[html.dark]:text-zinc-200 cursor-pointer"
       >
         <Shuffle className="w-3 h-3" /> Shuffle FLIP
       </button>
@@ -351,12 +351,12 @@ export const FlipAnimationDemo = React.memo(() => {
 export const OvershootDemo = React.memo(() => {
   const [run, setRun] = useState(0)
   return (
-    <div className="h-full w-full bg-zinc-950 p-3 flex flex-col justify-between">
+    <div className="h-full w-full bg-zinc-50 dark:bg-zinc-950 [html:not(.dark)_&]:bg-zinc-50 [html.dark_&]:bg-zinc-950 text-zinc-900 in-[html.dark]:text-zinc-100 p-3 flex flex-col justify-between">
       <div className="flex-1 flex items-center relative px-3">
-        <div className="w-full h-1.5 bg-zinc-800 rounded-full relative">
+        <div className="w-full h-1.5 bg-zinc-100 in-[html.dark]:bg-zinc-800 rounded-full relative">
           {/* Target marker at 75% */}
           <div className="absolute left-[75%] -top-3 bottom-[-12px] w-0.5 bg-emerald-400/70">
-            <span className="absolute -top-4 -translate-x-1/2 text-[9px] font-mono text-emerald-400">
+            <span className="absolute -top-4 -translate-x-1/2 text-[9px] font-mono text-emerald-700 in-[html.dark]:text-emerald-400">
               TARGET
             </span>
           </div>
@@ -371,7 +371,7 @@ export const OvershootDemo = React.memo(() => {
       </div>
       <button
         onClick={() => setRun((r) => r + 1)}
-        className="self-end flex items-center gap-1 text-[11px] px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/15 text-zinc-200 cursor-pointer"
+        className="self-end flex items-center gap-1 text-[11px] px-2.5 py-1 rounded-lg bg-zinc-100 in-[html.dark]:bg-white/10 hover:bg-zinc-200/80 in-[html.dark]:hover:bg-white/15 text-zinc-800 in-[html.dark]:text-zinc-200 cursor-pointer"
       >
         <RotateCcw className="w-3 h-3" /> Replay Overshoot
       </button>
@@ -394,8 +394,8 @@ export const HitstopDemo = React.memo(() => {
 
   return (
     <div
-      className={`h-full w-full bg-zinc-950 p-3 flex flex-col justify-between transition-transform duration-75 ${
-        phase === 'freeze' ? 'translate-x-1 -translate-y-0.5 bg-rose-950/40' : ''
+      className={`h-full w-full bg-zinc-50 dark:bg-zinc-950 [html:not(.dark)_&]:bg-zinc-50 [html.dark_&]:bg-zinc-950 text-zinc-900 in-[html.dark]:text-zinc-100 p-3 flex flex-col justify-between transition-transform duration-75 ${
+        phase === 'freeze' ? 'translate-x-1 -translate-y-0.5 bg-rose-50 in-[html.dark]:bg-rose-950/40' : ''
       }`}
     >
       <div className="flex-1 flex items-center justify-center gap-3 relative">
@@ -431,7 +431,7 @@ export const HitstopDemo = React.memo(() => {
                 : { x: 75, rotate: 24, opacity: 0.4 }
           }
           transition={{ duration: phase === 'freeze' ? 0 : 0.35 }}
-          className="w-11 h-11 rounded-xl bg-rose-500 text-white font-black text-xs flex items-center justify-center"
+          className="w-11 h-11 rounded-xl bg-rose-600 text-white font-black text-xs flex items-center justify-center"
         >
           HP
         </motion.div>
@@ -439,7 +439,7 @@ export const HitstopDemo = React.memo(() => {
 
       <button
         onClick={triggerHit}
-        className="self-center flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-rose-500 hover:bg-rose-400 text-white font-semibold text-xs cursor-pointer"
+        className="self-center flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-semibold text-xs cursor-pointer"
       >
         <Swords className="w-3.5 h-3.5" /> Strike (110ms Freeze)
       </button>
@@ -463,7 +463,7 @@ export const ImpactFrameDemo = React.memo(() => {
   return (
     <div
       className={`relative h-full w-full p-3 flex flex-col justify-between overflow-hidden ${
-        flash === 1 ? 'bg-white text-black' : flash === 2 ? 'bg-black text-white invert' : 'bg-zinc-950 text-white'
+        flash === 1 ? 'bg-white text-black' : flash === 2 ? 'bg-zinc-50 in-[html.dark]:bg-zinc-950 text-zinc-900 in-[html.dark]:text-zinc-100 invert' : 'bg-zinc-50 in-[html.dark]:bg-zinc-950 text-zinc-900 in-[html.dark]:text-zinc-100'
       }`}
     >
       {flash !== 0 && (
@@ -479,7 +479,7 @@ export const ImpactFrameDemo = React.memo(() => {
       <div className="flex-1 flex items-center justify-center relative z-10">
         <div
           className={`w-16 h-16 rounded-full border-4 flex items-center justify-center font-black text-sm ${
-            flash !== 0 ? 'scale-125 border-current' : 'border-amber-400 text-amber-300'
+            flash !== 0 ? 'scale-125 border-current' : 'border-amber-400 text-amber-700 in-[html.dark]:text-amber-300'
           }`}
         >
           {flash !== 0 ? 'BAM!' : 'READY'}

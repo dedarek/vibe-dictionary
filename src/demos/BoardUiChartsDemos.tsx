@@ -1,386 +1,545 @@
 import React, { useState } from 'react'
+import {
+  Area, AreaChart, Bar, BarChart, CartesianGrid, Cell, ComposedChart, Funnel,
+  FunnelChart, LabelList, Line, LineChart, Pie, PieChart, PolarAngleAxis, PolarGrid, PolarRadiusAxis, Radar,
+  RadarChart, RadialBar, RadialBarChart, ReferenceLine, ResponsiveContainer,
+  Sankey, Scatter, ScatterChart, Tooltip, usePlotArea, XAxis, YAxis, ZAxis,
+} from 'recharts'
 
-// 217. Revenue Chart · 同比面积虚线折线图
-export const RevenueChartDemo = React.memo(() => {
-  const [q, setQ] = useState<'Q1' | 'Q2'>('Q2')
-  const path = q === 'Q2' ? 'M 0 65 Q 50 55 95 40 T 190 22 T 260 12' : 'M 0 70 Q 60 45 120 50 T 260 25'
+const accent = 'var(--chart-accent)'
+const secondary = 'var(--chart-secondary)'
+const comparison = 'var(--chart-comparison)'
+const grid = 'var(--chart-grid)'
+const ink = 'var(--chart-ink)'
+const compact = new Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 1 })
+const ticks = { axisLine: false, tickLine: false, tick: { fill: ink, fontSize: 10 }, tickMargin: 7 }
+const chartMargin = { top: 8, right: 12, bottom: 2, left: 0 }
+const tooltip = {
+  contentStyle: {
+    backgroundColor: 'var(--chart-paper)',
+    border: `1px solid ${grid}`,
+    borderRadius: 8,
+    boxShadow: '0 4px 16px rgb(0 0 0 / .10)',
+    color: 'var(--chart-title)',
+    fontSize: 11,
+    padding: '6px 9px',
+  },
+  itemStyle: { color: 'var(--chart-title)', padding: '2px 0' },
+  labelStyle: { color: ink },
+  cursor: { stroke: comparison, fill: grid, fillOpacity: 0.55 },
+  isAnimationActive: false,
+} as const
+
+function ChartPanel({ title, actions, children }: {
+  title: string
+  actions?: React.ReactNode
+  children: React.ReactNode
+}) {
   return (
-    <div className="h-full w-full bg-zinc-950 p-3 flex flex-col justify-between">
-      <div className="flex justify-between text-[11px]">
-        <span className="font-bold text-white">Revenue {q}</span>
-        <button onClick={() => setQ((v) => (v === 'Q2' ? 'Q1' : 'Q2'))} className="text-indigo-400 font-mono cursor-pointer">
-          Switch {q === 'Q2' ? 'Q1' : 'Q2'}
-        </button>
-      </div>
-      <svg viewBox="0 0 260 80" className="w-full h-24 overflow-visible">
-        <path d="M 0 72 Q 70 60 140 55 T 260 35" fill="none" stroke="#52525b" strokeWidth="1.5" strokeDasharray="4 4" />
-        <path d={`${path} L 260 80 L 0 80 Z`} fill="rgba(99,102,241,0.22)" />
-        <path d={path} fill="none" stroke="#818cf8" strokeWidth="2.5" />
-      </svg>
+    <figure aria-label={title} className="flex h-full w-full min-w-0 flex-col gap-2 bg-zinc-50 dark:bg-zinc-950 [html:not(.dark)_&]:bg-zinc-50 [html.dark_&]:bg-zinc-950 px-3 pb-3 pt-10 text-zinc-900 in-[html.dark]:text-zinc-100 [--chart-paper:var(--color-white)] [--chart-title:var(--color-zinc-900)] [--chart-ink:var(--color-zinc-600)] [--chart-grid:var(--color-zinc-200)] [--chart-accent:var(--color-indigo-600)] [--chart-secondary:var(--color-teal-600)] [--chart-comparison:var(--color-zinc-400)] in-[html.dark]:[--chart-paper:var(--color-zinc-900)] in-[html.dark]:[--chart-title:var(--color-zinc-100)] in-[html.dark]:[--chart-ink:var(--color-zinc-400)] in-[html.dark]:[--chart-grid:var(--color-zinc-800)] in-[html.dark]:[--chart-accent:var(--color-indigo-400)] in-[html.dark]:[--chart-secondary:var(--color-teal-400)] in-[html.dark]:[--chart-comparison:var(--color-zinc-500)]">
+      <figcaption className="flex min-h-7 flex-wrap items-center justify-between gap-x-2 px-1">
+        <span className="text-xs font-semibold tracking-tight">{title}</span>
+        {actions}
+      </figcaption>
+      {children}
+    </figure>
+  )
+}
+
+function Plot({ children }: { children: React.ReactElement }) {
+  return (
+    <div className="min-h-0 min-w-0 flex-1">
+      <ResponsiveContainer width="100%" height="100%" minWidth={0}>
+        {children}
+      </ResponsiveContainer>
     </div>
+  )
+}
+
+function ChartSwitch({ label, pressed, onClick }: {
+  label: string
+  pressed: boolean
+  onClick: () => void
+}) {
+  return (
+    <button type="button" aria-pressed={pressed} onClick={onClick} className="cursor-pointer rounded-md border border-zinc-200 bg-white px-2 py-1 text-[11px] font-medium text-zinc-700 hover:bg-zinc-100 focus-visible:outline-2 focus-visible:outline-indigo-500 aria-pressed:border-indigo-300 aria-pressed:text-indigo-700 in-[html.dark]:border-zinc-800 in-[html.dark]:bg-zinc-900 in-[html.dark]:text-zinc-300 in-[html.dark]:hover:bg-zinc-800 in-[html.dark]:aria-pressed:border-indigo-500 in-[html.dark]:aria-pressed:text-indigo-300">
+      {label}
+    </button>
+  )
+}
+
+const weekdays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
+const daily = [42, 56, 63, 58, 71, 54, 50].map((input, i) => ({
+  day: weekdays[i], input, output: [16, 20, 23, 22, 27, 18, 17][i],
+  p95: [440, 372, 405, 348, 318, 340, 290][i],
+  requests: [18_200, 22_870, 24_350, 21_500, 28_710, 15_920, 13_640][i],
+  steps: [6420, 8180, 7460, 10540, 8940, 11730, 9470][i],
+}))
+
+export const RevenueChartDemo = React.memo(() => {
+  const [quarter, setQuarter] = useState(false)
+  const data = (quarter ? ['Apr', 'May', 'Jun'] : ['Jan', 'Feb', 'Mar']).map((month, i) => ({
+    month, mrr: (quarter ? [59, 66, 74] : [42, 49, 54])[i], prior: (quarter ? [40, 44, 48] : [31, 32, 37])[i],
+  }))
+  return (
+    <ChartPanel title="Monthly recurring revenue" actions={<ChartSwitch label="Q2" pressed={quarter} onClick={() => setQuarter(!quarter)} />}>
+      <Plot>
+        <AreaChart data={data} margin={chartMargin}>
+          <CartesianGrid stroke={grid} vertical={false} />
+          <XAxis dataKey="month" {...ticks} />
+          <YAxis width={42} unit="k" tickFormatter={(value: number) => `$${value}`} {...ticks} />
+          <Tooltip {...tooltip} formatter={(value) => `$${value}k`} />
+          <Area name="Prior year" dataKey="prior" type="monotone" stroke={comparison} strokeDasharray="4 3" fill="none" isAnimationActive={false} />
+          <Area name="MRR" dataKey="mrr" type="monotone" stroke={accent} strokeWidth={2} fill={accent} fillOpacity={0.16} isAnimationActive={false} />
+        </AreaChart>
+      </Plot>
+    </ChartPanel>
   )
 })
 
-// 218. Activity Rings · 苹果风同心圆环图
 export const ActivityRingsDemo = React.memo(() => {
-  const [week, setWeek] = useState(false)
-  const vals = week ? [0.92, 0.78, 0.65] : [0.82, 0.68, 0.54]
+  const [weekly, setWeekly] = useState(false)
   const rings = [
-    { r: 34, color: '#f43f5e', v: vals[0] },
-    { r: 25, color: '#10b981', v: vals[1] },
-    { r: 16, color: '#06b6d4', v: vals[2] },
+    { name: 'Move', value: weekly ? 92 : 82, fill: accent },
+    { name: 'Exercise', value: weekly ? 78 : 68, fill: secondary },
+    { name: 'Stand', value: weekly ? 65 : 54, fill: comparison },
   ]
   return (
-    <div className="h-full w-full bg-zinc-950 p-3 flex flex-col items-center justify-between">
-      <svg viewBox="0 0 90 90" className="w-24 h-24 -rotate-90 my-auto">
-        {rings.map((ring) => {
-          const c = 2 * Math.PI * ring.r
-          return (
-            <g key={ring.r}>
-              <circle cx="45" cy="45" r={ring.r} fill="none" stroke={ring.color} strokeOpacity="0.18" strokeWidth="6" />
-              <circle
-                cx="45"
-                cy="45"
-                r={ring.r}
-                fill="none"
-                stroke={ring.color}
-                strokeWidth="6"
-                strokeLinecap="round"
-                strokeDasharray={c}
-                strokeDashoffset={c * (1 - ring.v)}
-              />
-            </g>
-          )
-        })}
-      </svg>
-      <button onClick={() => setWeek((w) => !w)} className="px-2.5 py-0.5 rounded bg-white/10 text-[10px] text-white cursor-pointer">
-        {week ? 'Weekly Rings' : 'Today Rings'}
-      </button>
-    </div>
+    <ChartPanel title="Activity goals" actions={<ChartSwitch label="This week" pressed={weekly} onClick={() => setWeekly(!weekly)} />}>
+      <div className="flex min-h-0 flex-1 items-stretch gap-2">
+        <Plot>
+          <RadialBarChart data={rings} innerRadius="38%" outerRadius="94%" startAngle={90} endAngle={-270} barSize={9}>
+            <PolarAngleAxis type="number" domain={[0, 100]} tick={false} axisLine={false} />
+            <RadialBar dataKey="value" cornerRadius={8} background={{ fill: grid }} isAnimationActive={false} />
+            <Tooltip {...tooltip} cursor={false} formatter={(value, _name, item) => [`${value}%`, item.payload.name]} />
+          </RadialBarChart>
+        </Plot>
+        <dl className="my-auto grid shrink-0 grid-cols-[auto_auto] items-center gap-x-3 gap-y-2 pr-1 text-[11px]">
+          {rings.map(({ name, value, fill }) => (
+            <React.Fragment key={name}>
+              <dt className="flex items-center gap-1.5 text-[color:var(--chart-ink)]">
+                <span aria-hidden="true" className="size-1.5 rounded-full" style={{ backgroundColor: fill }} />
+                {name}
+              </dt>
+              <dd className="text-right font-semibold tabular-nums">{value}%</dd>
+            </React.Fragment>
+          ))}
+        </dl>
+      </div>
+    </ChartPanel>
   )
 })
 
-// 219. Area Chart · 堆叠面积图
 export const AreaChartDemo = React.memo(() => {
   const [stacked, setStacked] = useState(true)
   return (
-    <div className="h-full w-full bg-zinc-950 p-3 flex flex-col justify-between">
-      <svg viewBox="0 0 240 80" className="w-full h-24 my-auto">
-        <path d="M 0 65 L 60 50 L 120 55 L 180 32 L 240 24 L 240 80 L 0 80 Z" fill="rgba(16,185,129,0.35)" />
-        <path
-          d={stacked ? 'M 0 42 L 60 28 L 120 34 L 180 14 L 240 10 L 240 80 L 0 80 Z' : 'M 0 58 L 60 44 L 120 48 L 180 38 L 240 30 L 240 80 L 0 80 Z'}
-          fill="rgba(99,102,241,0.35)"
-        />
-      </svg>
-      <button onClick={() => setStacked((s) => !s)} className="self-end px-2.5 py-0.5 rounded bg-white/10 text-[10px] text-white cursor-pointer">
-        Mode: {stacked ? 'Stacked' : 'Overlapping'}
-      </button>
-    </div>
+    <ChartPanel title="Daily token usage" actions={<ChartSwitch label="Stack totals" pressed={stacked} onClick={() => setStacked(!stacked)} />}>
+      <Plot>
+        <AreaChart data={daily} margin={chartMargin}>
+          <CartesianGrid stroke={grid} vertical={false} />
+          <XAxis dataKey="day" minTickGap={12} {...ticks} />
+          <YAxis width={38} unit="M" {...ticks} />
+          <Tooltip {...tooltip} formatter={(value) => `${value}M tokens`} />
+          <Area name="Input" dataKey="input" type="monotone" stackId={stacked ? 'tokens' : undefined} stroke={accent} fill={accent} fillOpacity={0.2} isAnimationActive={false} />
+          <Area name="Output" dataKey="output" type="monotone" stackId={stacked ? 'tokens' : undefined} stroke={secondary} fill={secondary} fillOpacity={0.28} isAnimationActive={false} />
+        </AreaChart>
+      </Plot>
+    </ChartPanel>
   )
 })
 
-// 220. Bar List · 排行占比条形列表
 export const BarListDemo = React.memo(() => {
-  const [tab, setTab] = useState<'traffic' | 'conv'>('traffic')
-  const rows = tab === 'traffic' ? [['Direct', 82], ['Search', 64], ['Social', 38]] : [['Direct', 48], ['Search', 76], ['Social', 29]]
+  const [conversion, setConversion] = useState(false)
+  const data = conversion
+    ? [{ name: 'Direct', value: 7.1 }, { name: 'Search', value: 5.2 }, { name: 'Referral', value: 3.8 }]
+    : [{ name: 'Search', value: 15_200 }, { name: 'Direct', value: 11_420 }, { name: 'Referral', value: 6_840 }]
   return (
-    <div className="h-full w-full bg-zinc-950 p-3 flex flex-col justify-between">
-      <div className="space-y-1.5 my-auto">
-        {rows.map(([label, pct]) => (
-          <div key={String(label)} className="relative h-6 rounded-md bg-zinc-900 overflow-hidden flex items-center justify-between px-2.5 text-[11px]">
-            <div className="absolute inset-y-0 left-0 bg-indigo-500/25" style={{ width: `${pct}%` }} />
-            <span className="relative z-10 text-zinc-200">{label}</span>
-            <span className="relative z-10 font-mono text-indigo-300">{pct}%</span>
-          </div>
-        ))}
-      </div>
-      <button onClick={() => setTab((t) => (t === 'traffic' ? 'conv' : 'traffic'))} className="self-end text-[10px] text-indigo-300 cursor-pointer">
-        Switch: {tab}
-      </button>
-    </div>
+    <ChartPanel title={conversion ? 'Conversion by channel' : 'Sessions by channel'} actions={<ChartSwitch label="Conversion rate" pressed={conversion} onClick={() => setConversion(!conversion)} />}>
+      <Plot>
+        <BarChart data={data} layout="vertical" margin={chartMargin}>
+          <CartesianGrid stroke={grid} horizontal={false} />
+          <XAxis type="number" tickFormatter={(value: number) => conversion ? `${value}%` : compact.format(value)} {...ticks} />
+          <YAxis type="category" dataKey="name" width={56} {...ticks} />
+          <Tooltip {...tooltip} formatter={(value) => conversion ? [`${value}%`, 'Conversion'] : [Number(value).toLocaleString('en'), 'Sessions']} />
+          <Bar dataKey="value" fill={accent} radius={[0, 5, 5, 0]} maxBarSize={18} isAnimationActive={false} />
+        </BarChart>
+      </Plot>
+    </ChartPanel>
   )
 })
 
-// 221. Combo Chart · 柱线双轴组合图
-export const ComboChartDemo = React.memo(() => {
-  const bars = [35, 52, 44, 68, 58]
-  return (
-    <div className="h-full w-full bg-zinc-950 p-3 flex flex-col justify-center">
-      <svg viewBox="0 0 220 90" className="w-full h-28">
-        {bars.map((h, i) => (
-          <rect key={i} x={18 + i * 40} y={85 - h} width="20" height={h} rx="4" fill="rgba(99,102,241,0.45)" />
-        ))}
-        <polyline
-          fill="none"
-          stroke="#fbbf24"
-          strokeWidth="2.5"
-          points="28,45 68,30 108,38 148,18 188,22"
-        />
-      </svg>
-    </div>
-  )
-})
+export const ComboChartDemo = React.memo(() => (
+  <ChartPanel title="Requests and p95 latency (ms)">
+    <Plot>
+      <ComposedChart data={daily} margin={chartMargin}>
+        <CartesianGrid stroke={grid} vertical={false} />
+        <XAxis dataKey="day" minTickGap={12} {...ticks} />
+        <YAxis yAxisId="requests" width={33} tickFormatter={compact.format} {...ticks} />
+        <YAxis yAxisId="latency" orientation="right" width={30} {...ticks} />
+        <Tooltip {...tooltip} formatter={(value, name) => [name === 'p95 latency' ? `${value} ms` : Number(value).toLocaleString('en'), name]} />
+        <Bar yAxisId="requests" dataKey="requests" name="Requests" fill={accent} fillOpacity={0.45} radius={[4, 4, 0, 0]} maxBarSize={24} isAnimationActive={false} />
+        <Line yAxisId="latency" dataKey="p95" name="p95 latency" type="monotone" stroke={secondary} strokeWidth={2} dot={{ r: 2.5 }} isAnimationActive={false} />
+      </ComposedChart>
+    </Plot>
+  </ChartPanel>
+))
 
-// 222. Contributions Heatmap · GitHub 活跃热力图
-export const ContributionsHeatmapDemo = React.memo(() => {
-  const shades = ['bg-zinc-900', 'bg-emerald-900', 'bg-emerald-700', 'bg-emerald-500', 'bg-emerald-400']
-  return (
-    <div className="h-full w-full bg-zinc-950 p-3 flex flex-col justify-center gap-2">
-      <div className="grid grid-cols-12 gap-1">
-        {Array.from({ length: 48 }).map((_, i) => (
-          <div key={i} className={`h-3.5 rounded-sm ${shades[(i * 7 + 3) % shades.length]}`} />
-        ))}
-      </div>
-      <span className="text-[10px] font-mono text-zinc-400 text-right">1,428 contributions</span>
-    </div>
-  )
-})
+const contributions = [
+  2, 5, 0, 8, 13, 4, 0, 6, 3, 15, 10, 0, 3, 9, 0, 7, 4, 7, 6, 2, 11,
+  5, 15, 12, 18, 3, 0, 2, 3, 8, 11, 8, 17, 5, 0, 8, 14, 6, 11, 15, 6, 3,
+]
+const latencyHeat = [280, 296, 304, 342, 278, 300, 324, 390, 449, 352, 288, 379, 492, 555, 421, 264, 300, 358, 396, 323]
 
-// 223. Earnings Chart · 周期对比柱状图
-export const EarningsChartDemo = React.memo(() => {
-  const [q, setQ] = useState(true)
-  const pairs = q ? [[55, 42], [72, 58], [64, 50], [82, 66]] : [[48, 40], [60, 52], [75, 62], [68, 55]]
-  return (
-    <div className="h-full w-full bg-zinc-950 p-3 flex flex-col justify-between">
-      <div className="flex items-end justify-around h-24 px-2">
-        {pairs.map(([a, b], i) => (
-          <div key={i} className="flex items-end gap-1">
-            <div className="w-3.5 rounded-t bg-indigo-500" style={{ height: a }} />
-            <div className="w-3.5 rounded-t bg-zinc-700" style={{ height: b }} />
-          </div>
-        ))}
-      </div>
-      <button onClick={() => setQ((v) => !v)} className="self-end text-[10px] text-indigo-300 cursor-pointer">
-        Toggle Period
-      </button>
-    </div>
-  )
-})
+type HeatCell = { label: string; value: number; column: number; row: number }
 
-// 224. Funnel Chart · 漏斗转化率图
-export const FunnelChartDemo = React.memo(() => {
-  const stages = [
-    { label: 'Visit', w: '100%', pct: '100%' },
-    { label: 'Signup', w: '72%', pct: '72%' },
-    { label: 'Active', w: '46%', pct: '46%' },
-    { label: 'Paid', w: '24%', pct: '24%' },
-  ]
-  return (
-    <div className="h-full w-full bg-zinc-950 p-3 flex flex-col justify-center gap-1.5">
-      {stages.map((s) => (
-        <div key={s.label} className="flex items-center gap-2">
-          <div
-            style={{ width: s.w }}
-            className="h-6 rounded-md bg-gradient-to-r from-indigo-500 to-cyan-500 px-2 flex items-center justify-between text-[10px] font-bold text-white"
-          >
-            <span>{s.label}</span>
-            <span>{s.pct}</span>
-          </div>
-        </div>
-      ))}
-    </div>
-  )
-})
+function HeatTile({ cx, cy, columns, rows, fill }: {
+  cx?: number
+  cy?: number
+  columns: number
+  rows: number
+  fill?: string
+}) {
+  const plot = usePlotArea()
+  if (!plot || cx == null || cy == null) return null
 
-// 225. Heatmap Chart · 矩阵热力图
-export const HeatmapChartDemo = React.memo(() => {
-  const [warm, setWarm] = useState(false)
-  const levels = [0.15, 0.4, 0.75, 0.95, 0.55, 0.25, 0.85, 0.6]
+  const width = plot.width / columns
+  const height = plot.height / rows
   return (
-    <div className="h-full w-full bg-zinc-950 p-3 flex flex-col justify-between">
-      <div className="grid grid-cols-6 gap-1 my-auto">
-        {Array.from({ length: 18 }).map((_, i) => (
-          <div
-            key={i}
-            className="h-6 rounded"
-            style={{
-              backgroundColor: warm ? `rgba(244,63,94,${levels[i % levels.length]})` : `rgba(99,102,241,${levels[i % levels.length]})`,
+    <rect
+      x={cx - width / 2 + 2}
+      y={cy - height / 2 + 2}
+      width={Math.max(0, width - 4)}
+      height={Math.max(0, height - 4)}
+      rx={3}
+      fill={fill}
+      className="cursor-crosshair hover:stroke-[color:var(--chart-ink)]"
+    />
+  )
+}
+
+function HeatGrid({ columns, items, unit, maximum, tone }: {
+  columns: number
+  items: { label: string; value: number }[]
+  unit: string
+  maximum: number
+  tone: string
+}) {
+  const [selectedIndex, setSelectedIndex] = useState(0)
+  const rows = Math.ceil(items.length / columns)
+  const data: HeatCell[] = items.map((item, i) => ({ ...item, column: i % columns, row: Math.floor(i / columns) }))
+  const selected = data[selectedIndex]
+
+  return (
+    <>
+      <Plot>
+        <ScatterChart margin={{ top: 4, right: 4, bottom: 4, left: 4 }}>
+          <XAxis dataKey="column" type="number" domain={[-0.5, columns - 0.5]} hide />
+          <YAxis dataKey="row" type="number" domain={[-0.5, rows - 0.5]} reversed hide />
+          <Tooltip
+            {...tooltip}
+            cursor={false}
+            content={({ active, payload }) => {
+              const cell = payload?.[0]?.payload as HeatCell | undefined
+              return active && cell ? (
+                <div className="rounded-md border border-[color:var(--chart-grid)] bg-[color:var(--chart-paper)] px-2.5 py-1.5 text-[11px] shadow-sm">
+                  <p className="text-[color:var(--chart-ink)]">{cell.label}</p>
+                  <strong className="font-semibold tabular-nums">{cell.value} {unit}</strong>
+                </div>
+              ) : null
             }}
           />
-        ))}
+          <Scatter
+            data={data}
+            shape={<HeatTile columns={columns} rows={rows} />}
+            onClick={(_point, index) => setSelectedIndex(index)}
+            isAnimationActive={false}
+          >
+            {data.map(({ label, value }) => (
+              <Cell key={label} fill={`color-mix(in srgb, ${tone} ${Math.round(value / maximum * 100)}%, ${grid})`} />
+            ))}
+          </Scatter>
+        </ScatterChart>
+      </Plot>
+      <div className="flex items-center justify-between gap-2 px-1 text-[11px]">
+        <select
+          aria-label="Heatmap cell"
+          value={selectedIndex}
+          onChange={(event) => setSelectedIndex(Number(event.target.value))}
+          className="min-w-0 cursor-pointer rounded border border-zinc-200 bg-white px-1.5 py-0.5 text-zinc-700 [html.dark_&]:scheme-dark in-[html.dark]:border-zinc-800 in-[html.dark]:bg-zinc-900 in-[html.dark]:text-zinc-300"
+        >
+          {data.map(({ label }, index) => <option key={label} value={index}>{label}</option>)}
+        </select>
+        <output className="shrink-0 font-medium tabular-nums">{selected.value} {unit}</output>
       </div>
-      <button onClick={() => setWarm((w) => !w)} className="self-end text-[10px] text-zinc-300 cursor-pointer">
-        Ramp: {warm ? 'Rose' : 'Indigo'}
-      </button>
-    </div>
+    </>
   )
-})
+}
 
-// 226. Most Active Days · 星期活跃柱状图
-export const MostActiveDaysDemo = React.memo(() => {
-  const days = [['M', 32], ['T', 48], ['W', 76], ['T', 54], ['F', 66], ['S', 28], ['S', 22]]
+const daysOfMay = contributions.map((value, i) => ({
+  label: i < 31 ? `May ${i + 1}` : `Jun ${i - 30}`, value,
+}))
+const regions = latencyHeat.map((value, i) => ({
+  label: `${['US East', 'US West', 'EU West', 'AP South'][Math.floor(i / 5)]} · ${weekdays[i % 5]}`, value,
+}))
+
+export const ContributionsHeatmapDemo = React.memo(() => (
+  <ChartPanel title="Contributions by day">
+    <HeatGrid columns={7} items={daysOfMay} unit="contributions" maximum={18} tone={secondary} />
+  </ChartPanel>
+))
+
+export const EarningsChartDemo = React.memo(() => {
+  const [q2, setQ2] = useState(false)
+  const data = ['Starter', 'Team', 'Business', 'Enterprise'].map((tier, i) => ({
+    tier,
+    current: (q2 ? [14, 29, 44, 63] : [12, 21, 35, 51])[i],
+    prior: (q2 ? [10, 19, 31, 46] : [9, 15, 25, 38])[i],
+  }))
   return (
-    <div className="h-full w-full bg-zinc-950 p-3 flex items-end justify-around gap-1.5 pb-4">
-      {days.map(([d, h], i) => (
-        <div key={i} className="flex flex-col items-center gap-1 flex-1">
-          <div
-            className={`w-full rounded-t ${Number(h) === 76 ? 'bg-emerald-400' : 'bg-zinc-700'}`}
-            style={{ height: `${h}px` }}
-          />
-          <span className="text-[10px] font-mono text-zinc-400">{d}</span>
-        </div>
-      ))}
-    </div>
+    <ChartPanel title="Earnings by plan" actions={<ChartSwitch label="Q2" pressed={q2} onClick={() => setQ2(!q2)} />}>
+      <Plot>
+        <BarChart data={data} margin={chartMargin}>
+          <CartesianGrid stroke={grid} vertical={false} />
+          <XAxis dataKey="tier" interval={0} {...ticks} />
+          <YAxis width={42} unit="k" tickFormatter={(value: number) => `$${value}`} {...ticks} />
+          <Tooltip {...tooltip} formatter={(value) => `$${value}k`} />
+          <Bar dataKey="prior" name="Prior year" fill={comparison} fillOpacity={0.55} radius={[4, 4, 0, 0]} maxBarSize={18} isAnimationActive={false} />
+          <Bar dataKey="current" name="Earnings" fill={accent} radius={[4, 4, 0, 0]} maxBarSize={18} isAnimationActive={false} />
+        </BarChart>
+      </Plot>
+    </ChartPanel>
   )
 })
 
-// 227. Radar Chart · 多维能力雷达图
+const signupStages = [
+  { name: 'Visited', value: 12_400, fill: accent },
+  { name: 'Signed up', value: 2_180, fill: accent },
+  { name: 'Activated', value: 1_360, fill: secondary },
+  { name: 'Subscribed', value: 420, fill: secondary },
+]
+const conversionStages = [
+  { name: 'Trials', value: 100 },
+  { name: 'Activated', value: 62 },
+  { name: 'Paid', value: 24 },
+]
+
+export const FunnelChartDemo = React.memo(() => (
+  <ChartPanel title="Visitor-to-paid funnel">
+    <Plot>
+      <FunnelChart margin={{ top: 6, right: 76, bottom: 4, left: 8 }}>
+        <Tooltip {...tooltip} cursor={false} formatter={(value, name) => [Number(value).toLocaleString('en'), name]} />
+        <Funnel dataKey="value" data={signupStages} stroke="var(--chart-paper)" strokeWidth={2} isAnimationActive={false}>
+          <LabelList dataKey="name" position="right" fill={ink} fontSize={10} stroke="none" />
+        </Funnel>
+      </FunnelChart>
+    </Plot>
+  </ChartPanel>
+))
+
+export const HeatmapChartDemo = React.memo(() => {
+  const [warm, setWarm] = useState(false)
+  return (
+    <ChartPanel title="p95 latency by region" actions={<ChartSwitch label="Warm scale" pressed={warm} onClick={() => setWarm(!warm)} />}>
+      <HeatGrid columns={5} items={regions} unit="ms" maximum={560} tone={warm ? 'var(--color-rose-500)' : accent} />
+    </ChartPanel>
+  )
+})
+
+export const MostActiveDaysDemo = React.memo(() => (
+  <ChartPanel title="API requests by weekday">
+    <Plot>
+      <BarChart data={daily} margin={chartMargin}>
+        <CartesianGrid stroke={grid} vertical={false} />
+        <XAxis dataKey="day" minTickGap={12} {...ticks} />
+        <YAxis width={35} tickFormatter={compact.format} {...ticks} />
+        <Tooltip {...tooltip} formatter={(value) => Number(value).toLocaleString('en')} />
+        <Bar dataKey="requests" name="Requests" radius={[4, 4, 0, 0]} maxBarSize={28} isAnimationActive={false}>
+          {daily.map(({ day }) => <Cell key={day} fill={day === 'Fri' ? secondary : accent} fillOpacity={day === 'Fri' ? 1 : 0.55} />)}
+        </Bar>
+      </BarChart>
+    </Plot>
+  </ChartPanel>
+))
+
+const evaluation = [
+  { task: 'Reasoning', modelA: 92, modelB: 85 },
+  { task: 'Code', modelA: 87, modelB: 94 },
+  { task: 'Math', modelA: 90, modelB: 81 },
+  { task: 'Retrieval', modelA: 96, modelB: 88 },
+  { task: 'Safety', modelA: 97, modelB: 92 },
+]
+
 export const RadarChartDemo = React.memo(() => {
-  const [alt, setAlt] = useState(false)
-  const poly = alt ? '50,14 82,42 66,80 30,74 22,38' : '50,10 88,36 74,84 26,80 14,34'
+  const [compare, setCompare] = useState(false)
   return (
-    <div className="h-full w-full bg-zinc-950 p-3 flex flex-col items-center justify-between">
-      <svg viewBox="0 0 100 100" className="w-28 h-28 my-auto">
-        <polygon points="50,10 88,36 74,84 26,84 12,36" fill="none" stroke="#27272a" strokeWidth="1" />
-        <polygon points="50,25 73,41 64,70 36,70 27,41" fill="none" stroke="#27272a" strokeWidth="1" />
-        <polygon points={poly} fill="rgba(99,102,241,0.35)" stroke="#818cf8" strokeWidth="2" />
-      </svg>
-      <button onClick={() => setAlt((a) => !a)} className="text-[10px] text-indigo-300 cursor-pointer">
-        Compare Model {alt ? 'B' : 'A'}
-      </button>
-    </div>
+    <ChartPanel title="Model A accuracy" actions={<ChartSwitch label="Compare B" pressed={compare} onClick={() => setCompare(!compare)} />}>
+      <Plot>
+        <RadarChart data={evaluation} outerRadius="67%" margin={{ left: 26, right: 26 }}>
+          <PolarGrid stroke={grid} />
+          <PolarAngleAxis dataKey="task" tick={{ fill: ink, fontSize: 10 }} />
+          <PolarRadiusAxis domain={[0, 100]} tick={false} axisLine={false} />
+          <Tooltip {...tooltip} formatter={(value) => `${value}%`} />
+          <Radar name="Model A" dataKey="modelA" stroke={accent} fill={accent} fillOpacity={0.2} isAnimationActive={false} />
+          {compare && <Radar name="Model B" dataKey="modelB" stroke={secondary} fill={secondary} fillOpacity={0.14} isAnimationActive={false} />}
+        </RadarChart>
+      </Plot>
+    </ChartPanel>
   )
 })
 
-// 228. Radial Gauge · 半圆与环形仪表盘
 export const RadialGaugeDemo = React.memo(() => {
-  const [pct, setPct] = useState(78)
+  const [peak, setPeak] = useState(false)
+  const usage = peak ? 92 : 78
   return (
-    <div className="h-full w-full bg-zinc-950 p-3 flex flex-col items-center justify-between">
-      <div className="relative flex flex-col items-center my-auto">
-        <svg viewBox="0 0 120 70" className="w-32 h-20">
-          <path d="M 15 60 A 45 45 0 0 1 105 60" fill="none" stroke="#27272a" strokeWidth="10" strokeLinecap="round" />
-          <path
-            d="M 15 60 A 45 45 0 0 1 105 60"
-            fill="none"
-            stroke="#10b981"
-            strokeWidth="10"
-            strokeLinecap="round"
-            strokeDasharray="141"
-            strokeDashoffset={141 * (1 - pct / 100)}
-          />
-        </svg>
-        <span className="-mt-6 text-lg font-black font-mono text-white">{pct}%</span>
+    <ChartPanel title="GPU utilization" actions={<ChartSwitch label="Peak load" pressed={peak} onClick={() => setPeak(!peak)} />}>
+      <div className="relative flex min-h-0 flex-1">
+        <Plot>
+          <RadialBarChart data={[{ name: 'Utilization', usage }]} cy="72%" innerRadius="70%" outerRadius="100%" startAngle={180} endAngle={0} barSize={13}>
+            <PolarAngleAxis type="number" domain={[0, 100]} tick={false} axisLine={false} />
+            <RadialBar name="Utilization" dataKey="usage" fill={peak ? accent : secondary} background={{ fill: grid }} cornerRadius={8} isAnimationActive={false} />
+            <Tooltip {...tooltip} cursor={false} formatter={(value) => `${value}%`} />
+          </RadialBarChart>
+        </Plot>
+        <strong className="pointer-events-none absolute inset-x-0 top-[55%] text-center text-2xl tracking-tight tabular-nums">{usage}%</strong>
       </div>
-      <button onClick={() => setPct((p) => (p === 78 ? 92 : 78))} className="text-[10px] text-emerald-300 cursor-pointer">
-        Toggle Threshold
-      </button>
-    </div>
+    </ChartPanel>
   )
 })
 
-// 229. Line Chart · 平滑曲线面积图
 export const LineChartDemo = React.memo(() => {
   const [smooth, setSmooth] = useState(true)
   return (
-    <div className="h-full w-full bg-zinc-950 p-3 flex flex-col justify-between">
-      <svg viewBox="0 0 240 80" className="w-full h-24 my-auto">
-        <path
-          d={smooth ? 'M 0 60 C 50 20, 90 70, 140 30 C 180 5, 210 40, 240 15' : 'M 0 60 L 60 32 L 120 55 L 180 18 L 240 24'}
-          fill="none"
-          stroke="#06b6d4"
-          strokeWidth="2.5"
-        />
-      </svg>
-      <button onClick={() => setSmooth((s) => !s)} className="self-end text-[10px] text-cyan-300 cursor-pointer">
-        Curve: {smooth ? 'Smooth' : 'Sharp'}
-      </button>
-    </div>
+    <ChartPanel title="Inference latency p95 (ms)" actions={<ChartSwitch label="Smooth line" pressed={smooth} onClick={() => setSmooth(!smooth)} />}>
+      <Plot>
+        <LineChart data={daily} margin={chartMargin}>
+          <CartesianGrid stroke={grid} vertical={false} />
+          <XAxis dataKey="day" minTickGap={12} {...ticks} />
+          <YAxis width={32} domain={[200, 500]} {...ticks} />
+          <Tooltip {...tooltip} formatter={(value) => `${value} ms`} />
+          <Line name="p95 latency" dataKey="p95" type={smooth ? 'monotone' : 'linear'} stroke={secondary} strokeWidth={2.5} dot={{ r: 2.5 }} isAnimationActive={false} />
+        </LineChart>
+      </Plot>
+    </ChartPanel>
   )
 })
 
-// 230. Sankey Chart · 桑基流向占比图
-export const SankeyChartDemo = React.memo(() => {
-  return (
-    <div className="h-full w-full bg-zinc-950 p-3 flex items-center justify-center">
-      <svg viewBox="0 0 240 100" className="w-full h-28">
-        <rect x="10" y="15" width="12" height="70" rx="3" fill="#6366f1" />
-        <rect x="218" y="10" width="12" height="40" rx="3" fill="#10b981" />
-        <rect x="218" y="60" width="12" height="30" rx="3" fill="#f59e0b" />
-        <path d="M 22 35 C 120 35, 120 30, 218 30" fill="none" stroke="rgba(16,185,129,0.45)" strokeWidth="26" />
-        <path d="M 22 68 C 120 68, 120 75, 218 75" fill="none" stroke="rgba(245,158,11,0.4)" strokeWidth="18" />
-      </svg>
-    </div>
-  )
-})
+const routing = {
+  nodes: [{ name: 'Requests' }, { name: 'Cache' }, { name: 'Inference' }],
+  links: [
+    { source: 0, target: 1, value: 38_400, stroke: secondary },
+    { source: 0, target: 2, value: 21_600, stroke: accent },
+  ],
+}
 
-// 231. Scatter & Bubble Chart · 散点气泡相关图
+export const SankeyChartDemo = React.memo(() => (
+  <ChartPanel title="Request routing">
+    <Plot>
+      <Sankey
+        data={routing}
+        nodeWidth={9}
+        nodePadding={18}
+        margin={{ top: 10, right: 58, bottom: 8, left: 8 }}
+        link={{ strokeOpacity: 0.48 }}
+        node={{ fill: accent, radius: 3 }}
+        label={{ position: 'right', fill: ink, fontSize: 10, stroke: 'none' }}
+      >
+        <Tooltip {...tooltip} cursor={false} formatter={(value) => `${Number(value).toLocaleString('en')} requests`} />
+      </Sankey>
+    </Plot>
+  </ChartPanel>
+))
+
+const experiments = [
+  { latency: 188, accuracy: 73, samples: 140 },
+  { latency: 250, accuracy: 80, samples: 220 },
+  { latency: 312, accuracy: 86, samples: 260 },
+  { latency: 355, accuracy: 83, samples: 420 },
+  { latency: 420, accuracy: 91, samples: 560 },
+  { latency: 475, accuracy: 95, samples: 720 },
+]
+
 export const ScatterChartDemo = React.memo(() => {
   const [sized, setSized] = useState(true)
-  const pts = [
-    [30, 65, 6], [65, 52, 10], [105, 44, 7], [145, 28, 13], [190, 20, 9]
-  ]
   return (
-    <div className="h-full w-full bg-zinc-950 p-3 flex flex-col justify-between">
-      <svg viewBox="0 0 220 80" className="w-full h-24 my-auto">
-        {pts.map(([cx, cy, r], i) => (
-          <circle key={i} cx={cx} cy={cy} r={sized ? r : 4} fill="#ec4899" fillOpacity="0.65" stroke="#f9a8d4" strokeWidth="1" />
-        ))}
-      </svg>
-      <button onClick={() => setSized((s) => !s)} className="self-end text-[10px] text-pink-300 cursor-pointer">
-        {sized ? 'Bubble (Sized)' : 'Uniform Dots'}
-      </button>
-    </div>
+    <ChartPanel title="Accuracy vs. latency" actions={<ChartSwitch label="Size by samples" pressed={sized} onClick={() => setSized(!sized)} />}>
+      <Plot>
+        <ScatterChart margin={chartMargin}>
+          <CartesianGrid stroke={grid} />
+          <XAxis dataKey="latency" type="number" name="Latency" unit=" ms" domain={[100, 500]} tickCount={4} {...ticks} />
+          <YAxis dataKey="accuracy" type="number" name="Accuracy" unit="%" width={37} domain={[65, 100]} {...ticks} />
+          <ZAxis dataKey="samples" type="number" name="Samples" range={sized ? [36, 190] : [55, 55]} />
+          <Tooltip {...tooltip} cursor={{ stroke: comparison, strokeDasharray: '3 3' }} />
+          <Scatter data={experiments} fill={accent} fillOpacity={0.76} isAnimationActive={false} />
+        </ScatterChart>
+      </Plot>
+    </ChartPanel>
   )
 })
 
-// 232. Sleep Score Card · 睡眠评分环形图
-export const SleepScoreCardDemo = React.memo(() => {
-  return (
-    <div className="h-full w-full bg-zinc-950 p-3 flex items-center justify-between gap-3">
-      <div className="relative w-20 h-20 flex items-center justify-center shrink-0">
-        <svg viewBox="0 0 80 80" className="w-20 h-20 -rotate-90">
-          <circle cx="40" cy="40" r="32" fill="none" stroke="#27272a" strokeWidth="7" />
-          <circle cx="40" cy="40" r="32" fill="none" stroke="#8b5cf6" strokeWidth="7" strokeDasharray="201" strokeDashoffset="24" strokeLinecap="round" />
-        </svg>
-        <span className="absolute text-base font-black text-white">88</span>
-      </div>
-      <div className="flex-1 space-y-1 text-[11px]">
-        <div className="flex justify-between text-zinc-300"><span>Deep</span><span className="font-mono text-violet-300">2h 10m</span></div>
-        <div className="flex justify-between text-zinc-300"><span>REM</span><span className="font-mono text-cyan-300">1h 45m</span></div>
-        <div className="flex justify-between text-zinc-300"><span>Light</span><span className="font-mono text-zinc-400">4h 05m</span></div>
-      </div>
-    </div>
-  )
-})
+const sleep = [
+  { name: 'Deep', value: 130, fill: accent },
+  { name: 'REM', value: 105, fill: secondary },
+  { name: 'Light', value: 245, fill: comparison },
+]
+const sleepDuration = (minutes: number) => `${Math.floor(minutes / 60)}h ${String(minutes % 60).padStart(2, '0')}m`
 
-// 233. Stage Bars · 圆角胶囊阶段漏斗
-export const StageBarsDemo = React.memo(() => {
-  const bars = [['Impressions', 100, 'bg-sky-500'], ['Clicks', 64, 'bg-indigo-500'], ['Signups', 32, 'bg-emerald-500']]
-  return (
-    <div className="h-full w-full bg-zinc-950 p-3 flex flex-col justify-center gap-2">
-      {bars.map(([name, w, cls]) => (
-        <div key={String(name)} className="space-y-0.5">
-          <div className="flex justify-between text-[10px] text-zinc-400">
-            <span>{name}</span>
-            <span className="font-mono">{w}%</span>
-          </div>
-          <div className="h-3 rounded-full bg-zinc-900 overflow-hidden">
-            <div className={`h-full rounded-full ${cls}`} style={{ width: `${w}%` }} />
-          </div>
+export const SleepScoreCardDemo = React.memo(() => (
+  <ChartPanel title="Sleep stages">
+    <div className="flex min-h-0 flex-1 gap-2">
+      <div className="relative flex min-w-0 flex-1">
+        <Plot>
+          <PieChart>
+            <Pie data={sleep} dataKey="value" nameKey="name" innerRadius="62%" outerRadius="86%" paddingAngle={3} stroke="none" isAnimationActive={false} />
+            <Tooltip {...tooltip} cursor={false} formatter={(value) => sleepDuration(Number(value))} />
+          </PieChart>
+        </Plot>
+        <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
+          <strong className="text-xl tabular-nums">88</strong>
+          <span className="text-[10px] text-[color:var(--chart-ink)]">Score</span>
         </div>
-      ))}
-    </div>
-  )
-})
-
-// 234. Steps Chart · 每日步数目标线图
-export const StepsChartDemo = React.memo(() => {
-  const steps = [42, 68, 55, 76, 62, 70]
-  return (
-    <div className="h-full w-full bg-zinc-950 p-3 flex flex-col justify-center">
-      <div className="relative h-24 flex items-end justify-around gap-2 border-b border-white/10 pb-1">
-        <div className="absolute inset-x-0 bottom-14 border-t border-dashed border-amber-400/70">
-          <span className="text-[9px] font-mono text-amber-300 bg-zinc-950 px-1">8k Goal</span>
-        </div>
-        {steps.map((h, i) => (
-          <div
-            key={i}
-            className={`w-5 rounded-t ${h >= 56 ? 'bg-emerald-400' : 'bg-zinc-700'}`}
-            style={{ height: `${h}px` }}
-          />
-        ))}
       </div>
+      <dl className="my-auto grid shrink-0 grid-cols-[auto_auto] gap-x-3 gap-y-2 pr-1 text-[11px]">
+        {sleep.map(({ name, value, fill }) => (
+          <React.Fragment key={name}>
+            <dt className="flex items-center gap-1.5 text-[color:var(--chart-ink)]">
+              <span aria-hidden="true" className="size-1.5 rounded-full" style={{ backgroundColor: fill }} />
+              {name}
+            </dt>
+            <dd className="text-right font-semibold tabular-nums">{sleepDuration(value)}</dd>
+          </React.Fragment>
+        ))}
+      </dl>
     </div>
-  )
-})
+  </ChartPanel>
+))
+
+export const StageBarsDemo = React.memo(() => (
+  <ChartPanel title="Trial conversion stages">
+    <Plot>
+      <BarChart data={conversionStages} layout="vertical" margin={chartMargin}>
+        <CartesianGrid stroke={grid} horizontal={false} />
+        <XAxis type="number" unit="%" domain={[0, 100]} {...ticks} />
+        <YAxis type="category" dataKey="name" width={60} {...ticks} />
+        <Tooltip {...tooltip} formatter={(value) => [`${value}%`, 'Share of trials']} />
+        <Bar dataKey="value" fill={secondary} background={{ fill: grid, radius: 8 }} radius={8} maxBarSize={14} isAnimationActive={false} />
+      </BarChart>
+    </Plot>
+  </ChartPanel>
+))
+
+export const StepsChartDemo = React.memo(() => (
+  <ChartPanel title="Daily steps · 8k goal">
+    <Plot>
+      <BarChart data={daily} margin={chartMargin}>
+        <CartesianGrid stroke={grid} vertical={false} />
+        <XAxis dataKey="day" minTickGap={12} {...ticks} />
+        <YAxis width={34} tickFormatter={compact.format} {...ticks} />
+        <Tooltip {...tooltip} formatter={(value) => Number(value).toLocaleString('en')} />
+        <Bar dataKey="steps" name="Steps" radius={[4, 4, 0, 0]} maxBarSize={26} isAnimationActive={false}>
+          {daily.map(({ day, steps }) => <Cell key={day} fill={steps >= 8000 ? secondary : comparison} />)}
+        </Bar>
+        <ReferenceLine y={8000} stroke={ink} strokeDasharray="4 3" />
+      </BarChart>
+    </Plot>
+  </ChartPanel>
+))

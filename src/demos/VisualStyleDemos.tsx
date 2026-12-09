@@ -6,23 +6,23 @@ import { Sparkles, Cpu, BatteryCharging, Wifi, Sun, Volume2 } from 'lucide-react
 export const BentoGridDemo = React.memo(() => {
   const [active, setActive] = useState<number>(0)
   return (
-    <div className="h-full w-full bg-zinc-950 p-3 flex items-center justify-center">
+    <div className="h-full w-full bg-zinc-50 dark:bg-zinc-950 [html:not(.dark)_&]:bg-zinc-50 [html.dark_&]:bg-zinc-950 text-zinc-900 in-[html.dark]:text-zinc-100 p-3 flex items-center justify-center">
       <div className="grid grid-cols-4 grid-rows-3 gap-2 w-full h-full">
         <button
           onClick={() => setActive(0)}
           className={`col-span-2 row-span-2 rounded-xl p-2.5 text-left transition-all border flex flex-col justify-between ${
             active === 0
               ? 'bg-gradient-to-br from-indigo-500/30 to-purple-500/20 border-indigo-400/50'
-              : 'bg-zinc-900/90 border-white/10 hover:border-white/20'
+              : 'bg-white/90 in-[html.dark]:bg-zinc-900/90 border-zinc-200 in-[html.dark]:border-white/10 hover:border-zinc-300 in-[html.dark]:hover:border-white/20'
           }`}
         >
           <div className="flex items-center justify-between">
-            <Cpu className="w-4 h-4 text-indigo-300" />
-            <span className="text-[10px] font-mono text-indigo-300">M4 PRO</span>
+            <Cpu className="w-4 h-4 text-indigo-700 in-[html.dark]:text-indigo-300" />
+            <span className="text-[10px] font-mono text-indigo-700 in-[html.dark]:text-indigo-300">M4 PRO</span>
           </div>
           <div>
-            <div className="text-sm font-bold text-white leading-tight">Neural Core</div>
-            <div className="text-[10px] text-zinc-400">38 TOPS Engine</div>
+            <div className="text-sm font-bold text-zinc-900 in-[html.dark]:text-zinc-100 leading-tight">Neural Core</div>
+            <div className="text-[10px] text-zinc-600 in-[html.dark]:text-zinc-400">38 TOPS Engine</div>
           </div>
         </button>
 
@@ -31,14 +31,14 @@ export const BentoGridDemo = React.memo(() => {
           className={`col-span-2 row-span-1 rounded-xl px-2.5 py-2 text-left transition-all border flex items-center justify-between ${
             active === 1
               ? 'bg-emerald-500/20 border-emerald-400/50'
-              : 'bg-zinc-900/90 border-white/10 hover:border-white/20'
+              : 'bg-white/90 in-[html.dark]:bg-zinc-900/90 border-zinc-200 in-[html.dark]:border-white/10 hover:border-zinc-300 in-[html.dark]:hover:border-white/20'
           }`}
         >
           <div className="flex items-center gap-2">
-            <BatteryCharging className="w-4 h-4 text-emerald-400" />
-            <span className="text-xs font-semibold text-white">22h Battery</span>
+            <BatteryCharging className="w-4 h-4 text-emerald-700 in-[html.dark]:text-emerald-400" />
+            <span className="text-xs font-semibold text-zinc-900 in-[html.dark]:text-zinc-100">22h Battery</span>
           </div>
-          <span className="text-[10px] font-mono text-emerald-400">100%</span>
+          <span className="text-[10px] font-mono text-emerald-700 in-[html.dark]:text-emerald-400">100%</span>
         </button>
 
         <button
@@ -46,11 +46,11 @@ export const BentoGridDemo = React.memo(() => {
           className={`col-span-1 row-span-1 rounded-xl p-2 transition-all border flex flex-col items-center justify-center ${
             active === 2
               ? 'bg-sky-500/20 border-sky-400/50'
-              : 'bg-zinc-900/90 border-white/10 hover:border-white/20'
+              : 'bg-white/90 in-[html.dark]:bg-zinc-900/90 border-zinc-200 in-[html.dark]:border-white/10 hover:border-zinc-300 in-[html.dark]:hover:border-white/20'
           }`}
         >
-          <Wifi className="w-4 h-4 text-sky-400" />
-          <span className="text-[9px] text-zinc-300 mt-1">Wi-Fi 7</span>
+          <Wifi className="w-4 h-4 text-sky-700 in-[html.dark]:text-sky-400" />
+          <span className="text-[9px] text-zinc-700 in-[html.dark]:text-zinc-300 mt-1">Wi-Fi 7</span>
         </button>
 
         <button
@@ -58,12 +58,12 @@ export const BentoGridDemo = React.memo(() => {
           className={`col-span-1 row-span-2 rounded-xl p-2 transition-all border flex flex-col items-center justify-between ${
             active === 3
               ? 'bg-amber-500/20 border-amber-400/50'
-              : 'bg-zinc-900/90 border-white/10 hover:border-white/20'
+              : 'bg-white/90 in-[html.dark]:bg-zinc-900/90 border-zinc-200 in-[html.dark]:border-white/10 hover:border-zinc-300 in-[html.dark]:hover:border-white/20'
           }`}
         >
-          <Sun className="w-4 h-4 text-amber-300" />
-          <span className="text-[10px] font-mono text-amber-200">1600</span>
-          <span className="text-[9px] text-zinc-400">Nits</span>
+          <Sun className="w-4 h-4 text-amber-700 in-[html.dark]:text-amber-300" />
+          <span className="text-[10px] font-mono text-amber-700 in-[html.dark]:text-amber-300">1600</span>
+          <span className="text-[9px] text-zinc-600 in-[html.dark]:text-zinc-400">Nits</span>
         </button>
 
         <button
@@ -71,12 +71,12 @@ export const BentoGridDemo = React.memo(() => {
           className={`col-span-3 row-span-1 rounded-xl px-3 py-1.5 transition-all border flex items-center justify-between ${
             active === 4
               ? 'bg-pink-500/20 border-pink-400/50'
-              : 'bg-zinc-900/90 border-white/10 hover:border-white/20'
+              : 'bg-white/90 in-[html.dark]:bg-zinc-900/90 border-zinc-200 in-[html.dark]:border-white/10 hover:border-zinc-300 in-[html.dark]:hover:border-white/20'
           }`}
         >
           <div className="flex items-center gap-2">
-            <Volume2 className="w-3.5 h-3.5 text-pink-400" />
-            <span className="text-xs font-medium text-white">Spatial Audio</span>
+            <Volume2 className="w-3.5 h-3.5 text-pink-700 in-[html.dark]:text-pink-400" />
+            <span className="text-xs font-medium text-zinc-900 in-[html.dark]:text-zinc-100">Spatial Audio</span>
           </div>
           <div className="flex gap-0.5 items-end h-3">
             {[40, 80, 60, 100, 50].map((h, i) => (
@@ -92,7 +92,7 @@ export const BentoGridDemo = React.memo(() => {
 // 2. Glassmorphism
 export const GlassmorphismDemo = React.memo(() => {
   return (
-    <div className="relative h-full w-full bg-slate-950 overflow-hidden flex items-center justify-center p-4">
+    <div className="relative h-full w-full bg-zinc-50 in-[html.dark]:bg-zinc-950 overflow-hidden flex items-center justify-center p-4">
       <img
         src="/images/city-neon.jpg"
         alt="Neon street"
@@ -124,15 +124,15 @@ export const NeumorphismDemo = React.memo(() => {
   const [toggle, setToggle] = useState(true)
 
   return (
-    <div className="h-full w-full bg-[#e0e5ec] flex items-center justify-center gap-5 p-4 select-none">
+    <div className="h-full w-full bg-zinc-200 in-[html.dark]:bg-zinc-900 [--soft-shadow:#b9bbc2] [--soft-rim:#fcfcfd] in-[html.dark]:[--soft-shadow:#080809] in-[html.dark]:[--soft-rim:#303036] flex items-center justify-center gap-5 p-4 select-none">
       <button
         onClick={() => setPressed((p) => !p)}
-        className="w-20 h-20 rounded-2xl flex flex-col items-center justify-center gap-1 text-slate-600 font-semibold text-xs transition-all duration-200 cursor-pointer"
+        className="w-20 h-20 rounded-2xl flex flex-col items-center justify-center gap-1 text-slate-600 in-[html.dark]:text-zinc-400 font-semibold text-xs transition-all duration-200 cursor-pointer"
         style={{
-          background: '#e0e5ec',
+          background: 'inherit',
           boxShadow: pressed
-            ? 'inset 6px 6px 12px #b8bec7, inset -6px -6px 12px #ffffff'
-            : '8px 8px 16px #b8bec7, -8px -8px 16px #ffffff',
+            ? 'inset 6px 6px 12px var(--soft-shadow), inset -6px -6px 12px var(--soft-rim)'
+            : '8px 8px 16px var(--soft-shadow), -8px -8px 16px var(--soft-rim)',
         }}
       >
         <span className={`w-2.5 h-2.5 rounded-full transition-colors ${pressed ? 'bg-indigo-500' : 'bg-slate-400'}`} />
@@ -143,10 +143,11 @@ export const NeumorphismDemo = React.memo(() => {
         <button
           onClick={() => setToggle((t) => !t)}
           aria-label="Neumorphic toggle"
-          className="w-16 h-8 rounded-full p-1 transition-all duration-200 flex items-center cursor-pointer"
+          aria-pressed={toggle}
+          className="w-16 h-8 rounded-full p-1 bg-zinc-200 in-[html.dark]:bg-zinc-900 transition-all duration-200 flex items-center cursor-pointer"
           style={{
-            background: '#e0e5ec',
-            boxShadow: 'inset 4px 4px 8px #b8bec7, inset -4px -4px 8px #ffffff',
+            background: 'inherit',
+            boxShadow: 'inset 4px 4px 8px var(--soft-shadow), inset -4px -4px 8px var(--soft-rim)',
           }}
         >
           <motion.div
@@ -154,12 +155,12 @@ export const NeumorphismDemo = React.memo(() => {
             transition={{ type: 'spring', stiffness: 400, damping: 25 }}
             className="w-6 h-6 rounded-full"
             style={{
-              background: toggle ? 'linear-gradient(145deg, #6366f1, #4f46e5)' : '#e0e5ec',
-              boxShadow: '3px 3px 6px #b8bec7, -2px -2px 5px #ffffff',
+              background: toggle ? 'linear-gradient(145deg, #6366f1, #4f46e5)' : 'inherit',
+              boxShadow: '3px 3px 6px var(--soft-shadow), -2px -2px 5px var(--soft-rim)',
             }}
           />
         </button>
-        <span className="text-[11px] font-medium text-slate-500">Soft UI</span>
+        <span className="text-[11px] font-medium text-zinc-600 in-[html.dark]:text-zinc-400">Soft UI</span>
       </div>
     </div>
   )
@@ -169,14 +170,14 @@ export const NeumorphismDemo = React.memo(() => {
 export const ClaymorphismDemo = React.memo(() => {
   const [squish, setSquish] = useState(false)
   return (
-    <div className="h-full w-full bg-gradient-to-br from-sky-100 via-indigo-100 to-pink-100 flex items-center justify-center gap-4 p-4">
+    <div className="h-full w-full bg-gradient-to-br from-sky-100 via-indigo-100 to-pink-100 in-[html.dark]:from-slate-950 in-[html.dark]:via-indigo-950 in-[html.dark]:to-zinc-950 flex items-center justify-center gap-4 p-4">
       <motion.button
         onClick={() => setSquish((s) => !s)}
         whileHover={{ scale: 1.06, y: -3 }}
         whileTap={{ scale: 0.92, scaleY: 0.86 }}
         animate={{ rotate: squish ? 6 : 0 }}
         transition={{ type: 'spring', stiffness: 350, damping: 14 }}
-        className="px-5 py-4 rounded-[28px] bg-gradient-to-br from-rose-300 to-pink-400 text-white font-bold text-sm cursor-pointer"
+        className="px-5 py-4 rounded-[28px] bg-gradient-to-br from-rose-300 to-pink-400 text-rose-950 font-bold text-sm cursor-pointer"
         style={{
           boxShadow:
             '0 18px 30px -8px rgba(244, 63, 94, 0.45), inset 0 6px 10px rgba(255,255,255,0.65), inset 0 -8px 12px rgba(190, 18, 60, 0.35)',
@@ -203,7 +204,7 @@ export const ClaymorphismDemo = React.memo(() => {
 export const NeobrutalismDemo = React.memo(() => {
   const [count, setCount] = useState(1)
   return (
-    <div className="h-full w-full bg-[#fef08a] p-4 flex flex-col items-center justify-center gap-3 relative overflow-hidden">
+    <div className="h-full w-full bg-yellow-100 in-[html.dark]:bg-yellow-950 p-4 flex flex-col items-center justify-center gap-3 relative overflow-hidden">
       <div className="px-3 py-1 bg-[#22d3ee] border-[3px] border-black font-black text-xs text-black uppercase tracking-wide shadow-[4px_4px_0_#000]">
         RAW BRUTAL #{count}
       </div>
@@ -229,7 +230,7 @@ export const MeshGradientDemo = React.memo(() => {
   return (
     <button
       onClick={() => setIdx((i) => (i + 1) % palettes.length)}
-      className="relative h-full w-full overflow-hidden bg-zinc-950 cursor-pointer text-left"
+      className="relative h-full w-full overflow-hidden bg-zinc-50 dark:bg-zinc-950 [html:not(.dark)_&]:bg-zinc-50 [html.dark_&]:bg-zinc-950 text-zinc-900 in-[html.dark]:text-zinc-100 cursor-pointer text-left"
     >
       <div
         className="absolute -top-10 -left-10 w-52 h-52 rounded-full blur-2xl opacity-85 animate-mesh-1"
@@ -248,7 +249,7 @@ export const MeshGradientDemo = React.memo(() => {
         style={{ background: p[3] }}
       />
       <div className="relative z-10 h-full flex items-end p-3">
-        <span className="px-2.5 py-1 rounded-full bg-black/40 backdrop-blur-md text-[11px] font-medium text-white border border-white/15">
+        <span className="px-2.5 py-1 rounded-full bg-white/95 in-[html.dark]:bg-zinc-900/95 border border-zinc-200 in-[html.dark]:border-zinc-800 shadow-sm text-[11px] font-medium text-zinc-900 in-[html.dark]:text-zinc-100">
           Palette {idx + 1}/3 · 点击切换
         </span>
       </div>
@@ -259,7 +260,7 @@ export const MeshGradientDemo = React.memo(() => {
 // 7. Aurora Gradient
 export const AuroraGradientDemo = React.memo(() => {
   return (
-    <div className="relative h-full w-full bg-[#030712] overflow-hidden flex items-end p-3">
+    <div className="relative h-full w-full bg-zinc-50 dark:bg-zinc-950 [html:not(.dark)_&]:bg-zinc-50 [html.dark_&]:bg-zinc-950 overflow-hidden flex items-end p-3">
       <img
         src="/images/mountain-aurora.jpg"
         alt="Starry alpine night"
@@ -280,9 +281,9 @@ export const AuroraGradientDemo = React.memo(() => {
             'linear-gradient(90deg, rgba(52,211,153,0.65), rgba(56,189,248,0.55), rgba(236,72,153,0.55))',
         }}
       />
-      <div className="relative z-10">
-        <div className="text-[10px] font-mono tracking-[0.2em] text-emerald-200 uppercase">68°N · Tromsø</div>
-        <div className="text-sm font-bold text-white drop-shadow">Aurora Over Peaks</div>
+      <div className="relative z-10 rounded-lg px-2.5 py-1.5 bg-white/95 in-[html.dark]:bg-zinc-900/95 border border-zinc-200 in-[html.dark]:border-zinc-800 shadow-sm">
+        <div className="text-[10px] font-mono tracking-wide text-emerald-800 in-[html.dark]:text-emerald-300 uppercase">68°N · Tromsø</div>
+        <div className="text-sm font-semibold text-zinc-900 in-[html.dark]:text-zinc-100">Aurora Over Peaks</div>
       </div>
     </div>
   )
@@ -296,7 +297,7 @@ export const FilmGrainDemo = React.memo(() => {
   return (
     <div
       onClick={nextMode}
-      className="relative h-full w-full bg-zinc-950 overflow-hidden flex items-end p-3 cursor-pointer"
+      className="relative h-full w-full bg-zinc-50 in-[html.dark]:bg-zinc-950 overflow-hidden flex items-end p-3 cursor-pointer"
     >
       <img
         src="/images/portrait.jpg"
@@ -332,12 +333,12 @@ export const HalftoneDemo = React.memo(() => {
     <div
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      className="relative h-full w-full bg-[#fef9c3] overflow-hidden flex items-end p-3"
+      className="relative h-full w-full bg-yellow-100 in-[html.dark]:bg-fuchsia-950 overflow-hidden flex items-end p-3"
     >
       <img
         src="/images/portrait.jpg"
         alt="Halftone portrait"
-        className="absolute inset-0 w-full h-full object-cover object-top grayscale contrast-150 brightness-110 mix-blend-multiply"
+        className="absolute inset-0 w-full h-full object-cover object-top grayscale contrast-150 brightness-110 mix-blend-multiply in-[html.dark]:invert in-[html.dark]:mix-blend-screen"
       />
       <div
         className="absolute inset-0 pointer-events-none transition-transform duration-300 mix-blend-screen"
@@ -358,7 +359,7 @@ export const HalftoneDemo = React.memo(() => {
           opacity: 0.65,
         }}
       />
-      <div className="relative z-10 px-2.5 py-0.5 bg-black text-[#fef08a] font-black text-[11px] tracking-wider uppercase border border-black shadow-[3px_3px_0_#ec4899]">
+      <div className="relative z-10 px-2.5 py-0.5 bg-zinc-900 text-yellow-200 in-[html.dark]:bg-yellow-200 in-[html.dark]:text-zinc-950 font-black text-[11px] tracking-wider uppercase border border-black shadow-[3px_3px_0_#ec4899]">
         POP HALFTONE
       </div>
     </div>
@@ -380,7 +381,7 @@ export const DuotoneDemo = React.memo(() => {
   return (
     <div
       onClick={() => setIdx((i) => (i + 1) % presets.length)}
-      className="relative h-full w-full overflow-hidden cursor-pointer flex items-end p-3 bg-zinc-950"
+      className="relative h-full w-full overflow-hidden cursor-pointer flex items-end p-3 bg-zinc-50 in-[html.dark]:bg-zinc-950"
     >
       {p.dark && p.light && (
         <svg className="hidden">

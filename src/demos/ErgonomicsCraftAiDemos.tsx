@@ -13,10 +13,10 @@ export const FittsLawDemo = React.memo(() => {
   }
 
   return (
-    <div className="h-full w-full bg-zinc-950 p-3 flex flex-col justify-between">
-      <div className="flex justify-between text-[10px] font-mono text-zinc-400">
+    <div className="h-full w-full bg-zinc-50 dark:bg-zinc-950 [html:not(.dark)_&]:bg-zinc-50 [html.dark_&]:bg-zinc-950 text-zinc-900 in-[html.dark]:text-zinc-100 p-3 flex flex-col justify-between">
+      <div className="flex justify-between text-[10px] font-mono text-zinc-600 in-[html.dark]:text-zinc-400">
         <span>{easy ? 'Large & Close Target' : 'Tiny & Distant Target'}</span>
-        <span className="text-emerald-400">{ms ? `${ms}ms` : 'Click target'}</span>
+        <span className="text-emerald-700 in-[html.dark]:text-emerald-400">{ms ? `${ms}ms` : 'Click target'}</span>
       </div>
       <div className={`flex-1 flex ${easy ? 'items-center justify-center' : 'items-start justify-end p-1'}`}>
         <button
@@ -33,7 +33,7 @@ export const FittsLawDemo = React.memo(() => {
           setEasy((e) => !e)
           setStart(Date.now())
         }}
-        className="self-center px-2.5 py-1 rounded-lg bg-white/10 text-[11px] text-white cursor-pointer"
+        className="self-center px-2.5 py-1 rounded-lg bg-zinc-100 in-[html.dark]:bg-white/10 text-[11px] text-zinc-900 in-[html.dark]:text-zinc-100 cursor-pointer"
       >
         Toggle Target Size
       </button>
@@ -46,12 +46,12 @@ export const SteeringLawDemo = React.memo(() => {
   const [wide, setWide] = useState(true)
   const [hits, setHits] = useState(0)
   return (
-    <div className="h-full w-full bg-zinc-950 p-3 flex flex-col justify-between items-center">
-      <span className="text-[10px] font-mono text-rose-300">Wall Hits: {hits}</span>
+    <div className="h-full w-full bg-zinc-50 dark:bg-zinc-950 [html:not(.dark)_&]:bg-zinc-50 [html.dark_&]:bg-zinc-950 text-zinc-900 in-[html.dark]:text-zinc-100 p-3 flex flex-col justify-between items-center">
+      <span className="text-[10px] font-mono text-rose-700 in-[html.dark]:text-rose-300">Wall Hits: {hits}</span>
       <div
         onMouseLeave={() => setHits((h) => h + 1)}
         style={{ height: wide ? 44 : 14 }}
-        className="w-full rounded-lg bg-indigo-500/20 border border-indigo-400/50 flex items-center justify-between px-3 text-[10px] font-mono text-indigo-200 transition-all"
+        className="w-full rounded-lg bg-indigo-500/20 border border-indigo-400/50 flex items-center justify-between px-3 text-[10px] font-mono text-indigo-700 in-[html.dark]:text-indigo-300 transition-all"
       >
         <span>START</span>
         <span>STEER THROUGH →</span>
@@ -62,7 +62,7 @@ export const SteeringLawDemo = React.memo(() => {
           setWide((w) => !w)
           setHits(0)
         }}
-        className="px-2.5 py-1 rounded-lg bg-white/10 text-[11px] text-white cursor-pointer"
+        className="px-2.5 py-1 rounded-lg bg-zinc-100 in-[html.dark]:bg-white/10 text-[11px] text-zinc-900 in-[html.dark]:text-zinc-100 cursor-pointer"
       >
         Corridor: {wide ? 'Wide (44px)' : 'Narrow (14px)'}
       </button>
@@ -74,19 +74,19 @@ export const SteeringLawDemo = React.memo(() => {
 export const OpticalAlignmentDemo = React.memo(() => {
   const [optical, setOptical] = useState(true)
   return (
-    <div className="h-full w-full bg-zinc-950 p-4 flex flex-col justify-between">
+    <div className="h-full w-full bg-zinc-50 dark:bg-zinc-950 [html:not(.dark)_&]:bg-zinc-50 [html.dark_&]:bg-zinc-950 text-zinc-900 in-[html.dark]:text-zinc-100 p-4 flex flex-col justify-between">
       <div className="my-auto border-l border-rose-500/70 pl-3 space-y-1">
         <div
-          className="text-lg font-bold text-white leading-none transition-transform"
+          className="text-lg font-bold text-zinc-900 in-[html.dark]:text-zinc-100 leading-none transition-transform"
           style={{ transform: optical ? 'translateX(-6px)' : 'translateX(0)' }}
         >
           “Craft matters.”
         </div>
-        <div className="text-xs text-zinc-400">Hanging quote aligns body edge</div>
+        <div className="text-xs text-zinc-600 in-[html.dark]:text-zinc-400">Hanging quote aligns body edge</div>
       </div>
       <button
         onClick={() => setOptical((o) => !o)}
-        className="self-center px-2.5 py-1 rounded-lg bg-white/10 text-[11px] text-white cursor-pointer"
+        className="self-center px-2.5 py-1 rounded-lg bg-zinc-100 in-[html.dark]:bg-white/10 text-[11px] text-zinc-900 in-[html.dark]:text-zinc-100 cursor-pointer"
       >
         {optical ? 'Optical (-6px quote)' : 'Geometric (0px)'}
       </button>
@@ -98,7 +98,7 @@ export const OpticalAlignmentDemo = React.memo(() => {
 export const OpticalCenteringDemo = React.memo(() => {
   const [optical, setOptical] = useState(true)
   return (
-    <div className="h-full w-full bg-zinc-950 p-4 flex flex-col items-center justify-between">
+    <div className="h-full w-full bg-zinc-50 dark:bg-zinc-950 [html:not(.dark)_&]:bg-zinc-50 [html.dark_&]:bg-zinc-950 text-zinc-900 in-[html.dark]:text-zinc-100 p-4 flex flex-col items-center justify-between">
       <div className="my-auto w-16 h-16 rounded-full bg-white flex items-center justify-center shadow-lg">
         <Play
           className="w-7 h-7 fill-zinc-950 text-zinc-950 transition-transform"
@@ -107,7 +107,7 @@ export const OpticalCenteringDemo = React.memo(() => {
       </div>
       <button
         onClick={() => setOptical((o) => !o)}
-        className="px-2.5 py-1 rounded-lg bg-white/10 text-[11px] text-white cursor-pointer"
+        className="px-2.5 py-1 rounded-lg bg-zinc-100 in-[html.dark]:bg-white/10 text-[11px] text-zinc-900 in-[html.dark]:text-zinc-100 cursor-pointer"
       >
         {optical ? 'Optical Center (+2.5px)' : 'Geometric Center (0px)'}
       </button>
@@ -119,19 +119,19 @@ export const OpticalCenteringDemo = React.memo(() => {
 export const OpticalSizingDemo = React.memo(() => {
   const [display, setDisplay] = useState(true)
   return (
-    <div className="h-full w-full bg-zinc-950 p-4 flex flex-col items-center justify-between text-center">
+    <div className="h-full w-full bg-zinc-50 dark:bg-zinc-950 [html:not(.dark)_&]:bg-zinc-50 [html.dark_&]:bg-zinc-950 text-zinc-900 in-[html.dark]:text-zinc-100 p-4 flex flex-col items-center justify-between text-center">
       <div className="my-auto">
         {display ? (
-          <div className="text-3xl font-black tracking-[-0.04em] text-white">Display Tight</div>
+          <div className="text-3xl font-black tracking-[-0.04em] text-zinc-900 in-[html.dark]:text-zinc-100">Display Tight</div>
         ) : (
-          <div className="text-xs font-medium tracking-[0.06em] text-zinc-300 uppercase">
+          <div className="text-xs font-medium tracking-[0.06em] text-zinc-700 in-[html.dark]:text-zinc-300 uppercase">
             Micro Caption · Wide Tracking
           </div>
         )}
       </div>
       <button
         onClick={() => setDisplay((d) => !d)}
-        className="px-2.5 py-1 rounded-lg bg-white/10 text-[11px] text-white cursor-pointer"
+        className="px-2.5 py-1 rounded-lg bg-zinc-100 in-[html.dark]:bg-white/10 text-[11px] text-zinc-900 in-[html.dark]:text-zinc-100 cursor-pointer"
       >
         Mode: {display ? 'Display (30px / -0.04em)' : 'Caption (12px / +0.06em)'}
       </button>
@@ -142,11 +142,11 @@ export const OpticalSizingDemo = React.memo(() => {
 // 141. Glyph Overshoot · 字形超调
 export const GlyphOvershootDemo = React.memo(() => {
   return (
-    <div className="h-full w-full bg-zinc-950 p-4 flex flex-col items-center justify-center gap-2">
+    <div className="h-full w-full bg-zinc-50 dark:bg-zinc-950 [html:not(.dark)_&]:bg-zinc-50 [html.dark_&]:bg-zinc-950 text-zinc-900 in-[html.dark]:text-zinc-100 p-4 flex flex-col items-center justify-center gap-2">
       <div className="relative px-4 py-1 border-y border-rose-500/70">
-        <div className="text-5xl font-black leading-none tracking-tight text-white select-none">HO</div>
+        <div className="text-5xl font-black leading-none tracking-tight text-zinc-900 in-[html.dark]:text-zinc-100 select-none">HO</div>
       </div>
-      <span className="text-[10px] text-zinc-400 text-center">
+      <span className="text-[10px] text-zinc-600 in-[html.dark]:text-zinc-400 text-center">
         圆形 O 略微超出红色顶线/基线，视觉上才与方形 H 等高
       </span>
     </div>
@@ -157,19 +157,19 @@ export const GlyphOvershootDemo = React.memo(() => {
 export const BaselineAlignmentDemo = React.memo(() => {
   const [baseline, setBaseline] = useState(true)
   return (
-    <div className="h-full w-full bg-zinc-950 p-4 flex flex-col items-center justify-between">
+    <div className="h-full w-full bg-zinc-50 dark:bg-zinc-950 [html:not(.dark)_&]:bg-zinc-50 [html.dark_&]:bg-zinc-950 text-zinc-900 in-[html.dark]:text-zinc-100 p-4 flex flex-col items-center justify-between">
       <div
         className={`my-auto flex gap-2 border-b border-rose-500/60 pb-0.5 ${
           baseline ? 'items-baseline' : 'items-center'
         }`}
       >
-        <span className="text-xs font-mono text-zinc-400">USD</span>
-        <span className="text-3xl font-black text-white">128</span>
-        <span className="text-xs text-zinc-400">/ month</span>
+        <span className="text-xs font-mono text-zinc-600 in-[html.dark]:text-zinc-400">USD</span>
+        <span className="text-3xl font-black text-zinc-900 in-[html.dark]:text-zinc-100">128</span>
+        <span className="text-xs text-zinc-600 in-[html.dark]:text-zinc-400">/ month</span>
       </div>
       <button
         onClick={() => setBaseline((b) => !b)}
-        className="px-2.5 py-1 rounded-lg bg-white/10 text-[11px] text-white cursor-pointer"
+        className="px-2.5 py-1 rounded-lg bg-zinc-100 in-[html.dark]:bg-white/10 text-[11px] text-zinc-900 in-[html.dark]:text-zinc-100 cursor-pointer"
       >
         {baseline ? 'items-baseline ✓' : 'items-center (错位)'}
       </button>
@@ -188,9 +188,9 @@ export const TabularNumeralsDemo = React.memo(() => {
   }, [])
 
   return (
-    <div className="h-full w-full bg-zinc-950 p-4 flex flex-col items-center justify-between">
+    <div className="h-full w-full bg-zinc-50 dark:bg-zinc-950 [html:not(.dark)_&]:bg-zinc-50 [html.dark_&]:bg-zinc-950 text-zinc-900 in-[html.dark]:text-zinc-100 p-4 flex flex-col items-center justify-between">
       <div
-        className={`my-auto text-3xl font-bold text-white border border-white/10 px-3 py-1 rounded-lg ${
+        className={`my-auto text-3xl font-bold text-zinc-900 in-[html.dark]:text-zinc-100 border border-zinc-200 in-[html.dark]:border-white/10 px-3 py-1 rounded-lg ${
           tab ? 'tabular-nums' : ''
         }`}
       >
@@ -198,7 +198,7 @@ export const TabularNumeralsDemo = React.memo(() => {
       </div>
       <button
         onClick={() => setTab((t) => !t)}
-        className="px-2.5 py-1 rounded-lg bg-white/10 text-[11px] text-white cursor-pointer"
+        className="px-2.5 py-1 rounded-lg bg-zinc-100 in-[html.dark]:bg-white/10 text-[11px] text-zinc-900 in-[html.dark]:text-zinc-100 cursor-pointer"
       >
         {tab ? 'tabular-nums (稳如磐石)' : 'proportional (左右抖动)'}
       </button>
@@ -210,9 +210,9 @@ export const TabularNumeralsDemo = React.memo(() => {
 export const KerningDemo = React.memo(() => {
   const [kern, setKern] = useState(true)
   return (
-    <div className="h-full w-full bg-zinc-950 p-4 flex flex-col items-center justify-between">
+    <div className="h-full w-full bg-zinc-50 dark:bg-zinc-950 [html:not(.dark)_&]:bg-zinc-50 [html.dark_&]:bg-zinc-950 text-zinc-900 in-[html.dark]:text-zinc-100 p-4 flex flex-col items-center justify-between">
       <div
-        className="my-auto text-3xl font-black text-white"
+        className="my-auto text-3xl font-black text-zinc-900 in-[html.dark]:text-zinc-100"
         style={{
           fontKerning: kern ? 'normal' : 'none',
           letterSpacing: kern ? '-0.02em' : '0.06em',
@@ -222,7 +222,7 @@ export const KerningDemo = React.memo(() => {
       </div>
       <button
         onClick={() => setKern((k) => !k)}
-        className="px-2.5 py-1 rounded-lg bg-white/10 text-[11px] text-white cursor-pointer"
+        className="px-2.5 py-1 rounded-lg bg-zinc-100 in-[html.dark]:bg-white/10 text-[11px] text-zinc-900 in-[html.dark]:text-zinc-100 cursor-pointer"
       >
         Kerning: {kern ? 'Optical Normal' : 'Unkerned Gaps'}
       </button>
@@ -234,16 +234,16 @@ export const KerningDemo = React.memo(() => {
 export const DynamicTypeDemo = React.memo(() => {
   const [scale, setScale] = useState(14)
   return (
-    <div className="h-full w-full bg-zinc-950 p-3 flex flex-col justify-between">
-      <div className="my-auto rounded-xl bg-zinc-900 border border-white/10 p-2.5 overflow-hidden">
-        <div style={{ fontSize: `${scale}px` }} className="font-semibold text-white leading-snug break-words">
+    <div className="h-full w-full bg-zinc-50 dark:bg-zinc-950 [html:not(.dark)_&]:bg-zinc-50 [html.dark_&]:bg-zinc-950 text-zinc-900 in-[html.dark]:text-zinc-100 p-3 flex flex-col justify-between">
+      <div className="my-auto rounded-xl bg-white in-[html.dark]:bg-zinc-900 border border-zinc-200 in-[html.dark]:border-white/10 p-2.5 overflow-hidden">
+        <div style={{ fontSize: `${scale}px` }} className="font-semibold text-zinc-900 in-[html.dark]:text-zinc-100 leading-snug break-words">
           Adaptive Title
         </div>
-        <div style={{ fontSize: `${Math.max(10, scale - 3)}px` }} className="text-zinc-400 mt-0.5 leading-snug">
+        <div style={{ fontSize: `${Math.max(10, scale - 3)}px` }} className="text-zinc-600 in-[html.dark]:text-zinc-400 mt-0.5 leading-snug">
           Wraps cleanly without clipping
         </div>
       </div>
-      <div className="flex items-center gap-2 text-[10px] font-mono text-zinc-400">
+      <div className="flex items-center gap-2 text-[10px] font-mono text-zinc-600 in-[html.dark]:text-zinc-400">
         <span>XS</span>
         <input
           type="range"
@@ -265,14 +265,14 @@ export const SituationalDisabilityDemo = React.memo(() => {
   return (
     <div
       className={`h-full w-full p-3 flex flex-col justify-between transition-colors ${
-        mode === 'sunlight' ? 'bg-white text-black' : 'bg-zinc-950 text-white'
+        mode === 'sunlight' ? 'bg-white text-black' : 'bg-zinc-50 in-[html.dark]:bg-zinc-950 text-zinc-900 in-[html.dark]:text-zinc-100'
       }`}
     >
       <div className="flex gap-1.5">
         <button
           onClick={() => setMode('sunlight')}
           className={`flex-1 py-1 rounded text-[10px] font-semibold flex items-center justify-center gap-1 cursor-pointer ${
-            mode === 'sunlight' ? 'bg-black text-white' : 'bg-white/10 text-zinc-300'
+            mode === 'sunlight' ? 'bg-black text-white' : 'bg-zinc-100 in-[html.dark]:bg-white/10 text-zinc-700 in-[html.dark]:text-zinc-300'
           }`}
         >
           <Sun className="w-3 h-3" /> 强光高对比
@@ -280,7 +280,7 @@ export const SituationalDisabilityDemo = React.memo(() => {
         <button
           onClick={() => setMode('onehand')}
           className={`flex-1 py-1 rounded text-[10px] font-semibold flex items-center justify-center gap-1 cursor-pointer ${
-            mode === 'onehand' ? 'bg-indigo-500 text-white' : 'bg-black/10 text-zinc-500'
+            mode === 'onehand' ? 'bg-indigo-600 text-white' : 'bg-black/10 text-zinc-500'
           }`}
         >
           <Smartphone className="w-3 h-3" /> 单手大热区
@@ -290,7 +290,7 @@ export const SituationalDisabilityDemo = React.memo(() => {
         className={`w-full rounded-xl font-black transition-all ${
           mode === 'sunlight'
             ? 'py-3 bg-black text-yellow-300 border-2 border-black text-sm'
-            : 'py-4 bg-indigo-500 text-white text-base'
+            : 'py-4 bg-indigo-600 text-white text-base'
         }`}
       >
         Primary Action
@@ -304,10 +304,10 @@ export const MixedInitiativeDemo = React.memo(() => {
   const [text, setText] = useState('Build a pricing page')
   const [applied, setApplied] = useState(false)
   return (
-    <div className="h-full w-full bg-zinc-950 p-3 flex flex-col justify-between">
-      <div className="p-2.5 rounded-xl bg-zinc-900 border border-white/10 text-xs text-white">{text}</div>
+    <div className="h-full w-full bg-zinc-50 dark:bg-zinc-950 [html:not(.dark)_&]:bg-zinc-50 [html.dark_&]:bg-zinc-950 text-zinc-900 in-[html.dark]:text-zinc-100 p-3 flex flex-col justify-between">
+      <div className="p-2.5 rounded-xl bg-white in-[html.dark]:bg-zinc-900 border border-zinc-200 in-[html.dark]:border-white/10 text-xs text-zinc-900 in-[html.dark]:text-zinc-100">{text}</div>
       <div className="p-2.5 rounded-xl bg-indigo-500/15 border border-indigo-400/35 flex items-center justify-between gap-2">
-        <div className="text-[11px] text-indigo-200 flex items-center gap-1.5">
+        <div className="text-[11px] text-indigo-700 in-[html.dark]:text-indigo-300 flex items-center gap-1.5">
           <Sparkles className="w-3.5 h-3.5 shrink-0" />
           <span>{applied ? 'Added Annual Toggle ✓' : 'AI Suggestion: Add Annual/Monthly toggle?'}</span>
         </div>
@@ -317,7 +317,7 @@ export const MixedInitiativeDemo = React.memo(() => {
               setText((t) => `${t} + Annual Toggle`)
               setApplied(true)
             }}
-            className="shrink-0 px-2 py-0.5 rounded bg-indigo-500 text-white text-[10px] font-bold cursor-pointer"
+            className="shrink-0 px-2 py-0.5 rounded bg-indigo-600 text-white text-[10px] font-bold cursor-pointer"
           >
             Accept
           </button>
@@ -332,10 +332,10 @@ export const AdjustableAutonomyDemo = React.memo(() => {
   const [level, setLevel] = useState<0 | 1 | 2>(1)
   const labels = ['Suggest Only (仅建议)', 'Ask Before Acting (确认执行)', 'Auto + Undo (自动可撤销)']
   return (
-    <div className="h-full w-full bg-zinc-950 p-3 flex flex-col justify-between">
-      <div className="my-auto p-3 rounded-xl bg-zinc-900 border border-white/10 text-center">
-        <div className="text-[10px] font-mono text-indigo-300">AUTONOMY LEVEL {level + 1}/3</div>
-        <div className="text-xs font-bold text-white mt-1">{labels[level]}</div>
+    <div className="h-full w-full bg-zinc-50 dark:bg-zinc-950 [html:not(.dark)_&]:bg-zinc-50 [html.dark_&]:bg-zinc-950 text-zinc-900 in-[html.dark]:text-zinc-100 p-3 flex flex-col justify-between">
+      <div className="my-auto p-3 rounded-xl bg-white in-[html.dark]:bg-zinc-900 border border-zinc-200 in-[html.dark]:border-white/10 text-center">
+        <div className="text-[10px] font-mono text-indigo-700 in-[html.dark]:text-indigo-300">AUTONOMY LEVEL {level + 1}/3</div>
+        <div className="text-xs font-bold text-zinc-900 in-[html.dark]:text-zinc-100 mt-1">{labels[level]}</div>
       </div>
       <input
         type="range"
@@ -352,19 +352,19 @@ export const AdjustableAutonomyDemo = React.memo(() => {
 // 149. Trust Calibration · 信任校准
 export const TrustCalibrationDemo = React.memo(() => {
   return (
-    <div className="h-full w-full bg-zinc-950 p-3 flex flex-col justify-between">
+    <div className="h-full w-full bg-zinc-50 dark:bg-zinc-950 [html:not(.dark)_&]:bg-zinc-50 [html.dark_&]:bg-zinc-950 text-zinc-900 in-[html.dark]:text-zinc-100 p-3 flex flex-col justify-between">
       <div className="flex items-center justify-between">
-        <span className="text-xs font-bold text-white">AI Summary</span>
-        <span className="px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/40 text-[10px] font-mono text-amber-200">
+        <span className="text-xs font-bold text-zinc-900 in-[html.dark]:text-zinc-100">AI Summary</span>
+        <span className="px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/40 text-[10px] font-mono text-amber-700 in-[html.dark]:text-amber-300">
           Confidence: 76% (Medium)
         </span>
       </div>
-      <div className="h-1.5 w-full rounded-full bg-zinc-800 overflow-hidden">
+      <div className="h-1.5 w-full rounded-full bg-zinc-100 in-[html.dark]:bg-zinc-800 overflow-hidden">
         <div className="h-full w-[76%] bg-amber-400" />
       </div>
       <div className="flex gap-1.5 text-[10px] font-mono">
-        <span className="px-2 py-0.5 rounded bg-white/10 text-zinc-300">Source: Q3.pdf p.4</span>
-        <span className="px-2 py-0.5 rounded bg-amber-500/10 text-amber-300">Verify 2026 forecast</span>
+        <span className="px-2 py-0.5 rounded bg-zinc-100 in-[html.dark]:bg-white/10 text-zinc-700 in-[html.dark]:text-zinc-300">Source: Q3.pdf p.4</span>
+        <span className="px-2 py-0.5 rounded bg-amber-500/10 text-amber-700 in-[html.dark]:text-amber-300">Verify 2026 forecast</span>
       </div>
     </div>
   )

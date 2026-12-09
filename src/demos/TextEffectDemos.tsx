@@ -5,18 +5,18 @@ import { RotateCcw } from 'lucide-react'
 // 53. Kinetic Typography
 export const KineticTypographyDemo = React.memo(() => {
   return (
-    <div className="h-full w-full bg-zinc-950 flex flex-col items-center justify-center overflow-hidden select-none gap-1">
+    <div className="h-full w-full bg-zinc-50 dark:bg-zinc-950 [html:not(.dark)_&]:bg-zinc-50 [html.dark_&]:bg-zinc-950 text-zinc-900 in-[html.dark]:text-zinc-100 flex flex-col items-center justify-center overflow-hidden select-none gap-1">
       <motion.div
         animate={{ x: [-14, 14, -14], skewX: [-8, 8, -8] }}
         transition={{ duration: 2.6, repeat: Infinity, ease: 'easeInOut' }}
-        className="text-2xl font-black tracking-tighter text-white"
+        className="text-2xl font-black tracking-tighter text-zinc-900 in-[html.dark]:text-zinc-100"
       >
         MOTION IS
       </motion.div>
       <motion.div
         animate={{ scaleX: [1, 1.25, 1], letterSpacing: ['0.02em', '0.18em', '0.02em'] }}
         transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
-        className="text-xl font-black text-indigo-400"
+        className="text-xl font-black text-indigo-700 in-[html.dark]:text-indigo-400"
       >
         MEANING
       </motion.div>
@@ -50,8 +50,8 @@ export const TypewriterDemo = React.memo(() => {
   }, [charIdx, deleting, wordIdx])
 
   return (
-    <div className="h-full w-full bg-zinc-950 flex items-center justify-center p-4">
-      <div className="font-mono text-lg font-bold text-emerald-400">
+    <div className="h-full w-full bg-zinc-50 dark:bg-zinc-950 [html:not(.dark)_&]:bg-zinc-50 [html.dark_&]:bg-zinc-950 text-zinc-900 in-[html.dark]:text-zinc-100 flex items-center justify-center p-4">
+      <div className="font-mono text-lg font-bold text-emerald-700 in-[html.dark]:text-emerald-400">
         {words[wordIdx].slice(0, charIdx)}
         <span className="inline-block w-2 h-5 bg-emerald-400 ml-1 align-middle animate-pulse" />
       </div>
@@ -86,10 +86,10 @@ export const TextScrambleDemo = React.memo(() => {
     <div
       onMouseEnter={scramble}
       onClick={scramble}
-      className="h-full w-full bg-zinc-950 flex flex-col items-center justify-center gap-2 cursor-pointer"
+      className="h-full w-full bg-zinc-50 dark:bg-zinc-950 [html:not(.dark)_&]:bg-zinc-50 [html.dark_&]:bg-zinc-950 text-zinc-900 in-[html.dark]:text-zinc-100 flex flex-col items-center justify-center gap-2 cursor-pointer"
     >
-      <div className="font-mono text-xl font-bold tracking-wider text-cyan-300">{display}</div>
-      <span className="text-[11px] text-zinc-500">悬停或点击解密</span>
+      <div className="font-mono text-xl font-bold tracking-wider text-cyan-700 in-[html.dark]:text-cyan-300">{display}</div>
+      <span className="text-[11px] text-zinc-600 in-[html.dark]:text-zinc-400">悬停或点击解密</span>
     </div>
   )
 })
@@ -97,13 +97,13 @@ export const TextScrambleDemo = React.memo(() => {
 // 56. Gradient Text
 export const GradientTextDemo = React.memo(() => {
   return (
-    <div className="h-full w-full bg-zinc-950 flex items-center justify-center p-4">
+    <div className="h-full w-full bg-zinc-50 dark:bg-zinc-950 [html:not(.dark)_&]:bg-zinc-50 [html.dark_&]:bg-zinc-950 text-zinc-900 in-[html.dark]:text-zinc-100 flex items-center justify-center p-4">
       <motion.div
         animate={{ backgroundPosition: ['0% 50%', '100% 50%', '0% 50%'] }}
         transition={{ duration: 4, repeat: Infinity, ease: 'linear' }}
-        className="text-3xl font-black tracking-tight bg-clip-text text-transparent"
+        className="text-3xl font-black tracking-tight bg-clip-text text-transparent [--g1:var(--color-indigo-700)] [--g2:var(--color-pink-700)] [--g3:var(--color-amber-700)] [--g4:var(--color-emerald-700)] in-[html.dark]:[--g1:var(--color-indigo-400)] in-[html.dark]:[--g2:var(--color-pink-400)] in-[html.dark]:[--g3:var(--color-amber-400)] in-[html.dark]:[--g4:var(--color-emerald-400)]"
         style={{
-          backgroundImage: 'linear-gradient(90deg, #6366f1, #ec4899, #f59e0b, #10b981, #6366f1)',
+          backgroundImage: 'linear-gradient(90deg, var(--g1), var(--g2), var(--g3), var(--g4), var(--g1))',
           backgroundSize: '200% 200%',
         }}
       >
@@ -118,7 +118,7 @@ export const TextRevealDemo = React.memo(() => {
   const [key, setKey] = useState(0)
   const lines = ['Crafted With', 'Masked Motion']
   return (
-    <div className="h-full w-full bg-zinc-950 p-4 flex flex-col justify-between">
+    <div className="h-full w-full bg-zinc-50 dark:bg-zinc-950 [html:not(.dark)_&]:bg-zinc-50 [html.dark_&]:bg-zinc-950 text-zinc-900 in-[html.dark]:text-zinc-100 p-4 flex flex-col justify-between">
       <div key={key} className="my-auto space-y-1 text-center">
         {lines.map((line, i) => (
           <div key={line} className="overflow-hidden">
@@ -126,7 +126,7 @@ export const TextRevealDemo = React.memo(() => {
               initial={{ y: '100%' }}
               animate={{ y: '0%' }}
               transition={{ duration: 0.65, delay: i * 0.14, ease: [0.16, 1, 0.3, 1] }}
-              className="text-2xl font-black text-white tracking-tight"
+              className="text-2xl font-black text-zinc-900 in-[html.dark]:text-zinc-100 tracking-tight"
             >
               {line}
             </motion.div>
@@ -135,7 +135,7 @@ export const TextRevealDemo = React.memo(() => {
       </div>
       <button
         onClick={() => setKey((k) => k + 1)}
-        className="self-end flex items-center gap-1 text-[11px] px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/15 text-zinc-200 cursor-pointer"
+        className="self-end flex items-center gap-1 text-[11px] px-2.5 py-1 rounded-lg bg-zinc-100 in-[html.dark]:bg-white/10 hover:bg-zinc-200/80 in-[html.dark]:hover:bg-white/15 text-zinc-800 in-[html.dark]:text-zinc-200 cursor-pointer"
       >
         <RotateCcw className="w-3 h-3" /> Replay
       </button>
@@ -151,18 +151,18 @@ export const TextMarqueeDemo = React.memo(() => {
     <div
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
-      className="h-full w-full bg-zinc-950 flex flex-col items-center justify-center gap-3 overflow-hidden"
+      className="h-full w-full bg-zinc-50 dark:bg-zinc-950 [html:not(.dark)_&]:bg-zinc-50 [html.dark_&]:bg-zinc-950 text-zinc-900 in-[html.dark]:text-zinc-100 flex flex-col items-center justify-center gap-3 overflow-hidden"
     >
-      <div className="w-full overflow-hidden border-y border-white/10 py-3 bg-white/[0.02]">
+      <div className="w-full overflow-hidden border-y border-zinc-200 in-[html.dark]:border-white/10 py-3 bg-zinc-100/80 in-[html.dark]:bg-white/[0.02]">
         <div
-          className="flex whitespace-nowrap animate-marquee text-sm font-black tracking-widest text-indigo-300"
+          className="flex whitespace-nowrap animate-marquee text-sm font-black tracking-widest text-indigo-700 in-[html.dark]:text-indigo-300"
           style={{ animationPlayState: paused ? 'paused' : 'running' }}
         >
           <span>{text}</span>
           <span>{text}</span>
         </div>
       </div>
-      <span className="text-[11px] text-zinc-500">{paused ? '已暂停 (Hovered)' : '悬停可暂停滚动'}</span>
+      <span className="text-[11px] text-zinc-600 in-[html.dark]:text-zinc-400">{paused ? '已暂停 (Hovered)' : '悬停可暂停滚动'}</span>
     </div>
   )
 })
@@ -188,16 +188,16 @@ export const CountUpDemo = React.memo(() => {
   }, [run])
 
   return (
-    <div className="h-full w-full bg-zinc-950 p-4 flex flex-col justify-between items-center">
+    <div className="h-full w-full bg-zinc-50 dark:bg-zinc-950 [html:not(.dark)_&]:bg-zinc-50 [html.dark_&]:bg-zinc-950 text-zinc-900 in-[html.dark]:text-zinc-100 p-4 flex flex-col justify-between items-center">
       <div className="my-auto text-center">
-        <div className="text-[10px] font-mono text-zinc-400 uppercase tracking-widest">Active Users</div>
-        <div className="text-3xl font-black font-mono tabular-nums text-white mt-1">
+        <div className="text-[10px] font-mono text-zinc-600 in-[html.dark]:text-zinc-400 uppercase tracking-widest">Active Users</div>
+        <div className="text-3xl font-black font-mono tabular-nums text-zinc-900 in-[html.dark]:text-zinc-100 mt-1">
           {val.toLocaleString()}
         </div>
       </div>
       <button
         onClick={() => setRun((r) => r + 1)}
-        className="self-end flex items-center gap-1 text-[11px] px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/15 text-zinc-200 cursor-pointer"
+        className="self-end flex items-center gap-1 text-[11px] px-2.5 py-1 rounded-lg bg-zinc-100 in-[html.dark]:bg-white/10 hover:bg-zinc-200/80 in-[html.dark]:hover:bg-white/15 text-zinc-800 in-[html.dark]:text-zinc-200 cursor-pointer"
       >
         <RotateCcw className="w-3 h-3" /> Count Again
       </button>
@@ -209,10 +209,10 @@ export const CountUpDemo = React.memo(() => {
 export const VariableFontDemo = React.memo(() => {
   const [wght, setWght] = useState(700)
   return (
-    <div className="h-full w-full bg-zinc-950 p-3 flex flex-col justify-between items-center">
+    <div className="h-full w-full bg-zinc-50 dark:bg-zinc-950 [html:not(.dark)_&]:bg-zinc-50 [html.dark_&]:bg-zinc-950 text-zinc-900 in-[html.dark]:text-zinc-100 p-3 flex flex-col justify-between items-center">
       <div className="my-auto text-center">
         <div
-          className="text-3xl text-white transition-all duration-150"
+          className="text-3xl text-zinc-900 in-[html.dark]:text-zinc-100 transition-all duration-150"
           style={{
             fontFamily: "'Roboto Flex', 'Inter', sans-serif",
             fontVariationSettings: `"wght" ${wght}`,
@@ -221,7 +221,7 @@ export const VariableFontDemo = React.memo(() => {
         >
           Variable
         </div>
-        <div className="text-[10px] font-mono text-indigo-300 mt-1">wght: {wght}</div>
+        <div className="text-[10px] font-mono text-indigo-700 in-[html.dark]:text-indigo-300 mt-1">wght: {wght}</div>
       </div>
       <input
         type="range"
@@ -244,18 +244,18 @@ export const TextStrokeDemo = React.memo(() => {
       onMouseEnter={() => setFilled(true)}
       onMouseLeave={() => setFilled(false)}
       onClick={() => setFilled((f) => !f)}
-      className="h-full w-full bg-zinc-950 flex flex-col items-center justify-center gap-2 cursor-pointer select-none"
+      className="h-full w-full bg-zinc-50 dark:bg-zinc-950 [html:not(.dark)_&]:bg-zinc-50 [html.dark_&]:bg-zinc-950 text-zinc-900 in-[html.dark]:text-zinc-100 flex flex-col items-center justify-center gap-2 cursor-pointer select-none"
     >
       <div
-        className="text-4xl font-black tracking-tight transition-all duration-300"
+        className="text-4xl font-black tracking-tight transition-all duration-300 [--outline-ink:var(--color-pink-700)] in-[html.dark]:[--outline-ink:var(--color-pink-400)]"
         style={{
-          WebkitTextStroke: '2px #f472b6',
-          color: filled ? '#f472b6' : 'transparent',
+          WebkitTextStroke: '2px var(--outline-ink)',
+          color: filled ? 'var(--outline-ink)' : 'transparent',
         }}
       >
         OUTLINE
       </div>
-      <span className="text-[11px] text-zinc-500">悬停或点击填充描边</span>
+      <span className="text-[11px] text-zinc-600 in-[html.dark]:text-zinc-400">悬停或点击填充描边</span>
     </div>
   )
 })
@@ -263,11 +263,11 @@ export const TextStrokeDemo = React.memo(() => {
 // 62. Glitch Effect
 export const GlitchEffectDemo = React.memo(() => {
   return (
-    <div className="h-full w-full bg-black flex items-center justify-center overflow-hidden select-none">
-      <div className="relative text-2xl font-black font-mono tracking-widest text-white">
+    <div className="h-full w-full bg-zinc-50 dark:bg-zinc-950 [html:not(.dark)_&]:bg-zinc-50 [html.dark_&]:bg-zinc-950 flex items-center justify-center overflow-hidden select-none">
+      <div className="relative text-2xl font-black font-mono tracking-widest text-zinc-900 in-[html.dark]:text-zinc-100">
         <span className="relative z-10">CYBER_ERR</span>
         <span
-          className="absolute inset-0 text-cyan-400 animate-glitch-top pointer-events-none"
+          className="absolute inset-0 text-cyan-700 in-[html.dark]:text-cyan-400 animate-glitch-top pointer-events-none"
           style={{ clipPath: 'inset(0 0 52% 0)' }}
         >
           CYBER_ERR

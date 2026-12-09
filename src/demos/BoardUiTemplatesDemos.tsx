@@ -1,230 +1,328 @@
 import React, { useState } from 'react'
-import { Sparkles, Send, Code2, Eye, CheckCircle2 } from 'lucide-react'
+import { ArrowRight, Check, ChevronRight, ImagePlus, Send, Sparkles } from 'lucide-react'
 
-// 235. Chat Starter · 极简 AI 对话启动模板
-export const ChatStarterDemo = React.memo(() => {
-  const [reply, setReply] = useState<string | null>(null)
+const panel = 'rounded-lg border border-zinc-200 bg-white in-[html.dark]:border-zinc-800 in-[html.dark]:bg-zinc-900'
+const muted = 'text-zinc-600 in-[html.dark]:text-zinc-400'
+const accent = 'text-indigo-700 in-[html.dark]:text-indigo-300'
+const focus = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500'
+const action = `inline-flex min-h-7 cursor-pointer items-center justify-center gap-1 rounded-md bg-indigo-600 px-2.5 py-1.5 text-[11px] font-semibold text-white hover:bg-indigo-700 ${focus}`
+
+function Preview({ title, controls, children }: {
+  title: string
+  controls?: React.ReactNode
+  children: React.ReactNode
+}) {
   return (
-    <div className="h-full w-full bg-zinc-950 p-3 flex flex-col justify-between">
-      <div className="my-auto text-center space-y-2">
-        <div className="text-xs font-bold text-white">What shall we build?</div>
-        {reply ? (
-          <div className="p-2 rounded-lg bg-indigo-500/15 border border-indigo-400/30 text-[11px] text-indigo-100">
-            {reply}
-          </div>
-        ) : (
-          <div className="flex flex-wrap gap-1 justify-center">
-            {['Audit UI', 'Build Chart'].map((p) => (
-              <button
-                key={p}
-                onClick={() => setReply(`Drafting ${p} with BoardUI tokens...`)}
-                className="px-2 py-1 rounded-lg bg-zinc-900 border border-white/10 text-[10px] text-zinc-300 cursor-pointer hover:border-indigo-400/50"
-              >
-                {p}
-              </button>
-            ))}
-          </div>
-        )}
+    <section aria-label={title} className="flex h-full w-full min-w-0 flex-col bg-zinc-50 dark:bg-zinc-950 [html:not(.dark)_&]:bg-zinc-50 [html.dark_&]:bg-zinc-950 px-3 pb-3 pt-9 text-zinc-900 in-[html.dark]:text-zinc-100">
+      <header className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 border-b border-zinc-200 px-0.5 pb-2 in-[html.dark]:border-zinc-800">
+        <h3 className="text-xs font-semibold tracking-tight">{title}</h3>
+        {controls}
+      </header>
+      <div className="mini-scroll flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto py-2 [scrollbar-color:var(--color-zinc-300)_transparent] in-[html.dark]:[scrollbar-color:var(--color-zinc-700)_transparent]">
+        {children}
       </div>
-      <div className="h-7 rounded-xl bg-zinc-900 border border-white/10 px-2.5 flex items-center justify-between text-[10px] text-zinc-500">
-        <span>Ask anything...</span>
-        <Send className="w-3 h-3 text-indigo-400" />
-      </div>
-    </div>
+    </section>
   )
-})
+}
 
-// 236. Multi-agent Chat · 多智能体群聊工作台
-export const MultiAgentChatDemo = React.memo(() => {
-  const [mode, setMode] = useState<'group' | 'dm'>('group')
+function ViewSwitch<T extends string>({ label, options, value, onChange }: {
+  label: string
+  options: readonly T[]
+  value: T
+  onChange: (option: T) => void
+}) {
   return (
-    <div className="h-full w-full bg-zinc-950 p-3 flex flex-col justify-between">
-      <div className="flex items-center justify-between">
-        <div className="flex -space-x-1.5">
-          <span className="w-5 h-5 rounded-full bg-indigo-500 border border-zinc-950 text-[9px] flex items-center justify-center font-bold">A</span>
-          <span className="w-5 h-5 rounded-full bg-emerald-500 border border-zinc-950 text-[9px] flex items-center justify-center font-bold text-zinc-950">R</span>
-          <span className="w-5 h-5 rounded-full bg-amber-400 border border-zinc-950 text-[9px] flex items-center justify-center font-bold text-zinc-950">D</span>
-        </div>
-        <button onClick={() => setMode((m) => (m === 'group' ? 'dm' : 'group'))} className="text-[10px] text-indigo-300 cursor-pointer">
-          {mode === 'group' ? 'Group (3)' : '1:1 Agent'}
+    <div role="group" aria-label={label} className="flex items-center gap-0.5 rounded-md border border-zinc-200 bg-zinc-100 p-0.5 in-[html.dark]:border-zinc-800 in-[html.dark]:bg-zinc-900">
+      {options.map((option) => (
+        <button
+          type="button"
+          key={option}
+          aria-pressed={value === option}
+          onClick={() => onChange(option)}
+          className={`min-h-6 whitespace-nowrap rounded-sm px-1.5 text-[10px] font-medium transition-colors ${focus} ${
+            value === option
+              ? 'bg-white text-indigo-700 shadow-xs in-[html.dark]:bg-zinc-800 in-[html.dark]:text-indigo-300'
+              : 'cursor-pointer text-zinc-600 hover:text-zinc-900 in-[html.dark]:text-zinc-400 in-[html.dark]:hover:text-zinc-100'
+          }`}
+        >
+          {option}
         </button>
-      </div>
-      <div className="space-y-1 text-[10px] my-auto">
-        <div className="px-2 py-1 rounded bg-zinc-900 text-zinc-200">
-          <strong className="text-indigo-300">Architect:</strong> Split charts module
-        </div>
-        {mode === 'group' && (
-          <div className="px-2 py-1 rounded bg-zinc-900 text-zinc-200">
-            <strong className="text-emerald-300">Reviewer:</strong> Contrast PASS ✓
-          </div>
-        )}
-      </div>
+      ))}
     </div>
+  )
+}
+
+function Metric({ label, value }: { label: string; value: string }) {
+  return (
+    <div className={`${panel} min-w-0 px-2 py-2.5`}>
+      <dt className={`${muted} text-[10px] leading-tight`}>{label}</dt>
+      <dd className="mt-1 text-sm font-semibold tracking-tight tabular-nums">{value}</dd>
+    </div>
+  )
+}
+
+function DetailRow({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="flex items-center justify-between gap-2 px-2.5 py-1.5 text-[11px]">
+      <dt className={muted}>{label}</dt>
+      <dd className="text-right font-medium tabular-nums">{value}</dd>
+    </div>
+  )
+}
+
+const divided = 'divide-y divide-zinc-100 in-[html.dark]:divide-zinc-800'
+const starterReplies = {
+  'Audit UI': 'Check keyboard focus, label contrast, and narrow-screen layout.',
+  'Build Chart': 'Compare token usage by weekday with an interactive area chart.',
+}
+
+export const ChatStarterDemo = React.memo(() => {
+  const [view, setView] = useState<'Prompts' | 'Draft'>('Prompts')
+  const [draft, setDraft] = useState('')
+  const [reply, setReply] = useState('')
+
+  return (
+    <Preview title="New chat" controls={<ViewSwitch label="Chat view" options={['Prompts', 'Draft']} value={view} onChange={setView} />}>
+      <div className="my-auto flex flex-wrap gap-1.5">
+        {view === 'Prompts'
+          ? Object.entries(starterReplies).map(([prompt, response]) => (
+            <button type="button" key={prompt} onClick={() => { setReply(response); setView('Draft') }}
+              className={`${panel} ${focus} flex cursor-pointer items-center gap-1.5 px-2.5 py-2 text-[11px] font-medium hover:border-indigo-400`}>
+              <Sparkles className={`size-3 ${accent}`} />{prompt}
+            </button>
+          ))
+          : <p aria-live="polite" className={`${panel} w-full p-2.5 text-[11px]`}>{reply || 'Your draft appears here.'}</p>}
+      </div>
+      <form className="mt-auto flex gap-1.5" onSubmit={(event) => {
+        event.preventDefault()
+        const prompt = draft.trim()
+        if (!prompt) return
+        setReply(`Outline for “${prompt}” · Define the scope, draft an example, then review it.`)
+        setDraft('')
+        setView('Draft')
+      }}>
+        <input
+          aria-label="Prompt" value={draft} onChange={(event) => setDraft(event.target.value)} placeholder="Write a prompt"
+          className={`${panel} ${focus} min-w-0 flex-1 px-2.5 text-[11px]`}
+        />
+        <button type="submit" className={action} aria-label="Send prompt"><Send className="size-3" /></button>
+      </form>
+    </Preview>
   )
 })
 
-// 237. AI Chat Studio · 对话+代码分屏工作台
+const messages = [
+  { initials: 'AR', name: 'Architect', text: 'Split the reporting and billing views.' },
+  { initials: 'RV', name: 'Reviewer', text: 'The chart passes keyboard and contrast checks.' },
+  { initials: 'DS', name: 'Designer', text: 'I’ll update the dashboard spacing.' },
+]
+
+export const MultiAgentChatDemo = React.memo(() => {
+  const [view, setView] = useState<'Group' | 'Architect'>('Group')
+  return (
+    <Preview title="Release room" controls={<ViewSwitch label="Conversation" options={['Group', 'Architect']} value={view} onChange={setView} />}>
+      {(view === 'Group' ? messages : [
+        messages[0], { initials: 'AR', name: 'Architect', text: 'Billing can reuse the existing usage endpoint.' },
+      ]).map(({ initials, name, text }) => (
+        <article key={text} className={`${panel} flex items-start gap-2 px-2.5 py-2`}>
+          <span aria-hidden="true" className={`flex size-6 shrink-0 items-center justify-center rounded-full bg-indigo-100 text-[9px] font-semibold in-[html.dark]:bg-indigo-950 ${accent}`}>{initials}</span>
+          <div>
+            <h4 className="text-[11px] font-semibold">{name}</h4>
+            <p className={`${muted} mt-0.5 text-[11px] leading-snug`}>{text}</p>
+          </div>
+        </article>
+      ))}
+    </Preview>
+  )
+})
+
 export const AiChatStudioDemo = React.memo(() => {
-  const [view, setView] = useState<'preview' | 'code'>('preview')
+  const [view, setView] = useState<'Preview' | 'Code'>('Preview')
   return (
-    <div className="h-full w-full bg-zinc-950 p-3 grid grid-cols-2 gap-2">
-      <div className="rounded-xl bg-zinc-900 border border-white/10 p-2 flex flex-col justify-between text-[10px]">
-        <span className="text-zinc-400">Prompt: Card</span>
-        <span className="px-1.5 py-1 rounded bg-indigo-500/20 text-indigo-200">Generated ✓</span>
-      </div>
-      <div className="rounded-xl bg-zinc-900 border border-white/10 p-2 flex flex-col justify-between">
-        <div className="flex justify-end gap-1">
-          <button onClick={() => setView('preview')} className={`p-1 rounded cursor-pointer ${view === 'preview' ? 'bg-indigo-500 text-white' : 'text-zinc-400'}`}>
-            <Eye className="w-3 h-3" />
-          </button>
-          <button onClick={() => setView('code')} className={`p-1 rounded cursor-pointer ${view === 'code' ? 'bg-indigo-500 text-white' : 'text-zinc-400'}`}>
-            <Code2 className="w-3 h-3" />
-          </button>
+    <Preview title="Component studio" controls={<ViewSwitch label="Output view" options={['Preview', 'Code']} value={view} onChange={setView} />}>
+      <div className="grid min-h-0 flex-1 grid-cols-[2fr_3fr] gap-2">
+        <div className={`${panel} min-w-0 p-2`}>
+          <p className="text-[11px] font-medium">Prompt</p>
+          <p className={`${muted} mt-2 text-[11px] leading-snug`}>Make a card for daily token usage.</p>
         </div>
-        <div className="my-auto text-center text-[10px] font-mono text-zinc-300">
-          {view === 'preview' ? '[Live UI Card]' : '<Card />'}
+        <div className={`${panel} flex min-w-0 flex-col justify-center p-2`}>
+          {view === 'Preview'
+            ? <dl><Metric label="Tokens used today" value="2.4M" /></dl>
+            : <pre className={`${accent} whitespace-pre-wrap break-words text-[10px] leading-relaxed`}><code>{'<UsageCard\n  tokens={2400000}\n/>'}</code></pre>}
         </div>
       </div>
-    </div>
+    </Preview>
   )
 })
 
-// 238. AI Image Generation · 提示词生图画廊
+const variants = [
+  { src: '/images/abstract-art.jpg', alt: 'Layered abstract artwork' },
+  { src: '/images/city-neon.jpg', alt: 'Neon-lit city at night' },
+] as const
+
 export const AiImageGenDemo = React.memo(() => {
-  const [idx, setIdx] = useState(0)
-  const imgs = ['/images/abstract-art.jpg', '/images/city-neon.jpg']
+  const [view, setView] = useState<'Abstract' | 'City'>('Abstract')
+  const image = variants[view === 'Abstract' ? 0 : 1]
   return (
-    <div className="h-full w-full bg-zinc-950 p-3 flex flex-col justify-between gap-2">
-      <div className="relative flex-1 rounded-xl overflow-hidden border border-white/15">
-        <img src={imgs[idx]} alt="AI Generated" className="w-full h-full object-cover" />
-        <span className="absolute bottom-1.5 left-2 px-2 py-0.5 rounded bg-black/70 text-[10px] text-white flex items-center gap-1">
-          <Sparkles className="w-2.5 h-2.5 text-cyan-300" /> Gen #{idx + 1}
-        </span>
-      </div>
-      <button onClick={() => setIdx((i) => (i + 1) % imgs.length)} className="self-end text-[10px] text-indigo-300 cursor-pointer">
-        Regenerate Variant
+    <Preview title="Image variations" controls={<ViewSwitch label="Image variant" options={['Abstract', 'City']} value={view} onChange={setView} />}>
+      <figure className={`${panel} relative min-h-24 flex-1 overflow-hidden`}>
+        <img src={image.src} alt={image.alt} className="absolute inset-0 size-full object-cover" />
+      </figure>
+      <button type="button" className={`${action} self-end`} onClick={() => setView(view === 'Abstract' ? 'City' : 'Abstract')}>
+        <ImagePlus className="size-3" /> Next variant
       </button>
-    </div>
+    </Preview>
   )
 })
 
-// 239. AI Profile · AI 贡献热力个人主页
+const profileActivity = [
+  { name: 'Token explorer', value: '126 runs' },
+  { name: 'Eval summary', value: '38 runs' },
+]
+const profilePrompts = [
+  { name: 'Review model output', value: 'Shared' },
+  { name: 'Analyze latency', value: 'Private' },
+]
+
 export const AiProfileDemo = React.memo(() => {
+  const [view, setView] = useState<'Activity' | 'Prompts'>('Activity')
   return (
-    <div className="h-full w-full bg-zinc-950 p-3 flex flex-col justify-between">
-      <div className="flex items-center gap-2.5">
-        <img src="/images/portrait.jpg" alt="AI Profile" className="w-9 h-9 rounded-full object-cover object-top" />
+    <Preview title="AI profile" controls={<ViewSwitch label="Profile view" options={['Activity', 'Prompts']} value={view} onChange={setView} />}>
+      <div className="flex items-center gap-2 p-1">
+        <img src="/images/portrait.jpg" alt="" className="size-8 rounded-full object-cover object-top" />
         <div>
-          <div className="text-xs font-bold text-white">@yuchen.ai</div>
-          <div className="text-[10px] text-zinc-400">1.4M Tokens · 94 Prompts</div>
+          <p className="text-xs font-semibold">@yuchen.ai</p>
+          <p className={`${muted} text-[11px]`}>1.4M tokens · 94 prompts</p>
         </div>
       </div>
-      <div className="grid grid-cols-10 gap-1">
-        {Array.from({ length: 20 }).map((_, i) => (
-          <div key={i} className={`h-3 rounded-sm ${i % 3 === 0 ? 'bg-indigo-500' : i % 2 === 0 ? 'bg-indigo-500/40' : 'bg-zinc-900'}`} />
-        ))}
-      </div>
-    </div>
+      <dl className={`${panel} ${divided}`}>
+        {(view === 'Activity' ? profileActivity : profilePrompts).map(({ name, value }) => <DetailRow key={name} label={name} value={value} />)}
+      </dl>
+    </Preview>
   )
 })
 
-// 240. Finance Dashboard · 财务现金流看板
 export const FinanceDashboardDemo = React.memo(() => {
+  const [range, setRange] = useState<'Month' | 'Quarter'>('Month')
+  const month = range === 'Month'
   return (
-    <div className="h-full w-full bg-zinc-950 p-3 flex flex-col justify-between gap-2">
-      <div className="grid grid-cols-2 gap-2">
-        <div className="p-2 rounded-lg bg-zinc-900 border border-white/10">
-          <div className="text-[9px] text-zinc-400">Cash Flow</div>
-          <div className="text-sm font-black text-emerald-400">+$24,800</div>
-        </div>
-        <div className="p-2 rounded-lg bg-zinc-900 border border-white/10">
-          <div className="text-[9px] text-zinc-400">Burn</div>
-          <div className="text-sm font-black text-white">$6,120</div>
-        </div>
-      </div>
-      <div className="p-2 rounded-lg bg-zinc-900 border border-white/10 text-[10px] text-zinc-300 flex justify-between">
-        <span>Cloud GPU</span>
-        <span className="font-mono text-rose-300">-$1,840</span>
-      </div>
-    </div>
+    <Preview title="Cash flow" controls={<ViewSwitch label="Reporting period" options={['Month', 'Quarter']} value={range} onChange={setRange} />}>
+      <dl className="grid grid-cols-2 gap-2">
+        <Metric label="Net cash flow" value={month ? '+$24,800' : '+$68,400'} />
+        <Metric label="Operating spend" value={month ? '$6,120' : '$17,650'} />
+      </dl>
+      <dl className={`${panel} ${divided}`}>
+        <DetailRow label="Cloud GPU" value={month ? '−$1,840' : '−$5,320'} />
+        <DetailRow label="Subscriptions" value={month ? '+$30,920' : '+$86,050'} />
+      </dl>
+    </Preview>
   )
 })
 
-// 241. Home Dashboard · 业务营收与客户总览
 export const HomeDashboardDemo = React.memo(() => {
+  const [view, setView] = useState<'Overview' | 'Customers'>('Overview')
+  const overview = view === 'Overview'
   return (
-    <div className="h-full w-full bg-zinc-950 p-3 flex flex-col justify-between gap-2">
-      <div className="grid grid-cols-3 gap-1.5 text-center">
-        {[['ARR', '$182k'], ['Users', '4.2k'], ['NPS', '74']].map(([k, v]) => (
-          <div key={k} className="p-1.5 rounded-lg bg-zinc-900 border border-white/10">
-            <div className="text-[9px] text-zinc-400">{k}</div>
-            <div className="text-xs font-bold text-white">{v}</div>
-          </div>
-        ))}
-      </div>
-      <div className="h-12 rounded-lg bg-gradient-to-r from-indigo-500/20 to-cyan-500/10 border border-white/10 flex items-center justify-center text-[10px] font-mono text-indigo-200">
-        Revenue Trend +18% YoY
-      </div>
-    </div>
+    <Preview title="Workspace overview" controls={<ViewSwitch label="Dashboard view" options={['Overview', 'Customers']} value={view} onChange={setView} />}>
+      <dl className="grid grid-cols-3 gap-1.5">
+        <Metric label={overview ? 'ARR' : 'Active'} value={overview ? '$182k' : '3.8k'} />
+        <Metric label={overview ? 'Accounts' : 'New'} value={overview ? '4.2k' : '186'} />
+        <Metric label={overview ? 'NPS' : 'Retention'} value={overview ? '74' : '96%'} />
+      </dl>
+      <dl className={`${panel} ${divided}`}>
+        <DetailRow label={overview ? 'Revenue YoY' : 'Teams onboarded'} value={overview ? '+18%' : '24'} />
+        <DetailRow label={overview ? 'Net expansion' : 'Support CSAT'} value={overview ? '+$9.4k' : '98%'} />
+      </dl>
+    </Preview>
   )
 })
 
-// 242. Marketing Dashboard · 增长漏斗营销看板
+const funnels = { Organic: [100, 62, 28], Paid: [100, 47, 19] }
 export const MarketingDashboardDemo = React.memo(() => {
+  const [channel, setChannel] = useState<keyof typeof funnels>('Organic')
   return (
-    <div className="h-full w-full bg-zinc-950 p-3 flex flex-col justify-center gap-1.5">
-      <div className="text-[10px] font-mono text-zinc-400">ACQUISITION FUNNEL</div>
-      <div className="h-4 rounded bg-indigo-500 w-full px-2 text-[9px] font-bold text-white flex items-center">Organic 100%</div>
-      <div className="h-4 rounded bg-cyan-500 w-3/4 px-2 text-[9px] font-bold text-zinc-950 flex items-center">Trial 62%</div>
-      <div className="h-4 rounded bg-emerald-400 w-1/2 px-2 text-[9px] font-bold text-zinc-950 flex items-center">Paid 28%</div>
-    </div>
+    <Preview title="Acquisition funnel" controls={<ViewSwitch label="Acquisition channel" options={['Organic', 'Paid']} value={channel} onChange={setChannel} />}>
+      <dl className={`${panel} my-auto space-y-1.5 p-2.5`}>
+        {['Visits', 'Trials', 'Paid'].map((stage, index) => {
+          const share = funnels[channel][index]
+          return (
+            <div key={stage} className="grid grid-cols-[42px_1fr_34px] items-center gap-2 text-[11px]">
+              <dt className={muted}>{stage}</dt>
+              <div aria-hidden="true" className="h-1.5 overflow-hidden rounded-full bg-zinc-100 in-[html.dark]:bg-zinc-800">
+                <div className="h-full rounded-full bg-indigo-600 transition-[width] in-[html.dark]:bg-indigo-400" style={{ width: `${share}%` }} />
+              </div>
+              <dd className="text-right font-medium tabular-nums">{share}%</dd>
+            </div>
+          )
+        })}
+      </dl>
+    </Preview>
   )
 })
 
-// 243. Medical Profile · 医疗健康体征档案
 export const MedicalProfileDemo = React.memo(() => {
+  const [view, setView] = useState<'Vitals' | 'History'>('Vitals')
   return (
-    <div className="h-full w-full bg-zinc-950 p-3 flex flex-col justify-between">
-      <div className="flex justify-between items-center">
-        <span className="text-xs font-bold text-white">Patient #084</span>
-        <span className="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px]">Vitals Normal</span>
+    <Preview title="Patient 084" controls={<ViewSwitch label="Patient record view" options={['Vitals', 'History']} value={view} onChange={setView} />}>
+      {view === 'Vitals'
+        ? <dl className="grid grid-cols-2 gap-2"><Metric label="Heart rate" value="68 bpm" /><Metric label="SpO₂" value="99%" /></dl>
+        : <dl className={`${panel} ${divided}`}><DetailRow label="Jun 12 · Check-in" value="68 bpm" /><DetailRow label="Jun 5 · Check-in" value="71 bpm" /></dl>}
+      <div className={`${muted} flex items-center gap-1.5 px-1 text-[11px]`}>
+        <Check className="size-3 text-emerald-700 in-[html.dark]:text-emerald-400" /> Recorded at routine check-in
       </div>
-      <div className="grid grid-cols-2 gap-2 text-xs">
-        <div className="p-2 rounded-lg bg-zinc-900 border border-white/10">
-          <div className="text-[10px] text-zinc-400">Heart Rate</div>
-          <div className="font-mono font-bold text-rose-300">68 bpm</div>
-        </div>
-        <div className="p-2 rounded-lg bg-zinc-900 border border-white/10">
-          <div className="text-[10px] text-zinc-400">SpO2</div>
-          <div className="font-mono font-bold text-cyan-300">99%</div>
-        </div>
-      </div>
-    </div>
+    </Preview>
   )
 })
 
-// 244. Project Board · AI 项目看板与任务面板
+const columns = ['To do', 'Doing', 'Done'] as const
+const initialTasks = [
+  { id: 'UI-12', title: 'UI audit', status: 'Doing' },
+  { id: 'UI-13', title: 'Chart labels', status: 'To do' },
+  { id: 'UI-14', title: 'Color tokens', status: 'Done' },
+] satisfies { id: string; title: string; status: typeof columns[number] }[]
+const projectViews = ['Board', 'List'] as const
+
 export const ProjectBoardDemo = React.memo(() => {
-  const [col, setCol] = useState<'Todo' | 'Doing' | 'Done'>('Doing')
+  const [view, setView] = useState<typeof projectViews[number]>('Board')
+  const [tasks, setTasks] = useState<typeof initialTasks>(initialTasks)
+  const move = (id: string) => {
+    setTasks((current) => current.map((task) => task.id === id ? {
+      ...task, status: columns[(columns.indexOf(task.status) + 1) % columns.length],
+    } : task))
+  }
+
   return (
-    <div className="h-full w-full bg-zinc-950 p-3 flex flex-col justify-between">
-      <div className="grid grid-cols-3 gap-1.5 flex-1">
-        {(['Todo', 'Doing', 'Done'] as const).map((c) => (
-          <div key={c} className="rounded-lg bg-zinc-900/70 border border-white/10 p-1.5 flex flex-col gap-1">
-            <span className="text-[9px] font-mono text-zinc-400">{c}</span>
-            {col === c && (
-              <button
-                onClick={() => setCol(c === 'Todo' ? 'Doing' : c === 'Doing' ? 'Done' : 'Todo')}
-                className="p-1.5 rounded bg-indigo-500/25 border border-indigo-400/50 text-left text-[9px] text-white cursor-pointer flex items-center gap-1"
-              >
-                <CheckCircle2 className="w-2.5 h-2.5 text-indigo-300 shrink-0" />
-                <span>UI Audit</span>
+    <Preview title="Release board" controls={<ViewSwitch label="Project view" options={projectViews} value={view} onChange={setView} />}>
+      {view === 'Board' ? (
+        <div className="grid flex-1 grid-cols-3 gap-1.5">
+          {columns.map((column) => (
+            <div key={column} className="min-w-0 rounded-lg border border-zinc-200 bg-zinc-100/80 p-1.5 in-[html.dark]:border-zinc-800 in-[html.dark]:bg-zinc-900">
+              <h4 className={`${muted} mb-1.5 px-0.5 text-[10px] font-medium`}>{column}</h4>
+              {tasks.filter((task) => task.status === column).map((task) => (
+                <button
+                  key={task.id} type="button" onClick={() => move(task.id)}
+                  aria-label={`Move ${task.title} to ${columns[(columns.indexOf(task.status) + 1) % columns.length]}`}
+                  className={`${panel} ${focus} mb-1 flex w-full cursor-pointer items-center justify-between gap-0.5 px-1.5 py-1.5 text-left text-[10px] font-medium leading-tight hover:border-indigo-400`}
+                >
+                  {task.title}<ChevronRight className={`size-3 shrink-0 ${accent}`} />
+                </button>
+              ))}
+            </div>
+          ))}
+        </div>
+      ) : (
+        <ul className={`${panel} ${divided}`}>
+          {tasks.map((task) => (
+            <li key={task.id}>
+              <button type="button" onClick={() => move(task.id)} aria-label={`Move ${task.title} to ${columns[(columns.indexOf(task.status) + 1) % columns.length]}`}
+                className={`${focus} flex w-full cursor-pointer items-center justify-between gap-2 px-2.5 py-1.5 text-left text-[11px]`}>
+                <span className="font-medium">{task.title}</span>
+                <span className={`flex items-center gap-1 ${muted}`}>{task.status}<ArrowRight className="size-3" /></span>
               </button>
-            )}
-          </div>
-        ))}
-      </div>
-      <span className="text-[10px] text-zinc-500 text-center mt-1.5">点击任务卡推进看板列</span>
-    </div>
+            </li>
+          ))}
+        </ul>
+      )}
+    </Preview>
   )
 })
