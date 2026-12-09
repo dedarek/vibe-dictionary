@@ -43,6 +43,7 @@ Run the CLI from the checkout with `node bin/vibe-dict.mjs`, or run `npm link` t
 
 ```bash
 vibe-dict stats
+vibe-dict doctor --json
 vibe-dict list --brand apple --favorites --json
 vibe-dict list --brand apple --offset 20 --limit 20 --json
 vibe-dict show bento-grid
@@ -56,6 +57,8 @@ For a full machine-readable list of allowed assets, pipe `vibe-dict list --json`
 CLI 与 MCP 都按目录顺序分页。查询同一组可用资产时，CLI 使用 `list`，MCP 使用 `list_assets` 并指定 `status: "allowed"`。两端均可省略 `limit` 读取从当前位置到末尾的全部结果。
 
 Run `vibe-dict init` from a project's root to create an empty `vibe-library.json`. You can also place a gallery export there. Running `init` again preserves the existing file. Use `favorite`, `unfavorite`, `delete`, and `restore` with a slug to edit the active library. `vibe-dict stats` prints its path.
+
+Run `vibe-dict doctor` from the consumer project to see which preferences file the tools will read. It checks that file, catalog IDs and slugs, and the packaged source and metadata for each slug using Node alone. Exit status 0 means all checks passed. On status 1, `doctor --json` lists the affected paths and reasons in `issues`. The check is read-only. To rebuild damaged snippets, run `node scripts/generate-snippets.mjs` in the dictionary checkout. Use `npm run verify` there to check freshness and compile the exports.
 
 The CLI and MCP use the same lookup order. An explicit `VIBE_LIBRARY_PATH` takes priority, followed by the nearest `vibe-library.json` in the working directory or its ancestors, then the dictionary checkout. For a desktop MCP client with a different working directory, set `VIBE_LIBRARY_PATH` to the project's absolute file path in the server environment. The catalog and snippet sources always come from the dictionary checkout.
 

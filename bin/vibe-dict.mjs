@@ -2,6 +2,7 @@
 import fs from 'node:fs'
 import { queryAssets } from './catalog-query.mjs'
 import { createCurationStore } from './curation.mjs'
+import { diagnose } from './doctor.mjs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -101,6 +102,7 @@ function printHelp() {
   vibe-dict add <id-or-slug> [--out <dir>]  复制组件真实源码到目标目录 (默认 ./src/components/vibe)
   vibe-dict show <id-or-slug>           查看单个资产详情与 Prompt
   vibe-dict stats [--json]              查看总数 / 允许数 / 收藏数 / 黑名单数
+  vibe-dict doctor [--json]             检查资产目录、源码包与当前项目偏好
   vibe-dict favorite <id-or-slug>       收藏效果
   vibe-dict unfavorite <id-or-slug>     取消收藏
   vibe-dict delete <id-or-slug>         删除并拉黑效果（Agent 严禁使用）
@@ -120,6 +122,23 @@ function main(args) {
   const getOpt = (opt) => {
     const idx = args.indexOf(opt)
     return idx !== -1 && args[idx + 1] ? args[idx + 1] : null
+  }
+
+  if (cmd === 'doctor') {
+    const report = diagnose(ROOT)
+    if (hasFlag('--json')) {
+      console.log(JSON.stringify(report, null, 2))
+    } else {
+      console.log(`资产目录: ${report.catalogFile}（${report.assets ?? '读取失败'}）`)
+      console.log(`有效源码文件: ${report.validSnippets ?? '读取失败'} — ${report.snippetsDir}`)
+      console.log(`偏好文件: ${report.preferencesFile ?? '路径解析失败'}${report.usingEmptyDefaults ? '（使用空偏好）' : ''}`)
+      for (const issue of report.issues) console.log(`[${issue.area}] ${issue.path}: ${issue.message}`)
+      if (report.issues.some(issue => issue.area === 'snippets')) {
+        console.log('修复源码包: 在词典仓库运行 node scripts/generate-snippets.mjs')
+      }
+      console.log(report.ok ? '检查通过' : `发现 ${report.issues.length} 个问题`)
+    }
+    return report.ok ? 0 : 1
   }
 
   const catalog = loadCatalog()

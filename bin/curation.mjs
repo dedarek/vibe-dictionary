@@ -80,7 +80,8 @@ export function createCurationStore(checkout, bySlug) {
   }
 
   return {
-    read: () => read(preferencesFile()),
+    preferencesFile,
+    read: (file = preferencesFile()) => read(file),
     init() {
       const file = explicitFile || path.resolve(filename)
       function existing() {

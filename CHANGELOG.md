@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `vibe-dict doctor [--json]` checks the installed catalog, packaged snippets and active project preferences, and reports file-level diagnostics for local tools and CI.
 - Pull requests to `main` now run the catalog, standalone TSX, CLI/MCP and production Pages checks. Verification identifies any authentic case whose typed pack entry differs from the public catalog.
 - Added Chinese and English entry points, asset contribution instructions, issue and PR templates, and project and vendored license files.
 

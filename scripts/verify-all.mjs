@@ -8,6 +8,7 @@ import React from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import ts from 'typescript'
 import { createServer } from 'vite'
+import { catalogIssues } from '../bin/doctor.mjs'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
 const read = (file) => fs.readFileSync(file, 'utf8')
@@ -16,19 +17,10 @@ const { effects } = readJson(path.join(root, 'src/data/catalog.json'))
 const snippetsDir = path.join(root, 'public/snippets')
 
 function checkCatalog() {
-  const ids = new Set()
-  const slugs = new Set()
-  assert.ok(effects.length, 'Empty catalog')
-  for (const { id, slug } of effects) {
-    assert.ok(Number.isSafeInteger(id) && id > 0, `Invalid catalog ID: ${id}`)
-    assert.match(slug, /^[a-z0-9]+(?:-[a-z0-9]+)*$/)
-    assert.ok(!ids.has(id), `Duplicate catalog ID: ${id}`)
-    assert.ok(!slugs.has(slug), `Duplicate catalog slug: ${slug}`)
-    ids.add(id)
-    slugs.add(slug)
-  }
+  const issues = catalogIssues(effects)
+  assert.equal(issues.length, 0, issues.join('\n'))
   const files = new Set(fs.readdirSync(snippetsDir).filter((file) => file.endsWith('.json')))
-  for (const slug of slugs) assert.ok(files.delete(slug + '.json'), `Missing snippet: ${slug}`)
+  for (const { slug } of effects) assert.ok(files.delete(slug + '.json'), `Missing snippet: ${slug}`)
   assert.equal(files.size, 0, `Orphan snippets: ${[...files].join(', ')}`)
 }
 
@@ -165,10 +157,10 @@ function checkTools(temp) {
   fs.cpSync(path.join(root, 'bin'), path.join(checkout, 'bin'), { recursive: true })
   fs.mkdirSync(path.join(checkout, 'src/data'), { recursive: true })
   fs.copyFileSync(path.join(root, 'src/data/catalog.json'), path.join(checkout, 'src/data/catalog.json'))
-  fs.mkdirSync(path.join(checkout, 'public/snippets'), { recursive: true })
+  const installedSnippets = path.join(checkout, 'public/snippets')
+  fs.cpSync(snippetsDir, installedSnippets, { recursive: true })
   const slug = 'case-apple-control-center'
   const fixture = slug + '.json'
-  fs.copyFileSync(path.join(snippetsDir, fixture), path.join(checkout, 'public/snippets', fixture))
   const defaults = JSON.stringify({ favorites: [slug], deleted: [] })
   const checkoutFile = path.join(checkout, 'vibe-library.json')
   const projectFile = path.join(project, 'vibe-library.json')
@@ -282,6 +274,63 @@ function checkTools(temp) {
   assert.equal(pinned.preferencesFile, checkoutFile)
   assert.equal(JSON.parse(mcp('get_asset_code', { slug }, checkoutFile).content[0].text).status, 'favorite')
   assert.equal(read(checkoutFile), defaults, 'Project commands modified the checkout library')
+
+  fs.writeFileSync(projectFile, imported)
+  const healthy = JSON.parse(cli('doctor', '--json'))
+  assert.equal(healthy.ok, true)
+  assert.deepEqual(healthy.issues, [])
+  assert.equal(healthy.assets, effects.length)
+  assert.equal(healthy.validSnippets, effects.length)
+  assert.equal(healthy.preferencesFile, projectFile)
+  assert.match(cli('doctor'), /检查通过/)
+  const pinnedDoctor = JSON.parse(run('vibe-dict.mjs', ['doctor', '--json'], undefined, nested, checkoutFile))
+  assert.equal(pinnedDoctor.preferencesFile, checkoutFile)
+
+  function failedDoctor() {
+    try {
+      cli('doctor', '--json')
+    } catch (error) {
+      assert.equal(error.status, 1)
+      const report = JSON.parse(error.stdout)
+      assert.equal(report.ok, false)
+      return report
+    }
+    assert.fail('doctor accepted a damaged installation')
+  }
+  const foreignLibrary = JSON.stringify({ favorites: ['retired-demo'], deleted: [999999] })
+  fs.writeFileSync(projectFile, foreignLibrary)
+  const foreign = failedDoctor()
+  assert.deepEqual(foreign.issues.map(issue => issue.message), [
+    'Unknown asset in favorites: retired-demo', 'Unknown asset in deleted: 999999',
+  ])
+  assert.equal(read(projectFile), foreignLibrary)
+  const [missing, malformed, empty, mislabeled] = effects.map(asset => path.join(installedSnippets, asset.slug + '.json'))
+  fs.unlinkSync(missing)
+  fs.writeFileSync(malformed, '{')
+  fs.writeFileSync(empty, JSON.stringify({ ...readJson(empty), code: ' ' }))
+  fs.writeFileSync(mislabeled, JSON.stringify({ ...readJson(mislabeled), slug: 'other' }))
+  const orphan = path.join(installedSnippets, 'orphan-test.json')
+  fs.copyFileSync(path.join(installedSnippets, fixture), orphan)
+  fs.writeFileSync(projectFile, 'broken')
+  const damaged = failedDoctor()
+  assert.equal(damaged.validSnippets, effects.length - 4)
+  assert.deepEqual(damaged.issues.map(issue => issue.path).sort(), [missing, malformed, empty, mislabeled, orphan, projectFile].sort())
+  assert.equal(read(projectFile), 'broken')
+  assert.equal(read(malformed), '{')
+  assert.ok(!fs.existsSync(missing))
+
+  const catalogFile = path.join(checkout, 'src/data/catalog.json')
+  fs.writeFileSync(catalogFile, JSON.stringify({ effects: [...effects, effects[0]] }))
+  const duplicates = failedDoctor().issues.filter(issue => issue.area === 'catalog')
+  assert.equal(duplicates.length, 2)
+  assert.match(duplicates[0].message, /Duplicate catalog ID/)
+  assert.match(duplicates[1].message, /Duplicate catalog slug/)
+  fs.unlinkSync(catalogFile)
+  const incomplete = failedDoctor()
+  assert.equal(incomplete.assets, null)
+  assert.ok(incomplete.issues.some(issue => issue.path === catalogFile))
+  assert.ok(incomplete.issues.some(issue => issue.path === projectFile))
+  console.log('CLI doctor located the active library and reported damaged files without changing them.')
 }
 
 checkCatalog()

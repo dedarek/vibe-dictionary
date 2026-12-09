@@ -1,0 +1,96 @@
+import fs from 'node:fs'
+import path from 'node:path'
+import { createCurationStore } from './curation.mjs'
+
+// These identifiers connect CLI lookups, curation entries and the snippet filenames.
+export function catalogIssues(effects) {
+  if (!Array.isArray(effects) || !effects.length) return ['Expected a non-empty effects array.']
+  const issues = []
+  const ids = new Set()
+  const slugs = new Set()
+  for (const [index, asset] of effects.entries()) {
+    const { id, slug } = asset ?? {}
+    if (!Number.isSafeInteger(id) || id < 1) issues.push(`Invalid catalog ID at effects[${index}].`)
+    else if (ids.has(id)) issues.push(`Duplicate catalog ID: ${id}`)
+    if (typeof slug !== 'string' || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) {
+      issues.push(`Invalid catalog slug at effects[${index}].`)
+    } else if (slugs.has(slug)) issues.push(`Duplicate catalog slug: ${slug}`)
+    ids.add(id)
+    slugs.add(slug)
+  }
+  return issues
+}
+
+function snippetIssue(file, slug) {
+  const snippet = JSON.parse(fs.readFileSync(file, 'utf8'))
+  if (snippet?.slug !== slug) return 'Snippet slug must match its filename.'
+  if (typeof snippet.code !== 'string' || !snippet.code.trim()) return 'Missing TSX source.'
+  if (typeof snippet.componentName !== 'string' || !snippet.componentName.trim()) return 'Missing component name.'
+  if (!['demo', 'boardui'].includes(snippet.sourceType)) return 'Unknown snippet source type.'
+  if (!Array.isArray(snippet.dependencies) || !snippet.dependencies.every(dep => typeof dep === 'string' && dep.trim())) {
+    return 'Invalid snippet dependencies.'
+  }
+}
+
+export function diagnose(root) {
+  const catalogFile = path.join(root, 'src/data/catalog.json')
+  const snippetsDir = path.join(root, 'public/snippets')
+  const issues = []
+  const report = { catalogFile, assets: null, snippetsDir, validSnippets: null, preferencesFile: null, usingEmptyDefaults: false, issues }
+  let bySlug
+  try {
+    const catalog = JSON.parse(fs.readFileSync(catalogFile, 'utf8'))
+    const errors = catalogIssues(catalog?.effects)
+    for (const message of errors) issues.push({ area: 'catalog', path: catalogFile, message })
+    if (!errors.length) {
+      bySlug = new Map(catalog.effects.map(asset => [asset.slug, asset]))
+      report.assets = bySlug.size
+    }
+  } catch (error) {
+    issues.push({ area: 'catalog', path: catalogFile, message: error.message })
+  }
+
+  try {
+    const files = fs.readdirSync(snippetsDir).filter(name => name.endsWith('.json'))
+    const missing = new Set(bySlug?.keys())
+    report.validSnippets = 0
+    for (const name of files) {
+      const file = path.join(snippetsDir, name)
+      const slug = name.slice(0, -5)
+      if (bySlug && !missing.delete(slug)) {
+        issues.push({ area: 'snippets', path: file, message: 'Orphan snippet.' })
+        continue
+      }
+      try {
+        const message = snippetIssue(file, slug)
+        if (message) issues.push({ area: 'snippets', path: file, message })
+        else report.validSnippets++
+      } catch (error) {
+        issues.push({ area: 'snippets', path: file, message: error.message })
+      }
+    }
+    for (const slug of missing) {
+      issues.push({ area: 'snippets', path: path.join(snippetsDir, slug + '.json'), message: 'Missing snippet.' })
+    }
+  } catch (error) {
+    issues.push({ area: 'snippets', path: snippetsDir, message: error.message })
+  }
+
+  try {
+    const store = createCurationStore(root, bySlug ?? new Map())
+    report.preferencesFile = store.preferencesFile()
+    const { favorites, deleted } = store.read(report.preferencesFile)
+    report.usingEmptyDefaults = !fs.existsSync(report.preferencesFile)
+    if (bySlug) {
+      const ids = new Set(Array.from(bySlug.values(), asset => asset.id))
+      for (const [field, entries] of Object.entries({ favorites, deleted })) {
+        for (const entry of entries) {
+          if (!ids.has(entry)) issues.push({ area: 'preferences', path: report.preferencesFile, message: `Unknown asset in ${field}: ${entry}` })
+        }
+      }
+    }
+  } catch (error) {
+    issues.push({ area: 'preferences', path: report.preferencesFile ?? error.path, message: error.message })
+  }
+  return { ok: issues.length === 0, ...report }
+}
