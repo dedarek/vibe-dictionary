@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import path from 'node:path'
+import { gzipSync } from 'node:zlib'
 
 const dist = process.argv[2] ?? 'dist'
 const manifest = JSON.parse(fs.readFileSync(path.join(dist, '.vite/manifest.json'), 'utf8'))
@@ -51,20 +52,40 @@ console.log(`Verified independent production loading for ${brandPacks.length} au
 
 // Check the browser's import graph. Lucide retains each component's display
 // name in production so these checks survive minification and hashed filenames.
-const apple = dependencies('src/demos/BigTechAuthenticCasesDemos.tsx', new Set(preview))
+const applePack = 'src/demos/BigTechAuthenticCasesDemos.tsx'
+const apple = dependencies(applePack, new Set(preview))
+const landing = dependencies(applePack, new Set(initial))
+dependencies('src/demos/VisualStyleDemos.tsx', landing)
 const icons = Object.keys(manifest).find(key => manifest[key].name === 'icons')
+const demoIcons = Object.keys(manifest).find(key => manifest[key].name === 'icons-demos')
 assert.ok(icons && initial.has(icons) && apple.has(icons), 'Gallery and Apple should reuse the icon chunk')
+assert.ok(demoIcons && !landing.has(demoIcons) && !apple.has(demoIcons), 'Startup loads icons used only in other demos')
 const bundle = key => fs.readFileSync(path.join(dist, manifest[key].file), 'utf8')
 const kit = 'src/data/designKit.ts'
 assert.ok(manifest[kit]?.isDynamicEntry && [...dependencies(kit)].some(key => bundle(key).includes('deflate-raw')),
   'Expected native ZIP compression in the on-demand kit')
 assert.ok(![...initial, ...preview].some(key => bundle(key).includes('deflate-raw')), 'Startup loads kit compression')
 assert.ok(bundle(icons).includes('"Wifi"'), 'Expected the reused Wi-Fi glyph in shared icons')
+assert.ok(bundle(demoIcons).includes('"GitPullRequest"') && !bundle(icons).includes('"GitPullRequest"'),
+  'The pull request glyph belongs with the deferred demos')
+for (const pack of ['GitHub', 'OpenAI']) {
+  assert.ok(dependencies(`src/demos/authentic/${pack}.tsx`).has(demoIcons), `${pack} must reuse the deferred icons`)
+}
+for (const group of [icons, demoIcons]) {
+  assert.equal((bundle(group).match(/@license lucide-react\b/g) ?? []).length, 1,
+    'Keep one Lucide license banner per shared icon chunk')
+}
 assert.ok([...apple].some(key => bundle(key).includes('"BatteryFull"')), 'Missing Apple battery glyph')
 assert.ok(![...initial].some(key => bundle(key).includes('"BatteryFull"')), 'Gallery startup loads the Apple battery glyph')
-for (const [label, keys] of [['Gallery startup', initial], ['Apple Control Center cold preview', apple]]) {
-  const bytes = [...keys].reduce((sum, key) => sum + fs.statSync(path.join(dist, manifest[key].file)).size, 0)
-  console.log(`${label}: ${bytes} JS bytes in ${keys.size} files.`)
+for (const [label, keys] of [
+  ['Gallery startup', initial],
+  ['Default gallery with nearby cards', landing],
+  ['Apple Control Center cold preview', apple],
+]) {
+  const files = [...keys].map(key => fs.readFileSync(path.join(dist, manifest[key].file)))
+  const bytes = files.reduce((sum, file) => sum + file.length, 0)
+  const gzip = files.reduce((sum, file) => sum + gzipSync(file).length, 0)
+  console.log(`${label}: ${bytes} JS bytes (${gzip} gzipped) in ${files.length} files.`)
 }
 
 // A brand can pull another brand's CSS through a shared JS dependency.

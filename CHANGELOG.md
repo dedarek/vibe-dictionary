@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- The gallery and its default Apple previews share a smaller Lucide icon bundle. Opening GitHub Pull Request Checks loads the remaining shared icons on demand.
+
 - The settings plan card uses a 1280 px WebP, reducing the artwork download from 7.3 MiB to 430 KiB. Its WebGL flame pauses offscreen and shows a still frame when reduced motion is enabled.
 
 - MCP `get_asset_code` lists each component's license notices. Clients can read each distinct notice once via `resources/read` and save it at the same relative path used by the CLI installer.

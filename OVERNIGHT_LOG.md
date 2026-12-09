@@ -175,3 +175,6 @@ All 404 snippets, offline CLI/MCP, TypeScript, production and Pages checks passe
 Iteration 60 — The settings plan card loads a local 1280 px WebP and pauses its WebGL flame when the artwork leaves the viewport.
 The artwork request fell from 7,690,772 to 440,640 bytes (94.3%). Desktop light resumed after scrolling back, and mobile dark drew one frame with reduced motion enabled.
 All 404 snippets, offline CLI/MCP, TypeScript, production and Pages checks passed. Stats: 404 allowed, 0 favorites, 0 banned.
+Iteration 61 — The default Apple gallery loads its shared Lucide icons first and fetches the other shared glyphs when a demo needs them.
+The initial icon bundle fell from 6,396 to 3,116 gzip bytes (51.3%). The desktop landing view loaded 11 JS files in both builds, and mobile dark Control Center toggled Wi-Fi using only the initial icon bundle.
+All 404 snippets, offline CLI/MCP, TypeScript, production and Pages checks passed. Stats: 404 allowed, 0 favorites, 0 banned.

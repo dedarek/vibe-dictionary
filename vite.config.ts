@@ -90,6 +90,7 @@ function preferencesApiPlugin(): Plugin {
 export default defineConfig({
   base: process.env.GITHUB_PAGES ? '/vibe-dictionary/' : '/',
   plugins: [react(), tailwindcss(), catalogViewsPlugin(), preferencesApiPlugin(), shadcnRegistry(__dirname, assets)],
+  esbuild: { legalComments: 'eof' },
   build: {
     rollupOptions: {
       input: { gallery: path.resolve(__dirname, 'index.html'), preview: path.resolve(__dirname, 'preview.html') },
