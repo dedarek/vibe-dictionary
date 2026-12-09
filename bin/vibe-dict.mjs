@@ -2,6 +2,7 @@
 import fs from 'node:fs'
 import { addComponent } from './add-component.mjs'
 import { queryAssets } from './catalog-query.mjs'
+import { createCatalogSearch } from './catalog-search.mjs'
 import { createCurationStore } from './curation.mjs'
 import { diagnose } from './doctor.mjs'
 import path from 'node:path'
@@ -217,10 +218,10 @@ function main(args) {
       brand: getOpt('--brand'),
       tag: getOpt('--tag'),
       category: getOpt('--category'),
-      query: getOpt('--search'),
+      query: getOpt('--search') ?? '',
       offset: pageOption('--offset', 0),
       limit: pageOption('--limit', 1),
-    })
+    }, createCatalogSearch(catalog.categories))
 
     if (hasFlag('--json')) {
       console.log(

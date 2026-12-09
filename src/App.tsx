@@ -4,7 +4,8 @@ import {
   Search, Sparkles, Command, X, Copy, Check, Star, RotateCcw,
   Menu, ChevronDown, LayoutGrid, Layers, Ban, Sun, Moon, SlidersHorizontal
 } from 'lucide-react'
-import { CATEGORIES, EFFECTS, type EffectItem } from './data/effects'
+import { CATEGORIES, EFFECTS, matchQuery, type EffectItem } from './data/effects'
+import { normalizeTag } from '../bin/catalog-search.mjs'
 import { EffectCard } from './components/EffectCard'
 import { CurationDeck } from './components/CurationDeck'
 import { GlobalCommandPalette } from './components/GlobalCommandPalette'
@@ -76,64 +77,6 @@ const PACK_SECTIONS: Array<{ key: FilterKey; label: string; subtitle: string }> 
   { key: 'pack:bits', label: '高交互动效组件', subtitle: 'Text, Tilt & Kinetic UI (25)' },
   { key: 'pack:bigtech', label: '现代产品交互模式', subtitle: 'Modern Product Patterns (25)' },
 ]
-
-const TAG_SYNONYMS: Record<string, string> = {
-  forms: '表单',
-  form: '表单',
-  input: '表单',
-  inputs: '表单',
-  motion: '动效',
-  animation: '动效',
-  spring: '动效',
-  navigation: '导航',
-  nav: '导航',
-  cards: '卡片',
-  card: '卡片',
-  bento: '布局',
-  layout: '布局',
-  grid: '布局',
-  glass: '玻璃质感',
-  translucency: '玻璃质感',
-  slider: '滑块',
-  sliders: '滑块',
-  range: '滑块',
-  text: '排版',
-  typography: '排版',
-  charts: '数据图表',
-  chart: '数据图表',
-  ai: 'AI 智能体',
-  agent: 'AI 智能体',
-  chat: 'AI 智能体',
-  feedback: '反馈',
-  toast: '反馈',
-  alert: '反馈',
-  alerts: '反馈',
-  switch: '控件',
-  toggle: '控件',
-  button: '控件',
-  buttons: '控件',
-  table: '表格筛选',
-  filter: '表格筛选',
-  filters: '表格筛选',
-  status: '状态',
-  badge: '状态',
-  badges: '状态',
-  code: '代码/CLI',
-  cli: '代码/CLI',
-  image: '图片媒体',
-  media: '图片媒体',
-  '交互手感': '交互手感',
-  '视觉风格': '视觉风格',
-  '光影质感': '光影质感',
-  '鼠标交互': '鼠标交互',
-  'UX 原理': 'UX 原理',
-  '原版源码': '原版源码',
-}
-
-function normalizeTag(raw: string): string {
-  const key = raw.trim().toLowerCase()
-  return TAG_SYNONYMS[key] || TAG_SYNONYMS[raw.trim()] || raw.trim()
-}
 
 function matchesFilter(e: EffectItem, key: FilterKey): boolean {
   if (key === 'all') return true
@@ -264,14 +207,17 @@ export function App() {
     setSelectedFilter('all')
     setActiveTag(null)
     setViewMode('grid')
-    setSearchQuery('')
+    setSearchQuery(`#${effect.id}`)
     setHighlightedId(effect.id)
-    setTimeout(() => {
-      const el = document.getElementById(effect.slug)
-      el?.scrollIntoView({ behavior: 'smooth', block: 'center' })
-    }, 60)
-    setTimeout(() => setHighlightedId(null), 2200)
+    window.scrollTo({ top: 0, behavior: 'instant' })
   }, [])
+
+  useEffect(() => {
+    if (highlightedId === null) return
+    document.querySelector<HTMLElement>(`article[data-effect-id="${highlightedId}"]`)?.focus({ preventScroll: true })
+    const timer = window.setTimeout(() => setHighlightedId(null), 2200)
+    return () => window.clearTimeout(timer)
+  }, [highlightedId])
 
   const selectFilter = useCallback((key: FilterKey) => {
     setSelectedFilter(key)
@@ -291,10 +237,10 @@ export function App() {
   )
 
   const sectionBaseEffects = useMemo(() => {
-    if (selectedFilter === 'banned') return []
+    if (selectedFilter === 'banned') return bannedEffects
     if (selectedFilter === 'favorites') return allowedEffects.filter((e) => favoriteIds.has(e.id))
     return allowedEffects.filter((e) => matchesFilter(e, selectedFilter))
-  }, [allowedEffects, favoriteIds, selectedFilter])
+  }, [allowedEffects, bannedEffects, favoriteIds, selectedFilter])
 
   const availableTags = useMemo(() => {
     const counts = new Map<string, number>()
@@ -317,19 +263,10 @@ export function App() {
   const selectedMoreTag = moreTags.some(({ tag }) => tag === activeTag) ? activeTag : null
 
   const filteredEffects = useMemo(() => {
-    const q = searchQuery.trim().toLowerCase()
-    return sectionBaseEffects.filter((e) => {
-      if (activeTag && !(e.tags || []).some((t) => normalizeTag(t) === activeTag)) return false
-      if (!q) return true
-      return (
-        e.name.toLowerCase().includes(q) ||
-        e.description.toLowerCase().includes(q) ||
-        (e.aliases && e.aliases.some((a) => a.toLowerCase().includes(q))) ||
-        (e.tags && e.tags.some((t) => t.toLowerCase().includes(q) || normalizeTag(t).toLowerCase().includes(q))) ||
-        (e.brands && e.brands.some((b) => b.toLowerCase().includes(q))) ||
-        String(e.id) === q
-      )
-    })
+    const matches = matchQuery(searchQuery)
+    return sectionBaseEffects.filter(e => matches(e) && (
+      !activeTag || e.tags?.some(t => normalizeTag(t) === activeTag)
+    ))
   }, [sectionBaseEffects, activeTag, searchQuery])
 
   const activeHeader = useMemo(() => {
@@ -558,11 +495,13 @@ export function App() {
               <input
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="筛选词条 / 标签..."
+                aria-label="筛选当前分组"
+                placeholder="筛选当前分组"
                 className="w-full pl-8 pr-7 py-1.5 rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-white/[0.08] focus:border-zinc-400 dark:focus:border-zinc-500 text-xs text-zinc-900 dark:text-white outline-none placeholder:text-zinc-400 dark:placeholder:text-zinc-500"
               />
               {searchQuery && (
                 <button
+                  aria-label="清除筛选文字"
                   onClick={() => setSearchQuery('')}
                   className="absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-900 dark:hover:text-white cursor-pointer"
                 >
@@ -714,13 +653,13 @@ export function App() {
                     这里的效果在浏览中隐藏，且通过 <code className="text-zinc-800 dark:text-zinc-200">vibe-dict prompt</code> 会显式禁止 Agent 使用
                   </p>
                 </div>
-                <span className="text-xs font-mono text-zinc-500">{bannedEffects.length} 项</span>
+                <span className="text-xs font-mono text-zinc-500">{filteredEffects.length} 项</span>
               </div>
-              {bannedEffects.length === 0 ? (
-                <div className="py-16 text-center text-sm text-zinc-500">当前没有被拉黑的设计效果</div>
+              {filteredEffects.length === 0 ? (
+                <div className="py-16 text-center text-sm text-zinc-500">{bannedEffects.length ? '没有匹配的黑名单资产' : '当前没有被拉黑的设计效果'}</div>
               ) : (
                 <div className="space-y-2">
-                  {bannedEffects.map((e) => (
+                  {filteredEffects.map((e) => (
                     <div
                       key={e.id}
                       className="px-4 py-3 rounded-xl bg-white dark:bg-[#111114] border border-zinc-200 dark:border-white/[0.07] flex items-center justify-between gap-4"
@@ -756,7 +695,7 @@ export function App() {
           ) : groupedSections.length === 0 ? (
             <div className="py-24 text-center">
               <p className="text-sm text-zinc-500 dark:text-zinc-400">
-                {selectedFilter === 'favorites'
+                {selectedFilter === 'favorites' && !sectionBaseEffects.length
                   ? '暂无收藏的设计效果，点击卡片右下角星标即可收藏'
                   : '没有找到匹配的动效词条'}
               </p>

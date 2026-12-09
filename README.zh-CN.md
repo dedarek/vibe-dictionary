@@ -43,6 +43,8 @@ vibe-dict add case-apple-control-center --out ./src/components/vibe
 vibe-dict stats
 ```
 
+用 `vibe-dict list --search "苹果 滑块"` 可组合品牌和标签，输入 `"#403"` 可按编号精确查找。多个词可以分别出现在名称、描述、交互提示或其他目录字段中。画廊搜索限定在当前分组，「跳转」搜索全部可用资产，MCP 的 `search_assets` 也使用同一套匹配规则。
+
 运行 `vibe-dict add case-apple-control-center --dry-run --json` 可预览目标路径、导入语句和依赖。这个案例安装到 `CaseAppleControlCenter.tsx`，命名导出为 `AppleControlCenter`。输出的导入语句以组件所在目录为起点。请在应用中安装列出的依赖，并配置 Tailwind CSS 扫描组件源码。
 
 去掉 `--dry-run` 即可安装。源码一致时跳过写入。有本地修改时保留文件，JSON 返回 `action: "conflict"`，退出码为 1。用 `--force --dry-run` 可预览替换，用 `--force` 执行替换。各模式均遵循项目黑名单。

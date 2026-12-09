@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Search across catalog fields with multiple terms or jump to an exact ID such as `#403` in the gallery, command palette, CLI and MCP.
+
 - MCP `get_asset_code` supports UTF-8 source pages for large snippets. Pass `pageBytes` to start and `cursor` to resume. Cursors detect source changes between reads.
 
 - CLI `add` preserves edited components, skips identical files, and prints the named import and dependencies. Use `--dry-run --json` to preview installation or `--force` to replace an edited file.

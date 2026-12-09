@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useMemo } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Search, X, ArrowRight, Star } from 'lucide-react'
-import { EFFECTS, CATEGORIES, type EffectItem } from '../data/effects'
+import { EFFECTS, CATEGORIES, matchQuery, type EffectItem } from '../data/effects'
 
 interface GlobalCommandPaletteProps {
   open: boolean
@@ -26,25 +26,14 @@ export const GlobalCommandPalette: React.FC<GlobalCommandPaletteProps> = ({
 
   const catMap = useMemo(() => {
     const m: Record<string, string> = {}
-    for (const c of CATEGORIES) m[c.id] = `${c.number}、${c.title}`
+    for (const c of CATEGORIES) m[c.id] = c.title
     return m
   }, [])
 
   const results = useMemo(() => {
-    const q = query.trim().toLowerCase()
-    const allowed = EFFECTS.filter((e) => !deletedIds.has(e.id))
-    if (!q) return allowed.slice(0, 16)
-    return allowed.filter(
-      (e) =>
-        e.name.toLowerCase().includes(q) ||
-        e.description.toLowerCase().includes(q) ||
-        (e.aliases && e.aliases.some((a) => a.toLowerCase().includes(q))) ||
-        (e.tags && e.tags.some((t) => t.toLowerCase().includes(q))) ||
-        (e.brands && e.brands.some((b) => b.toLowerCase().includes(q))) ||
-        String(e.id) === q ||
-        catMap[e.category]?.toLowerCase().includes(q)
-    )
-  }, [query, catMap, deletedIds])
+    const allowed = EFFECTS.filter(e => !deletedIds.has(e.id))
+    return query.trim() ? allowed.filter(matchQuery(query)) : allowed.slice(0, 16)
+  }, [query, deletedIds])
 
   return (
     <AnimatePresence>
@@ -71,16 +60,18 @@ export const GlobalCommandPalette: React.FC<GlobalCommandPaletteProps> = ({
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 onKeyDown={(e) => {
+                  if (e.nativeEvent.isComposing || e.nativeEvent.keyCode === 229) return
                   if (e.key === 'Escape') onClose()
                   if (e.key === 'Enter' && results[0]) {
                     onSelect(results[0])
                     onClose()
                   }
                 }}
-                placeholder="搜索 244 个设计资产（如 apple、openai、数据图表、Hitstop）..."
+                aria-label="搜索全部可用资产"
+                placeholder="搜索全部可用资产"
                 className="flex-1 bg-transparent text-sm text-zinc-900 dark:text-white outline-none placeholder:text-zinc-400 dark:placeholder:text-zinc-500"
               />
-              <button onClick={onClose} className="text-zinc-400 hover:text-zinc-900 dark:hover:text-white cursor-pointer">
+              <button aria-label="关闭搜索" onClick={onClose} className="text-zinc-400 hover:text-zinc-900 dark:hover:text-white cursor-pointer">
                 <X className="w-4 h-4" />
               </button>
             </div>

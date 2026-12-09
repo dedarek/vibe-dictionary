@@ -3,12 +3,12 @@ export function assetStatus(asset, library) {
   return library.favorites.has(asset.id) ? 'favorite' : 'allowed'
 }
 
-export function queryAssets(effects, library, { category, brand, tag, status = 'all', query, offset = 0, limit }) {
+export function queryAssets(effects, library, { category, brand, tag, status = 'all', query, offset = 0, limit }, matchQuery) {
   const normalize = (text) => text?.trim().toLowerCase()
   const categoryKey = normalize(category)
   const brandKey = normalize(brand)
   const tagKey = normalize(tag)
-  const needle = normalize(query)
+  const matchesText = matchQuery(query)
 
   const matches = effects.filter((asset) => {
     const state = assetStatus(asset, library)
@@ -17,10 +17,7 @@ export function queryAssets(effects, library, { category, brand, tag, status = '
     if (categoryKey && normalize(asset.category) !== categoryKey) return false
     if (brandKey && !asset.brands?.some((value) => normalize(value) === brandKey)) return false
     if (tagKey && !asset.tags?.some((value) => normalize(value) === tagKey)) return false
-    if (!needle) return true
-    return [asset.slug, asset.name, asset.description, asset.vibePrompt, asset.category,
-      ...(asset.aliases ?? []), ...(asset.brands ?? []), ...(asset.tags ?? []),
-    ].some((value) => normalize(value)?.includes(needle))
+    return matchesText(asset)
   })
   return matches.slice(offset, limit === undefined ? undefined : offset + limit)
 }

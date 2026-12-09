@@ -2,6 +2,7 @@
 import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { assetStatus, queryAssets } from './catalog-query.mjs'
+import { createCatalogSearch } from './catalog-search.mjs'
 import { createCurationStore } from './curation.mjs'
 import fs from 'node:fs'
 import path from 'node:path'
@@ -9,7 +10,8 @@ import { createInterface } from 'node:readline'
 import { fileURLToPath } from 'node:url'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
-const { effects } = JSON.parse(fs.readFileSync(path.join(root, 'src/data/catalog.json'), 'utf8'))
+const { effects, categories } = JSON.parse(fs.readFileSync(path.join(root, 'src/data/catalog.json'), 'utf8'))
+const matchQuery = createCatalogSearch(categories)
 const bySlug = new Map(effects.map((asset) => [asset.slug, asset]))
 const libraryStore = createCurationStore(root, bySlug)
 const versions = ['2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05']
@@ -29,7 +31,7 @@ function assetSummary(asset, library) {
 
 function findAssets(filters) {
   const library = libraryStore.read()
-  return queryAssets(effects, library, filters).map((asset) => assetSummary(asset, library))
+  return queryAssets(effects, library, filters, matchQuery).map((asset) => assetSummary(asset, library))
 }
 
 function designSystemPrompt() {
@@ -171,7 +173,7 @@ const tools = [
   {
     name: 'search_assets',
     description: 'Search names, slugs, descriptions, aliases, prompts, categories, brands, and tags. Results identify banned assets.',
-    inputSchema: inputSchema({ query: describeString('Case-insensitive text to find in the catalog.'), ...pagination }, ['query']),
+    inputSchema: inputSchema({ query: describeString('Space-separated terms across catalog fields, e.g. apple slider. Use #403 for an exact ID.'), ...pagination }, ['query']),
     handler: findAssets,
   },
   {

@@ -66,7 +66,7 @@ Run `vibe-dict add case-apple-control-center --dry-run --json` to see the destin
 
 Run the same command without `--dry-run` to install. The JSON report’s `action` is `create` for a new file or `skip` for identical source. When the destination has different contents, `add` preserves it, reports `conflict` and exits with status 1. Pass `--force` to replace that file, or combine `--force --dry-run` to preview the replacement. Project bans apply to every mode.
 
-For a full machine-readable list of allowed assets, pipe `vibe-dict list --json` to your reader. To page through it, start with `--offset 0 --limit 20` and increase the offset by 20 until a page has fewer than 20 items. Filters apply before pagination, in catalog order. `--search` matches slugs, names, descriptions, aliases, prompts, categories, brands, and tags.
+For a full machine-readable list of allowed assets, pipe `vibe-dict list --json` to your reader. To page through it, start with `--offset 0 --limit 20` and increase the offset by 20 until a page has fewer than 20 items. Filters apply before pagination, in catalog order. `--search` uses the same search as the gallery filter, jump palette, and MCP. Each space-separated term must match the asset, in any order. Terms can match different fields, including interaction hints, category titles and translated tags. Try `vibe-dict list --search "苹果 滑块"` or use `"#403"` for the exact catalog ID. The gallery filter stays within the selected section. The jump palette searches all allowed assets.
 
 CLI 与 MCP 都按目录顺序分页。查询同一组可用资产时，CLI 使用 `list`，MCP 使用 `list_assets` 并指定 `status: "allowed"`。两端均可省略 `limit` 读取从当前位置到末尾的全部结果。
 

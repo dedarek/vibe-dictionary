@@ -291,6 +291,15 @@ function checkTools(temp) {
   assert.ok(searchIds.length > page.offset)
   assert.deepEqual(ids(mcpRows('search_assets', { query: 'CASE-APPLE-', ...page })), searchIds.slice(2, 7))
   assert.deepEqual(cliList('--search', slug).map((asset) => asset.slug), [slug])
+  for (const query of ['  SLIDER　Apple  ', '苹果 滑块', '＃０４０３', 'system-controls 亮度', 'center case apple control']) {
+    const rows = cliList('--search', query)
+    assert.ok(rows.some(asset => asset.slug === slug), `Missing Control Center for ${query}`)
+    assert.deepEqual(ids(mcpRows('search_assets', { query })), ids(rows))
+    assert.deepEqual(ids(mcpRows('search_assets', { query, offset: 1, limit: 2 })), ids(rows.slice(1, 3)))
+  }
+  assert.deepEqual(cliList('--search', '#0403').map(a => a.slug), [slug])
+  assert.deepEqual(cliList('--search', 'apple no-such-control'), [])
+  assert.deepEqual(cliList('--search', '苹果 滑块', '--brand', 'figma'), [])
   for (const args of [['--limit', '0'], ['--offset', '-1'], ['--limit', '1.5'], ['--offset']]) {
     assert.throws(() => cliList(...args), /需要大于或等于/)
   }
@@ -358,6 +367,8 @@ function checkTools(temp) {
   assert.equal(JSON.parse(cli('show', slug)).favorite, false)
   assert.equal(JSON.parse(cli('show', slug)).deleted, true)
   assert.deepEqual(cliList('--search', slug), [])
+  assert.deepEqual(cliList('--search', 'apple #403'), [])
+  assert.equal(mcpRows('search_assets', { query: 'apple #403' })[0].status, 'deleted')
   assert.equal(mcpRows('search_assets', { query: slug })[0].status, 'deleted')
   assert.deepEqual(ids(mcpRows('list_assets', { status: 'allowed' })), ids(effects.filter((asset) => asset.id !== id)))
   assert.throws(() => cli('add', slug, '--out', 'blocked', '--force'), /已被用户拉黑/)

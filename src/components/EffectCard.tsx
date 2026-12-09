@@ -88,6 +88,7 @@ export const EffectCard: React.FC<EffectCardProps> = React.memo(
       <article
         id={effect.slug}
         data-effect-id={effect.id}
+        tabIndex={-1}
         className={`group break-inside-avoid mb-5 rounded-2xl bg-white dark:bg-[#111114] border transition-all duration-200 flex flex-col overflow-hidden ${
           highlighted
             ? 'border-zinc-900 dark:border-zinc-200 ring-2 ring-zinc-900/15 dark:ring-white/20 shadow-lg'

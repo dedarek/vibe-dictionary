@@ -1,3 +1,4 @@
+import { createCatalogSearch } from '../../bin/catalog-search.mjs'
 import catalog from './catalog.json'
 
 export type EffectCategoryId =
@@ -53,3 +54,5 @@ export interface EffectItem {
 
 export const CATEGORIES: EffectCategory[] = catalog.categories as EffectCategory[]
 export const EFFECTS: EffectItem[] = catalog.effects as EffectItem[]
+
+export const matchQuery: (query: string) => (asset: EffectItem) => boolean = createCatalogSearch(CATEGORIES)
