@@ -232,6 +232,14 @@ vibe-dict add --kit ./vibe-design-kit.zip --shared-media
 
 `--kit` 接受画廊 ZIP、CLI ZIP、tarball 和导出目录。命令先核对整包内容和接收项目的禁用项，再按清单顺序把组件 TSX、所需许可和共享图片安装到 `src/components/vibe`。省略 `--shared-media` 时图片内嵌在 TSX 中。项目沿用自己的偏好和 Agent 规则。可用 `--out <目录>` 更改安装位置，也可加 `--from shortlist.json` 指定已审阅的组件与顺序。目标文件有冲突时整批停止，核对本地修改后可用 `--force` 覆盖冲突文件。
 
+安装后保留原设计包，在 CI 中运行以下只读检查。`--out` 与安装目录保持一致。
+
+```sh
+vibe-dict audit --require-kit ./vibe-design-kit.zip --json
+```
+
+命令先按本地词典和项目当前的禁用项核对设计包（目录、ZIP 或 tarball），再逐个检查包内组件是否已安装。漏装项按包内顺序列在 `missingRequested` 中。安装目录里所有可识别组件的源码、引用的图片和所需许可也会逐字节核对。出现差异时退出码为 1。可加 `--require-from shortlist.json` 核对设计包是否与另行审阅的清单顺序一致。
+
 要核对收到的组件及其顺序，在接收项目中运行 `vibe-dict verify-kit ./vibe-design-kit.zip --from shortlist.json --json`。目录和 tarball 同样支持 `--from`。清单为含 `slug` 字段的 JSON 数组，可用 `--from -` 从标准输入读取。重复 slug 以首次出现的位置为准，空清单要求包内组件数为零。匹配时 `selectionMismatch` 为 `null`。有差异时退出码为 1，该字段给出首个差异的位置（从 1 开始）、预期 slug 和实际 slug。某一侧为 `null` 表示该清单已结束。
 
 运行 `vibe-dict audit --out ./design-kit/components --json` 可核对导出的源码和图片字节。若图片缺失或被改动，受影响组件的 `mediaIssues` 会列出文件及原因，命令退出码为 1。

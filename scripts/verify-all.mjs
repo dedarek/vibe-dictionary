@@ -259,27 +259,58 @@ function checkShortlistKit({ project, nested, run }) {
     ['add', '--kit', source, '--out', out, '--json', ...flags], undefined, nested, prefs))
   const rejectsInstall = (source, flags, check) => assert.throws(() => install(source, ...flags), error =>
     error.status === 1 && check(JSON.parse(error.stdout)))
+  const auditKit = (source, ...flags) => JSON.parse(run('vibe-dict.mjs',
+    ['audit', '--require-kit', source, '--out', out, '--json', ...flags], undefined, nested, prefs))
+  const rejectsAudit = (source, flags, check) => assert.throws(() => auditKit(source, ...flags), error =>
+    error.status === 1 && check(JSON.parse(error.stdout)))
   const tarball = destination + '.tgz'
   kit(tarball, file, undefined, '--tarball', '--shared-media', '--lazy', '--component-styles')
+  const zip = destination + '.zip'
+  kit(zip, file, undefined, '--zip')
   assert.deepEqual(install(empty).components, [])
   const plan = install(destination, '--shared-media', '--dry-run')
   assert.deepEqual(plan.components.map(c => c.slug), slugs)
   assert.ok(plan.media.length)
   assert.equal(fs.existsSync(out), false)
+  assert.ok(auditKit(empty).ok)
+  rejectsAudit(destination, [], report => {
+    assert.deepEqual(report.missingRequested.map(item => item.slug), slugs)
+    return !report.ok && !fs.existsSync(out)
+  })
   assert.deepEqual(install(tarball, '--shared-media', '--from', file), { ...plan, dryRun: false })
   assert.ok(install(destination, '--shared-media').components.every(c => c.action === 'skip'))
+  const cleanAudit = auditKit(tarball, '--require-from', file)
+  assert.ok(cleanAudit.ok)
+  assert.deepEqual(cleanAudit.missingRequested, [])
+  assert.deepEqual(cleanAudit.noticeIssues, [])
+  assert.deepEqual(auditKit(zip), cleanAudit)
+  const missing = plan.components[1]
+  fs.unlinkSync(missing.destination)
+  fs.unlinkSync(path.join(out, plan.notices[0].file))
+  fs.unlinkSync(path.join(out, plan.media[0].file))
+  rejectsAudit(destination, [], report => {
+    assert.deepEqual(report.missingRequested, [{ slug: missing.slug, file: path.basename(missing.destination) }])
+    assert.deepEqual(report.components[0].mediaIssues, [{ file: plan.media[0].file, issue: 'missing' }])
+    return !report.ok && report.noticeIssues[0].issue === 'missing'
+  })
+  install(tarball, '--shared-media')
+  assert.deepEqual(auditKit(destination), cleanAudit)
   const local = plan.components[0].destination
   fs.writeFileSync(local, 'local edit')
+  rejectsAudit(zip, [], report => report.components.find(item => item.slug === slugs[0])?.source === 'different')
   rejectsInstall(tarball, [], report => report.components[0].action === 'conflict')
   const wrongOrder = path.join(project, 'reviewed.json')
   fs.writeFileSync(wrongOrder, JSON.stringify([...rows].reverse()))
   rejectsInstall(tarball, ['--from', wrongOrder, '--force'], report => report.selectionMismatch.position === 1)
+  rejectsAudit(tarball, ['--require-from', wrongOrder], report => report.selectionMismatch.position === 1)
   fs.appendFileSync(path.join(destination, 'AGENTS.md'), 'changed')
   rejectsInstall(destination, ['--force'], report => report.issues.some(i => i.file === 'AGENTS.md'))
+  rejectsAudit(destination, [], report => report.issues.some(i => i.file === 'AGENTS.md'))
   assert.equal(read(local), 'local edit')
   assert.equal(read(prefs), original)
   fs.writeFileSync(prefs, JSON.stringify({ favorites: [], deleted: [slugs[1]] }))
   rejectsInstall(tarball, ['--force'], report => report.bannedSlugs.includes(slugs[1]))
+  rejectsAudit(tarball, [], report => report.bannedSlugs.includes(slugs[1]))
   assert.equal(read(local), 'local edit')
   const absent = path.join(project, 'Rejected ranked kit')
   for (const action of [() => kit(absent, file), () => kit(destination, file, undefined, '--check', ...flags)]) {

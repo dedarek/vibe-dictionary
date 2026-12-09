@@ -127,7 +127,7 @@ function printHelp() {
   vibe-dict preset preview <id> [--json] 查看当前项目将发生的状态变化
   vibe-dict preset apply <id> [--expect <revision>] [--json] 用预设替换当前词典的收藏和黑名单
   vibe-dict doctor [--json]             检查资产目录、源码包、许可文件与当前项目偏好
-  vibe-dict audit [--out <dir>] [--require-from <file|->] [--require-favorites] [--require-notices] [--package-json <file>] [--json]
+  vibe-dict audit [--out <dir>] [--require-kit <dir|file.zip|file.tgz>] [--require-from <file|->] [--require-favorites] [--require-notices] [--package-json <file>] [--json]
                                        检查已安装组件，可核对搜索清单、收藏、许可声明和包依赖
   vibe-dict diff <library.json|-> [--json]  对比项目与目标策展，生成可应用的变更清单
   vibe-dict curate <file|-> [--json]    从 JSON 文件或标准输入一次设置多个资产的状态
@@ -335,6 +335,16 @@ function main(args) {
   const from = addOptions?.from ?? auditOptions?.from ?? exportOptions?.from
   const shortlist = from && readShortlist(from, bySlug)
   const library = store.read()
+  let selection = shortlist
+  const receivedKit = addOptions?.kit ?? auditOptions?.kit
+  if (receivedKit) {
+    const { report, assets } = inspectKit(ROOT, catalog.effects, library, receivedKit, shortlist)
+    if (!report.ok) {
+      printKitVerification(report, hasFlag('--json'))
+      return 1
+    }
+    selection = assets
+  }
   if (cmd === 'export-kit') {
     const { output, check } = exportOptions
     const operation = exportOptions.zip || exportOptions.tarball ? exportKitArchive : check ? checkKit : exportKit
@@ -366,7 +376,7 @@ function main(args) {
     return check && !report.ok ? 1 : 0
   }
   if (cmd === 'audit') {
-    const report = auditComponents(ROOT, catalog.effects, library, auditOptions, shortlist)
+    const report = auditComponents(ROOT, catalog.effects, library, auditOptions, selection)
     if (hasFlag('--json')) console.log(JSON.stringify(report, null, 2))
     else printAudit(report)
     return report.ok ? 0 : 1
@@ -535,15 +545,6 @@ Before writing any frontend/UI code, you MUST query the user's curated design li
 
   if (cmd === 'add') {
     const options = addOptions
-    let selection = shortlist
-    if (options.kit) {
-      const { report, assets } = inspectKit(ROOT, catalog.effects, library, options.kit, shortlist)
-      if (!report.ok) {
-        printKitVerification(report, hasFlag('--json'))
-        return 1
-      }
-      selection = assets
-    }
     const assets = options.favorites ? selectedProjectAssets(catalog.effects, library).preferred : selection ?? options.targets.map(target => {
       const eff = resolveEffect(catalog, target)
       if (!eff) throw new Error(`未找到词条: ${target}`)

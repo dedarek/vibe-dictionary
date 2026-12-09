@@ -259,3 +259,6 @@ All 404 snippets, offline CLI/MCP, TypeScript, production build and Pages checks
 Iteration 88 — `vibe-dict add --kit` installs components from a verified gallery ZIP, CLI ZIP, tarball or kit directory into an existing app.
 A gallery ZIP installed all 404 components, 21 shared images and 3 license notices and passed byte-for-byte audit. Directory and tarball tests covered dry runs, replay, local conflicts, tampering, bans and shortlist order.
 All 404 snippets, offline CLI/MCP, TypeScript, production build and Pages checks passed. Stats: 404 allowed, 0 favorites, 0 banned.
+Iteration 89 — `vibe-dict audit --require-kit` checks an installed app against a received directory, ZIP or tarball, including required license notices.
+A CLI ZIP audit passed for 404 components, 21 shared images and 3 notices, identified a removed Apple Control Center TSX by filename, and passed again after reinstall.
+All 404 snippets, offline CLI/MCP, TypeScript, production build and Pages checks passed. Stats: 404 allowed, 0 favorites, 0 banned.

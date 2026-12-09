@@ -50,23 +50,27 @@ export function parseAuditArgs(args) {
   let directory = path.resolve(defaultComponentDirectory)
   let packageJson
   let from
+  let kit
   const requireFavorites = args.includes('--require-favorites')
   const requireNotices = args.includes('--require-notices')
   for (let i = 0; i < args.length; i++) {
     if (['--json', '--require-favorites', '--require-notices'].includes(args[i])) continue
     const option = args[i]
-    if (!['--out', '--package-json', '--require-from'].includes(option) || !args[i + 1] || args[i + 1].startsWith('--')) {
-      throw new Error('用法: vibe-dict audit [--require-from <file|->] [--require-favorites] [--require-notices] [--out <dir>] [--package-json <file>] [--json]')
+    if (!['--out', '--package-json', '--require-from', '--require-kit'].includes(option) || !args[i + 1] || args[i + 1].startsWith('--')) {
+      throw new Error('用法: vibe-dict audit [--require-kit <dir|file.zip|file.tgz>] [--require-from <file|->] [--require-favorites] [--require-notices] [--out <dir>] [--package-json <file>] [--json]')
     }
     const target = args[++i]
     if (option === '--out') directory = path.resolve(target)
     else if (option === '--package-json') packageJson = path.resolve(target)
-    else {
+    else if (option === '--require-kit') {
+      if (kit) throw new Error('--require-kit 只接受一个设计包')
+      kit = target
+    } else {
       if (from) throw new Error('--require-from 只接受一份清单')
       from = target
     }
   }
-  return { directory, packageJson, requireFavorites, requireNotices, from }
+  return { directory, packageJson, requireFavorites, requireNotices: requireNotices || !!kit, from, kit }
 }
 
 export function auditComponents(root, effects, library, { directory, packageJson, requireFavorites, requireNotices }, shortlist) {
