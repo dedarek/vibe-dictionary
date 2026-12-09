@@ -205,3 +205,6 @@ All 404 snippets, offline CLI/MCP, TypeScript, production and Pages checks passe
 Iteration 70 — `vibe-dict export-kit --from` builds a design kit or private npm package from a ranked JSON file or stdin, preserving source project preferences.
 A 404-component npm kit with 21 shared images passed byte-for-byte verification. Regression tests covered duplicate rows, empty lists, reordered selections and bans added after search.
 All 404 snippets, offline CLI/MCP, TypeScript, production and Pages checks passed. Stats: 404 allowed, 0 favorites, 0 banned.
+Iteration 71 — MCP get_install_manifest returns filenames, named exports, dependencies and license URIs for a ranked shortlist in one call.
+The manifest matched the CLI install plan for all 404 components. Three components installed from its resource URIs passed source and license audit.
+Snippet sync, TypeScript, production build and Pages checks passed. Stats: 404 allowed, 0 favorites, 0 banned.

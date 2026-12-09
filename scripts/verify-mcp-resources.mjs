@@ -19,6 +19,7 @@ export function checkMcpResources({ effects, project, nested, run, installedSnip
   const uriFor = slug => `vibe://components/${slug}.tsx`
   const read = uri => ['resources/read', { uri }]
   const slugs = effects.map(asset => asset.slug)
+  const manifest = assets => ['tools/call', { name: 'get_install_manifest', arguments: { assets } }]
   select(slugs, [])
   const [template, imageTemplate, licenseTemplate] = call('resources/templates/list').result.resourceTemplates
   assert.equal(template.uriTemplate, uriFor('{slug}'))
@@ -46,6 +47,43 @@ export function checkMcpResources({ effects, project, nested, run, installedSnip
 
   select([], [])
   assert.deepEqual(call('resources/list').result.resources.map(r => r.uri), [rules])
+  const plan = rows => JSON.parse(call(...manifest(rows)).result.content[0].text)
+  const allRows = slugs.map(slug => ({ slug }))
+  const expected = JSON.parse(run('vibe-dict.mjs', ['add', '--from', '-', '--dry-run', '--json'], JSON.stringify(allRows), nested, prefs))
+  const all = plan(allRows)
+  assert.deepEqual(all.components, expected.components.map(item => ({
+    slug: item.slug, file: path.basename(item.destination), uri: uriFor(item.slug),
+    componentName: item.componentName, dependencies: item.dependencies,
+  })))
+  assert.deepEqual(all.dependencies, expected.dependencies)
+  assert.deepEqual(all.notices, expected.notices.map(({ file }) => ({ file, uri: 'vibe://' + file })))
+  assert.deepEqual(plan([]), { components: [], dependencies: [], notices: [] })
+
+  const directory = path.join(project, 'mcp-manifest-install')
+  const picks = ['token-input', 'masonry-layout', 'case-apple-control-center']
+  const rows = picks.map(slug => ({ slug, status: 'allowed' }))
+  const selected = plan([...rows, rows[0]])
+  assert.deepEqual(selected.components.map(item => item.slug), picks)
+  const files = [...selected.components, ...selected.notices]
+  const resources = session(files.map(({ uri }) => read(uri)))
+  for (const [index, { file, uri }] of files.entries()) {
+    const [resource] = resources[index].result.contents
+    assert.equal(resource.uri, uri)
+    const target = path.join(directory, file)
+    fs.mkdirSync(path.dirname(target), { recursive: true })
+    fs.writeFileSync(target, resource.text, { flag: 'wx' })
+  }
+  const audit = JSON.parse(run('vibe-dict.mjs', ['audit', '--out', directory, '--require-from', '-', '--require-notices', '--json'],
+    JSON.stringify(rows), nested, prefs))
+  assert.ok(audit.ok && audit.components.length === picks.length)
+  assert.equal(fs.readFileSync(prefs, 'utf8'), JSON.stringify({ favorites: [], deleted: [] }))
+  for (const invalid of [null, [null], [{}], [{ slug: 'unknown-asset' }]]) {
+    assert.equal(call(...manifest(invalid)).result.isError, true)
+  }
+  select([], [picks[2]])
+  assert.match(call(...manifest(rows)).result.content[0].text, /banned.*case-apple-control-center/)
+  select([], [])
+  console.log(`MCP install manifest matched the CLI plan for ${slugs.length} components. Audit passed for three components installed from manifest URIs with their notices.`)
   const sharedCode = (slug, args = {}) => ['tools/call', { name: 'get_asset_code', arguments: { slug, mediaMode: 'shared', ...args } }]
   let imageComponents = 0
   let embeddedBytes = 0
@@ -130,6 +168,11 @@ export function checkMcpResources({ effects, project, nested, run, installedSnip
     // An edit to metadata alone leaves the TSX and its media hashes intact.
     fs.writeFileSync(snippetFile, JSON.stringify({ ...JSON.parse(originalSnippet), componentName: 'Edited' }))
     fs.appendFileSync(licenseFile, 'edited notice')
+    for (const [asset, diagnostic] of [[slug, /masonry-layout\.json: SHA-256/], ['token-input', /LICENSE: SHA-256/]]) {
+      const reply = call(...manifest([{ slug: asset }]))
+      assert.equal(reply.result.isError, true)
+      assert.match(reply.result.content[0].text, diagnostic)
+    }
     const [embedded, shared, resumed, source, image, license, details] = session([
       sharedCode(slug, { mediaMode: 'embedded' }), sharedCode(slug), sharedCode(slug, cursorArgs),
       read(uriFor(slug)), read(uri), licenseRead,

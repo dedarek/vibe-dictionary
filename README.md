@@ -297,6 +297,7 @@ args = ["/absolute/path/to/vibe-dictionary/bin/vibe-dict-mcp.mjs"]
 | `list_assets` | Filter by `category`, `brand`, `tag`, or `status`, then page with optional `offset` and `limit`. Pass `"availableDependencies":["react","tailwindcss"]` to limit results to components requiring only those packages. Status defaults to `all` and accepts `favorite`, `allowed`, or `deleted`. `allowed` includes favorites. Add `countBy` (`brand`, `category` or `tag`) to page through filter values and counts. |
 | `search_assets` | Search catalog text with `query`. Accepts the same filters, counts and pagination as `list_assets`. For example, `{"query":"slider","countBy":"brand","status":"allowed"}` shows which brands have matching permitted assets. |
 | `get_asset_details` | Pass a `slug` to read the catalog entry, interaction hint, implementation prompt and current project status. This reads only the catalog and preferences, including for banned assets. |
+| `get_install_manifest` | Pass search or list rows as `assets`, for example `{"assets":[{"slug":"token-input"},{"slug":"case-apple-control-center"}]}`. The result gives the TSX filename and named export for each distinct component in selection order, plus combined dependencies and license notices. |
 | `get_design_system_prompt` | Pass `{"format":"compact"}` for the gallery’s Markdown rules. Omit `format` or use `"full"` to list all allowed entries as well. |
 | `get_asset_code` | For an allowed or favorite `slug`, read metadata and TSX. Set `mediaMode` to `"shared"` to fetch images separately. Supply `pageBytes` for a source page or `cursor` to resume. A project ban returns a tool error on both full and paged reads. |
 | `curate_assets` | Apply the JSON object from `vibe-dict diff --json` or supply explicit status changes. An empty list makes no changes. |
@@ -305,6 +306,8 @@ args = ["/absolute/path/to/vibe-dictionary/bin/vibe-dict-mcp.mjs"]
 | `apply_preset` | Pass an `id` to replace both lists for the installed catalog. Supply the preview's `revision` as `expectedRevision` to check the reviewed changes. |
 | `toggle_favorite` | `slug` adds or removes a favorite. Use `curate_assets` with `to: "allowed"` to restore a banned asset first. |
 | `ban_asset` | `slug` bans an asset, removes its favorite status, and saves the change. |
+
+To install a shortlist through MCP, pass the rows from `search_assets` (include the `slug` field) to `get_install_manifest`. The tool checks current project bans and verifies the selected snippets and notices. For each entry in `components` and `notices`, read its `uri` with `resources/read` and save `contents[0].text` at its `file` relative to your component directory. Images are embedded in the TSX. Use `vibe-dict audit --out <dir> --require-from shortlist.json --require-notices` to check the installed files.
 
 For large components, call `get_asset_code` with `{"slug":"chat-starter","pageBytes":8192}`. Append the returned `code` string as-is. For each subsequent call, send the same slug and the previous `page.nextCursor` as `cursor`. Stop at `null`. Each page contains up to the requested number of UTF-8 source bytes (minimum budget 4). Metadata and JSON encoding add to the response size. The cursor keeps the byte budget and can be retried across server restarts. If the source changes, discard the partial result and start a new read.
 

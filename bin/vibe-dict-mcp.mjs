@@ -6,7 +6,10 @@ import { createCurationStore } from './curation.mjs'
 import { batchInput } from './curation-batch.mjs'
 import { compactRules, selectedAssets } from './curation-rules.mjs'
 import { listPresets, usePreset } from './presets.mjs'
-import { componentMediaUri, createProjectResources, noticeReference, readMcpSnippet, ResourceError } from './mcp-resources.mjs'
+import { componentMediaUri, componentSourceUri, createProjectResources, noticeReference, readMcpSnippet, ResourceError } from './mcp-resources.mjs'
+import { componentBasename } from './component-source.mjs'
+import { integrityFile, readIntegrityManifest, readVerifiedAsset } from './asset-integrity.mjs'
+import { resolveShortlist } from './shortlist.mjs'
 import { componentNotices } from './component-notices.mjs'
 import { kitComponent } from './kit-format.mjs'
 import { mediaMimeType, withSharedMedia } from './shared-media.mjs'
@@ -139,6 +142,30 @@ function getAssetCode({ slug, pageBytes, cursor, mediaMode }) {
   return result
 }
 
+function getInstallManifest({ assets }) {
+  const selection = resolveShortlist(assets, bySlug)
+  const { deleted } = libraryStore.read()
+  const banned = selection.find(asset => deleted.has(asset.id))
+  if (banned) throw new Error(`Source is banned by project curation: ${banned.slug}`)
+
+  const digests = selection.length ? readIntegrityManifest(path.join(root, integrityFile)) : null
+  const requiredNotices = new Set()
+  const components = selection.map(({ slug }) => {
+    const snippet = readMcpSnippet(root, slug, digests)
+    for (const notice of componentNotices(snippet)) requiredNotices.add(notice)
+    return {
+      slug, file: componentBasename(slug) + '.tsx', uri: componentSourceUri(slug),
+      componentName: snippet.componentName, dependencies: snippet.dependencies,
+    }
+  })
+  const notices = Array.from(requiredNotices, notice => {
+    readVerifiedAsset(root, notice.source, digests)
+    return noticeReference(notice)
+  })
+  const dependencies = [...new Set(components.flatMap(component => component.dependencies))].sort()
+  return { components, dependencies, notices }
+}
+
 function toggleFavorite({ slug }) {
   const asset = requireAsset(slug)
   return libraryStore.update((library) => {
@@ -222,6 +249,15 @@ const tools = [
       format: { type: 'string', enum: ['full', 'compact'], description: 'Defaults to full. Compact matches the gallery rule exports.' },
     }),
     handler: designSystemPrompt,
+  },
+  {
+    name: 'get_install_manifest',
+    description: 'Plan an embedded-image install for a shortlist from list_assets or search_assets. Returns TSX filenames, named exports, package names and license notices. Read each component and notice URI with resources/read and save its text at file relative to the component directory. Checks current bans and package integrity. Writes no files.',
+    inputSchema: inputSchema({
+      assets: { type: 'array', items: { type: 'object', properties: slugInput.properties, required: ['slug'] },
+        description: 'Catalog rows containing slug. Keeps the first occurrence in shortlist order. Extra row fields are ignored.' },
+    }, ['assets']),
+    handler: getInstallManifest,
   },
   {
     name: 'get_asset_code',

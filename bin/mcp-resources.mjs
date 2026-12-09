@@ -1,5 +1,4 @@
-import { integrityFile, readIntegrityManifest, readVerifiedAsset } from './asset-integrity.mjs'
-import path from 'node:path'
+import { readVerifiedAsset } from './asset-integrity.mjs'
 import { readComponentSnippet } from './add-component.mjs'
 import { allComponentNotices } from './component-notices.mjs'
 import { compactRules, selectedAssets } from './curation-rules.mjs'
@@ -12,6 +11,9 @@ const rules = {
 const source = {
   uriTemplate: 'vibe://components/{slug}.tsx', name: 'Component TSX', mimeType: 'text/plain',
   description: 'Standalone TSX for a component allowed by this project. Use a catalog slug.',
+}
+export function componentSourceUri(slug) {
+  return source.uriTemplate.replace('{slug}', slug)
 }
 export function componentMediaUri(slug, file) {
   return `vibe://components/${slug}/${file}`
@@ -37,13 +39,13 @@ export class ResourceError extends Error {
   }
 }
 
-export function readMcpSnippet(root, slug) {
-  return readComponentSnippet(root, slug, readIntegrityManifest(path.join(root, integrityFile)))
+export function readMcpSnippet(root, slug, digests) {
+  return readComponentSnippet(root, slug, digests)
 }
 
 export function createProjectResources(root, effects, store) {
   const components = effects.map(asset => ({
-    uri: source.uriTemplate.replace('{slug}', asset.slug), name: asset.name,
+    uri: componentSourceUri(asset.slug), name: asset.name,
     description: asset.description, mimeType: source.mimeType,
   }))
   const positions = new Map(components.map(({ uri }, index) => [uri, index]))
@@ -81,7 +83,7 @@ export function createProjectResources(root, effects, store) {
       return { contents: [{ uri, mimeType: rules.mimeType, text }] }
     }
     const media = /^vibe:\/\/components\/([a-z0-9-]+)\/(media\/[a-f0-9]{64}\.[a-z]+)$/.exec(uri)
-    const sourceUri = media ? source.uriTemplate.replace('{slug}', media[1]) : uri
+    const sourceUri = media ? componentSourceUri(media[1]) : uri
     const asset = effects[positions.get(sourceUri)]
     if (!asset || library.deleted.has(asset.id)) throw new ResourceError(-32002, 'Resource unavailable in this project.')
     const { code } = readMcpSnippet(root, asset.slug)

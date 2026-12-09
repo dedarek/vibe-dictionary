@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- MCP `get_install_manifest` accepts a search shortlist and returns source and license resource URIs, destination filenames, named exports and combined dependency names in one call.
+
 - `vibe-dict export-kit --from` packages a ranked search result from a file or stdin, including shared-media and private npm kits. The same shortlist works with `--check`.
 
 - `vibe-dict export-shadcn --from` accepts a ranked shortlist from a file or stdin for block and registry exports, including `--check`. Both formats enforce current project bans.
