@@ -21,6 +21,10 @@ npm run dev -- --port 5174
 
 在「预设」中选择 Apple、OpenAI、Google、AWS 或 Linear / Vercel 作为起点。应用预设会替换当前收藏和黑名单。需要保留原有选择时，先导出 `vibe-library.json`。
 
+离线使用时，运行 `vibe-dict preset list` 查看预设 ID，再运行 `vibe-dict preset preview apple-minimal` 逐项检查将新增或移除的收藏和禁用项。预览会打印带 `--expect <revision>` 的应用命令，写入前会核对这份变更清单。也可用 `vibe-dict preset apply apple-minimal` 直接替换当前词典内资产的状态。三个命令均支持 `--json`。其他版本独有的资产偏好会保留，重复应用同一结果会跳过写入。
+
+MCP 对应工具为 `list_presets`、`preview_preset` 和 `apply_preset`。后两者均接受预设 `id`，把预览返回的 `revision` 传给 `apply_preset` 的 `expectedRevision` 即可核对变更。
+
 在「导出当前策展」选择 `AGENTS.md`、`CLAUDE.md` 或 Cursor 规则。Cursor 下载包解压后得到 `.cursorrules`。将规则合并到项目已有指令，或把 JSON 放到项目根目录供 CLI 和 MCP 共用。本地画廊、CLI 和 MCP 共用项目偏好文件，启动 Vite 前可通过 `VIBE_LIBRARY_PATH` 指定文件。收藏或拉黑单个资产会保留其他资产的修改。同一资产出现冲突，或应用预设时列表已变，画廊会载入最新结果供你重新选择。在线画廊保存在当前浏览器，并同步同源标签页。
 
 ## 用 shadcn 安装组件

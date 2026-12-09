@@ -287,7 +287,7 @@ function installTools(temp, project, env) {
   }
   const [archive] = JSON.parse(npm(['pack', '--json', '--ignore-scripts', '--pack-destination', temp], root))
   const expected = [
-    'package.json', 'src/data/catalog.json', 'LICENSE', 'src/boardui/LICENSE',
+    'package.json', 'src/data/catalog.json', 'src/data/design-presets.json', 'LICENSE', 'src/boardui/LICENSE',
     'src/boardui/components/base/token-input/LICENSE', 'README.md', 'README.zh-CN.md', 'CHANGELOG.md', 'CONTRIBUTING.md',
     ...fs.readdirSync(path.join(root, 'bin')).filter(name => name.endsWith('.mjs')).map(name => 'bin/' + name),
     ...effects.map(({ slug }) => `public/snippets/${slug}.json`),
@@ -470,6 +470,60 @@ function checkBatchCuration({ project, nested, run, mcp }) {
   console.log(`Installed CLI/MCP passed atomic batches across all ${effects.length} assets, including replay, conflict and rollback checks.`)
 }
 
+function checkPresets({ project, nested, run, mcp }) {
+  const file = path.join(project, 'preset-library.json')
+  const cli = (...args) => JSON.parse(run('vibe-dict.mjs', ['preset', ...args, '--json'], undefined, nested, file))
+  const call = (name, args) => {
+    const reply = mcp(name, args, file)
+    assert.ok(!reply.isError, reply.content[0].text)
+    return JSON.parse(reply.content[0].text)
+  }
+  const presets = cli('list')
+  assert.deepEqual(presets, readJson(path.join(root, 'src/data/design-presets.json')))
+  assert.deepEqual(call('list_presets', {}), presets)
+  assert.equal(new Set(presets.map(preset => preset.id)).size, presets.length)
+  const bySlug = new Map(effects.map(asset => [asset.slug, asset.id]))
+  fs.writeFileSync(file, JSON.stringify({ favorites: ['future-slug'], deleted: [990001], label: 'preserve' }))
+  for (const [index, preset] of presets.entries()) {
+    const slugs = [...preset.favorites, ...preset.deleted]
+    assert.ok(slugs.every(slug => bySlug.has(slug)), preset.id)
+    assert.equal(new Set(slugs).size, slugs.length, preset.id)
+    const before = read(file)
+    const preview = cli('preview', preset.id)
+    assert.deepEqual(call('preview_preset', { id: preset.id }), preview)
+    assert.equal(read(file), before)
+    const prior = JSON.parse(before)
+    const expectedChanges = effects.flatMap(({ slug, id }) => {
+      const from = prior.deleted.includes(id) ? 'deleted' : prior.favorites.includes(id) ? 'favorite' : 'allowed'
+      const to = preset.deleted.includes(slug) ? 'deleted' : preset.favorites.includes(slug) ? 'favorite' : 'allowed'
+      return from === to ? [] : [{ slug, from, to }]
+    })
+    assert.deepEqual(preview.changes, expectedChanges)
+    const args = { id: preset.id, expectedRevision: preview.revision }
+    const result = index % 2 ? cli('apply', preset.id, '--expect', preview.revision) : call('apply_preset', args)
+    assert.deepEqual(result, { ...preview, preview: false })
+    const saved = readJson(file)
+    assert.deepEqual(new Set(saved.favorites), new Set(['future-slug', ...preset.favorites.map(slug => bySlug.get(slug))]))
+    assert.deepEqual(new Set(saved.deleted), new Set([990001, ...preset.deleted.map(slug => bySlug.get(slug))]))
+    assert.equal(saved.label, 'preserve')
+    fs.utimesSync(file, 1, 1)
+    assert.deepEqual(call('apply_preset', args).changes, [])
+    assert.equal(fs.statSync(file).mtimeMs, 1000)
+  }
+
+  const { id } = presets[0]
+  const { revision } = cli('preview', id)
+  run('vibe-dict.mjs', ['favorite', 'case-apple-control-center'], undefined, nested, file)
+  const before = read(file)
+  assert.throws(() => cli('apply', id, '--expect', revision), err => /differ from the preview/.test(JSON.parse(err.stdout).error))
+  assert.equal(mcp('apply_preset', { id, expectedRevision: revision }, file).isError, true)
+  assert.throws(() => cli('apply', 'unknown-preset'), err => err.status === 1 && /Unknown preset/.test(JSON.parse(err.stdout).error))
+  fs.writeFileSync(file + '.lock', '')
+  assert.equal(mcp('apply_preset', { id }, file).isError, true)
+  assert.equal(read(file), before)
+  console.log(`Verified ${presets.length} offline presets across CLI and MCP, including preview, replacement, stale review and replay.`)
+}
+
 function checkTools(temp, galleryRules) {
   const project = path.join(temp, 'consumer project')
   const nested = path.join(project, 'src', 'nested')
@@ -499,6 +553,7 @@ function checkTools(temp, galleryRules) {
   checkShadcnExport({ project, nested, run, installedSnippets })
   checkInstalledAudit({ checkout, project, nested, run, mcp })
   checkBatchCuration({ project, nested, run, mcp })
+  checkPresets({ project, nested, run, mcp })
   assert.equal(board.sourceFile, null)
   assert.equal(readJson(path.join(checkout, board.snippetFile)).slug, board.slug)
   cli('favorite', slug)

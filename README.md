@@ -31,6 +31,8 @@ Three studies to try from the brand sidebar:
 
 Each preset supplies a curated starting set of favorites and banned assets. In the preset picker, selecting a preset replaces both lists. Export `vibe-library.json` to move your curation between the browser and local tools, import it to restore the lists, or reset to clear both lists.
 
+The offline CLI offers the same five presets. Run `vibe-dict preset list` to see their IDs, then `vibe-dict preset preview apple-minimal` to see each proposed change, including any bans it would lift. The preview prints an apply command with `--expect <revision>` that checks the change list before writing. To apply against the current selection directly, use `vibe-dict preset apply apple-minimal`. All three commands support `--json`. Applying preserves preferences for assets outside the installed catalog and skips the write when the preset already matches.
+
 Open **预设 → 导出当前策展** and click a filename. `AGENTS.md`, `CLAUDE.md`, and `.cursorrules` contain a snapshot of your current favorites with their implementation prompts, the banned assets, and the rule for remaining catalog entries. Extract `cursor-rules.zip` to get the exact `.cursorrules` filename. Place the rule file in your project root, or merge its design rules into your existing file. Export again after changing your curation.
 
 | Preset | Focus |
@@ -166,6 +168,9 @@ args = ["/absolute/path/to/vibe-dictionary/bin/vibe-dict-mcp.mjs"]
 | `get_design_system_prompt` | Pass `{"format":"compact"}` for the gallery’s Markdown rules. Omit `format` or use `"full"` to list all allowed entries as well. |
 | `get_asset_code` | For an allowed or favorite `slug`, read metadata and full source when available. Supply `pageBytes` for a source page or `cursor` to resume. A project ban returns a tool error on both full and paged reads. |
 | `curate_assets` | Set one or more explicit target statuses in a single write. Pass the same `changes` array as CLI `curate`. |
+| `list_presets` | List gallery preset IDs with their favorite and banned slugs. |
+| `preview_preset` | Pass an `id` to read the proposed changes and their `revision`. |
+| `apply_preset` | Pass an `id` to replace both lists for the installed catalog. Supply the preview's `revision` as `expectedRevision` to check the reviewed changes. |
 | `toggle_favorite` | `slug` adds or removes a favorite. Use `curate_assets` with `to: "allowed"` to restore a banned asset first. |
 | `ban_asset` | `slug` bans an asset, removes its favorite status, and saves the change. |
 

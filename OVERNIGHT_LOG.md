@@ -85,3 +85,6 @@ All 389 snippets matched regeneration. Registry, standalone TSX, offline CLI/MCP
 Iteration 30 — Added `vibe-dict export-shadcn <file.json>` to share project favorites as one registry block. Project bans take precedence.
 The full block matched 389 production TSX files, 9 dependency ranges and 3 license notices. It and the Apple Control Center block passed the official schema. The shadcn client install remained untested (ENOTCACHED, registry connection EPERM).
 Snippet freshness, standalone TSX, offline Vibe CLI/MCP, TypeScript, production and Pages builds passed. Stats: 389 allowed, 0 favorites, 0 banned.
+Iteration 31 — The gallery, offline CLI and MCP now share five style presets. Preview lists each status change, and a revision lets callers apply exactly the reviewed changes.
+All five presets passed browser and packaged CLI/MCP checks. Stale previews rejected intervening edits, replays preserved timestamps, and replacements retained unknown assets and project metadata.
+All 389 snippets passed freshness and standalone checks. TypeScript, production and Pages builds, registry checks and stats passed (389 allowed, 0 favorites, 0 banned).

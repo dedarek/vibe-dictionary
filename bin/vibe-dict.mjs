@@ -9,6 +9,7 @@ import { compactRules, selectedAssets } from './curation-rules.mjs'
 import { diagnose } from './doctor.mjs'
 import { exportKit } from './export-kit.mjs'
 import { exportShadcn } from './export-shadcn.mjs'
+import { listPresets, usePreset } from './presets.mjs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -111,6 +112,9 @@ function printHelp() {
                                        安装组件并列出导入语句和依赖（默认 ./src/components/vibe）
   vibe-dict show <id-or-slug>           查看单个资产详情与 Prompt
   vibe-dict stats [--json]              查看总数 / 允许数 / 收藏数 / 黑名单数
+  vibe-dict preset list [--json]        列出画廊风格预设
+  vibe-dict preset preview <id> [--json] 查看当前项目将发生的状态变化
+  vibe-dict preset apply <id> [--expect <revision>] [--json] 用预设替换当前词典的收藏和黑名单
   vibe-dict doctor [--json]             检查资产目录、源码包与当前项目偏好
   vibe-dict audit [--out <dir>] [--json] 检查已安装组件的源码差异和禁用状态
   vibe-dict curate <file|-> [--json]    从 JSON 文件或标准输入一次设置多个资产的状态
@@ -154,6 +158,28 @@ function main(args) {
 
   const catalog = loadCatalog()
   const store = createCurationStore(ROOT, new Map(catalog.effects.map(effect => [effect.slug, effect])))
+
+  if (cmd === 'preset') {
+    const [action, id, ...rest] = args.slice(1).filter(arg => arg !== '--json')
+    if (action === 'list' && !id) {
+      const presets = listPresets()
+      if (hasFlag('--json')) console.log(JSON.stringify(presets, null, 2))
+      else for (const preset of presets) console.log(`${preset.id} · ${preset.name}（收藏 ${preset.favorites.length}，拉黑 ${preset.deleted.length}）`)
+      return 0
+    }
+    const guarded = action === 'apply' && rest.length === 2 && rest[0] === '--expect' && /^[a-f0-9]{64}$/.test(rest[1])
+    if (!['preview', 'apply'].includes(action) || !id || (rest.length && !guarded)) {
+      throw new Error('用法: vibe-dict preset list | preview <id> | apply <id> [--expect <revision>] [--json]')
+    }
+    const report = usePreset(store, catalog.effects, id, { preview: action === 'preview', expectedRevision: rest[1] })
+    if (hasFlag('--json')) console.log(JSON.stringify(report, null, 2))
+    else {
+      for (const row of report.changes) console.log(`${row.slug}: ${row.from} → ${row.to}`)
+      console.log(`${report.preview ? '将更改' : '已更改'} ${report.changes.length} 项 · ${report.preferencesFile}`)
+      if (report.preview) console.log(`应用本次预览: vibe-dict preset apply ${id} --expect ${report.revision}`)
+    }
+    return 0
+  }
 
   if (cmd === 'init') {
     const { created, preferencesFile } = store.init()
@@ -411,7 +437,7 @@ Before writing any frontend/UI code, you MUST query the user's curated design li
 try {
   process.exitCode = main(process.argv.slice(2))
 } catch (error) {
-  if (['add', 'audit', 'curate', 'export-kit', 'export-shadcn'].includes(process.argv[2]) && process.argv.slice(3).includes('--json')) console.log(JSON.stringify({ error: error.message }))
+  if (['add', 'audit', 'curate', 'export-kit', 'export-shadcn', 'preset'].includes(process.argv[2]) && process.argv.slice(3).includes('--json')) console.log(JSON.stringify({ error: error.message }))
   else console.error(error.message)
   process.exitCode = 1
 }

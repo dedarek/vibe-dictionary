@@ -6,6 +6,7 @@ import { createCatalogSearch } from './catalog-search.mjs'
 import { createCurationStore } from './curation.mjs'
 import { batchInput } from './curation-batch.mjs'
 import { compactRules, selectedAssets } from './curation-rules.mjs'
+import { listPresets, usePreset } from './presets.mjs'
 import fs from 'node:fs'
 import path from 'node:path'
 import { createInterface } from 'node:readline'
@@ -167,8 +168,28 @@ const pagination = {
   limit: { type: 'integer', minimum: 1, description: 'Maximum matches to return. Omit to return all remaining matches.' },
 }
 const statusFilter = { type: 'string', enum: statuses, description: 'Defaults to all. Allowed includes favorites and excludes banned assets.' }
+const presetId = describeString('Preset ID returned by list_presets, such as apple-minimal.')
 
 const tools = [
+  {
+    name: 'list_presets',
+    description: 'List gallery style presets with their favorite and banned slugs.',
+    inputSchema: inputSchema(),
+    handler: listPresets,
+  },
+  {
+    name: 'preview_preset',
+    description: 'Preview each status change for this project. Pass the revision to apply_preset to apply the reviewed changes.',
+    inputSchema: inputSchema({ id: presetId }, ['id']),
+    handler: ({ id }) => usePreset(libraryStore, effects, id, { preview: true }),
+  },
+  {
+    name: 'apply_preset',
+    description: 'Replace favorites and bans for all known assets with a gallery preset, restoring every other known asset to allowed. Optional expectedRevision guards against a changed preview.',
+    inputSchema: inputSchema({ id: presetId, expectedRevision: describeString('Revision returned by preview_preset.') }, ['id']),
+    annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: true },
+    handler: ({ id, expectedRevision }) => usePreset(libraryStore, effects, id, { expectedRevision }),
+  },
   {
     name: 'list_assets',
     description: 'List catalog assets with their curation status. Combine optional filters to narrow results.',
