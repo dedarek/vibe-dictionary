@@ -111,9 +111,11 @@ args = ["/absolute/path/to/vibe-dictionary/bin/vibe-dict-mcp.mjs"]
 | `list_assets` | Filter by `category`, `brand`, `tag`, or `status`, then page with optional `offset` and `limit`. Status defaults to `all` and accepts `favorite`, `allowed`, or `deleted`. `allowed` includes favorites. |
 | `search_assets` | `query` searches catalog text and returns matches with their curation status, including bans. Use optional `offset` and `limit` to page through matches. |
 | `get_design_system_prompt` | Returns Markdown rules with Favorites, Allowed, and Banned sections. Each banned asset is marked **NEVER USE**. |
-| `get_asset_code` | `slug` returns metadata, `vibePrompt`, and a packaged snippet or mapped component source when available. |
+| `get_asset_code` | `slug` returns metadata, `vibePrompt`, and full source when available. Supply `pageBytes` for a source page or `cursor` to resume. |
 | `toggle_favorite` | `slug` adds or removes a favorite. Use `vibe-dict restore` or the gallery to restore a banned asset first. |
 | `ban_asset` | `slug` bans an asset, removes its favorite status, and saves the change. |
+
+For large components, call `get_asset_code` with `{"slug":"chat-starter","pageBytes":8192}`. Append the returned `code` string as-is. For each subsequent call, send the same slug and the previous `page.nextCursor` as `cursor`. Stop at `null`. Each page contains up to the requested number of UTF-8 source bytes (minimum budget 4). Metadata and JSON encoding add to the response size. The cursor keeps the byte budget and can be retried across server restarts. If the source changes, discard the partial result and start a new read.
 
 ## Verifying a contribution
 

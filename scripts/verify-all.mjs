@@ -178,6 +178,59 @@ function installTools(temp, project, env) {
   return path.join(project, 'node_modules', archive.name)
 }
 
+function checkSourcePages(mcp, installedSnippets) {
+  const slug = 'chat-starter'
+  const file = path.join(installedSnippets, slug + '.json')
+  const original = read(file)
+  const snippet = JSON.parse(original)
+  const get = args => {
+    const reply = mcp('get_asset_code', { slug, ...args })
+    assert.ok(!reply.isError, reply.content[0].text.slice(0, 200))
+    return JSON.parse(reply.content[0].text)
+  }
+  function reconstruct(expected, pageBytes) {
+    const chunks = []
+    const total = Buffer.byteLength(expected)
+    let offset = 0
+    let cursor
+    do {
+      const part = get(cursor ? { cursor } : { pageBytes })
+      assert.equal(part.page.offset, offset)
+      assert.equal(part.page.totalBytes, total)
+      assert.equal(part.componentName, snippet.componentName)
+      assert.deepEqual(part.dependencies, snippet.dependencies)
+      const size = Buffer.byteLength(part.code)
+      assert.ok(size > 0 && size <= pageBytes, `Invalid page size: ${size}`)
+      offset += size
+      chunks.push(part.code)
+      cursor = part.page.nextCursor
+      if (offset < total) assert.equal(typeof cursor, 'string')
+      else assert.equal(cursor, null)
+    } while (cursor)
+    assert.equal(chunks.join(''), expected)
+    return chunks.length
+  }
+  const count = reconstruct(snippet.code, 8192)
+  const cursor = get({ pageBytes: 8192 }).page.nextCursor
+  assert.deepEqual(get({ cursor }), get({ cursor }), 'Retry returned different source')
+  const fails = (args, pattern) => {
+    const reply = mcp('get_asset_code', { slug, ...args })
+    assert.equal(reply.isError, true)
+    assert.match(reply.content[0].text, pattern)
+  }
+  fails({ slug: 'case-apple-control-center', cursor }, /Invalid source cursor/)
+  fails({ cursor: 'invalid' }, /Invalid source cursor/)
+  fails({ pageBytes: 3 }, /integer of at least 4/)
+  const unicode = 'Aé中🦊\r\nZ'
+  fs.writeFileSync(file, JSON.stringify({ ...snippet, code: unicode }))
+  fails({ cursor }, /Source changed/)
+  assert.equal(reconstruct(unicode, 4), 4)
+  assert.deepEqual(get({ pageBytes: 128 }).page, { offset: 0, totalBytes: Buffer.byteLength(unicode), nextCursor: null })
+  assert.equal(get({}).page, undefined)
+  fs.writeFileSync(file, original)
+  console.log(`MCP reconstructed ${slug} (${Buffer.byteLength(snippet.code)} bytes in ${count} pages) and preserved UTF-8 boundaries.`)
+}
+
 function checkTools(temp) {
   const project = path.join(temp, 'consumer project')
   const nested = path.join(project, 'src', 'nested')
@@ -243,6 +296,7 @@ function checkTools(temp) {
   }
   assert.equal(mcp('list_assets', { offset: -1 }).isError, true)
   assert.equal(mcp('search_assets', { query: slug, limit: 0 }).isError, true)
+  checkSourcePages(mcp, installedSnippets)
   const snippet = readJson(path.join(snippetsDir, fixture))
   const code = snippet.code
   const outputDir = path.join(nested, 'export')

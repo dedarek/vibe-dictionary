@@ -71,6 +71,8 @@ vibe-dict stats
 
 ## 从演示到源码
 
+通过 MCP 读取较大的组件时，给 `get_asset_code` 传入 `{"slug":"chat-starter","pageBytes":8192}`。每次原样拼接返回的 `code`，把 `page.nextCursor` 作为下次调用的 `cursor` 并沿用同一 slug，直到游标为 `null`。字节预算只计算 UTF-8 源码，最小值为 4。服务重启后可沿用游标。遇到源码变更提示时，丢弃已拼接的内容，从第一页重新读取。只传 slug 仍可获取完整源码。
+
 画廊、CLI 和 MCP 共用 `src/data/catalog.json`。画廊按需加载注册表指向的演示模块。生成器把组件及其引用的本地素材打包到 `public/snippets/<slug>.json`，画廊 Code 标签、CLI 和 MCP 都从这里读源码。[架构图](README.md#verifying-a-contribution)
 
 修改演示后运行 `node scripts/generate-snippets.mjs`，再运行 `npm run verify` 和 `npm run build`。提交到 `main` 的 PR 还会检查 Pages 子路径下的图片和预览分包。[贡献指南](CONTRIBUTING.md)

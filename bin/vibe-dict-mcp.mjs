@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import { execFileSync } from 'node:child_process'
+import { createHash } from 'node:crypto'
 import { assetStatus, queryAssets } from './catalog-query.mjs'
 import { createCurationStore } from './curation.mjs'
 import fs from 'node:fs'
@@ -91,9 +92,43 @@ function readComponentSource(asset) {
   return { sourceFile: null, code: null }
 }
 
-function getAssetCode({ slug }) {
+function pageSource(slug, code, pageBytes, cursor) {
+  if (typeof code !== 'string') throw new Error(`No source available to page for ${slug}.`)
+  const bytes = Buffer.from(code, 'utf8')
+  const digest = createHash('sha256').update(bytes).digest('hex')
+  let offset = 0
+  if (cursor !== undefined) {
+    const parts = /^([a-z0-9-]+):([a-f0-9]{64}):([1-9]\d*):([1-9]\d*)$/.exec(cursor)
+    if (!parts || parts[1] !== slug) throw new Error(`Invalid source cursor for ${slug}.`)
+    if (parts[2] !== digest) throw new Error('Source changed. Restart without the cursor.')
+    offset = Number(parts[3])
+    pageBytes ??= Number(parts[4])
+    if (offset >= bytes.length || (bytes[offset] & 0xc0) === 0x80 ||
+        !Number.isSafeInteger(Number(parts[4])) || Number(parts[4]) < 4) {
+      throw new Error(`Invalid source cursor for ${slug}.`)
+    }
+  }
+
+  let end = Math.min(bytes.length, offset + pageBytes)
+  // Keep a UTF-8 scalar intact even when the requested cut falls inside it.
+  while (end < bytes.length && (bytes[end] & 0xc0) === 0x80) end--
+  return {
+    code: bytes.toString('utf8', offset, end),
+    page: {
+      offset, totalBytes: bytes.length,
+      nextCursor: end < bytes.length ? `${slug}:${digest}:${end}:${pageBytes}` : null,
+    },
+  }
+}
+
+function getAssetCode({ slug, pageBytes, cursor }) {
   const asset = requireAsset(slug)
-  return { ...asset, status: assetStatus(asset, libraryStore.read()), ...(readSnippet(asset) ?? readComponentSource(asset)) }
+  const status = assetStatus(asset, libraryStore.read())
+  const source = readSnippet(asset) ?? readComponentSource(asset)
+  if (pageBytes !== undefined || cursor !== undefined) {
+    return { ...asset, status, ...source, ...pageSource(asset.slug, source.code, pageBytes, cursor) }
+  }
+  return { ...asset, status, ...source }
 }
 
 function toggleFavorite({ slug }) {
@@ -147,8 +182,12 @@ const tools = [
   },
   {
     name: 'get_asset_code',
-    description: 'Return an asset’s catalog metadata, vibePrompt, curation status, and source code when available. A null code means to use the vibePrompt as the implementation guide.',
-    inputSchema: slugInput,
+    description: 'Return metadata, curation status and source. Use pageBytes (e.g. 8192) for large components and pass page.nextCursor until null. With slug alone, code is the full source or null when unavailable.',
+    inputSchema: inputSchema({
+      ...slugInput.properties,
+      pageBytes: { type: 'integer', minimum: 4, description: 'Maximum UTF-8 bytes of code per page. The cursor remembers this budget.' },
+      cursor: describeString('Pass the previous page.nextCursor for the same slug to read the next part.'),
+    }, ['slug']),
     handler: getAssetCode,
   },
   {
