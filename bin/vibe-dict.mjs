@@ -10,6 +10,7 @@ import { diagnose } from './doctor.mjs'
 import { exportKit } from './export-kit.mjs'
 import { exportShadcn } from './export-shadcn.mjs'
 import { listPresets, usePreset } from './presets.mjs'
+import { syncRules } from './sync-rules.mjs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -105,6 +106,7 @@ function printHelp() {
   vibe-dict init                       在当前项目创建 vibe-library.json（保留已有偏好）
   vibe-dict list [--favorites] [--brand <name>] [--tag <tag>] [--category <id>] [--search <q>] [--offset <n>] [--limit <n>] [--json]
   vibe-dict prompt [--favorites | --compact]   输出设计规范，--compact 与画廊导出的规则一致
+  vibe-dict sync-rules <file> [--check] [--json]  同步 Markdown 或 .cursorrules 中的设计规则段落
   vibe-dict export-skill [output-file] 导出可挂载到任意 Agent 的 SKILL.md 约束文件
   vibe-dict export-kit <dir> [--json]   将收藏组件、偏好、设计规则和许可导出到新目录
   vibe-dict export-shadcn <file.json> [--json] 将收藏组件导出为一个可安装的 shadcn 条目
@@ -221,6 +223,20 @@ function main(args) {
     })
     console.log(`已更新 #${eff.id} ${eff.name} (${cmd}) → favorites=${saved.favorites}, banned=${saved.banned}`)
     return 0
+  }
+
+  if (cmd === 'sync-rules') {
+    const [, output, ...flags] = args
+    if (!output || output.startsWith('--') || flags.some(flag => !['--check', '--json'].includes(flag))) {
+      throw new Error('用法: vibe-dict sync-rules <file> [--check] [--json]')
+    }
+    const report = syncRules(catalog.effects, store, output, hasFlag('--check'))
+    if (hasFlag('--json')) console.log(JSON.stringify(report, null, 2))
+    else {
+      const labels = report.check ? { create: '缺少文件', update: '待同步' } : { create: '已创建', update: '已同步' }
+      console.log(`${labels[report.action] ?? '规则已是最新'} · ${report.destination}`)
+    }
+    return report.check && report.action !== 'unchanged' ? 1 : 0
   }
 
   const library = store.read()
@@ -437,7 +453,7 @@ Before writing any frontend/UI code, you MUST query the user's curated design li
 try {
   process.exitCode = main(process.argv.slice(2))
 } catch (error) {
-  if (['add', 'audit', 'curate', 'export-kit', 'export-shadcn', 'preset'].includes(process.argv[2]) && process.argv.slice(3).includes('--json')) console.log(JSON.stringify({ error: error.message }))
+  if (['add', 'audit', 'curate', 'export-kit', 'export-shadcn', 'preset', 'sync-rules'].includes(process.argv[2]) && process.argv.slice(3).includes('--json')) console.log(JSON.stringify({ error: error.message }))
   else console.error(error.message)
   process.exitCode = 1
 }

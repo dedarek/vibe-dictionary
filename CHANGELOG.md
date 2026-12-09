@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- `vibe-dict sync-rules AGENTS.md` keeps a marked section of project instructions in sync with favorites and bans. CI can check for drift with `--check`.
+
 - The offline CLI and MCP can list, preview and apply all five gallery presets. A reviewed change list can be applied atomically with its revision.
 
 - `vibe-dict export-shadcn <file.json>` bundles project favorites into a single shadcn registry block with named export instructions, versioned dependencies and license notices.

@@ -88,3 +88,6 @@ Snippet freshness, standalone TSX, offline Vibe CLI/MCP, TypeScript, production 
 Iteration 31 — The gallery, offline CLI and MCP now share five style presets. Preview lists each status change, and a revision lets callers apply exactly the reviewed changes.
 All five presets passed browser and packaged CLI/MCP checks. Stale previews rejected intervening edits, replays preserved timestamps, and replacements retained unknown assets and project metadata.
 All 389 snippets passed freshness and standalone checks. TypeScript, production and Pages builds, registry checks and stats passed (389 allowed, 0 favorites, 0 banned).
+Iteration 32 — Added `vibe-dict sync-rules` to update a marked section of Markdown or .cursorrules files. CI can detect missing or stale rules with --check.
+The offline CLI matched compact exports with all 389 assets favorited and again with all banned. Sync preserved surrounding instructions, fenced examples, CRLF, symlinks and timestamps on replay.
+All 389 snippets matched regeneration and passed standalone checks. CLI/MCP, shadcn registry, TypeScript, production build and stats passed (389 allowed, 0 favorites, 0 banned).

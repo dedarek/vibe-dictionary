@@ -35,6 +35,17 @@ The offline CLI offers the same five presets. Run `vibe-dict preset list` to see
 
 Open **预设 → 导出当前策展** and click a filename. `AGENTS.md`, `CLAUDE.md`, and `.cursorrules` contain a snapshot of your current favorites with their implementation prompts, the banned assets, and the rule for remaining catalog entries. Extract `cursor-rules.zip` to get the exact `.cursorrules` filename. Place the rule file in your project root, or merge its design rules into your existing file. Export again after changing your curation.
 
+To keep an existing instructions file in sync with the active project preferences, run these commands from the project root. The second command is suitable for CI.
+
+```sh
+vibe-dict sync-rules AGENTS.md
+vibe-dict sync-rules AGENTS.md --check
+```
+
+The first sync appends a marked section or creates the file. Later syncs replace just that section and preserve your surrounding instructions. You can target any Markdown file or `.cursorrules`. An existing standalone export that matches the current rules is adopted automatically. For an older export, place `<!-- vibe-dict:begin -->` and `<!-- vibe-dict:end -->` on separate lines around the old rules before syncing.
+
+`--check` reads the file and exits with 0 when it matches or 1 when it needs attention. Add `--json` for the resolved paths and the action (`create`, `update` or `unchanged`), or an error message.
+
 | Preset | Focus |
 | --- | --- |
 | Apple Minimalist Studio | Bento layouts, optical alignment, and spring motion |

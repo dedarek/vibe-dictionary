@@ -470,6 +470,72 @@ function checkBatchCuration({ project, nested, run, mcp }) {
   console.log(`Installed CLI/MCP passed atomic batches across all ${effects.length} assets, including replay, conflict and rollback checks.`)
 }
 
+function checkRuleSync({ project, nested, run, mcp }) {
+  const prefs = path.join(project, 'rules-preferences.json')
+  const dir = path.join(project, 'agent instructions')
+  const target = path.join(dir, 'AGENTS.md')
+  const cli = (...args) => run('vibe-dict.mjs', args, undefined, nested, prefs)
+  const sync = (file, ...flags) => JSON.parse(cli('sync-rules', file, ...flags, '--json'))
+  const drift = (file, action) => assert.throws(() => sync(file, '--check'), error =>
+    error.status === 1 && JSON.parse(error.stdout).action === action)
+  const begin = '<!-- vibe-dict:begin -->'
+  const end = '<!-- vibe-dict:end -->'
+  const block = () => begin + '\n' + cli('prompt', '--compact') + end
+  cli('init')
+  drift(target, 'create')
+  assert.ok(!fs.existsSync(dir))
+  assert.equal(sync(target).action, 'create')
+  assert.equal(read(target), block() + '\n')
+  const prefix = ['\uFEFF# 工程约定', '````md', begin, '```', '# Vibe Dictionary design rules', end, '````', 'Preserve these two spaces.  '].join('\r\n')
+  const suffix = '\r\n\r\nKeep this footer without a final newline.'
+  fs.writeFileSync(target, prefix, { mode: 0o600 })
+  fs.chmodSync(target, 0o640)
+  const link = path.join(dir, 'CLAUDE.md')
+  fs.symlinkSync('AGENTS.md', link)
+  drift(link, 'update')
+  assert.equal(read(target), prefix)
+  assert.equal(sync(link).action, 'update')
+  const expected = () => prefix + '\r\n\r\n' + block().replaceAll('\n', '\r\n')
+  assert.equal(read(target), expected() + '\r\n')
+  fs.writeFileSync(target, expected() + suffix)
+  const all = effects.map(asset => asset.id)
+  fs.writeFileSync(prefs, JSON.stringify({ favorites: all, deleted: [] }))
+  drift(target, 'update')
+  sync(target)
+  assert.equal(read(target), expected() + suffix)
+  const response = mcp('curate_assets', { changes: effects.map(({ slug }) => ({ slug, to: 'deleted' })) }, prefs)
+  assert.ok(!response.isError, response.content[0].text)
+  sync(link)
+  assert.equal(fs.readlinkSync(link), 'AGENTS.md')
+  assert.equal(read(target), expected() + suffix)
+  assert.equal(fs.statSync(target).mode & 0o777, 0o640)
+  fs.utimesSync(target, 1, 1)
+  assert.equal(sync(target, '--check').action, 'unchanged')
+  assert.equal(sync(target).action, 'unchanged')
+  assert.equal(fs.statSync(target).mtimeMs, 1000)
+
+  const cursor = path.join(dir, '.cursorrules')
+  fs.writeFileSync(cursor, cli('prompt', '--compact'))
+  sync(cursor)
+  assert.equal(read(cursor), block() + '\n')
+  fs.writeFileSync(cursor, 'Local instructions\n')
+  fs.writeFileSync(cursor + '.vibe-dict.lock', 'another writer')
+  assert.throws(() => sync(cursor), error => /EEXIST/.test(JSON.parse(error.stdout).error))
+  assert.equal(read(cursor), 'Local instructions\n')
+  assert.equal(read(cursor + '.vibe-dict.lock'), 'another writer')
+  fs.unlinkSync(cursor + '.vibe-dict.lock')
+  for (const content of [begin, end, end + '\n' + begin, block() + '\n' + block(), '# Vibe Dictionary design rules\n\nOld snapshot.']) {
+    fs.writeFileSync(cursor, content)
+    assert.throws(() => sync(cursor), error => error.status === 1 && /mark/i.test(JSON.parse(error.stdout).error))
+    assert.equal(read(cursor), content)
+  }
+  fs.writeFileSync(prefs, JSON.stringify({ favorites: [], deleted: ['unknown-ban'] }))
+  const before = read(target)
+  assert.throws(() => sync(target), error => /doctor/.test(JSON.parse(error.stdout).error))
+  assert.equal(read(target), before)
+  console.log(`Offline rule sync matched compact exports for all ${effects.length} favorites and bans. CI drift, file boundaries, permissions, symlinks and replay passed.`)
+}
+
 function checkPresets({ project, nested, run, mcp }) {
   const file = path.join(project, 'preset-library.json')
   const cli = (...args) => JSON.parse(run('vibe-dict.mjs', ['preset', ...args, '--json'], undefined, nested, file))
@@ -554,6 +620,7 @@ function checkTools(temp, galleryRules) {
   checkInstalledAudit({ checkout, project, nested, run, mcp })
   checkBatchCuration({ project, nested, run, mcp })
   checkPresets({ project, nested, run, mcp })
+  checkRuleSync({ project, nested, run, mcp })
   assert.equal(board.sourceFile, null)
   assert.equal(readJson(path.join(checkout, board.snippetFile)).slug, board.slug)
   cli('favorite', slug)
