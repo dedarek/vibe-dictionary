@@ -70,6 +70,16 @@ npx shadcn@latest add ./vibe-favorites.json
 
 文件内含收藏组件的 TSX、命名导出说明、依赖版本范围和许可文件。导出时黑名单优先，接收方安装的是导出当时的快照。请至少收藏一个可用组件，每次导出使用新的文件名。
 
+团队成员也可以按需安装单个收藏组件。运行以下命令，将静态注册表导出到新目录。
+
+```sh
+vibe-dict export-shadcn ./team-registry --registry
+```
+
+`registry.json` 列出可安装的 slug，每个 `<slug>.json` 自带对应组件的 TSX、依赖和许可。收藏为空时只生成空索引。可直接分享目录供本地安装，也可部署到静态服务器。更新时整体切换到新目录，撤下组件的旧 URL 才会一并失效。
+
+托管后，在接收方 `components.json` 的 `registries` 中加入 `"@team": "https://design.example.com/r/{name}.json"`，将域名和路径替换为实际地址。例如，注册表收录 Apple 控制中心后，运行 `npx shadcn@latest add @team/case-apple-control-center` 即可单独安装。[shadcn 命名空间说明](https://ui.shadcn.com/docs/registry/namespace)
+
 ## 在业务项目里使用 CLI
 
 在本仓库运行 `npm link`，即可在业务项目中直接使用 `vibe-dict`。离线安装时，在词典仓库运行 `npm pack`，把生成的压缩包复制到业务项目，在项目根目录执行下面的命令。

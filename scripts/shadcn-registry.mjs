@@ -1,12 +1,8 @@
-import { createRegistryItemReader, registryEntry } from '../bin/shadcn-item.mjs'
+import { createRegistryItemReader, registryIndex } from '../bin/shadcn-item.mjs'
 
 export function shadcnRegistry(root, effects) {
-  const entries = new Map(effects.map(asset => [asset.slug, registryEntry(asset)]))
-  if (entries.has('registry')) throw new Error('The slug "registry" is reserved for the shadcn index.')
-  const index = {
-    $schema: 'https://ui.shadcn.com/schema/registry.json', name: 'vibe-dictionary',
-    homepage: 'https://dedarek.github.io/vibe-dictionary/', items: [...entries.values()],
-  }
+  const index = registryIndex(effects)
+  const entries = new Map(index.items.map(entry => [entry.name, entry]))
   const item = createRegistryItemReader(root)
 
   return {

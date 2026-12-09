@@ -9,6 +9,21 @@ export function registryEntry({ slug, name, description, category, brands = [] }
   return { name: slug, type: 'registry:component', title: name, description, categories: [category, ...brands] }
 }
 
+export function registryIndex(effects, name = 'vibe-dictionary') {
+  const items = effects.map(registryEntry)
+  const names = new Set(['registry'])
+  for (const item of items) {
+    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(item.name) || names.has(item.name)) {
+      throw new Error(`Invalid or reserved registry filename: ${item.name}.json`)
+    }
+    names.add(item.name)
+  }
+  return {
+    $schema: 'https://ui.shadcn.com/schema/registry.json', name,
+    homepage: 'https://dedarek.github.io/vibe-dictionary/', items,
+  }
+}
+
 export function createRegistryItemReader(root) {
   const { devDependencies } = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'))
 

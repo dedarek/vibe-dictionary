@@ -111,6 +111,7 @@ function printHelp() {
   vibe-dict export-skill [output-file] 导出可挂载到任意 Agent 的 SKILL.md 约束文件
   vibe-dict export-kit <dir> [--package] [--shared-media] [--check] [--json] 导出收藏组件、生成本地 npm 包或核对设计包
   vibe-dict export-shadcn <file.json> [--json] 将收藏组件导出为一个可安装的 shadcn 条目
+  vibe-dict export-shadcn <dir> --registry [--json] 导出可按组件安装的静态 shadcn 注册表
   vibe-dict add <id-or-slug> [--out <dir>] [--dry-run] [--force] [--json]
                                        安装组件并列出导入语句和依赖（默认 ./src/components/vibe）
   vibe-dict show <id-or-slug>           查看单个资产详情与 Prompt
@@ -291,11 +292,12 @@ function main(args) {
   }
   if (cmd === 'export-shadcn') {
     const [, output, ...flags] = args
-    if (!output || output.startsWith('--') || flags.some(flag => flag !== '--json')) {
-      throw new Error('用法: vibe-dict export-shadcn <file.json> [--json]')
+    if (!output || output.startsWith('--') || flags.some(flag => !['--registry', '--json'].includes(flag))) {
+      throw new Error('用法: vibe-dict export-shadcn <file.json> [--json] 或 export-shadcn <dir> --registry [--json]')
     }
-    const report = exportShadcn(ROOT, catalog.effects, library, output)
+    const report = exportShadcn(ROOT, catalog.effects, library, output, { registry: hasFlag('--registry') })
     if (hasFlag('--json')) console.log(JSON.stringify(report, null, 2))
+    else if (report.indexFile) console.log(`已导出 ${report.components} 个独立组件条目 · 索引: ${report.indexFile}`)
     else console.log(`已导出 ${report.components} 个收藏组件 → ${report.destination}`)
     return 0
   }

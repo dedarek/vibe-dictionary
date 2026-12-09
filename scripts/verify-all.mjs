@@ -955,11 +955,22 @@ function checkShadcnExport({ project, nested, run, installedSnippets }) {
   const file = name => path.join(directory, name + '.json')
   const select = (favorites, deleted = []) => fs.writeFileSync(preferences, JSON.stringify({ favorites, deleted }))
   const exportTo = name => JSON.parse(run('vibe-dict.mjs', ['export-shadcn', file(name), '--json'], undefined, nested, preferences))
+  const registryDir = path.join(project, 'team registries')
+  const registry = name => JSON.parse(run('vibe-dict.mjs', [
+    'export-shadcn', path.join(registryDir, name), '--registry', '--json',
+  ], undefined, nested, preferences))
   const fails = (name, message) => assert.throws(() => exportTo(name), error =>
     error.status === 1 && message.test(JSON.parse(error.stdout).error))
 
   const apple = 'case-apple-control-center'
   select(['token-input', apple], ['token-input'])
+  const curated = registry('mixed')
+  assert.equal(curated.components, 1)
+  assert.equal(curated.indexFile, path.join(curated.destination, 'registry.json'))
+  assert.deepEqual(fs.readdirSync(curated.destination).sort(), [apple + '.json', 'registry.json'])
+  assert.deepEqual(readJson(curated.indexFile).items.map(item => item.name), [apple])
+  const appleFile = path.join(curated.destination, apple + '.json')
+  const curatedApple = read(appleFile)
   exportTo('Apple')
   const mixed = readJson(file('Apple'))
   assert.deepEqual(mixed.files.map(f => f.path), ['vibe/CaseAppleControlCenter.tsx', 'vibe/licenses/vibe-dictionary-MIT.txt'])
@@ -969,6 +980,13 @@ function checkShadcnExport({ project, nested, run, installedSnippets }) {
   assert.equal(read(file('Apple')), original)
 
   select(effects.map(asset => asset.id).reverse())
+  assert.throws(() => registry('mixed'), error => error.status === 1 && /已存在/.test(JSON.parse(error.stdout).error))
+  assert.equal(read(appleFile), curatedApple)
+  const full = registry('all')
+  assert.equal(full.components, effects.length)
+  const index = readJson(full.indexFile)
+  assert.deepEqual(index.items.map(item => item.name), effects.map(asset => asset.slug))
+  assert.deepEqual(fs.readdirSync(full.destination).sort(), ['registry.json', ...effects.map(a => a.slug + '.json')].sort())
   const report = exportTo('All')
   const block = readJson(file('All'))
   assert.equal(block.$schema, 'https://ui.shadcn.com/schema/registry-item.json')
@@ -976,12 +994,24 @@ function checkShadcnExport({ project, nested, run, installedSnippets }) {
   assert.equal(report.components, effects.length)
   const packages = readJson(path.join(root, 'package.json')).devDependencies
   const dependencies = new Set()
-  for (const [index, { slug }] of effects.entries()) {
+  for (const [position, { slug }] of effects.entries()) {
     const snippet = readJson(path.join(installedSnippets, slug + '.json'))
     const componentPath = 'vibe/' + componentBasename(slug) + '.tsx'
-    assert.deepEqual(block.files[index], {
+    assert.deepEqual(block.files[position], {
       type: 'registry:component', path: componentPath, target: '@components/' + componentPath, content: snippet.code,
     })
+    const entry = index.items[position]
+    const item = readJson(path.join(full.destination, slug + '.json'))
+    assert.ok(!Object.hasOwn(entry, 'files'))
+    assert.deepEqual(item, {
+      $schema: block.$schema, ...entry,
+      files: [block.files[position], ...block.files.slice(effects.length).filter(f =>
+        f.path.endsWith('/vibe-dictionary-MIT.txt') ||
+        (snippet.sourceType === 'boardui' && f.path.endsWith('/BoardUI-MIT.txt')) ||
+        (slug === 'token-input' && f.path.endsWith('/token-input-Apache-2.0.txt')))],
+      dependencies: snippet.dependencies.filter(dep => !['react', 'react-dom', 'tailwindcss'].includes(dep)).map(dep => dep + '@' + packages[dep]),
+      docs: `Import the named export ${snippet.componentName} from ${componentPath} under your components alias.`,
+    }, slug)
     assert.ok(block.docs.includes(snippet.componentName + ' from ' + componentPath))
     for (const dep of snippet.dependencies) {
       if (!['react', 'react-dom', 'tailwindcss'].includes(dep)) dependencies.add(dep + '@' + packages[dep])
@@ -999,18 +1029,25 @@ function checkShadcnExport({ project, nested, run, installedSnippets }) {
 
   select([apple], [apple])
   fails('Empty', /favorite/)
+  const empty = registry('empty')
+  assert.deepEqual(readJson(empty.indexFile).items, [])
+  assert.deepEqual(fs.readdirSync(empty.destination), ['registry.json'])
   select(['unknown-future-slug'])
   fails('Unknown', /doctor/)
+  assert.throws(() => registry('unknown'), error => error.status === 1 && /doctor/.test(JSON.parse(error.stdout).error))
   select([apple, 'token-input'])
   const snippetFile = path.join(installedSnippets, 'token-input.json')
   const saved = read(snippetFile)
   try {
     fs.writeFileSync(snippetFile, '{}')
     fails('Incomplete', /token-input/)
+    assert.throws(() => registry('incomplete'), error => error.status === 1 && /token-input/.test(JSON.parse(error.stdout).error))
   } finally {
     fs.writeFileSync(snippetFile, saved)
   }
   assert.deepEqual(fs.readdirSync(directory).sort(), ['All.json', 'Apple.json'])
+  assert.deepEqual(fs.readdirSync(registryDir).sort(), ['all', 'empty', 'mixed'])
+  console.log(`Verified ${effects.length} individual shadcn registry exports, mixed bans, empty selection and failed export cleanup.`)
   console.log(`Offline shadcn block matched ${effects.length} TSX files, ${dependencies.size} dependency ranges and ${notices.length} distinct notices.`)
 }
 

@@ -121,3 +121,6 @@ All 404 snippets, offline CLI/MCP, TypeScript, production and Pages checks passe
 Iteration 42 — Added `vibe-dict export-kit <dir> --package` to export favorites as a private npm package with slug imports, dependency ranges and a content-derived version.
 Verified all 404 package export paths. An offline Vite consumer installed Apple Control Center and Duotone, compiled their Tailwind styles, resolved shared media and rejected a banned import.
 All 404 snippets, CLI/MCP, TypeScript, production and Pages checks passed. Stats: 404 allowed, 0 favorites, 0 banned.
+Iteration 43 — Added `vibe-dict export-shadcn <dir> --registry` to share favorites as individually installable static registry items.
+The index and all 404 items passed the official schemas. Every item matched Pages byte-for-byte. A shadcn client install remains unverified (npm ENOTCACHED / EPERM).
+Snippet sync, CLI/MCP, TypeScript, production and Pages checks passed. Stats: 404 allowed, 0 favorites, 0 banned.

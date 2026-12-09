@@ -89,6 +89,16 @@ npx shadcn@latest add ./vibe-favorites.json
 
 The file contains the selected TSX, named export instructions, versioned dependencies and license notices. Bans take precedence at export time. The recipient installs that snapshot. Select at least one favorite and use a fresh filename for each export.
 
+To let teammates install favorites individually, export a static registry to a new directory:
+
+```sh
+vibe-dict export-shadcn ./team-registry --registry
+```
+
+`registry.json` lists the available slugs. Each `<slug>.json` contains that component’s TSX, dependencies and licenses. An empty selection produces an empty index. Share the directory for local installs, or serve it as static files. When replacing a hosted registry, switch to the new directory as a whole so removed components disappear from their old URLs.
+
+For a hosted registry, add the URL template to the existing `registries` object in the recipient’s `components.json`. For example, set `"@team": "https://design.example.com/r/{name}.json"` using your host and path. If Apple Control Center is in the export, install it with `npx shadcn@latest add @team/case-apple-control-center`. [shadcn registry namespaces](https://ui.shadcn.com/docs/registry/namespace)
+
 ## `vibe-dict` CLI
 
 Run the CLI from the checkout with `node bin/vibe-dict.mjs`, or run `npm link` to make `vibe-dict` available from other directories.
