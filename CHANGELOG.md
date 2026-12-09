@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- MCP clients can download several sources, images and notices per call with `read_resources`, sharing one byte budget and resuming a partial file by cursor.
+
 - `export-kit --lazy` adds a typed `react/lazy` entry to npm kits. Apps can look up a selected slug and load its component on demand.
 
 - `export-kit --package-name @studio/layout` gives a curated npm kit its own import path so multiple kits can be installed in one app. Directory, ZIP and tarball exports support named packages and byte-for-byte checks.

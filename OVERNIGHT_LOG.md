@@ -238,3 +238,6 @@ All 404 snippets, CLI/MCP regressions, TypeScript, production and Pages checks p
 Iteration 81 — `export-kit --lazy` generates typed React.lazy loaders for the selected slugs in directory, ZIP and tarball npm kits.
 In a 404-component Vite consumer, lazy loading cut gzipped startup JS from 935,473 to 23,354 bytes (97.5%). All 404 loaders passed strict TypeScript checks.
 Snippet sync, offline CLI/MCP, production build and Pages checks passed. Stats: 404 allowed, 0 favorites, 0 banned.
+Iteration 82 — MCP read_resources downloads up to 32 ordered resources per call with a shared byte budget and a cursor for partial files.
+At 64 KiB per call, 63 batch reads reproduced all 428 files from the CLI shared-media install byte for byte, down from 428 single-resource reads.
+All 404 snippets, TypeScript, production build and Pages checks passed. Stats: 404 allowed, 0 favorites, 0 banned.

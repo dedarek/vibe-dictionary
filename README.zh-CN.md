@@ -254,6 +254,8 @@ CI 可运行 `vibe-dict audit --json`。每个已识别组件分别报告源码�
 
 增量安装时，给 `get_install_manifest` 传入 `"includeIntegrity":true`。每个组件、许可和共享图片都会带有目标文件的字节数 `bytes` 与小写十六进制摘要 `sha256`。本地文件匹配即可跳过。遇到缺失或有改动的文件，再读取对应 URI，按 UTF-8 文本或 base64 解码后的图片字节核对后保存。组件摘要对应本次所选图片模式下的 TSX。
 
+批量下载时，将队首 1 至 32 个 URI 作为 `uris` 传给 `read_resources`。每次调用可用 `pageBytes` 指定这批文件的总字节预算，默认 8192，最小 4，按编码前的文件字节计算。将 `contents` 中每页的 UTF-8 文本或逐页解码的图片写入对应文件的 `page.offset` 位置，再从队首移除 `completed` 个 URI。末页的 `page.nextCursor` 有值时，将它作为下次调用的 `cursor`，从剩余队列的第一个文件续读，直到队列为空。整次调用报错时，保留上次成功读取的位置。
+
 MCP 每次读取源码、续读分页或提取图片时，都会用离线包的 SHA-256 清单核对所选组件。读取许可声明 URI 时也会核对该文件。文件缺失或摘要不符时，请求返回出错文件的路径。运行 `vibe-dict doctor` 可检查整个安装包。
 
 在客户端的 MCP 资源选择器里，选择 **Project design rules**（`vibe://project/rules.md`）即可附上当前项目的精简 Markdown 规则。收藏组件后，刷新列表即可选择它的 TSX。收藏项按目录顺序分页。

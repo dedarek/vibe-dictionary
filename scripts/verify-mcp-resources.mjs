@@ -19,6 +19,7 @@ export function checkMcpResources({ effects, project, nested, run, installedSnip
   const uriFor = slug => `vibe://components/${slug}.tsx`
   const read = uri => ['resources/read', { uri }]
   const toolRead = (uri, args) => ['tools/call', { name: 'read_resource', arguments: { uri, ...args } }]
+  const batchRead = (uris, args) => ['tools/call', { name: 'read_resources', arguments: { uris, ...args } }]
   function readPage(uri, args) {
     const { result } = call(...toolRead(uri, args))
     assert.ok(!result.isError, result.content[0].text.slice(0, 200))
@@ -85,6 +86,59 @@ export function checkMcpResources({ effects, project, nested, run, installedSnip
   assert.deepEqual(shared.media.map(item => item.file), cliShared.media.map(item => item.file))
   const verified = plan([...allRows, allRows[0]], 'shared', true)
   const installFiles = [...verified.components, ...verified.notices, ...verified.media]
+  // Replay the tool-only client loop across server restarts. Check every page
+  // against disk, including resumed binary blobs and multibyte TSX text.
+  const budget = 65536
+  let batchCalls = 0
+  let completedFiles = 0
+  let fileOffset = 0
+  let batchCursor
+  while (completedFiles < installFiles.length) {
+    const queue = installFiles.slice(completedFiles, completedFiles + 32)
+    const args = { pageBytes: budget, cursor: batchCursor }
+    const { result } = call(...batchRead(queue.map(item => item.uri), args))
+    assert.ok(!result.isError, result.content[0].text.slice(0, 200))
+    const { contents, completed } = JSON.parse(result.content[0].text)
+    assert.ok(contents.length > 0 && contents.length <= queue.length)
+    batchCursor = contents.at(-1).page.nextCursor ?? undefined
+    assert.equal(completed, contents.length - (batchCursor ? 1 : 0))
+    let used = 0
+    for (const [i, part] of contents.entries()) {
+      const item = queue[i]
+      assert.equal(part.uri, item.uri)
+      assert.equal(part.page.offset, fileOffset)
+      assert.equal(part.page.totalBytes, item.bytes)
+      const bytes = item.mimeType ? Buffer.from(part.blob, 'base64') : Buffer.from(part.text)
+      assert.ok(bytes.length > 0)
+      used += bytes.length
+      const end = fileOffset + bytes.length
+      const original = fs.readFileSync(path.join(cliDirectory, item.file))
+      assert.ok(bytes.equals(original.subarray(fileOffset, end)), item.file)
+      assert.equal(part.page.nextCursor === null, end === original.length)
+      fileOffset = part.page.nextCursor === null ? 0 : end
+    }
+    assert.ok(used <= budget)
+    completedFiles += completed
+    batchCalls++
+  }
+  assert.ok(batchCalls < installFiles.length)
+  console.log(`MCP batch reads matched all ${completedFiles} CLI files in ${batchCalls} calls at ${budget} file bytes per call.`)
+
+  const notice = verified.notices[0]
+  const noticePair = [notice.uri, rules]
+  for (const spare of [0, 1, 2, 3, 4]) {
+    const { contents, completed } = JSON.parse(call(...batchRead(noticePair, { pageBytes: notice.bytes + spare })).result.content[0].text)
+    assert.equal(completed, 1)
+    assert.equal(contents.length, spare === 4 ? 2 : 1)
+  }
+  for (const invalid of [null, [], [null], [' '], Array(33).fill(rules)]) {
+    assert.ok(call(...batchRead(invalid)).result.isError)
+  }
+  assert.ok(call(...batchRead([rules], { pageBytes: 3 })).result.isError)
+  const oversized = embeddedFiles.components.find(item => item.bytes > 8192)
+  const defaultBatch = JSON.parse(call(...batchRead([oversized.uri])).result.content[0].text)
+  assert.deepEqual(defaultBatch, { completed: 0, contents: [readPage(oversized.uri)] })
+  assert.ok(call(...batchRead([rules], { cursor: defaultBatch.contents[0].page.nextCursor })).result.isError)
   for (let start = 0; start < installFiles.length; start += 4) {
     const batch = installFiles.slice(start, start + 4)
     const replies = session(batch.map(item => read(item.uri)))
@@ -291,6 +345,7 @@ export function checkMcpResources({ effects, project, nested, run, installedSnip
     for (const [request, message] of [
       [toolRead(uri, nextImage), /masonry-layout\.json: SHA-256/],
       [toolRead(licenseRead[1].uri), /LICENSE: SHA-256/],
+      [batchRead([uri], nextImage), /masonry-layout\.json: SHA-256/],
     ]) {
       const { result } = call(...request)
       assert.ok(result.isError)
@@ -338,6 +393,10 @@ export function checkMcpResources({ effects, project, nested, run, installedSnip
   const bannedPage = call(...toolRead(uri, nextImage))
   assert.ok(bannedPage.result.isError)
   assert.match(bannedPage.result.content[0].text, /unavailable/)
+  assert.ok(call(...batchRead([uri], nextImage)).result.isError)
+  const failedBatch = call(...batchRead([licenseRead[1].uri, uri])).result
+  assert.equal(failedBatch.isError, true)
+  assert.deepEqual(failedBatch.content, [{ type: 'text', text: 'Resource unavailable in this project.' }])
   const rulesPage = readPage(rules, { pageBytes: 16 })
   const apple = 'case-apple-control-center'
   select([apple], [])

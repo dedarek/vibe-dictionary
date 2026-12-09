@@ -241,7 +241,7 @@ const tools = [
   },
   {
     name: 'get_install_manifest',
-    description: 'Plan an install for a shortlist from list_assets or search_assets. Returns TSX filenames, named exports, package names and license notices. Read each URI with resources/read or the read_resource tool. Save component and notice text at file relative to the component directory. With shared images, also decode each media resource blob from base64 and save it at file under the same directory. Checks current bans and package integrity. Writes no files.',
+    description: 'Plan an install for a shortlist from list_assets or search_assets. Returns TSX filenames, named exports, package names and license notices. Download multiple URIs with read_resources, or one with resources/read or read_resource. Save component and notice text at file relative to the component directory. With shared images, also decode each media resource blob from base64 and save it at file under the same directory. Checks current bans and package integrity. Writes no files.',
     inputSchema: inputSchema({
       assets: { type: 'array', items: { type: 'object', properties: slugInput.properties, required: ['slug'] },
         description: 'Catalog rows containing slug. Keeps the first occurrence in shortlist order. Extra row fields are ignored.' },
@@ -259,6 +259,17 @@ const tools = [
       cursor: describeString('Previous page.nextCursor for this URI. Retains the page size.'),
     }, ['uri']),
     handler: resourceMethods.readPage,
+  },
+  {
+    name: 'read_resources',
+    description: 'Read consecutive manifest or project resources in one byte budget. Each contents entry has the read_resource page format. Drop the first completed URIs, pass the last page.nextCursor if non-null, and repeat with the remaining queue. An error returns no pages.',
+    inputSchema: inputSchema({
+      uris: { type: 'array', minItems: 1, maxItems: 32, items: describeString('Exact vibe:// resource URI.'),
+        description: 'Next 1 to 32 URIs in download order. A cursor resumes the first URI only.' },
+      pageBytes: { type: 'integer', minimum: 4, description: 'Total decoded file bytes across this call. Defaults to 8192 on every call.' },
+      cursor: describeString('Continuation cursor for the first URI, from read_resources or read_resource.'),
+    }, ['uris']),
+    handler: resourceMethods.readBatch,
   },
   {
     name: 'get_asset_code',

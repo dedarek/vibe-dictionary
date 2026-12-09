@@ -134,6 +134,13 @@ export function createProjectResources(root, effects, store) {
     return { mimeType: source.mimeType, content: text }
   }
 
+  function readPage({ uri, pageBytes, cursor }) {
+    const { mimeType, content } = resourceContent(uri)
+    const { chunk, page } = contentPage(uri, content, pageBytes, cursor)
+    const data = typeof content === 'string' ? { text: chunk.toString('utf8') } : { blob: chunk.toString('base64') }
+    return { uri, mimeType, ...data, page }
+  }
+
   return {
     'resources/list': list,
     'resources/templates/list': ({ cursor }) => {
@@ -145,11 +152,25 @@ export function createProjectResources(root, effects, store) {
       const data = typeof content === 'string' ? { text: content } : { blob: content.toString('base64') }
       return { contents: [{ uri, mimeType, ...data }] }
     },
-    readPage({ uri, pageBytes, cursor }) {
-      const { mimeType, content } = resourceContent(uri)
-      const { chunk, page } = contentPage(uri, content, pageBytes, cursor)
-      const data = typeof content === 'string' ? { text: chunk.toString('utf8') } : { blob: chunk.toString('base64') }
-      return { uri, mimeType, ...data, page }
+    readPage,
+    readBatch({ uris, pageBytes = 8192, cursor }) {
+      if (!Array.isArray(uris) || !uris.length || uris.length > 32 ||
+          !uris.every(uri => typeof uri === 'string' && uri.trim())) {
+        throw new Error('uris must contain 1 to 32 non-empty URI strings.')
+      }
+      const contents = []
+      let completed = 0
+      let remaining = pageBytes
+      for (const uri of uris) {
+        // Start a new page only when a full UTF-8 scalar can fit.
+        if (remaining < 4) break
+        const part = readPage({ uri, pageBytes: remaining, cursor: completed === 0 ? cursor : undefined })
+        contents.push(part)
+        if (part.page.nextCursor !== null) break
+        completed++
+        remaining -= part.page.totalBytes - part.page.offset
+      }
+      return { contents, completed }
     },
   }
 }
