@@ -280,3 +280,6 @@ All 404 snippets, offline CLI/MCP regressions, TypeScript, production build and 
 Iteration 95 — `vibe-dict add --package-json ./package.json` checks the receiving app’s declared dependency names before copying components, shared images or licenses.
 A full-catalog install against an empty manifest reported 12 missing packages and wrote no files. With all 12 declared, 404 components, 21 images and 3 notices passed the exact audit.
 All 404 snippets, offline CLI/MCP regressions, TypeScript, production build and Pages checks passed. Stats: 404 allowed, 0 favorites, 0 banned.
+Iteration 96 — Fixed CLI curation commands that wrote preferences during --dry-run and ignored every asset after the first. Favorite, unfavorite, delete and restore now apply a batch atomically.
+A 404-asset preview preserved the original file bytes. Applying its JSON rejected a conflicting edit, then banned all 404 after resolution. A bulk restore returned all 404 to allowed.
+All 404 snippets, offline CLI/MCP regressions, TypeScript, production build and Pages checks passed. Stats: 404 allowed, 0 favorites, 0 banned.

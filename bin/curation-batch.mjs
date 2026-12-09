@@ -18,7 +18,7 @@ export function selectionChanges(effects, current, targetStatus) {
   const changes = []
   for (const asset of effects) {
     const from = assetStatus(asset, current)
-    const to = targetStatus(asset)
+    const to = targetStatus(asset, from)
     if (from !== to) changes.push({ asset, from, to })
   }
   return changes

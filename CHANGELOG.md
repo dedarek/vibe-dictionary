@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- `favorite`, `unfavorite`, `delete` and `restore` now apply multiple IDs or slugs atomically. Previously these commands ignored trailing arguments and could write preferences during a requested dry run. Use `--dry-run --json` to produce a reviewable plan for `vibe-dict curate`.
+
 - `vibe-dict add --package-json ./package.json` checks the consuming app’s declared dependencies before copying components, images or licenses. The report identifies each missing package and the selected components that need it.
 
 - `vibe-dict list` now rejects malformed filters before emitting a shortlist. Previously, a misspelled option or a trailing `--brand` could send the entire allowed catalog to a piped install or export.

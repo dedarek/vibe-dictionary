@@ -6,7 +6,7 @@ import { readShortlist } from './shortlist.mjs'
 import { assetFields, assetStatus, queryAssets } from './catalog-query.mjs'
 import { createCatalogSearch } from './catalog-search.mjs'
 import { createCurationStore, normalizeSelection } from './curation.mjs'
-import { selectionChanges } from './curation-batch.mjs'
+import { applyBatch, selectionChanges } from './curation-batch.mjs'
 import { compactRules, selectedAssets, selectedProjectAssets } from './curation-rules.mjs'
 import { diagnose } from './doctor.mjs'
 import { manifestDependencies, printPackageDependencies } from './dependency-filter.mjs'
@@ -21,6 +21,7 @@ import { parseArgs } from 'node:util'
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const ROOT = path.resolve(__dirname, '..')
 const CATALOG_PATH = path.join(ROOT, 'src', 'data', 'catalog.json')
+const curationCommands = ['favorite', 'unfavorite', 'delete', 'restore']
 
 const BOARDUI_SOURCE_MAP = {
   71: 'src/boardui/components/base/drawer/drawer.tsx',
@@ -131,16 +132,26 @@ function printHelp() {
                                        检查已安装组件、许可和依赖；--exact 也检查指定清单以外的顶层 TSX
   vibe-dict diff <library.json|-> [--json]  对比项目与目标策展，生成可应用的变更清单
   vibe-dict curate <file|-> [--json]    从 JSON 文件或标准输入一次设置多个资产的状态
-  vibe-dict favorite <id-or-slug>       收藏效果
-  vibe-dict unfavorite <id-or-slug>     取消收藏
-  vibe-dict delete <id-or-slug>         删除并拉黑效果（Agent 严禁使用）
-  vibe-dict restore <id-or-slug>        从黑名单恢复
+  vibe-dict favorite <id-or-slug...>    收藏效果
+  vibe-dict unfavorite <id-or-slug...>  取消收藏
+  vibe-dict delete <id-or-slug...>      删除并拉黑效果（Agent 严禁使用）
+  vibe-dict restore <id-or-slug...>     从黑名单恢复
+                                       以上四条命令均支持 --dry-run 和 --json。预览 JSON 可交给 curate。
 `)
 }
 
 function printExportIssues(issues) {
   const labels = { missing: '缺失', different: '内容有差异', unexpected: '多余', 'wrong-type': '类型不符' }
   for (const { file, issue } of issues) console.log(`${labels[issue]} · ${file}`)
+}
+
+function printCurationPlan(changes, preferencesFile, json) {
+  const rows = changes.map(({ asset, from, to }) => ({ slug: asset.slug, from, to }))
+  if (json) console.log(JSON.stringify({ changes: rows }, null, 2))
+  else {
+    for (const row of rows) console.log(`${row.slug}: ${row.from} → ${row.to}`)
+    console.log(`共 ${rows.length} 项差异 · ${preferencesFile}`)
+  }
 }
 
 function printKitVerification(report, json) {
@@ -288,12 +299,7 @@ function main(args) {
     }
     const current = store.read()
     const changes = selectionChanges(catalog.effects, current, asset => assetStatus(asset, target))
-      .map(({ asset, from, to }) => ({ slug: asset.slug, from, to }))
-    if (hasFlag('--json')) console.log(JSON.stringify({ changes }, null, 2))
-    else {
-      for (const row of changes) console.log(`${row.slug}: ${row.from} → ${row.to}`)
-      console.log(`共 ${changes.length} 项差异 · ${current.preferencesFile}`)
-    }
+    printCurationPlan(changes, current.preferencesFile, hasFlag('--json'))
     return 0
   }
 
@@ -309,27 +315,41 @@ function main(args) {
     return 0
   }
 
-  if (cmd === 'favorite' || cmd === 'unfavorite' || cmd === 'delete' || cmd === 'restore') {
-    const eff = resolveEffect(catalog, args[1])
-    if (!eff) {
-      console.error(`未找到词条: ${args[1]}`)
-      return 1
+  if (curationCommands.includes(cmd)) {
+    const { positionals, values } = parseArgs({ args: args.slice(1), allowPositionals: true,
+      options: { 'dry-run': { type: 'boolean' }, json: { type: 'boolean' } } })
+    if (!positionals.length) throw new Error(`用法: vibe-dict ${cmd} <id-or-slug...> [--dry-run] [--json]`)
+    const assets = new Set(positionals.map(target => {
+      const asset = resolveEffect(catalog, target)
+      if (!asset) throw new Error(`未找到词条: ${target}`)
+      return asset
+    }))
+    function changesFor(library) {
+      return selectionChanges(assets, library, (_asset, from) => {
+        if (cmd === 'favorite') return 'favorite'
+        if (cmd === 'delete') return 'deleted'
+        if (cmd === 'unfavorite' && from === 'favorite') return 'allowed'
+        if (cmd === 'restore' && from === 'deleted') return 'allowed'
+        return from
+      })
     }
-    const saved = store.update(({ favorites, deleted }) => {
-      if (cmd === 'favorite') {
-        favorites.add(eff.id)
-        deleted.delete(eff.id)
-      } else if (cmd === 'unfavorite') {
-        favorites.delete(eff.id)
-      } else if (cmd === 'delete') {
-        deleted.add(eff.id)
-        favorites.delete(eff.id)
-      } else {
-        deleted.delete(eff.id)
-      }
-      return { favorites: favorites.size, banned: deleted.size }
-    })
-    console.log(`已更新 #${eff.id} ${eff.name} (${cmd}) → favorites=${saved.favorites}, banned=${saved.banned}`)
+    if (values['dry-run']) {
+      const current = store.read()
+      printCurationPlan(changesFor(current), current.preferencesFile, values.json)
+      return 0
+    }
+    const saved = store.update(library => {
+      const changes = changesFor(library)
+      applyBatch(library, changes)
+      return { changed: changes.length, unchanged: assets.size - changes.length,
+        favorites: library.favorites.size, banned: library.deleted.size }
+    }, result => result.changed > 0)
+    if (values.json) console.log(JSON.stringify(saved))
+    else {
+      const first = assets.values().next().value
+      const target = assets.size === 1 ? `#${first.id} ${first.name}` : `${saved.changed} 项，${saved.unchanged} 项保持原状`
+      console.log(`已更新 ${target} (${cmd}) → favorites=${saved.favorites}, banned=${saved.banned}`)
+    }
     return 0
   }
 
@@ -603,7 +623,7 @@ Before writing any frontend/UI code, you MUST query the user's curated design li
 try {
   process.exitCode = main(process.argv.slice(2))
 } catch (error) {
-  if (['add', 'audit', 'curate', 'diff', 'export-kit', 'export-shadcn', 'verify-kit', 'preset', 'sync-rules'].includes(process.argv[2]) && process.argv.slice(3).includes('--json')) console.log(JSON.stringify({ error: error.message }))
+  if ([...curationCommands, 'add', 'audit', 'curate', 'diff', 'export-kit', 'export-shadcn', 'verify-kit', 'preset', 'sync-rules'].includes(process.argv[2]) && process.argv.slice(3).includes('--json')) console.log(JSON.stringify({ error: error.message }))
   else console.error(error.message)
   process.exitCode = 1
 }

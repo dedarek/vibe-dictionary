@@ -1050,6 +1050,44 @@ function checkMcpAssetAccess({ project, nested, run }) {
   console.log(`Verified metadata and project bans for all ${effects.length} assets, including MCP cursor access after a ban and restoration.`)
 }
 
+function checkCurationCommands({ project, nested, run }) {
+  const file = path.join(project, 'command-library.json')
+  const cli = (...args) => JSON.parse(run('vibe-dict.mjs', [...args, '--json'], undefined, nested, file))
+  const [a, b, c] = effects
+  const inputs = [c.slug, String(b.id), a.slug, b.slug]
+  const seed = JSON.stringify({ favorites: [b.id], deleted: [a.slug], label: 'Project' })
+  const expected = {
+    favorite: [[c, 'allowed', 'favorite'], [a, 'deleted', 'favorite']],
+    unfavorite: [[b, 'favorite', 'allowed']],
+    delete: [[c, 'allowed', 'deleted'], [b, 'favorite', 'deleted']],
+    restore: [[a, 'deleted', 'allowed']],
+  }
+  for (const [command, rows] of Object.entries(expected)) {
+    fs.writeFileSync(file, seed)
+    fs.utimesSync(file, 1, 1)
+    const plan = cli(command, ...inputs, '--dry-run')
+    assert.deepEqual(plan, { changes: rows.map(([asset, from, to]) => ({ slug: asset.slug, from, to })) })
+    for (const args of [[...inputs, '--dryrun'], [...inputs, 'missing-slug'], []]) {
+      assert.throws(() => cli(command, ...args), error => error.status === 1 && !!JSON.parse(error.stdout).error)
+    }
+    assert.equal(read(file), seed)
+    assert.equal(fs.statSync(file).mtimeMs, 1000)
+    const report = cli(command, ...inputs)
+    assert.equal(report.changed, rows.length)
+    assert.equal(report.unchanged, 3 - rows.length)
+    const applied = readJson(file)
+    assert.equal(applied.label, 'Project')
+    fs.utimesSync(file, 1, 1)
+    assert.equal(cli(command, ...inputs).changed, 0)
+    assert.equal(fs.statSync(file).mtimeMs, 1000)
+    fs.writeFileSync(file, seed)
+    run('vibe-dict.mjs', ['curate', '-'], JSON.stringify(plan), nested, file)
+    assert.deepEqual(readJson(file).favorites, applied.favorites)
+    assert.deepEqual(readJson(file).deleted, applied.deleted)
+  }
+  console.log('All four curation commands passed read-only previews, mixed ID/slug batches, invalid input, guarded plan replay and no-op timestamp checks.')
+}
+
 function checkBatchCuration({ project, nested, run, mcp }) {
   const file = path.join(project, 'batch-library.json')
   const input = path.join(project, 'changes.json')
@@ -1316,6 +1354,7 @@ async function checkTools(temp, { rules: galleryRules, backup }) {
   checkShortlistKit({ project, nested, run })
   checkFavoriteInstall({ project, nested, run })
   checkInstalledAudit({ checkout, project, nested, run, mcp })
+  checkCurationCommands({ project, nested, run })
   checkBatchCuration({ project, nested, run, mcp })
   checkCurationDiff({ project, nested, run, mcp, backup })
   checkPresets({ project, nested, run, mcp })

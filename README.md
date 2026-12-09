@@ -315,7 +315,16 @@ To see which brands have authentic cases, run `vibe-dict list --category big-tec
 
 CLI 与 MCP 浏览时按目录顺序分页，搜索时按相关性分页。查询同一组可用资产时，CLI 使用 `list`，MCP 使用 `list_assets` 并指定 `status: "allowed"`。两端均可省略 `limit` 读取从当前位置到末尾的全部结果。
 
-Run `vibe-dict init` from a project's root to create an empty `vibe-library.json`. You can also place a gallery export there. Running `init` again preserves the existing file. Use `favorite`, `unfavorite`, `delete`, and `restore` with a slug to edit the active library. `vibe-dict stats` prints its path.
+Run `vibe-dict init` from a project's root to create an empty `vibe-library.json`. You can also place a gallery export there. Running `init` again preserves the existing file. `vibe-dict stats` prints its path.
+
+`favorite`, `unfavorite`, `delete` and `restore` accept multiple IDs or slugs in one edit. `favorite` also lifts an existing ban. Use the first command to save a preview. Review the status changes before applying the file with the second command.
+
+```sh
+vibe-dict favorite case-apple-control-center bento-grid --dry-run --json > favorites-plan.json
+vibe-dict curate favorites-plan.json
+```
+
+The preview leaves project preferences untouched. An unknown target or option rejects the whole command. Repeated targets count once.
 
 To curate several assets together, save the following JSON as `changes.json` and run `vibe-dict curate changes.json --json`. Use `vibe-dict curate - --json` to read the same document from stdin, or pass it directly to the MCP tool `curate_assets`.
 
