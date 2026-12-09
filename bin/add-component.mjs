@@ -16,8 +16,8 @@ export function readComponentSnippet(root, slug) {
   return snippet
 }
 
-function addOptions(args) {
-  const options = { out: defaultComponentDirectory, dryRun: false, force: false }
+export function parseAddArgs(args) {
+  const options = { out: defaultComponentDirectory, dryRun: false, force: false, targets: [] }
   for (let i = 0; i < args.length; i++) {
     switch (args[i]) {
       case '--out':
@@ -25,12 +25,17 @@ function addOptions(args) {
         options.out = args[++i]
         break
       case '--force': options.force = true; break
+      case '--favorites': options.favorites = true; break
       case '--shared-media': options.sharedMedia = true; break
       case '--dry-run': options.dryRun = true; break
       case '--json': break
-      default: throw new Error(`未知 add 参数: ${args[i]}`)
+      default:
+        if (args[i].startsWith('-')) throw new Error(`未知 add 参数: ${args[i]}`)
+        options.targets.push(args[i])
     }
   }
+  if (options.favorites && options.targets.length) throw new Error('--favorites 与指定组件不能同时使用')
+  if (!options.favorites && !options.targets.length) throw new Error('请指定要安装的组件 ID、slug 或 --favorites')
   return options
 }
 
@@ -75,8 +80,7 @@ function publish({ destination, bytes, action, mode }, force) {
   }
 }
 
-export function addComponents(root, assets, args) {
-  const { out, dryRun, force, sharedMedia } = addOptions(args)
+export function addComponents(root, assets, { out, dryRun, force, sharedMedia }) {
   const directory = path.resolve(out)
   const images = new Map()
   const requiredNotices = new Set()
@@ -131,8 +135,8 @@ export function addComponents(root, assets, args) {
   }
 }
 
-export function addComponent(root, asset, args) {
-  const { components: [component], dryRun, notices, media, ok } = addComponents(root, [asset], args)
+export function addComponent(root, asset, options) {
+  const { components: [component], dryRun, notices, media, ok } = addComponents(root, [asset], options)
   const report = { ...component, dryRun, notices, ...(media && { media }) }
   if (!ok && component.action !== 'conflict') {
     report.sourceAction = component.action

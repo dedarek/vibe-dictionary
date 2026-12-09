@@ -120,6 +120,8 @@ vibe-dict stats
 
 去掉 `--dry-run` 即可安装。源码一致时跳过写入。有本地修改时保留文件，JSON 返回 `action: "conflict"`，退出码为 1。用 `--force --dry-run` 可预览替换，用 `--force` 执行替换。各模式均遵循项目黑名单。
 
+一次安装多个组件可运行 `vibe-dict add case-apple-control-center masonry-layout token-input`。ID 和 slug 可以混用，同一组件按首次出现的顺序安装一次，项目偏好保持原样。加上 `--dry-run --shared-media --json` 可预览组件、整批依赖、共用图片和许可声明。选中未知或已拉黑的组件，或遇到已有文件冲突，整批会在写入前停止。
+
 运行 `vibe-dict add --favorites --dry-run --json` 可预览当前项目的全部收藏，查看每个组件的目标路径、导入语句和整批所需的依赖。加上 `--shared-media` 后，每张共用图片只列一次。去掉 `--dry-run` 即可安装到已有组件目录。CLI 会在写入前检查所有目标文件，发现已有文件冲突时整批停止，退出码为 1。用 `--force` 可替换本次安装中有冲突的文件。重复安装会跳过相同文件，取消收藏会保留已安装的副本。
 
 `vibe-dict add` 会在输出目录的 `licenses/` 下写入词典的 MIT 声明。BoardUI 组件另附 BoardUI 的 MIT 声明，`token-input` 还附 Apache 2.0 声明。分发组件时请带上这些文件。对旧版 CLI 装过的组件再次运行安装命令，即可补齐缺失声明。加上 `--dry-run --json` 可在 `notices` 中预览每个文件的路径和写入动作。

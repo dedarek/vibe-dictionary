@@ -41,6 +41,50 @@ function checkCatalog() {
   assert.equal(files.size, 0, `Orphan snippets: ${[...files].join(', ')}`)
 }
 
+function checkSelectedInstall({ project, nested, run }) {
+  const directory = path.join(project, 'selected components')
+  const prefs = path.join(project, 'selected-install.json')
+  const apple = 'case-apple-control-center'
+  const appleId = String(effects.find(asset => asset.slug === apple).id)
+  const targets = [appleId, 'masonry-layout', apple, 'token-input']
+  const cli = (...args) => JSON.parse(run('vibe-dict.mjs', [...args, '--out', directory, '--json'], undefined, nested, prefs))
+  const install = (...targets) => cli('add', '--shared-media', ...targets)
+  const rejected = (args, message) => assert.throws(() => install(...args), error =>
+    error.status === 1 && message.test(JSON.parse(error.stdout).error))
+
+  const preferences = JSON.stringify({ favorites: ['bento-grid'], deleted: ['button'] })
+  fs.writeFileSync(prefs, preferences)
+  rejected([...targets, 'button', '--force'], /拉黑/)
+  rejected([...targets, 'unknown-slug'], /未找到/)
+  rejected(['--favorites', ...targets], /--favorites/)
+  rejected([...targets, '--favorites'], /--favorites/)
+  rejected(['--dry-run'], /指定/)
+  const plan = install(...targets, '--dry-run')
+  assert.deepEqual(plan.components.map(item => item.slug), [apple, 'masonry-layout', 'token-input'])
+  assert.deepEqual(plan.dependencies, [...new Set(plan.components.flatMap(item => item.dependencies))].sort())
+  assert.equal(plan.notices.length, 3)
+  assert.ok(plan.media.length > 0)
+  assert.ok(!fs.existsSync(directory))
+  fs.mkdirSync(directory)
+  const last = plan.components.at(-1).destination
+  fs.writeFileSync(last, 'local copy')
+  assert.throws(() => install(...targets), error => {
+    const report = JSON.parse(error.stdout)
+    return error.status === 1 && !report.ok && report.components.at(-1).action === 'conflict'
+      && [...report.components.slice(0, -1), ...report.notices, ...report.media].every(item => item.action === 'blocked')
+  })
+  assert.deepEqual(fs.readdirSync(directory), [path.basename(last)])
+  assert.equal(read(last), 'local copy')
+  const repaired = install(...targets, '--force')
+  assert.ok(repaired.ok && repaired.components.at(-1).action === 'replace')
+  const replay = install(...targets)
+  assert.ok(replay.ok && [...replay.components, ...replay.media, ...replay.notices].every(item => item.action === 'skip'))
+  const audit = cli('audit')
+  assert.ok(audit.ok && audit.components.length === 3 && audit.components.every(item => item.status === 'allowed'))
+  assert.equal(read(prefs), preferences)
+  console.log('Offline multi-component install passed mixed ID/slug selection, deduplication, bans, conflicts, repair and replay.')
+}
+
 function checkFavoriteInstall({ project, nested, run }) {
   const directory = path.join(project, 'favorite components')
   const prefs = path.join(project, 'favorite-install.json')
@@ -820,6 +864,7 @@ async function checkTools(temp, { rules: galleryRules, backup }) {
   checkMcpResources({ effects, project, nested, run, installedSnippets })
   await checkExportKit({ project, nested, run, installedSnippets, galleryRules })
   checkShadcnExport({ project, nested, run, installedSnippets })
+  checkSelectedInstall({ project, nested, run })
   checkFavoriteInstall({ project, nested, run })
   checkInstalledAudit({ checkout, project, nested, run, mcp })
   checkBatchCuration({ project, nested, run, mcp })

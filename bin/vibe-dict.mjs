@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import fs from 'node:fs'
-import { addComponent, addComponents } from './add-component.mjs'
+import { addComponent, addComponents, parseAddArgs } from './add-component.mjs'
 import { auditComponents, printAudit } from './audit-components.mjs'
 import { assetFields, assetStatus, queryAssets } from './catalog-query.mjs'
 import { createCatalogSearch } from './catalog-search.mjs'
@@ -116,7 +116,7 @@ function printHelp() {
   vibe-dict export-kit <dir> [--package] [--shared-media] [--check] [--json] 导出收藏组件、生成本地 npm 包或核对设计包
   vibe-dict export-shadcn <file.json> [--check] [--json] 导出或核对收藏组件的 shadcn 安装文件
   vibe-dict export-shadcn <dir> --registry [--check] [--json] 导出或核对可按组件安装的静态 shadcn 注册表
-  vibe-dict add <id-or-slug | --favorites> [--out <dir>] [--shared-media] [--dry-run] [--force] [--json]
+  vibe-dict add <id-or-slug... | --favorites> [--out <dir>] [--shared-media] [--dry-run] [--force] [--json]
                                        安装组件并列出导入语句和依赖（默认 ./src/components/vibe）
   vibe-dict show <id-or-slug>           查看单个资产详情与 Prompt
   vibe-dict stats [--json]              查看总数 / 允许数 / 收藏数 / 黑名单数
@@ -482,24 +482,22 @@ Before writing any frontend/UI code, you MUST query the user's curated design li
   }
 
   if (cmd === 'add') {
-    const batch = args[1] === '--favorites'
-    let report
-    if (batch) {
-      const { preferred } = selectedProjectAssets(catalog.effects, library)
-      report = addComponents(ROOT, preferred, args.slice(2))
-    } else {
-      const eff = resolveEffect(catalog, args[1])
-      if (!eff) throw new Error(`未找到词条: ${args[1]}`)
+    const options = parseAddArgs(args.slice(1))
+    const assets = options.favorites ? selectedProjectAssets(catalog.effects, library).preferred : options.targets.map(target => {
+      const eff = resolveEffect(catalog, target)
+      if (!eff) throw new Error(`未找到词条: ${target}`)
       if (delSet.has(eff.id)) throw new Error(`拒绝安装: #${eff.id} ${eff.name} 已被用户拉黑删除`)
-      report = addComponent(ROOT, eff, args.slice(2))
-    }
+      return eff
+    })
+    const batch = options.favorites || options.targets.length > 1
+    const report = batch ? addComponents(ROOT, [...new Set(assets)], options) : addComponent(ROOT, assets[0], options)
     const ok = batch ? report.ok : report.action !== 'conflict'
     if (hasFlag('--json')) {
       console.log(JSON.stringify(report, null, 2))
     } else {
       const labels = { create: '新建', replace: '替换', skip: '内容一致，跳过', conflict: '文件冲突', blocked: '因冲突跳过' }
       const components = batch ? report.components : [report]
-      if (batch) console.log(`收藏组件: ${components.length} · ${report.directory}`)
+      if (batch) console.log(`${options.favorites ? '收藏组件' : '所选组件'}: ${components.length} · ${report.directory}`)
       for (const item of components) {
         console.log(`${report.dryRun ? '预览' : '安装'} · ${labels[item.sourceAction ?? item.action]}: ${item.destination}`)
         if (ok) console.log(item.importStatement)

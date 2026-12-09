@@ -163,3 +163,6 @@ Snippet sync, CLI/MCP, TypeScript, production and Pages checks passed. Stats: 40
 Iteration 56 — Offline CLI installs now include the same component license notices as the shadcn registry. Re-running add restores missing notices in older installs.
 Installing all 404 components wrote three notices, each matching its source byte-for-byte. A conflicting notice blocked the batch, and four concurrent Token Input installs created each file once.
 All 404 snippets, offline CLI/MCP, TypeScript, production and Pages checks passed. Stats: 404 allowed, 0 favorites, 0 banned.
+Iteration 57 — `vibe-dict add` installs a shortlist of IDs and slugs in one offline command, preserving request order and project preferences.
+One command installed all 404 components with 21 shared images and three license notices, and the audit passed. A ban or pre-existing conflict on the last selection blocked all writes.
+All 404 snippets, offline CLI/MCP, TypeScript, production and Pages checks passed. Stats: 404 allowed, 0 favorites, 0 banned.

@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `vibe-dict add` accepts multiple IDs or slugs in one offline install. The CLI checks the full selection for bans and file conflicts and reports its combined dependencies.
 - Offline `vibe-dict add` installs the same license notices as the shadcn registry. Batch installs share one copy of each applicable notice and check for conflicts before writing components.
 
 - `vibe-dict audit --require-favorites` reports missing favorite components and exits 1 when a project has a partial favorites install.
