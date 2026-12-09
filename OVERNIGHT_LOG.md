@@ -133,3 +133,6 @@ Snippet sync, CLI/MCP, TypeScript, production and Pages checks passed. Stats: 40
 Iteration 46 — CLI list and MCP list_assets/search_assets can count matching assets by brand, category or tag. Counts respect project curation and paginate by filter value.
 Across 404 assets, MCP returned all 12 brand counts in 437 bytes of response text. The full asset listing used 104,851 bytes.
 All 404 snippets, offline CLI/MCP, TypeScript, production and Pages checks passed. Stats: 404 allowed, 0 favorites, 0 banned.
+Iteration 47 — Production builds keep single-consumer Lucide glyphs with their components and pool reused icons across the gallery and demo packs.
+Gallery startup JS fell from 692,643 to 665,977 bytes (7 files). Apple Control Center fell from 375,468 to 349,351 bytes (8 files). All 41 measured preview packs kept their JS request counts.
+Desktop light and mobile dark interactions, 404 snippets, offline CLI/MCP, TypeScript, production and Pages checks passed. Stats: 404 allowed, 0 favorites, 0 banned.

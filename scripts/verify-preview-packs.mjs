@@ -49,6 +49,20 @@ for (const pack of brandPacks) {
 }
 console.log(`Verified independent production loading for ${brandPacks.length} authentic brand packs.`)
 
+// Check the browser's import graph. Lucide retains each component's display
+// name in production so these checks survive minification and hashed filenames.
+const apple = dependencies('src/demos/BigTechAuthenticCasesDemos.tsx', new Set(preview))
+const icons = Object.keys(manifest).find(key => manifest[key].name === 'icons')
+assert.ok(icons && initial.has(icons) && apple.has(icons), 'Gallery and Apple should reuse the icon chunk')
+const bundle = key => fs.readFileSync(path.join(dist, manifest[key].file), 'utf8')
+assert.ok(bundle(icons).includes('"Wifi"'), 'Expected the reused Wi-Fi glyph in shared icons')
+assert.ok([...apple].some(key => bundle(key).includes('"BatteryFull"')), 'Missing Apple battery glyph')
+assert.ok(![...initial].some(key => bundle(key).includes('"BatteryFull"')), 'Gallery startup loads the Apple battery glyph')
+for (const [label, keys] of [['Gallery startup', initial], ['Apple Control Center cold preview', apple]]) {
+  const bytes = [...keys].reduce((sum, key) => sum + fs.statSync(path.join(dist, manifest[key].file)).size, 0)
+  console.log(`${label}: ${bytes} JS bytes in ${keys.size} files.`)
+}
+
 // A brand can pull another brand's CSS through a shared JS dependency.
 // Inspect the whole static import closure, including the initial gallery.
 const studyFamilies = {

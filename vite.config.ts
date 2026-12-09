@@ -1,3 +1,4 @@
+import { lucideChunk } from './scripts/shared-lucide-icons.mjs'
 import { shadcnRegistry } from './scripts/shadcn-registry.mjs'
 import { createCurationStore } from './bin/curation.mjs'
 import { applyChange, InvalidChange, CurationConflict } from './src/data/curationChanges'
@@ -93,11 +94,10 @@ export default defineConfig({
     rollupOptions: {
       input: { gallery: path.resolve(__dirname, 'index.html'), preview: path.resolve(__dirname, 'preview.html') },
       output: {
-        // Share icons across demo packs without a separate HTTP request per glyph.
         onlyExplicitManualChunks: true,
-        manualChunks(id) {
-          if (id.includes('/node_modules/lucide-react/')) return 'icons'
+        manualChunks(id, api) {
           if (/\/node_modules\/(react|react-dom|scheduler)\//.test(id)) return 'react'
+          return lucideChunk(id, api)
         },
       },
     },
