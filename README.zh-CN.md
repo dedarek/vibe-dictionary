@@ -82,13 +82,15 @@ vibe-dict export-shadcn ./team-registry --registry
 
 ## 在业务项目里使用 CLI
 
-在本仓库运行 `npm link`，即可在业务项目中直接使用 `vibe-dict`。离线安装时，在词典仓库运行 `npm pack`，把生成的压缩包复制到业务项目，在项目根目录执行下面的命令。
+从 GitHub Pages 下载 CLI 和 MCP 离线包，把 `vibe-dictionary.tgz` 放到业务项目根目录，执行下面的命令。将压缩包与项目锁文件一起保存，方便以后离线重装。[下载离线工具包](https://dedarek.github.io/vibe-dictionary/downloads/vibe-dictionary.tgz)
 
 ```sh
-npm install --offline --save-dev ./vibe-dictionary-1.0.0.tgz
+npm install --offline --save-dev ./vibe-dictionary.tgz
 npx vibe-dict init
 npx vibe-dict doctor
 ```
+
+在词典仓库开发时，可用 `npm link` 将 CLI 链接到本机，或用 `npm pack` 打包本地版本，再将安装命令中的文件名替换为实际包名。
 
 压缩包内含 CLI、MCP、资产目录、独立 TSX 源码包和许可文件。两个工具仅依赖 Node.js。CLI 安装结果、画廊 Code 标签和 MCP 返回值都会列出组件依赖。离线安装后，以 `npx vibe-dict` 运行下面的命令。
 

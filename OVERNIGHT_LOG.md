@@ -127,3 +127,6 @@ Snippet sync, CLI/MCP, TypeScript, production and Pages checks passed. Stats: 40
 Iteration 44 — MCP `get_asset_code` now supports `mediaMode: "shared"` to read TSX first and retrieve original images on demand.
 Across 39 image-bearing components, tool response text fell from 2,606,739 to 1,342,769 bytes (48.5%). All 404 sources round-tripped byte-for-byte, and saved image URIs respected project bans.
 Snippet sync, offline CLI/MCP, TypeScript, production and Pages checks passed. Stats: 404 allowed, 0 favorites, 0 banned.
+Iteration 45 — The Pages workflow stages the tested offline CLI and MCP installer at downloads/vibe-dictionary.tgz. Both READMEs link to it.
+The 1,947,061-byte archive installed and reinstalled offline with an empty npm cache. Doctor checked all 404 snippets, and MCP returned the exact Apple Control Center source.
+Snippet sync, CLI/MCP, TypeScript, production and Pages checks passed. Stats: 404 allowed, 0 favorites, 0 banned.

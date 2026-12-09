@@ -32,7 +32,6 @@ jobs:
         if: github.event_name != 'pull_request'
         uses: actions/configure-pages@v5
       - run: npm ci
-      - run: npm run verify
       - name: Build and verify the Pages artifact
         env:
           PAGES_BASE_PATH: ${{ github.event_name == 'pull_request' && '/vibe-dictionary' || steps.pages.outputs.base_path }}
@@ -42,6 +41,8 @@ jobs:
           node scripts/verify-preview-packs.mjs dist
           node scripts/verify-pages-media.mjs dist "${PAGES_BASE_PATH}/"
           node bin/vibe-dict.mjs stats
+      - name: Verify catalog and stage the tested offline installer
+        run: npm run verify -- --save-archive dist/downloads/vibe-dictionary.tgz
       - uses: actions/upload-pages-artifact@v3
         if: github.event_name != 'pull_request'
         with:

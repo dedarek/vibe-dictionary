@@ -15,15 +15,17 @@ For an existing case, edit its original module and regenerate. For a non-brand d
 ## Run the pull request checks
 
 ```sh
-npm run verify
 npm run build -- --manifest --base=/vibe-dictionary/
 node scripts/verify-shadcn-registry.mjs dist /vibe-dictionary/
 node scripts/verify-preview-packs.mjs dist
 node scripts/verify-pages-media.mjs dist /vibe-dictionary/
 node bin/vibe-dict.mjs stats
+npm run verify -- --save-archive dist/downloads/vibe-dictionary.tgz
 ```
 
 `verify` checks snippet freshness, catalog and registry coverage, authentic-pack metadata, image references, and CLI/MCP behavior. It compiles and imports every standalone TSX in a temporary consumer project. For studio demos it also renders both the export and its registered gallery component and compares their initial markup, accounting for embedded media and the stylesheet carried by the export. Keep gallery keyframes used by Tailwind animation utilities in the generated TSX. The production checks inspect the emitted import graph and resolve image paths against the built artifact.
+
+For a local check, `npm run verify` discards its temporary npm package. The Pages workflow uses `--save-archive` to keep the same tarball that passed the offline install and CLI/MCP tests. Stage it after the Vite build, which clears `dist/`.
 
 When reporting a failure, include the asset slug, action or command, and the actual result. A stale snippet can be regenerated. A metadata mismatch names the slug to compare in the catalog and typed pack. For visual changes, include the theme and viewport used to reproduce the behavior. [Issue templates](.github/ISSUE_TEMPLATE)
 

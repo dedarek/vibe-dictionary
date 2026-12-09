@@ -103,13 +103,15 @@ For a hosted registry, add the URL template to the existing `registries` object 
 
 Run the CLI from the checkout with `node bin/vibe-dict.mjs`, or run `npm link` to make `vibe-dict` available from other directories.
 
-To use both tools offline, run `npm pack` in the dictionary checkout and copy the resulting `.tgz` into your project. From the project root:
+Download the CLI and MCP together, then copy `vibe-dictionary.tgz` into your project and run the commands below. Keep the tarball alongside the project lockfile for repeatable offline installs. [Download the offline tools from GitHub Pages](https://dedarek.github.io/vibe-dictionary/downloads/vibe-dictionary.tgz)
 
 ```sh
-npm install --offline --save-dev ./vibe-dictionary-1.0.0.tgz
+npm install --offline --save-dev ./vibe-dictionary.tgz
 npx vibe-dict init
 npx vibe-dict doctor
 ```
+
+To package a local checkout, run `npm pack` there and use its generated filename in the install command.
 
 The archive contains the CLI, MCP server, catalog, standalone snippets, and license notices. The tools use Node.js alone. The CLI installer, gallery Code tab and MCP response list the dependencies for each TSX file. For a desktop MCP client, point `command` at Node and `args` at the absolute path to `node_modules/vibe-dictionary/bin/vibe-dict-mcp.mjs` in your project.
 
@@ -267,7 +269,7 @@ The suite also checks catalog IDs and slugs, gallery registrations, and literal 
 
 Large raster images can have a smaller WebP for embedding in standalone TSX. The generator uses `scripts/snippet-media/<original filename>.<SHA-256 of original bytes>.webp` for images larger than 16 KiB when that file exists. Otherwise it embeds the original bytes. To refresh a preview after replacing a photo, encode it with `cwebp -quiet -q 72 -resize 480 0 INPUT -o OUTPUT`, save it under the new digest, and remove the old preview. Normal generation and verification use the committed bytes and require only the project dependencies.
 
-修改演示后先运行 `node scripts/generate-snippets.mjs` 同步源码，再运行 `npm run verify` 和 `npm run build`。GitHub Pages 在构建前执行同一套校验。
+修改演示后先运行 `node scripts/generate-snippets.mjs` 同步源码，再运行 `npm run verify` 和 `npm run build`。GitHub Pages 在发布前执行同一套校验。
 
 ## GitHub Pages
 

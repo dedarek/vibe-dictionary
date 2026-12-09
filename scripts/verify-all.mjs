@@ -4,6 +4,7 @@ import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
+import { parseArgs } from 'node:util'
 import React from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import postcss from 'postcss'
@@ -23,6 +24,7 @@ const read = (file) => fs.readFileSync(file, 'utf8')
 const readJson = (file) => JSON.parse(read(file))
 const { effects } = readJson(path.join(root, 'src/data/catalog.json'))
 const snippetsDir = path.join(root, 'public/snippets')
+const { values: options } = parseArgs({ options: { 'save-archive': { type: 'string' } } })
 
 function checkCatalog() {
   const issues = catalogIssues(effects)
@@ -330,15 +332,20 @@ function installTools(temp, project, env) {
   ]
   assert.deepEqual(archive.files.map(file => file.path).sort(), expected.sort(), 'Unexpected npm archive contents')
   fs.writeFileSync(path.join(project, 'package.json'), '{"name":"vibe-consumer","private":true}')
-  npm(['install', '--ignore-scripts', '--no-audit', '--no-fund', path.join(temp, archive.filename)], project)
-  assert.deepEqual(Object.keys(readJson(path.join(project, 'package-lock.json')).packages), ['', 'node_modules/' + archive.name])
+  const download = './vibe-dictionary.tgz'
+  const archiveFile = path.join(project, download)
+  fs.renameSync(path.join(temp, archive.filename), archiveFile)
+  npm(['install', '--offline', '--save-dev', '--ignore-scripts', '--no-audit', '--no-fund', download], project)
+  const { packages } = readJson(path.join(project, 'package-lock.json'))
+  assert.deepEqual(Object.keys(packages), ['', 'node_modules/' + archive.name])
+  assert.equal(packages['node_modules/' + archive.name].integrity, archive.integrity)
   const stats = JSON.parse(npm(['exec', '--', 'vibe-dict', 'stats', '--json'], project))
   assert.equal(stats.total, effects.length)
   assert.equal(stats.preferencesFile, path.join(project, 'vibe-library.json'))
   const ping = '{"jsonrpc":"2.0","id":1,"method":"ping"}\n'
   assert.deepEqual(JSON.parse(npm(['exec', '--', 'vibe-dict-mcp'], project, ping)).result, {})
   console.log(`Offline npm install passed for both commands (${archive.size} compressed bytes, zero runtime dependencies).`)
-  return path.join(project, 'node_modules', archive.name)
+  return { checkout: path.join(project, 'node_modules', archive.name), archiveFile }
 }
 
 function checkSourcePages(mcp, installedSnippets) {
@@ -684,7 +691,7 @@ async function checkTools(temp, { rules: galleryRules, backup }) {
   fs.mkdirSync(nested, { recursive: true })
   const env = { ...process.env }
   delete env.VIBE_LIBRARY_PATH
-  const checkout = installTools(temp, project, env)
+  const { checkout, archiveFile } = installTools(temp, project, env)
   const installedSnippets = path.join(checkout, 'public/snippets')
   const slug = 'case-apple-control-center'
   const fixture = slug + '.json'
@@ -947,6 +954,7 @@ async function checkTools(temp, { rules: galleryRules, backup }) {
   assert.ok(incomplete.issues.some(issue => issue.path === catalogFile))
   assert.ok(incomplete.issues.some(issue => issue.path === projectFile))
   console.log('CLI doctor located the active library and reported damaged files without changing them.')
+  return archiveFile
 }
 
 function checkShadcnExport({ project, nested, run, installedSnippets }) {
@@ -1222,8 +1230,14 @@ try {
   console.log(`All ${effects.length} standalone TSX exports passed type, image and runtime import checks.`)
   const galleryExports = await checkStages(temp, rendered)
   console.log(`Gallery registry covers all ${effects.length} catalog assets.`)
-  await checkTools(temp, galleryExports)
+  const archive = await checkTools(temp, galleryExports)
   console.log('CLI and MCP passed source parity, project isolation, and curation write checks.')
+  if (options['save-archive']) {
+    const destination = path.resolve(options['save-archive'])
+    fs.mkdirSync(path.dirname(destination), { recursive: true })
+    fs.copyFileSync(archive, destination)
+    console.log(`Saved verified offline tools to ${destination}`)
+  }
 } finally {
   fs.rmSync(temp, { recursive: true, force: true })
 }
