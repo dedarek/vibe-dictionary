@@ -115,6 +115,10 @@ Run the same command without `--dry-run` to install. The JSON report’s `action
 
 To share your favorites, run `vibe-dict export-kit ./design-kit` with a new directory name. The kit contains one TSX file per favorite under `components/`. Use `manifest.json` to find each file’s named export and the combined list of packages your app needs. For example, a favorited Control Center exports `AppleControlCenter` from `components/CaseAppleControlCenter.tsx`. Use the same Tailwind setup as for `add`.
 
+For a client-side Vite app, run `vibe-dict export-kit ./design-kit --shared-media` to store each distinct image once. Copy `components/` and its sibling `media/` together. Each component’s `media` array in the manifest lists the files it uses. Vite resolves the module-relative image URLs against your deployment base. The default export keeps images embedded for single-file reuse.
+
+Run `vibe-dict audit --out ./design-kit/components --json` to verify the exported TSX and image bytes. A missing or changed image appears in the affected component’s `mediaIssues` and makes the command exit with status 1.
+
 The kit includes your compact rules in `AGENTS.md`, an importable `vibe-library.json`, and the project and vendored license notices. Banned assets appear in the rules and preferences only. An empty favorites list produces an empty components directory. Use `--json` for the export path, counts, and dependencies.
 
 After updating the dictionary or your project's bans, run `vibe-dict audit` in the directory where you ran `add`. Use `--out <dir>` for a custom component directory. The audit compares top-level TSX files with their installed dictionary version byte for byte and checks current curation. It identifies components by their CLI filenames. Renamed files and other unknown TSX names appear under `unrecognized`.

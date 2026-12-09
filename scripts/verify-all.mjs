@@ -12,6 +12,7 @@ import { createServer } from 'vite'
 import { checkGalleryPreferences } from './verify-gallery-preferences.mjs'
 import { checkMcpResources } from './verify-mcp-resources.mjs'
 import { checkRenderParity, renderExport } from './verify-rendered-exports.mjs'
+import { checkSharedMedia } from './verify-shared-media.mjs'
 import { componentBasename } from '../bin/add-component.mjs'
 import { catalogIssues } from '../bin/doctor.mjs'
 
@@ -617,7 +618,7 @@ function checkPresets({ project, nested, run, mcp }) {
   console.log(`Verified ${presets.length} offline presets across CLI and MCP, including preview, replacement, stale review and replay.`)
 }
 
-function checkTools(temp, galleryRules) {
+async function checkTools(temp, galleryRules) {
   const project = path.join(temp, 'consumer project')
   const nested = path.join(project, 'src', 'nested')
   fs.mkdirSync(nested, { recursive: true })
@@ -643,7 +644,7 @@ function checkTools(temp, galleryRules) {
   const board = JSON.parse(cli('show', '159'))
   checkMcpAssetAccess({ project, nested, run })
   checkMcpResources({ effects, project, nested, run, installedSnippets })
-  checkExportKit({ project, nested, run, installedSnippets, galleryRules })
+  await checkExportKit({ project, nested, run, installedSnippets, galleryRules })
   checkShadcnExport({ project, nested, run, installedSnippets })
   checkInstalledAudit({ checkout, project, nested, run, mcp })
   checkBatchCuration({ project, nested, run, mcp })
@@ -952,11 +953,11 @@ function checkShadcnExport({ project, nested, run, installedSnippets }) {
   console.log(`Offline shadcn block matched ${effects.length} TSX files, ${dependencies.size} dependency ranges and ${notices.length} distinct notices.`)
 }
 
-function checkExportKit({ project, nested, run, installedSnippets, galleryRules }) {
+async function checkExportKit({ project, nested, run, installedSnippets, galleryRules }) {
   const prefs = path.join(project, 'kit-selection.json')
   const output = path.join(project, 'Design kits')
   const kit = name => path.join(output, name)
-  const exportTo = name => JSON.parse(run('vibe-dict.mjs', ['export-kit', kit(name), '--json'], undefined, nested, prefs))
+  const exportTo = (name, ...flags) => JSON.parse(run('vibe-dict.mjs', ['export-kit', kit(name), ...flags, '--json'], undefined, nested, prefs))
   const setSelection = (favorites, deleted) => fs.writeFileSync(prefs, JSON.stringify({ favorites, deleted, label: 'private' }))
   const [favorite, banned] = effects
   setSelection([favorite.slug, banned.slug], [banned.id])
@@ -1012,6 +1013,15 @@ function checkExportKit({ project, nested, run, installedSnippets, galleryRules 
   } finally {
     fs.writeFileSync(file, source)
   }
+  setSelection(effects.map(asset => asset.id), effects.map(asset => asset.id))
+  assert.equal(exportTo('Shared banned', '--shared-media').mediaFiles, 0)
+  assert.ok(!fs.existsSync(kit('Shared banned/media')))
+  assert.deepEqual(fs.readdirSync(kit('Shared banned/components')), [])
+  setSelection(effects.map(asset => asset.id), [])
+  await checkSharedMedia({
+    root, directory: kit('Shared'), report: exportTo('Shared', '--shared-media'), snippets: installedSnippets,
+    audit: () => run('vibe-dict.mjs', ['audit', '--out', 'components', '--json'], undefined, kit('Shared')),
+  })
   console.log(`Offline kit exported all ${all.components} sources byte-for-byte with ${all.dependencies.length} distinct dependencies. Ban precedence, rules, notices and failed exports passed.`)
 }
 
@@ -1028,7 +1038,7 @@ try {
   console.log(`All ${effects.length} standalone TSX exports passed type, image and runtime import checks.`)
   const galleryRules = await checkStages(temp, rendered)
   console.log(`Gallery registry covers all ${effects.length} catalog assets.`)
-  checkTools(temp, galleryRules)
+  await checkTools(temp, galleryRules)
   console.log('CLI and MCP passed source parity, project isolation, and curation write checks.')
 } finally {
   fs.rmSync(temp, { recursive: true, force: true })

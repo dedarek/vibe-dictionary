@@ -95,6 +95,10 @@ vibe-dict stats
 
 要把收藏组件交给另一个项目，运行 `vibe-dict export-kit ./design-kit`，使用新的目录名。每个收藏的 TSX 都在 `components/` 下。`manifest.json` 列出文件、命名导出和合并去重的依赖。接收方按清单安装依赖，沿用上面的 Tailwind 配置即可使用组件。
 
+Vite 客户端项目可运行 `vibe-dict export-kit ./design-kit --shared-media`，让多个组件共用同一张图片。复制 `components/` 时一起复制同级的 `media/`；清单中每个组件的 `media` 数组列出它用到的文件。Vite 构建时会按部署路径生成图片地址。默认导出仍将图片嵌入 TSX，适合单文件复用。
+
+运行 `vibe-dict audit --out ./design-kit/components --json` 可核对导出的源码和图片字节。若图片缺失或被改动，受影响组件的 `mediaIssues` 会列出文件及原因，命令退出码为 1。
+
 目录还包含精简规则 `AGENTS.md`、可导入的 `vibe-library.json` 和许可文件。黑名单仅写入规则和偏好。收藏为空时，组件目录也为空。加 `--json` 可读取导出路径、数量和依赖。
 
 更新词典或调整黑名单后，在执行 `add` 的工作目录运行 `vibe-dict audit`，可一次检查已安装的组件。自定义安装目录用 `--out <dir>` 指定。命令按 CLI 文件名识别该目录顶层的 TSX，逐字节比对当前词典源码，同时读取项目收藏和黑名单。改过名字的文件及其他未识别的 TSX 列入 `unrecognized`，供人工核对。
