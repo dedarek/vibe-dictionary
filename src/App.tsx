@@ -169,7 +169,6 @@ export function App() {
     ux: false,
   })
   const [searchQuery, setSearchQuery] = useState('')
-  const [tagsExpanded, setTagsExpanded] = useState(false)
   const [paletteOpen, setPaletteOpen] = useState(false)
   const [presetModalOpen, setPresetModalOpen] = useState(false)
   const [mobileNavOpen, setMobileNavOpen] = useState(false)
@@ -339,7 +338,6 @@ export function App() {
   const selectFilter = useCallback((key: FilterKey) => {
     setSelectedFilter(key)
     setActiveTag(null)
-    setTagsExpanded(false)
     setMobileNavOpen(false)
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }, [])
@@ -375,6 +373,10 @@ export function App() {
       .sort((a, b) => b[1] - a[1])
       .map(([tag, count]) => ({ tag, count }))
   }, [sectionBaseEffects])
+
+  const frequentTags = availableTags.slice(0, 8)
+  const moreTags = availableTags.slice(8)
+  const selectedMoreTag = moreTags.some(({ tag }) => tag === activeTag) ? activeTag : null
 
   const filteredEffects = useMemo(() => {
     const q = searchQuery.trim().toLowerCase()
@@ -721,37 +723,44 @@ export function App() {
               </div>
 
               {availableTags.length > 0 && (
-                <div className="flex items-center gap-1.5 flex-wrap">
-                  <button
-                    onClick={() => setActiveTag(null)}
-                    className={`px-2.5 py-1 rounded-full text-[11px] font-medium transition-colors cursor-pointer ${
-                      activeTag === null
-                        ? 'bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-950 font-semibold'
-                        : 'bg-white border border-zinc-200 text-zinc-600 hover:bg-zinc-100 dark:bg-white/[0.04] dark:border-white/10 dark:text-zinc-400 dark:hover:bg-white/10'
-                    }`}
-                  >
-                    全部 ({sectionBaseEffects.length})
-                  </button>
-                  {(tagsExpanded ? availableTags : availableTags.slice(0, 8)).map(({ tag, count }) => (
+                <div role="group" aria-label="按标签筛选" className="flex min-w-0 items-center gap-1.5">
+                  <div className="flex min-w-0 items-center gap-1.5 overflow-x-auto whitespace-nowrap py-1 px-0.5 [&>button]:shrink-0">
                     <button
-                      key={tag}
-                      onClick={() => setActiveTag(activeTag === tag ? null : tag)}
+                      aria-pressed={activeTag === null}
+                      onClick={() => setActiveTag(null)}
                       className={`px-2.5 py-1 rounded-full text-[11px] font-medium transition-colors cursor-pointer ${
-                        activeTag === tag
+                        activeTag === null
                           ? 'bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-950 font-semibold'
                           : 'bg-white border border-zinc-200 text-zinc-600 hover:bg-zinc-100 dark:bg-white/[0.04] dark:border-white/10 dark:text-zinc-400 dark:hover:bg-white/10'
                       }`}
                     >
-                      {tag} ({count})
+                      全部 ({sectionBaseEffects.length})
                     </button>
-                  ))}
-                  {availableTags.length > 8 && (
-                    <button
-                      onClick={() => setTagsExpanded((v) => !v)}
-                      className="px-2.5 py-1 rounded-full text-[11px] font-medium text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-white/[0.06] cursor-pointer"
+                    {frequentTags.map(({ tag, count }) => (
+                      <button
+                        key={tag}
+                        aria-pressed={activeTag === tag}
+                        onClick={() => setActiveTag(activeTag === tag ? null : tag)}
+                        className={`px-2.5 py-1 rounded-full text-[11px] font-medium transition-colors cursor-pointer ${
+                          activeTag === tag
+                            ? 'bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-950 font-semibold'
+                            : 'bg-white border border-zinc-200 text-zinc-600 hover:bg-zinc-100 dark:bg-white/[0.04] dark:border-white/10 dark:text-zinc-400 dark:hover:bg-white/10'
+                        }`}
+                      >
+                        {tag} ({count})
+                      </button>
+                    ))}
+                  </div>
+                  {moreTags.length > 0 && (
+                    <select
+                      aria-label="更多标签"
+                      value={selectedMoreTag ?? ''}
+                      onChange={event => setActiveTag(event.target.value || null)}
+                      className="w-24 shrink-0 truncate rounded-full border border-zinc-200 bg-white px-2 py-1 text-[11px] font-medium text-zinc-700 dark:border-white/10 dark:bg-zinc-900 dark:text-zinc-200"
                     >
-                      {tagsExpanded ? '收起' : `+${availableTags.length - 8} 更多`}
-                    </button>
+                      <option value="">{selectedMoreTag ? '全部标签' : `+${moreTags.length} 更多`}</option>
+                      {moreTags.map(({ tag, count }) => <option key={tag} value={tag}>{tag} ({count})</option>)}
+                    </select>
                   )}
                 </div>
               )}

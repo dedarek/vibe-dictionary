@@ -18,7 +18,7 @@ import {
 import { AgentMessage } from "@/components/application/agent-chat/agent-chat-message";
 import { AgentComposer } from "@/components/application/agent-chat/agent-composer";
 import { AgentThinking } from "@/components/application/agent-thinking/agent-thinking";
-import { starterNav, useStarterBase } from "@/components/application/app-shell/app-shell";
+import { starterNav, useStarterBase } from "@/components/application/app-shell/starter-navigation";
 import { ProOfferCard } from "@/components/application/app-shell/pro-offer-card";
 import { DashboardSidebar } from "@/components/application/dashboard/dashboard-sidebar";
 import { IconButton } from "@/components/base/buttons/icon-button";

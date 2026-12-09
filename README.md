@@ -98,6 +98,8 @@ args = ["/absolute/path/to/vibe-dictionary/bin/vibe-dict-mcp.mjs"]
 
 Register a demo with its pack in `src/demos/`. For example, `apple(m => m.AppleControlCenter)` selects the same export for the live preview and the snippet generator. The gallery requests the pack when a card approaches the viewport and reuses it in the expanded preview and curation deck.
 
+BoardUI previews load in eight groups. A checkbox shares the form controls pack, while charts and chat load when their own cards approach the viewport. To check the production import graph locally, run `npm run build -- --manifest` and `node scripts/verify-preview-packs.mjs dist`. The Pages workflow runs the same check.
+
 After `npm ci`, run `npm run verify`. It first regenerates the expected snippets in memory and compares each file in `public/snippets/` byte for byte. To run just this read-only check, use `node scripts/generate-snippets.mjs --check`. To fix stale, missing, or orphaned exports, run the same command without `--check` and review the diff.
 
 The suite also checks catalog IDs and slugs, gallery registrations, and literal external image URLs. It compiles every exported TSX file outside the gallery source tree and verifies that its advertised component is exported. It compares the Apple Control Center source returned by CLI and MCP, then checks that a favorite saved by MCP is visible to the CLI. The smoke tests also cover nested project lookup, conflicting slug and numeric entries, repeated initialization, and writes against locked or invalid libraries. They use temporary preferences.

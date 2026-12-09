@@ -4,23 +4,16 @@ import { useTemplateCopy } from "@/components/foundations/template-copy/template
 
 import {
   RiAddFill,
-  RiChatAiLine,
   RiCloseLine,
   RiDashboardLine,
   RiFilter3Fill,
-  RiLayoutGridLine,
-  RiLoginBoxLine,
   RiMenuLine,
-  RiUserAddLine,
 } from "@remixicon/react";
 import type { ComponentType } from "react";
-import { usePathname } from "next/navigation";
+import { starterNav, useStarterBase, useStarterSelected } from "./starter-navigation";
 import { useState, type ReactNode } from "react";
 
-import {
-  DashboardSidebar,
-  type DashboardNavItem,
-} from "@/components/application/dashboard/dashboard-sidebar";
+import { DashboardSidebar } from "@/components/application/dashboard/dashboard-sidebar";
 import { NotificationBell } from "@/components/application/app-shell/notification-bell";
 import { ProOfferCard } from "@/components/application/app-shell/pro-offer-card";
 import { Avatar } from "@/components/base/avatar/avatar";
@@ -50,34 +43,7 @@ export {
   type CatalogTier,
 } from "@/components/application/app-shell/components-catalog";
 
-/** "" in a deployed starter, the site prefix on boardui.com. */
-export function useStarterBase(): string {
-  const pathname = usePathname() ?? "";
-  // Preserve an optional language prefix on the hosted preview. Installed
-  // starters still use their normal root routes.
-  return pathname.match(/^((?:\/[a-z]{2}(?:-[a-zA-Z]{2})?)?\/templates\/chat-starter)(?:\/|$)/)?.[1] ?? "";
-}
-
-export function starterNav(base: string): DashboardNavItem[] {
-  return [
-    { key: "chat", label: "Chat", icon: RiChatAiLine, href: base || "/" },
-    { key: "dashboard", label: "Dashboard", icon: RiDashboardLine, href: `${base}/dashboard` },
-    { key: "components", label: "Components and Blocks", icon: RiLayoutGridLine, href: `${base}/components` },
-    // Auth screens, as examples: full-page, so nothing is selected while on them.
-    { key: "login", label: "Sign in", icon: RiLoginBoxLine, href: `${base}/login` },
-    { key: "signup", label: "Sign up", icon: RiUserAddLine, href: `${base}/signup` },
-  ];
-}
-
-/** The nav key of the page at the current URL. */
-export function useStarterSelected(): string {
-  const pathname = usePathname() ?? "";
-  const base = useStarterBase();
-  const rest = pathname.slice(base.length);
-  if (rest.startsWith("/dashboard")) return "dashboard";
-  if (rest.startsWith("/components")) return "components";
-  return "chat";
-}
+export { starterNav, useStarterBase, useStarterSelected } from "./starter-navigation";
 
 type IconComponent = ComponentType<{ className?: string; "aria-hidden"?: boolean | "true" | "false" }>;
 

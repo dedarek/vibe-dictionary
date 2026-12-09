@@ -30,7 +30,8 @@ jobs:
       - name: Build for GitHub Pages
         env:
           PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
-        run: GITHUB_PAGES=true npm run build -- --base="${PAGES_BASE_PATH}/"
+        run: GITHUB_PAGES=true npm run build -- --manifest --base="${PAGES_BASE_PATH}/"
+      - run: node scripts/verify-preview-packs.mjs dist
       - name: Verify published image paths
         env:
           PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}

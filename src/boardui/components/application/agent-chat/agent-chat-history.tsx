@@ -4,7 +4,7 @@ import { useTemplateCopy } from "@/components/foundations/template-copy/template
 
 import { useRouter } from "next/navigation";
 
-import { useStarterBase } from "@/components/application/app-shell/app-shell";
+import { useStarterBase } from "@/components/application/app-shell/starter-navigation";
 import {
   RiAddLine,
   RiDownloadLine,
