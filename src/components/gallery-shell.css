@@ -1,0 +1,36 @@
+/* Keep the closing drawer in the top layer until its slide and backdrop finish. */
+.gallery-nav {
+  transition: display 240ms allow-discrete, overlay 240ms allow-discrete;
+}
+.gallery-nav::backdrop {
+  background: rgb(0 0 0 / 40%);
+  backdrop-filter: blur(4px);
+  opacity: 0;
+  transition: opacity 240ms, display 240ms allow-discrete, overlay 240ms allow-discrete;
+}
+.dark .gallery-nav::backdrop { background: rgb(0 0 0 / 70%); }
+.gallery-nav[open]::backdrop { opacity: 1; }
+.gallery-nav-panel {
+  transform: translateX(-100%);
+  transition: transform 240ms cubic-bezier(.2,.85,.25,1);
+}
+.gallery-nav[open] .gallery-nav-panel { transform: translateX(0); }
+@starting-style {
+  .gallery-nav[open]::backdrop { opacity: 0; }
+  .gallery-nav[open] .gallery-nav-panel { transform: translateX(-100%); }
+}
+.gallery-toast {
+  animation: gallery-toast-in 160ms ease-out both,
+    gallery-toast-out 160ms ease-in var(--toast-exit-delay) forwards;
+}
+@keyframes gallery-toast-in {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes gallery-toast-out {
+  to { opacity: 0; transform: translateY(16px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gallery-nav, .gallery-nav::backdrop, .gallery-nav-panel { transition: none; }
+  .gallery-toast { animation: none; }
+}

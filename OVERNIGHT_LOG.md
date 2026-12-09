@@ -220,3 +220,6 @@ All 404 snippets, TypeScript, production build and Pages checks passed. Stats: 4
 Iteration 75 — Gallery demos share one viewport observer per document and load within 500 px of the viewport.
 With all 404 cards displayed, 396 pending cards used one active observer, down from 396. Scrolling preserved Control Center state, and filtering to one visible card released all pending targets.
 Desktop light and mobile dark checks, all 404 snippets, offline CLI/MCP, TypeScript, production and Pages checks passed. Stats: 404 allowed, 0 favorites, 0 banned.
+Iteration 76 — The gallery drawer and toast use native browser animations. Neumorphism and Claymorphism load their spring runtime on demand.
+Gallery startup fell from 203,867 to 161,309 gzipped JS bytes (20.9%) and from seven JS files to five. Browser checks covered drawer focus return, reduced motion, overlapping notifications and undo.
+All 404 snippets, offline CLI/MCP, TypeScript, production and Pages checks passed. Stats: 404 allowed, 0 favorites, 0 banned.

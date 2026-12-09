@@ -61,6 +61,11 @@ const demoIcons = Object.keys(manifest).find(key => manifest[key].name === 'icon
 assert.ok(icons && initial.has(icons) && apple.has(icons), 'Gallery and Apple should reuse the icon chunk')
 assert.ok(demoIcons && !landing.has(demoIcons) && !apple.has(demoIcons), 'Startup loads icons used only in other demos')
 const bundle = key => fs.readFileSync(path.join(dist, manifest[key].file), 'utf8')
+const softSurfaces = 'src/demos/SoftSurfaceDemos.tsx'
+assert.ok(manifest[softSurfaces]?.isDynamicEntry, 'Soft-surface spring demos must load on demand')
+const includesMotion = keys => [...keys].some(key => bundle(key).includes('data-framer-portal-id'))
+assert.ok(includesMotion(dependencies(softSurfaces)), 'Expected the motion runtime in the soft-surface pack')
+assert.ok(!includesMotion(landing) && !includesMotion(apple), 'The default gallery and Apple preview load the motion runtime')
 const kit = 'src/data/designKit.ts'
 assert.ok(manifest[kit]?.isDynamicEntry && [...dependencies(kit)].some(key => bundle(key).includes('deflate-raw')),
   'Expected native ZIP compression in the on-demand kit')

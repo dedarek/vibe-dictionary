@@ -7,6 +7,7 @@ import { demoPack, type DemoEntry } from './demoPack'
 import { observeDemo } from './observeDemo'
 
 const visual = demoPack(() => import('./VisualStyleDemos'))
+const softSurfaces = demoPack(() => import('./SoftSurfaceDemos'))
 const lighting = demoPack(() => import('./LightingTextureDemos'))
 const anim = demoPack(() => import('./AnimationDemos'))
 const mouse = demoPack(() => import('./MouseInteractionDemos'))
@@ -34,8 +35,8 @@ const boardChat = boardPreviewPack(() => import('@/components/application/docs/p
 const DEMO_MAP: Record<number, DemoEntry> = {
   1: visual(m => m.BentoGridDemo),
   2: visual(m => m.GlassmorphismDemo),
-  3: visual(m => m.NeumorphismDemo),
-  4: visual(m => m.ClaymorphismDemo),
+  3: softSurfaces(m => m.NeumorphismDemo),
+  4: softSurfaces(m => m.ClaymorphismDemo),
   5: visual(m => m.NeobrutalismDemo),
   6: visual(m => m.MeshGradientDemo),
   7: visual(m => m.AuroraGradientDemo),

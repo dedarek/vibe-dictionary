@@ -1,5 +1,6 @@
-import { useState, useMemo, useEffect, useCallback } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { useState, useMemo, useEffect, useCallback, useRef, type CSSProperties } from 'react'
+import './components/gallery-shell.css'
+import { GalleryNavigation } from './components/GalleryNavigation'
 import {
   Search, Sparkles, Command, X, Check, Star, RotateCcw,
   Menu, ChevronDown, LayoutGrid, Layers, Ban, Sun, Moon, SlidersHorizontal
@@ -123,9 +124,18 @@ export function App() {
   const [searchQuery, setSearchQuery] = useState(linkedEffect ? '#' + linkedEffect.id : '')
   const [paletteOpen, setPaletteOpen] = useState(false)
   const [presetModalOpen, setPresetModalOpen] = useState(false)
-  const [mobileNavOpen, setMobileNavOpen] = useState(false)
+  const mobileNav = useRef<HTMLDialogElement>(null)
   const [jumpTarget, setJumpTarget] = useState<{ id: number } | null>(null)
-  const [toast, setToast] = useState<{ text: string; undoId?: number } | null>(null)
+  const [toast, setToast] = useState<{ key: number; text: string; duration: number; undoId?: number } | null>(null)
+  const showToast = useCallback((text: string, duration: number, undoId?: number) => {
+    setToast(previous => ({ key: (previous?.key ?? 0) + 1, text, duration, undoId }))
+  }, [])
+
+  useEffect(() => {
+    if (!toast) return
+    const timer = window.setTimeout(() => setToast(null), toast.duration)
+    return () => window.clearTimeout(timer)
+  }, [toast])
 
   const { library, ready: preferencesReady, loaded: preferencesLoaded, save, error: curationError, retryLoad, dismissError } = useCuration()
   const { favorites, deleted } = library
@@ -154,17 +164,15 @@ export function App() {
       const nextFavs = favSlugs.map((s) => idBySlug.get(s)).filter((id): id is number => id !== undefined)
       const nextDels = delSlugs.map((s) => idBySlug.get(s)).filter((id): id is number => id !== undefined)
       if (!await save({ type: 'replace', before: library, after: { favorites: nextFavs, deleted: nextDels } })) return
-      setToast({ text: `已应用风格预设（收藏 ${nextFavs.length} 项，屏蔽 ${nextDels.length} 项）` })
-      setTimeout(() => setToast(null), 3000)
+      showToast(`已应用风格预设（收藏 ${nextFavs.length} 项，屏蔽 ${nextDels.length} 项）`, 3000)
     },
-    [idBySlug, library, save]
+    [idBySlug, library, save, showToast]
   )
 
   const handleResetCuration = useCallback(async () => {
     if (!await save({ type: 'replace', before: library, after: { favorites: [], deleted: [] } })) return
-    setToast({ text: '已重置全部收藏与黑名单' })
-    setTimeout(() => setToast(null), 2500)
-  }, [library, save])
+    showToast('已重置全部收藏与黑名单', 2500)
+  }, [library, save, showToast])
 
   const handleToggleFavorite = useCallback(
     (id: number) => {
@@ -177,15 +185,16 @@ export function App() {
   const handleDelete = useCallback(
     async (effect: EffectItem) => {
       if (!await save({ type: 'asset', id: effect.id, from: favoriteIds.has(effect.id) ? 'favorite' : 'allowed', to: 'deleted' })) return
-      setToast({ text: `已移除并拉黑「${effect.name}」`, undoId: effect.id })
-      setTimeout(() => setToast(null), 4000)
+      showToast(`已移除并拉黑「${effect.name}」`, 4000, effect.id)
     },
-    [favoriteIds, save]
+    [favoriteIds, save, showToast]
   )
 
   const handleUndoDelete = useCallback(
     async (id: number) => {
-      if (await save({ type: 'asset', id, from: 'deleted', to: 'allowed' })) setToast(null)
+      if (await save({ type: 'asset', id, from: 'deleted', to: 'allowed' })) {
+        setToast(current => current?.undoId === id ? null : current)
+      }
     },
     [save]
   )
@@ -195,21 +204,18 @@ export function App() {
       if (hasAssetRoute) return
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault()
+        mobileNav.current?.close()
         setPaletteOpen((prev) => !prev)
-      }
-      if (e.key === 'Escape') {
-        if (mobileNavOpen) setMobileNavOpen(false)
       }
     }
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
-  }, [hasAssetRoute, mobileNavOpen])
+  }, [hasAssetRoute])
 
   const handleCopy = useCallback((text: string, label: string) => {
     navigator.clipboard?.writeText(text).catch(() => {})
-    setToast({ text: `已复制 ${label} 提示词` })
-    setTimeout(() => setToast(null), 2000)
-  }, [])
+    showToast(`已复制 ${label} 提示词`, 2000)
+  }, [showToast])
 
   const handleJumpToEffect = useCallback((effect: EffectItem) => {
     setSelectedFilter('all')
@@ -230,7 +236,7 @@ export function App() {
   const selectFilter = useCallback((key: FilterKey) => {
     setSelectedFilter(key)
     setActiveTag(null)
-    setMobileNavOpen(false)
+    mobileNav.current?.close()
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }, [])
 
@@ -453,7 +459,8 @@ export function App() {
         <div className="h-full px-4 sm:px-6 flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5 shrink-0">
             <button
-              onClick={() => setMobileNavOpen(true)}
+              onClick={() => mobileNav.current?.showModal()}
+              aria-haspopup="dialog"
               aria-label="打开分类侧边栏"
               className="lg:hidden p-1.5 rounded-lg bg-zinc-100 hover:bg-zinc-200 dark:bg-white/5 dark:hover:bg-white/10 border border-zinc-200 dark:border-white/10 text-zinc-700 dark:text-zinc-200 cursor-pointer"
             >
@@ -561,41 +568,7 @@ export function App() {
 
       {/* Two-Column Body */}
       <div className="flex min-h-[calc(100vh-57px)]">
-        <aside className="hidden lg:block w-64 shrink-0 border-r border-zinc-200 dark:border-white/[0.07] bg-white dark:bg-[#0b0b0e] sticky top-[57px] h-[calc(100vh-57px)] overflow-y-auto mini-scroll">
-          {renderSidebarContent()}
-        </aside>
-
-        <AnimatePresence>
-          {mobileNavOpen && (
-            <>
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                onClick={() => setMobileNavOpen(false)}
-                className="fixed inset-0 z-50 bg-black/40 dark:bg-black/70 backdrop-blur-xs lg:hidden"
-              />
-              <motion.aside
-                initial={{ x: '-100%' }}
-                animate={{ x: 0 }}
-                exit={{ x: '-100%' }}
-                transition={{ type: 'spring', stiffness: 360, damping: 32 }}
-                className="fixed inset-y-0 left-0 z-50 w-72 bg-white dark:bg-[#0b0b0e] border-r border-zinc-200 dark:border-white/15 overflow-y-auto mini-scroll lg:hidden"
-              >
-                <div className="px-4 py-3 border-b border-zinc-200 dark:border-white/10 flex items-center justify-between">
-                  <span className="text-xs font-bold text-zinc-900 dark:text-white">分类导航</span>
-                  <button
-                    onClick={() => setMobileNavOpen(false)}
-                    className="p-1 rounded-lg hover:bg-zinc-100 dark:hover:bg-white/10 text-zinc-500 hover:text-zinc-900 dark:hover:text-white cursor-pointer"
-                  >
-                    <X className="w-4 h-4" />
-                  </button>
-                </div>
-                {renderSidebarContent()}
-              </motion.aside>
-            </>
-          )}
-        </AnimatePresence>
+        <GalleryNavigation dialog={mobileNav}>{renderSidebarContent()}</GalleryNavigation>
 
         {/* Main Stage */}
         <main className="flex-1 min-w-0 px-4 sm:px-6 lg:px-8 py-7 space-y-8">
@@ -799,30 +772,25 @@ export function App() {
       )}
 
       {/* Toast */}
-      <AnimatePresence>
-        {toast && !curationError && (
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 16 }}
-            className="fixed bottom-5 right-5 z-50 px-4 py-2 rounded-xl bg-zinc-900 text-white border border-white/15 text-xs font-medium shadow-xl flex items-center gap-3"
-          >
-            <span className="flex items-center gap-1.5">
-              <Check className="w-3.5 h-3.5 text-emerald-400" />
-              {toast.text}
-            </span>
-            {toast.undoId !== undefined && (
-              <button
-                disabled={!preferencesReady}
-                onClick={() => handleUndoDelete(toast.undoId!)}
-                className="flex items-center gap-1 text-amber-300 hover:text-amber-200 font-bold cursor-pointer"
-              >
-                <RotateCcw className="w-3 h-3" /> 撤销
-              </button>
-            )}
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {toast && !curationError && (
+        <div key={toast.key} className="gallery-toast fixed bottom-5 right-5 z-50 px-4 py-2 rounded-xl bg-zinc-900 text-white border border-white/15 text-xs font-medium shadow-xl flex items-center gap-3"
+          style={{ '--toast-exit-delay': `${toast.duration - 160}ms` } as CSSProperties}
+        >
+          <span role="status" className="flex items-center gap-1.5">
+            <Check className="w-3.5 h-3.5 text-emerald-400" />
+            {toast.text}
+          </span>
+          {toast.undoId !== undefined && (
+            <button
+              disabled={!preferencesReady}
+              onClick={() => handleUndoDelete(toast.undoId!)}
+              className="flex items-center gap-1 text-amber-300 hover:text-amber-200 font-bold cursor-pointer"
+            >
+              <RotateCcw className="w-3 h-3" /> 撤销
+            </button>
+          )}
+        </div>
+      )}
     </div>
   )
 }
