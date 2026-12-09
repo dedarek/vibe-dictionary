@@ -6,6 +6,7 @@ export function assetStatus(asset, library) {
 }
 
 const normalize = text => text?.trim().toLowerCase()
+export const statuses = ['all', 'favorite', 'allowed', 'deleted']
 export const countDimensions = ['brand', 'category', 'tag']
 export const assetFields = [
   'id', 'slug', 'name', 'description', 'category', 'brands', 'tags', 'aliases',

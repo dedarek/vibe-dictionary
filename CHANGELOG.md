@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- `vibe-dict list --status deleted` lists project bans. Pass a filtered shortlist to `favorite`, `unfavorite`, `delete`, or `restore` with `--from <file|->`. Use `--dry-run --json` to review the changes before applying them with `curate`.
+
 - `favorite`, `unfavorite`, `delete` and `restore` now apply multiple IDs or slugs atomically. Previously these commands ignored trailing arguments and could write preferences during a requested dry run. Use `--dry-run --json` to produce a reviewable plan for `vibe-dict curate`.
 
 - `vibe-dict add --package-json ./package.json` checks the consuming app’s declared dependencies before copying components, images or licenses. The report identifies each missing package and the selected components that need it.

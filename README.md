@@ -326,6 +326,16 @@ vibe-dict curate favorites-plan.json
 
 The preview leaves project preferences untouched. An unknown target or option rejects the whole command. Repeated targets count once.
 
+To restore banned Apple assets, save a filtered shortlist, preview the changes, and apply the reviewed plan.
+
+```sh
+vibe-dict list --status deleted --brand apple --fields slug,name > shortlist.json
+vibe-dict restore --from shortlist.json --dry-run --json > restore-plan.json
+vibe-dict curate restore-plan.json
+```
+
+`list --status` accepts `allowed` (the default, including favorites), `favorite`, `deleted`, or `all`. All four curation commands accept `--from <file>` or `--from -` for stdin. Each row selects one slug. The command reads its current project status after loading the shortlist. An empty array changes nothing.
+
 To curate several assets together, save the following JSON as `changes.json` and run `vibe-dict curate changes.json --json`. Use `vibe-dict curate - --json` to read the same document from stdin, or pass it directly to the MCP tool `curate_assets`.
 
 ```json

@@ -3,7 +3,7 @@ import fs from 'node:fs'
 import { addComponent, addComponents, parseAddArgs } from './add-component.mjs'
 import { auditComponents, parseAuditArgs, printAudit } from './audit-components.mjs'
 import { readShortlist } from './shortlist.mjs'
-import { assetFields, assetStatus, queryAssets } from './catalog-query.mjs'
+import { assetFields, assetStatus, queryAssets, statuses } from './catalog-query.mjs'
 import { createCatalogSearch } from './catalog-search.mjs'
 import { createCurationStore, normalizeSelection } from './curation.mjs'
 import { applyBatch, selectionChanges } from './curation-batch.mjs'
@@ -104,12 +104,22 @@ function resolveEffect(catalog, target) {
   )
 }
 
+function resolveTargets(catalog, targets) {
+  const assets = new Set()
+  for (const target of targets) {
+    const asset = resolveEffect(catalog, target)
+    if (!asset) throw new Error(`未找到词条: ${target}`)
+    assets.add(asset)
+  }
+  return [...assets]
+}
+
 function printHelp() {
   console.log(`vibe-dict — 个人设计系统与 AI 素材库 CLI (共 ${loadCatalog().effects.length} 个资产)
 
 用法:
   vibe-dict init                       在当前项目创建 vibe-library.json（保留已有偏好）
-  vibe-dict list [--favorites] [--brand <name>] [--tag <tag>] [--category <id>] [--search <q>] [--offset <n>] [--limit <n>] [--json]
+  vibe-dict list [--favorites | --status <${statuses.join('|')}>] [--brand <name>] [--tag <tag>] [--category <id>] [--search <q>] [--offset <n>] [--limit <n>] [--json]
                 [--count-by brand|category|tag] 统计匹配资产的筛选值，按数量排序后分页
                 [--package-json <file>] 仅列出所需包名均已在该清单中声明的组件
                 [--fields <字段,...>] 以 JSON 返回所选字段，可选 ${assetFields.join(',')}
@@ -136,7 +146,7 @@ function printHelp() {
   vibe-dict unfavorite <id-or-slug...>  取消收藏
   vibe-dict delete <id-or-slug...>      删除并拉黑效果（Agent 严禁使用）
   vibe-dict restore <id-or-slug...>     从黑名单恢复
-                                       以上四条命令均支持 --dry-run 和 --json。预览 JSON 可交给 curate。
+                                       以上四条命令均可用 --from <file|-> 读取 slug 清单。用 --dry-run --json 预览，再交给 curate。
 `)
 }
 
@@ -176,7 +186,7 @@ function parseListArgs(args) {
   const string = { type: 'string' }
   const flag = { type: 'boolean' }
   const { values, tokens } = parseArgs({ args, tokens: true, options: {
-    brand: string, tag: string, category: string, search: string, fields: string,
+    status: string, brand: string, tag: string, category: string, search: string, fields: string,
     'count-by': string, 'package-json': string, offset: string, limit: string,
     favorites: flag, json: flag,
   } })
@@ -196,8 +206,11 @@ function parseListArgs(args) {
     }
     return value
   }
+  if (values.status && !statuses.includes(values.status)) throw new Error('--status 可选值为 ' + statuses.join(', '))
+  if (values.status && values.favorites) throw new Error('--status 与 --favorites 只能选择一种')
   return {
-    status: values.favorites ? 'favorite' : 'allowed',
+    status: values.status ?? (values.favorites ? 'favorite' : 'allowed'),
+    includeStatus: values.status !== undefined,
     brand: values.brand, tag: values.tag, category: values.category, query: values.search,
     fields: values.fields?.split(',').map(field => field.trim()),
     countBy: values['count-by'], offset: pageOption('offset', 0), limit: pageOption('limit', 1),
@@ -317,13 +330,11 @@ function main(args) {
 
   if (curationCommands.includes(cmd)) {
     const { positionals, values } = parseArgs({ args: args.slice(1), allowPositionals: true,
-      options: { 'dry-run': { type: 'boolean' }, json: { type: 'boolean' } } })
-    if (!positionals.length) throw new Error(`用法: vibe-dict ${cmd} <id-or-slug...> [--dry-run] [--json]`)
-    const assets = new Set(positionals.map(target => {
-      const asset = resolveEffect(catalog, target)
-      if (!asset) throw new Error(`未找到词条: ${target}`)
-      return asset
-    }))
+      options: { from: { type: 'string', multiple: true }, 'dry-run': { type: 'boolean' }, json: { type: 'boolean' } } })
+    const from = shortlistArgument(values.from)
+    if (from && positionals.length) throw new Error('--from 与位置参数不能同时使用')
+    if (!from && !positionals.length) throw new Error(`用法: vibe-dict ${cmd} <id-or-slug... | --from <file|->> [--dry-run] [--json]`)
+    const assets = from ? readShortlist(from, bySlug) : resolveTargets(catalog, positionals)
     function changesFor(library) {
       return selectionChanges(assets, library, (_asset, from) => {
         if (cmd === 'favorite') return 'favorite'
@@ -341,13 +352,13 @@ function main(args) {
     const saved = store.update(library => {
       const changes = changesFor(library)
       applyBatch(library, changes)
-      return { changed: changes.length, unchanged: assets.size - changes.length,
+      return { changed: changes.length, unchanged: assets.length - changes.length,
         favorites: library.favorites.size, banned: library.deleted.size }
     }, result => result.changed > 0)
     if (values.json) console.log(JSON.stringify(saved))
     else {
-      const first = assets.values().next().value
-      const target = assets.size === 1 ? `#${first.id} ${first.name}` : `${saved.changed} 项，${saved.unchanged} 项保持原状`
+      const [first] = assets
+      const target = assets.length === 1 ? `#${first.id} ${first.name}` : `${saved.changed} 项，${saved.unchanged} 项保持原状`
       console.log(`已更新 ${target} (${cmd}) → favorites=${saved.favorites}, banned=${saved.banned}`)
     }
     return 0
@@ -460,7 +471,7 @@ function main(args) {
   }
 
   if (cmd === 'list') {
-    const filters = parseListArgs(args.slice(1))
+    const { includeStatus, ...filters } = parseListArgs(args.slice(1))
     const items = queryAssets(catalog.effects, library, filters, createCatalogSearch(catalog.categories))
 
     if (filters.countBy !== undefined) {
@@ -474,15 +485,18 @@ function main(args) {
     } else if (hasFlag('--json')) {
       console.log(
         JSON.stringify(
-          items.map((e) => ({ ...e, favorite: favSet.has(e.id) })),
+          items.map((e) => ({
+            ...e, favorite: favSet.has(e.id),
+            status: includeStatus ? assetStatus(e, library) : undefined,
+          })),
           null,
           2
         )
       )
     } else {
       for (const e of items) {
-        const star = favSet.has(e.id) ? '★ ' : '  '
-        console.log(`${star}#${String(e.id).padStart(3, '0')} [${e.category}] ${e.name} — ${e.description}`)
+        const marker = delSet.has(e.id) ? '✕ ' : favSet.has(e.id) ? '★ ' : '  '
+        console.log(`${marker}#${String(e.id).padStart(3, '0')} [${e.category}] ${e.name} — ${e.description}`)
       }
       console.log(`\n共 ${items.length} 项`)
     }
@@ -562,16 +576,12 @@ Before writing any frontend/UI code, you MUST query the user's curated design li
 
   if (cmd === 'add') {
     const options = addOptions
-    const assets = options.favorites ? selectedProjectAssets(catalog.effects, library).preferred : selection ?? options.targets.map(target => {
-      const eff = resolveEffect(catalog, target)
-      if (!eff) throw new Error(`未找到词条: ${target}`)
-      return eff
-    })
+    const assets = options.favorites ? selectedProjectAssets(catalog.effects, library).preferred : selection ?? resolveTargets(catalog, options.targets)
     for (const eff of assets) {
       if (delSet.has(eff.id)) throw new Error(`拒绝安装: #${eff.id} ${eff.name} 已被用户拉黑删除`)
     }
     const batch = options.favorites || selection !== undefined || options.targets.length > 1
-    const report = batch ? addComponents(ROOT, [...new Set(assets)], options) : addComponent(ROOT, assets[0], options)
+    const report = batch ? addComponents(ROOT, assets, options) : addComponent(ROOT, assets[0], options)
     const ok = report.ok ?? (report.action !== 'conflict')
     if (hasFlag('--json')) {
       console.log(JSON.stringify(report, null, 2))

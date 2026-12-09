@@ -279,6 +279,16 @@ vibe-dict curate favorites-plan.json
 
 同一组件只计一次。遇到未知组件或选项时，整批保留原状。
 
+要恢复已拉黑的 Apple 组件，先导出筛选结果，再生成预览。核对 `restore-plan.json` 后执行最后一条命令。
+
+```sh
+vibe-dict list --status deleted --brand apple --fields slug,name > shortlist.json
+vibe-dict restore --from shortlist.json --dry-run --json > restore-plan.json
+vibe-dict curate restore-plan.json
+```
+
+`list --status` 可选 `allowed`（默认，包含收藏）、`favorite`、`deleted` 或 `all`。四条策展命令都支持用 `--from <文件>` 或 `--from -`（标准输入）读取清单。每行按 `slug` 选择组件，读完整份清单后才读取项目当前状态。空数组保留现有偏好。
+
 批量调整时，把下面的内容保存为 `changes.json`，运行 `vibe-dict curate changes.json --json`。通过管道传入时用 `vibe-dict curate - --json`。MCP 工具 `curate_assets` 接受同一个 JSON 对象。
 
 ```json

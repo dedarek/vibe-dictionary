@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { assetFields, assetStatus, countDimensions, queryAssets } from './catalog-query.mjs'
+import { assetFields, assetStatus, countDimensions, queryAssets, statuses } from './catalog-query.mjs'
 import { createCatalogSearch } from './catalog-search.mjs'
 import { createCurationStore } from './curation.mjs'
 import { batchInput } from './curation-batch.mjs'
@@ -26,7 +26,6 @@ const libraryStore = createCurationStore(root, bySlug)
 const resourceMethods = createProjectResources(root, effects, libraryStore)
 const projectMethods = { ...resourceMethods, ...createProjectPrompts(effects, bySlug, libraryStore, searchAssets) }
 const versions = ['2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05']
-const statuses = ['all', 'favorite', 'allowed', 'deleted']
 
 const describeString = (description) => ({ type: 'string', minLength: 1, description })
 const inputSchema = (properties = {}, required = []) => ({

@@ -283,3 +283,6 @@ All 404 snippets, offline CLI/MCP regressions, TypeScript, production build and 
 Iteration 96 — Fixed CLI curation commands that wrote preferences during --dry-run and ignored every asset after the first. Favorite, unfavorite, delete and restore now apply a batch atomically.
 A 404-asset preview preserved the original file bytes. Applying its JSON rejected a conflicting edit, then banned all 404 after resolution. A bulk restore returned all 404 to allowed.
 All 404 snippets, offline CLI/MCP regressions, TypeScript, production build and Pages checks passed. Stats: 404 allowed, 0 favorites, 0 banned.
+Iteration 97 — CLI list can filter by curation status. Favorite, unfavorite, delete and restore now accept a filtered JSON shortlist from a file or stdin.
+In a temporary project with all 404 assets banned, the reviewed Apple shortlist restored 70 components and left the other 334 banned.
+All 404 snippets, offline CLI/MCP regressions, TypeScript, production build and Pages checks passed. Project stats: 404 allowed, 0 favorites, 0 banned.

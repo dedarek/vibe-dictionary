@@ -1055,6 +1055,9 @@ function checkCurationCommands({ project, nested, run }) {
   const cli = (...args) => JSON.parse(run('vibe-dict.mjs', [...args, '--json'], undefined, nested, file))
   const [a, b, c] = effects
   const inputs = [c.slug, String(b.id), a.slug, b.slug]
+  const shortlist = path.join(project, 'curation-shortlist.json')
+  const shortlistJson = JSON.stringify([c, b, a, b].map(({ slug }) => ({ slug })))
+  fs.writeFileSync(shortlist, shortlistJson)
   const seed = JSON.stringify({ favorites: [b.id], deleted: [a.slug], label: 'Project' })
   const expected = {
     favorite: [[c, 'allowed', 'favorite'], [a, 'deleted', 'favorite']],
@@ -1067,7 +1070,8 @@ function checkCurationCommands({ project, nested, run }) {
     fs.utimesSync(file, 1, 1)
     const plan = cli(command, ...inputs, '--dry-run')
     assert.deepEqual(plan, { changes: rows.map(([asset, from, to]) => ({ slug: asset.slug, from, to })) })
-    for (const args of [[...inputs, '--dryrun'], [...inputs, 'missing-slug'], []]) {
+    assert.deepEqual(cli(command, '--from', shortlist, '--dry-run'), plan)
+    for (const args of [[...inputs, '--dryrun'], [...inputs, 'missing-slug'], [], [a.slug, '--from', shortlist], ['--from', shortlist, '--from', shortlist]]) {
       assert.throws(() => cli(command, ...args), error => error.status === 1 && !!JSON.parse(error.stdout).error)
     }
     assert.equal(read(file), seed)
@@ -1084,8 +1088,46 @@ function checkCurationCommands({ project, nested, run }) {
     run('vibe-dict.mjs', ['curate', '-'], JSON.stringify(plan), nested, file)
     assert.deepEqual(readJson(file).favorites, applied.favorites)
     assert.deepEqual(readJson(file).deleted, applied.deleted)
+    fs.writeFileSync(file, seed)
+    const piped = JSON.parse(run('vibe-dict.mjs', [command, '--from', '-', '--json'], shortlistJson, nested, file))
+    assert.deepEqual(piped, report)
+    assert.deepEqual(readJson(file).favorites, applied.favorites)
+    assert.deepEqual(readJson(file).deleted, applied.deleted)
   }
   console.log('All four curation commands passed read-only previews, mixed ID/slug batches, invalid input, guarded plan replay and no-op timestamp checks.')
+}
+
+function checkCurationShortlist({ project, nested, run }) {
+  const file = path.join(project, 'status-library.json')
+  const apple = effects.filter(asset => asset.brands?.includes('apple'))
+  const other = effects.find(asset => !asset.brands?.includes('apple'))
+  const seed = JSON.stringify({ favorites: [apple[0].slug], deleted: [...apple.slice(1).map(asset => asset.id), other.slug] })
+  fs.writeFileSync(file, seed)
+  const command = (args, input) => run('vibe-dict.mjs', args, input, nested, file)
+  const list = (...args) => JSON.parse(command(['list', '--json', ...args]))
+  assert.deepEqual(list('--status', 'favorite'), list('--favorites').map(row => ({ ...row, status: 'favorite' })))
+  assert.deepEqual(list('--status', 'allowed'), list().map(row => ({ ...row, status: row.favorite ? 'favorite' : 'allowed' })))
+  assert.equal(list('--status', 'all').length, effects.length)
+  const rows = list('--status', 'deleted', '--brand', 'apple')
+  assert.deepEqual(rows.map(row => row.slug), apple.slice(1).map(asset => asset.slug))
+  assert.ok(rows.every(row => row.status === 'deleted' && !row.favorite))
+  assert.equal(list('--status', 'deleted', '--brand', 'apple', '--count-by', 'category').totalAssets, rows.length)
+  assert.match(command(['list', '--status', 'deleted', '--limit', '1']), /^✕ #/)
+  for (const flags of [['--status', 'typo'], ['--status', 'all', '--favorites'], ['--status=all', '--status=deleted']]) {
+    assert.throws(() => list(...flags), error => error.status === 1 && !error.stdout && error.stderr.includes('--status'))
+  }
+  const restore = ['restore', '--from', '-', '--json']
+  for (const input of ['', '{}', JSON.stringify([...rows, { slug: 'missing-slug' }])]) {
+    assert.throws(() => command(restore, input), error => error.status === 1 && !!JSON.parse(error.stdout).error)
+  }
+  assert.equal(JSON.parse(command(restore, '[]')).changed, 0)
+  const plan = command([...restore, '--dry-run'], JSON.stringify(rows))
+  assert.deepEqual(JSON.parse(plan).changes, rows.map(({ slug }) => ({ slug, from: 'deleted', to: 'allowed' })))
+  assert.equal(read(file), seed)
+  command(['curate', '-'], plan)
+  assert.deepEqual(list('--status', 'deleted', '--fields', 'slug'), [{ slug: other.slug }])
+  assert.deepEqual(list('--favorites', '--fields', 'slug'), [{ slug: apple[0].slug }])
+  console.log(`Restored ${rows.length} Apple components from a filtered blacklist and preserved the unrelated ban and favorite.`)
 }
 
 function checkBatchCuration({ project, nested, run, mcp }) {
@@ -1355,6 +1397,7 @@ async function checkTools(temp, { rules: galleryRules, backup }) {
   checkFavoriteInstall({ project, nested, run })
   checkInstalledAudit({ checkout, project, nested, run, mcp })
   checkCurationCommands({ project, nested, run })
+  checkCurationShortlist({ project, nested, run })
   checkBatchCuration({ project, nested, run, mcp })
   checkCurationDiff({ project, nested, run, mcp, backup })
   checkPresets({ project, nested, run, mcp })
