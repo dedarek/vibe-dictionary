@@ -1,5 +1,4 @@
 #!/usr/bin/env node
-import { createHash } from 'node:crypto'
 import { assetFields, assetStatus, countDimensions, queryAssets } from './catalog-query.mjs'
 import { createCatalogSearch } from './catalog-search.mjs'
 import { createCurationStore } from './curation.mjs'
@@ -8,7 +7,7 @@ import { compactRules, selectedAssets } from './curation-rules.mjs'
 import { listPresets, usePreset } from './presets.mjs'
 import { componentMediaUri, componentSourceUri, createProjectResources, noticeReference, readMcpSnippet, ResourceError } from './mcp-resources.mjs'
 import { componentBasename } from './component-source.mjs'
-import { integrityFile, readIntegrityManifest, readVerifiedAsset } from './asset-integrity.mjs'
+import { integrityFile, readIntegrityManifest, readVerifiedAsset, sha256 } from './asset-integrity.mjs'
 import { resolveShortlist } from './shortlist.mjs'
 import { componentNotices } from './component-notices.mjs'
 import { kitComponent } from './kit-format.mjs'
@@ -86,7 +85,7 @@ function getAssetDetails({ slug }) {
 function pageSource(slug, code, pageBytes, cursor) {
   if (typeof code !== 'string') throw new Error(`No source available to page for ${slug}.`)
   const bytes = Buffer.from(code, 'utf8')
-  const digest = createHash('sha256').update(bytes).digest('hex')
+  const digest = sha256(bytes)
   let offset = 0
   if (cursor !== undefined) {
     const parts = /^([a-z0-9-]+):([a-f0-9]{64}):([1-9]\d*):([1-9]\d*)$/.exec(cursor)
@@ -144,7 +143,11 @@ function getAssetCode({ slug, pageBytes, cursor, mediaMode }) {
   return result
 }
 
-function getInstallManifest({ assets, mediaMode = 'embedded' }) {
+function fileIntegrity(content) {
+  return { bytes: Buffer.byteLength(content), sha256: sha256(content) }
+}
+
+function getInstallManifest({ assets, mediaMode = 'embedded', includeIntegrity = false }) {
   const selection = resolveShortlist(assets, bySlug)
   const { deleted } = libraryStore.read()
   const banned = selection.find(asset => deleted.has(asset.id))
@@ -156,19 +159,26 @@ function getInstallManifest({ assets, mediaMode = 'embedded' }) {
   const components = selection.map(({ slug }) => {
     const snippet = readMcpSnippet(root, slug, digests)
     for (const notice of componentNotices(snippet)) requiredNotices.add(notice)
+    let code = snippet.code
     if (mediaMode === 'shared') {
-      for (const [file, bytes] of withSharedMedia(snippet.code, '.').media) {
-        if (!images.has(file)) images.set(file, imageReference(slug, file, bytes))
+      const shared = withSharedMedia(code, '.')
+      code = shared.code
+      for (const [file, bytes] of shared.media) {
+        if (images.has(file)) continue
+        const image = imageReference(slug, file, bytes)
+        if (includeIntegrity) image.sha256 = sha256(bytes)
+        images.set(file, image)
       }
     }
     return {
       slug, file: componentBasename(slug) + '.tsx', uri: componentSourceUri(slug, mediaMode),
       componentName: snippet.componentName, dependencies: snippet.dependencies,
+      ...(includeIntegrity && fileIntegrity(code)),
     }
   })
   const notices = Array.from(requiredNotices, notice => {
-    readVerifiedAsset(root, notice.source, digests)
-    return noticeReference(notice)
+    const bytes = readVerifiedAsset(root, notice.source, digests)
+    return { ...noticeReference(notice), ...(includeIntegrity && { bytes: bytes.length, sha256: digests[notice.source] }) }
   })
   const dependencies = [...new Set(components.flatMap(component => component.dependencies))].sort()
   return { components, dependencies, notices, ...(mediaMode === 'shared' && { media: [...images.values()] }) }
@@ -265,6 +275,7 @@ const tools = [
       assets: { type: 'array', items: { type: 'object', properties: slugInput.properties, required: ['slug'] },
         description: 'Catalog rows containing slug. Keeps the first occurrence in shortlist order. Extra row fields are ignored.' },
       mediaMode: { type: 'string', enum: ['embedded', 'shared'], description: 'Defaults to embedded images. Use shared for one media file per distinct image across the shortlist.' },
+      includeIntegrity: { type: 'boolean', description: 'Include bytes and sha256 for every destination file. Compare with local files to skip matching downloads. Hash UTF-8 text or decoded image bytes.' },
     }, ['assets']),
     handler: getInstallManifest,
   },
@@ -310,6 +321,7 @@ function validateArguments(args, schema) {
   for (const [name, value] of Object.entries(args)) {
     if (!Object.hasOwn(schema.properties, name)) throw new Error(`Unknown argument: ${name}`)
     const rule = schema.properties[name]
+    if (rule.type === 'boolean' && typeof value !== 'boolean') throw new Error(`${name} must be a boolean.`)
     if (rule.type === 'string' && (typeof value !== 'string' || value.trim() === '')) {
       throw new Error(`${name} must be a non-empty string.`)
     }

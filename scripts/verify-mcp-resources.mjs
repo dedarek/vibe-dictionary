@@ -19,7 +19,10 @@ export function checkMcpResources({ effects, project, nested, run, installedSnip
   const uriFor = slug => `vibe://components/${slug}.tsx`
   const read = uri => ['resources/read', { uri }]
   const slugs = effects.map(asset => asset.slug)
-  const manifest = (assets, mediaMode) => ['tools/call', { name: 'get_install_manifest', arguments: { assets, mediaMode } }]
+  const manifest = (assets, mediaMode, includeIntegrity) => ['tools/call', { name: 'get_install_manifest', arguments: { assets, mediaMode, includeIntegrity } }]
+  const fingerprint = content => ({
+    bytes: Buffer.byteLength(content), sha256: createHash('sha256').update(content).digest('hex'),
+  })
   select(slugs, [])
   const [template, imageTemplate, licenseTemplate, installTemplate] = call('resources/templates/list').result.resourceTemplates
   assert.equal(template.uriTemplate, uriFor('{slug}'))
@@ -48,7 +51,7 @@ export function checkMcpResources({ effects, project, nested, run, installedSnip
 
   select([], [])
   assert.deepEqual(call('resources/list').result.resources.map(r => r.uri), [rules])
-  const plan = (rows, mode) => JSON.parse(call(...manifest(rows, mode)).result.content[0].text)
+  const plan = (rows, mode, includeIntegrity) => JSON.parse(call(...manifest(rows, mode, includeIntegrity)).result.content[0].text)
   const allRows = slugs.map(slug => ({ slug }))
   const expected = JSON.parse(run('vibe-dict.mjs', ['add', '--from', '-', '--dry-run', '--json'], JSON.stringify(allRows), nested, prefs))
   const all = plan(allRows)
@@ -61,6 +64,9 @@ export function checkMcpResources({ effects, project, nested, run, installedSnip
   assert.deepEqual(plan([]), { components: [], dependencies: [], notices: [] })
   assert.deepEqual(plan([], 'shared'), { ...plan([]), media: [] })
   assert.equal(call(...manifest([], 'unknown')).result.isError, true)
+  assert.equal(call(...manifest([], 'shared', 'false')).result.isError, true)
+  assert.deepEqual(plan(allRows, 'embedded', false), all)
+  const embeddedFiles = plan(allRows, 'embedded', true)
 
   const sharedDirectory = path.join(project, 'mcp-manifest-shared')
   const shared = plan([...allRows, allRows[0]], 'shared')
@@ -71,28 +77,52 @@ export function checkMcpResources({ effects, project, nested, run, installedSnip
   const cliShared = JSON.parse(run('vibe-dict.mjs', ['add', '--from', '-', '--shared-media', '--out', cliDirectory, '--json'],
     JSON.stringify(allRows), nested, prefs))
   assert.deepEqual(shared.media.map(item => item.file), cliShared.media.map(item => item.file))
-  const installFiles = [...shared.components, ...shared.notices, ...shared.media]
+  const verified = plan([...allRows, allRows[0]], 'shared', true)
+  const installFiles = [...verified.components, ...verified.notices, ...verified.media]
   for (let start = 0; start < installFiles.length; start += 4) {
     const batch = installFiles.slice(start, start + 4)
     const replies = session(batch.map(item => read(item.uri)))
-    for (const [index, { file, uri, bytes, mimeType }] of batch.entries()) {
+    for (const [index, item] of batch.entries()) {
+      const { file, uri, bytes, sha256, mimeType } = item
       const [resource] = replies[index].result.contents
       assert.equal(resource.uri, uri)
-      const content = bytes === undefined ? Buffer.from(resource.text) : Buffer.from(resource.blob, 'base64')
+      const content = 'blob' in resource ? Buffer.from(resource.blob, 'base64') : Buffer.from(resource.text)
       assert.ok(content.equals(fs.readFileSync(path.join(cliDirectory, file))), file)
-      if (bytes !== undefined) {
-        assert.equal(content.length, bytes)
-        assert.equal(resource.mimeType, mimeType)
-      }
+      assert.deepEqual(fingerprint(content), { bytes, sha256 }, file)
+      if (mimeType) assert.equal(resource.mimeType, mimeType)
       const target = path.join(sharedDirectory, file)
       fs.mkdirSync(path.dirname(target), { recursive: true })
       fs.writeFileSync(target, content, { flag: 'wx' })
     }
   }
+  // A client can plan a repair using just the manifest and its installed files.
+  const needsDownload = ({ file, bytes, sha256 }) => {
+    const target = path.join(sharedDirectory, file)
+    if (!fs.existsSync(target)) return true
+    const local = fingerprint(fs.readFileSync(target))
+    return local.bytes !== bytes || local.sha256 !== sha256
+  }
+  assert.deepEqual(installFiles.filter(needsDownload), [])
+  const damaged = [verified.components[0], verified.notices[0], verified.media[0]]
+  for (const { file } of damaged.slice(0, 2)) {
+    const target = path.join(sharedDirectory, file)
+    const bytes = fs.readFileSync(target)
+    bytes[0] ^= 1
+    fs.writeFileSync(target, bytes)
+  }
+  fs.unlinkSync(path.join(sharedDirectory, damaged[2].file))
+  const repairs = installFiles.filter(needsDownload)
+  assert.deepEqual(repairs, damaged)
+  const replacements = session(repairs.map(item => read(item.uri)))
+  for (const [index, { file }] of repairs.entries()) {
+    const [resource] = replacements[index].result.contents
+    fs.writeFileSync(path.join(sharedDirectory, file), 'blob' in resource ? Buffer.from(resource.blob, 'base64') : resource.text)
+  }
+  assert.deepEqual(installFiles.filter(needsDownload), [])
   const sharedAudit = JSON.parse(run('vibe-dict.mjs', ['audit', '--out', sharedDirectory, '--require-from', '-', '--require-notices', '--json'],
     JSON.stringify(allRows), nested, prefs))
   assert.ok(sharedAudit.ok && sharedAudit.components.length === slugs.length)
-  console.log(`Shared MCP manifest installed and audited ${slugs.length} components, ${shared.media.length} distinct images and ${shared.notices.length} notices.`)
+  console.log(`Shared MCP manifest matched ${installFiles.length} installed files and repaired a changed TSX, changed notice and missing image in three resource reads.`)
 
   const directory = path.join(project, 'mcp-manifest-install')
   const picks = ['token-input', 'masonry-layout', 'case-apple-control-center']
@@ -140,6 +170,7 @@ export function checkMcpResources({ effects, project, nested, run, installedSnip
     for (const [i, slug] of batch.entries()) {
       const snippet = JSON.parse(fs.readFileSync(path.join(installedSnippets, slug + '.json'), 'utf8'))
       assert.deepEqual(replies[i].result.contents, [{ uri: uriFor(slug), mimeType: template.mimeType, text: snippet.code }])
+      assert.deepEqual(embeddedFiles.components[start + i], { ...all.components[start + i], ...fingerprint(snippet.code) })
       const { file, media, code, notices } = JSON.parse(sources[i * 2].result.content[0].text)
       const expectedFiles = ['licenses/vibe-dictionary-MIT.txt']
       if (snippet.sourceType === 'boardui') expectedFiles.push('licenses/BoardUI-MIT.txt')
@@ -187,6 +218,7 @@ export function checkMcpResources({ effects, project, nested, run, installedSnip
     assert.equal(resource.uri, uri)
     assert.equal(resource.mimeType, 'text/plain')
     assert.deepEqual(Buffer.from(resource.text), fs.readFileSync(new URL(noticeSources.get(file), import.meta.url)))
+    assert.deepEqual(embeddedFiles.notices.find(entry => entry.file === file), { file, uri, ...fingerprint(resource.text) })
   }
   console.log(`All ${slugs.length} components returned matching notice paths in embedded and shared mode; ${noticeUris.size} distinct MCP reads reproduced the original license bytes.`)
 

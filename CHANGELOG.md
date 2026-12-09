@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- MCP install manifests accept `includeIntegrity: true` to report the byte count and SHA-256 of each installable file. Clients can skip matching files and verify individual repairs in either media mode.
+
 - MCP install manifests support `mediaMode: "shared"`. Each distinct image has one download URI, and the TSX uses the same relative paths as `vibe-dict add --shared-media`.
 
 - MCP `get_install_manifest` accepts a search shortlist and returns source and license resource URIs, destination filenames, named exports and combined dependency names in one call.

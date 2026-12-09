@@ -211,3 +211,6 @@ Snippet sync, TypeScript, production build and Pages checks passed. Stats: 404 a
 Iteration 72 — MCP get_install_manifest accepts mediaMode "shared" and returns one download per distinct image across the selected components.
 All 404 components, 21 shared images and three notices installed from manifest URIs matched CLI output byte for byte and passed audit.
 Snippet sync, TypeScript, production build and Pages checks passed. Stats: 404 allowed, 0 favorites, 0 banned.
+Iteration 73 — MCP get_install_manifest accepts includeIntegrity to return the byte count and SHA-256 of each destination file in embedded or shared media mode.
+A clean 428-file shared install needed zero resource reads. Two same-length edits and one missing image required three reads to repair and passed audit.
+All 404 snippets, TypeScript, production build and Pages checks passed. Stats: 404 allowed, 0 favorites, 0 banned.
