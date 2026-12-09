@@ -24,3 +24,13 @@ for (const file of fs.readdirSync(assets).filter(name => /\.(js|css)$/.test(name
 }
 assert.ok(images.size, 'No image paths found in build output')
 console.log(`Verified ${images.size} emitted image URLs under ${base}.`)
+
+// The visionOS study loads all three studio photos across its Library and Explore views.
+let studioBytes = 0
+for (const name of ['portrait', 'abstract-art', 'macro-watch']) {
+  const file = `images/${name}.jpg`
+  assert.ok(images.has(base + file), `Missing studio photo URL: ${file}`)
+  studioBytes += fs.statSync(path.join(dist, file)).size
+}
+assert.ok(studioBytes <= 900 * 1024, `Studio photos exceed 900 KiB combined: ${studioBytes} bytes`)
+console.log(`Studio photo payload: ${studioBytes} bytes.`)

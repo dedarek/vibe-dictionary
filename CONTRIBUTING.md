@@ -12,6 +12,13 @@ Use Node.js 22 and run `npm ci` from the checkout. Start the gallery with `npm r
 
 For an existing case, edit its original module and regenerate. For a non-brand demo, use its existing ID or pack registration in the main or community registry. BoardUI source mappings and preview registrations can point to different exports. Verify the public component named by the generated snippet.
 
+The three studio photos have full-resolution masters in `scripts/studio-originals/`. The gallery serves progressive JPEGs from `public/images/`. To reproduce a gallery copy, run the following from the repository root with libjpeg-turbo. The Pages check budgets 900 KiB for the three photos together. Standalone snippets use the reviewed WebPs in `scripts/snippet-media/`, keyed by the SHA-256 of each public JPEG. When replacing a photo, regenerate and review its WebP too.
+
+```sh
+photo=portrait.jpg
+djpeg -rgb "scripts/studio-originals/$photo" | cjpeg -quality 90 -sample 1x1 -optimize -progressive > "public/images/$photo"
+```
+
 ## Run the pull request checks
 
 ```sh

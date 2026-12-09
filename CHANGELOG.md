@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- The gallery's portrait, abstract artwork and watch photos now use full-resolution progressive JPEGs. Loading all three transfers 836 KB, down from 2.44 MB.
+
 - The MCP prompt picker offers current project rules and a component implementation brief. Slug completion searches the permitted catalog and respects changes to project bans.
 
 - `vibe-dict audit --exact` detects stale catalog components and unrecognized top-level TSX files in a dedicated installation directory. Use a verified kit, a shortlist or project favorites to define the expected set.

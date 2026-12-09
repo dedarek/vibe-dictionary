@@ -268,3 +268,6 @@ All 404 snippets, offline CLI/MCP regressions, TypeScript, production build and 
 Iteration 91 — MCP prompt pickers now offer `design-system` for current project rules and `implement-component` for a component’s design spec, interaction and source URI.
 The packaged server returned matching briefs for all 404 components. Banning Apple Control Center immediately removed its slug from completion and blocked retrieval of its brief.
 All 404 snippets, offline CLI/MCP regressions, TypeScript, production build and Pages checks passed. Stats: 404 allowed, 0 favorites, 0 banned.
+Iteration 92 — The gallery now serves the three studio photos as 1200 × 896 progressive JPEGs, reducing their combined transfer from 2,440,591 to 835,775 bytes (65.8%).
+The visionOS Library and Explore views loaded all three at their original dimensions; desktop light and mobile dark previews fit their viewports. All three photos scored at least 0.9865 SSIM against their masters.
+All 404 snippets, TypeScript, production build and Pages checks passed. Restoring the original watch photo tripped the new 900 KiB budget. Stats: 404 allowed, 0 favorites, 0 banned.
