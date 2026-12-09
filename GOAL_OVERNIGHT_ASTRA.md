@@ -1,62 +1,47 @@
 # Vibe Dictionary — Overnight Autonomous Astra Goal Charter
 
-> **Mission**: Continuously expand and refine `vibe-dictionary` (`/Users/mac/.gemini/antigravity/scratch/vibe-dictionary`) into the highest-craft open-source **Personal Design System & Authentic Big Tech UI Asset Library**, iterating autonomously until GPT quota is exhausted.
+> **Mission**: Continuously expand, polish, and complete `vibe-dictionary` (`/Users/mac/.gemini/antigravity/scratch/vibe-dictionary`) into a **complete, world-class, open-source Personal Design System & Authentic Big Tech UI Asset Library**, iterating autonomously until GPT tokens run out. **There is NO upper limit on case count or product completeness — the richer, faster, and more complete, the better.**
 
 ---
 
-## 1. North Star Vision & Creative Freedom
-- `vibe-dictionary` is a **Light-First (with crisp Dark Mode)** interactive React gallery + `vibe-dict` CLI + `vibe-dict-mcp` MCP server.
-- Users curate Favorites & Banned (`NEVER USE`) assets visually, and AI agents build apps **strictly** from the curated library.
-- **Target Scale**: Expand **`big-tech-authentic`** (`大厂原版设计 Case`) toward **50 authentic original cases per major design system**, and **14+ world-class design systems total**! You have full creative freedom to pick the most iconic, genuinely useful, interactive components from each company's real flagship products and official design systems.
+## 1. Three Equal Pillars (Do NOT just add cases — elevate the entire product & open-source project!)
 
-### Priority Design Systems to Build & Expand
-1. **Existing 6 Brands (grow from 5 each → 25–50 each)**:
-   - **Apple** (`apple`): HIG / Apple.com / macOS Sequoia / iOS 18 / visionOS (Spotlight, Safari tab bar, Finder sidebar, AirDrop sheet, Apple Pay sheet, iOS Reminders, Apple Music mini player, Weather widget, Time Machine / Storage bar, etc.)
-   - **Google** (`google`): Material Design 3 / Gemini / Workspace / Chrome / YouTube Studio (M3 Date/Time Picker, Gmail Compose/Inbox Row, Google Docs Comment Thread, Calendar Event Popover, YouTube Analytics Card, Chrome Tab Group, etc.)
-   - **OpenAI** (`openai`): ChatGPT / Codex / Platform Playground / Sora / Realtime Voice (Canvas Side-by-Side Editor, Deep Research Progress Card, GPT Store Card, Assistants Tool Call Trace, Voice Mode Orb, Batch API Job Table, etc.)
-   - **AWS** (`aws`): Cloudscape Design System (S3 Bucket Uploader, IAM Policy Simulator, CloudFormation Stack Events, Lambda Test Event Editor, CloudWatch Log Insights Query, DynamoDB Item Explorer, etc.)
-   - **Tencent** (`tencent`): TDesign / WeUI / WeChat / QQ / Tencent Cloud (TDesign Cascader/TreeSelect, WeChat Moment/Red Packet/Pay Sheet, WeCom Approval Card, Tencent Docs Collaboration Bar, Tencent Cloud Billing Gauge, etc.)
-   - **Linear / Vercel** (`linear`): Linear App / Vercel Geist (Linear Triage Inbox, Roadmap Timeline, Cycle Burndown, Vercel Build Logs Stream, Environment Variables Matrix, Firewall Rule Builder, etc.)
-2. **New Big Tech Design Systems to Add (25–50 cases each, registering `brand` in `App.tsx` `BRAND_SECTIONS`)**:
-   - **Anthropic / Claude** (`anthropic`): `#FAF9F5` parchment, `#D97757` terracotta — Artifacts Split View, Extended Thinking Block, Claude Code Terminal Diff, Projects Knowledge Base, Prompt Cache Meter, MCP Connector Row, etc.
-   - **Stripe** (`stripe`): `#635BFF` indigo, `#0A2540` slate — Checkout Payment Form, Radar Fraud Gauge, API Docs Interactive Curl/JSON, Revenue Recognition Ledger, Subscription Proration Timeline, Webhook Event Log, etc.
-   - **Figma** (`figma`): `#0D99FF` blue, `#9747FF` component purple — Auto Layout Inspector, Variables & Modes Table, Layers Tree, Multiplayer Cursor/Comment Pin, Dev Mode CSS Inspect, Constraints Pin Matrix, etc.
-   - **Notion** (`notion`): Warm monochrome + `#2383E2` — Slash `/` Command Menu, Database Inline Property Filter, Callout & Toggle Block, Notion AI Action Menu, Kanban Status Group, Synced Block, etc.
-   - **ByteDance / 字节跳动** (`bytedance`): `#3370FF` Feishu / `#165DFF` Arco — Feishu Approval Card, Bitable View Switcher, Lark Doc Floating Toolbar, OKR Progress Row, Doubao Multimodal Composer, Volcano Engine GPU Quota, etc.
-   - **Alibaba / 阿里巴巴** (`alibaba`): `#1677FF` Ant Design 5 — ProTable Query Filter, Statistic KPI Trend, Descriptions Spec Grid, Steps Wizard, Dual Transfer List, Aliyun ECS Status Strip, etc.
-   - **Microsoft** (`microsoft`): `#0F6CBD` Fluent 2 / Copilot / VS Code — Mica Command Bar, Copilot Sidecar Citation Card, Teams Meeting Bar, VS Code Status Bar & Command Center, Win11 Quick Settings, etc.
-   - **Meta / Airbnb** (`meta`): `#FF385C` Airbnb / `#0064E0` Meta / `#25D366` WhatsApp — Airbnb Split Search Pill, Guest Stepper Popover, Superhost Listing Card, Threads Reply Row, WhatsApp Voice Waveform Bubble, etc.
-   - *(Bonus if quota remains)*: **Shopify Polaris**, **GitHub Primer**, **Raycast**, **Supabase**.
+### Pillar 1 — Unlimited Authentic Big Tech Design Cases (`big-tech-authentic`)
+Keep expanding authentic, original-product UI cases across **14+ world-class design systems** with **NO quantity cap** (15–25 new cases per iteration; push past 50+ per brand and add even more iconic systems when ready):
+- **Apple** (`apple`): HIG / macOS Sequoia / iOS 18 / visionOS (Spotlight, Safari Tab Bar, Finder Sidebar, AirDrop Sheet, Apple Pay Sheet, Apple Music Mini Player, Reminders, Weather Widget, Storage Bar, etc.)
+- **Google** (`google`): Material Design 3 / Gemini / Workspace / Chrome / YouTube Studio (M3 Date/Time Picker, Gmail Compose, Docs Comment Thread, Calendar Popover, Chrome Tab Group, YouTube Analytics, etc.)
+- **OpenAI** (`openai`): ChatGPT / Codex / Platform Playground / Sora / Realtime Voice (Canvas Split Editor, Deep Research Progress, GPT Store Card, Assistants Tool Trace, Voice Orb, Batch API Table, etc.)
+- **AWS** (`aws`): Cloudscape Design System (S3 Uploader, IAM Policy Simulator, CloudFormation Events, Lambda Test Editor, CloudWatch Log Insights, DynamoDB Explorer, etc.)
+- **Tencent** (`tencent`): TDesign / WeUI / WeChat / Tencent Cloud (Cascader/TreeSelect, WeChat Pay Sheet, WeCom Approval, Tencent Docs Collaboration, Cloud Billing Gauge, etc.)
+- **Linear / Vercel** (`linear`): Linear App / Vercel Geist (Triage Inbox, Roadmap Timeline, Cycle Burndown, Vercel Build Logs, Env Vars Matrix, Firewall Rule Builder, etc.)
+- **Anthropic / Claude** (`anthropic`): `#FAF9F5` parchment + `#D97757` terracotta — Artifacts Split View, Extended Thinking, Claude Code Terminal Diff, Projects Knowledge Base, Prompt Cache Meter, MCP Connector Row, etc.
+- **Stripe** (`stripe`): `#635BFF` indigo + `#0A2540` slate — Checkout Payment Form, Radar Fraud Gauge, API Docs Curl/JSON Explorer, Revenue Ledger, Subscription Proration, Webhook Event Log, etc.
+- **Figma** (`figma`): `#0D99FF` blue + `#9747FF` purple — Auto Layout Inspector, Variables & Modes Table, Layers Tree, Multiplayer Cursor/Comment Pin, Dev Mode CSS Inspect, Constraints Matrix, etc.
+- **Notion** (`notion`): Warm monochrome + `#2383E2` — Slash `/` Command Menu, Database Inline Property Filter, Callout & Toggle, Notion AI Menu, Kanban Status Group, Synced Block, etc.
+- **ByteDance / 字节跳动** (`bytedance`): `#3370FF` Feishu / `#165DFF` Arco — Feishu Approval Card, Bitable View Switcher, Lark Doc Toolbar, OKR Progress, Doubao Composer, Volcano Engine GPU Quota, etc.
+- **Alibaba / 阿里巴巴** (`alibaba`): `#1677FF` Ant Design 5 — ProTable Query Filter, Statistic KPI Trend, Descriptions Grid, Steps Wizard, Dual Transfer List, Aliyun ECS Status Strip, etc.
+- **Microsoft** (`microsoft`): `#0F6CBD` Fluent 2 / Copilot / VS Code — Mica Command Bar, Copilot Sidecar Card, Teams Meeting Bar, VS Code Status Bar, Win11 Quick Settings, etc.
+- **Meta / Airbnb** (`meta`): `#FF385C` Airbnb / `#0064E0` Meta / `#25D366` WhatsApp — Airbnb Split Search Pill, Guest Stepper, Superhost Listing Card, Threads Reply Row, WhatsApp Voice Waveform, etc.
+- *(Bonus when ready)*: **Shopify Polaris**, **GitHub Primer**, **Raycast**, **Supabase**.
 
----
+### Pillar 2 — Product Experience, Craft & Performance
+Make `http://localhost:5174/` feel like a flagship developer & designer product:
+1. **Performance & Bundle Splitting**: Split the 6MB `src/snippets/snippets.json` into on-demand per-slug/per-brand assets (e.g. `public/snippets/<slug>.json` fetched lazily in `CodePreviewPanel`, while CLI/MCP read local files) + lazy-load heavy brand demo modules so Vite HMR and production chunks stay fast even past 1,000+ components.
+2. **Gallery & Modal UX**: Add Desktop / Mobile viewport preview toggle inside the expanded Preview modal, keyboard navigation (`J`/`K` or arrow keys) in Focus Curation Deck, one-click export of curated rules directly as `CLAUDE.md` / `.cursorrules` / `AGENTS.md` / `vibe-library.json`, and fix `import.meta.env.BASE_URL` for `/images/*.jpg` so GitHub Pages subpath deployment works 100%.
+3. **Polish Existing Demos**: Continuously upgrade any remaining basic demos (`#1–#344`) to match `AppleControlCenter`'s tactile, high-craft studio quality.
 
-## 2. Visual Craft Benchmark (Non-Negotiable)
-- **Golden Reference**: `AppleControlCenter` (macOS Control Center Sliders) in `src/demos/BigTechAuthenticCasesDemos.tsx`.
-- Every single component MUST look like the **real original product UI**, NOT a generic wireframe or toy box:
-  - Use authentic official brand colors, radii, elevation shadows, `1px` hairline borders, tabular numerals, and micro-interactions.
-  - Render directly with `w-full` natural height so it fits seamlessly into our dynamic-height Masonry cards (NO heavy gray outer `.bt-stage` wrapper box, NO `max-w-[280px]` squished container).
-  - **Light-First + Full Dark Mode** (`dark:` / `in-[.dark]:` / `light-dark()`). Never hardcode ugly black boxes in Light Mode.
-  - **Zero External Image URLs**: only local `/images/portrait.jpg`, `/images/abstract-art.jpg`, `/images/macro-watch.jpg`, or pure CSS/SVG/Canvas/`lucide-react`.
+### Pillar 3 — Complete Open-Source Ecosystem & Engineering Quality
+1. **CLI & MCP Excellence**: Strengthen `bin/vibe-dict.mjs` (`stats`, `list`, `prompt`, `add`, `export-skill`, `doctor`, `init`) and `bin/vibe-dict-mcp.mjs` so any AI coding agent (Claude Code, Cursor, Codex, Antigravity) can plug in effortlessly.
+2. **Automated Quality Suite**: Add `scripts/verify-all.mjs` (or Vitest) verifying: zero duplicate IDs/slugs, 100% DemoRegistry coverage, 100% snippet coverage, zero external `https://` image URLs, and CLI + MCP smoke tests.
+3. **Open-Source Repo Completeness**: Ensure `README.md` (bilingual CN/EN with architecture diagram, quickstart, CLI/MCP/Presets guide), `LICENSE` (MIT), `CONTRIBUTING.md`, `CHANGELOG.md`, and `.github/ISSUE_TEMPLATE/` + `.github/PULL_REQUEST_TEMPLATE.md` are complete and accurate.
 
 ---
 
-## 3. Hard Technical Constraints & Wiring Checklist
-For **every** iteration batch (recommend **10–15 new authentic cases per iteration** so every commit stays fast, clean, and atomic):
-1. **Unique IDs & Slugs**: Always inspect the highest existing `id` in `src/data/catalog.json` first (e.g. `431+`, `501+`...) and ensure zero duplicate `id` or `slug` collisions.
-2. **Modular Brand Files** (keep code clean and maintainable):
-   - Put new brand metadata in `src/data/brands/<brand>Pack.ts` and demos in `src/demos/brands/<Brand>CasesDemos.tsx` (or append cleanly to existing brand files).
-   - Wire into:
-     1. `src/data/catalog.json` (merge categories/effects cleanly, keep `categories` and `effects` sorted by `id`).
-     2. `src/demos/DemoRegistry.tsx` (register all new `*_DEMO_MAP` entries).
-     3. `src/App.tsx` (ensure any new `brand` appears in `BRAND_SECTIONS` under `大厂风格区`, preserving our clean unnumbered headings, single-row normalized tag bar, and dynamic Masonry layout).
-3. **Snippet Sync**: Run `node scripts/generate-snippets.mjs` (or extend `scripts/generate-snippets.mjs` to scan `src/demos/brands/*.tsx` too) whenever new cases are added so `vibe-dict add <slug>` and the modal `Code` viewer work for 100% of assets.
-4. **Build & Smoke Gate (MUST PASS BEFORE COMMIT)**:
-   - Run `npx tsc --noEmit && npm run build` — must exit `0` with zero errors.
-   - Run `node bin/vibe-dict.mjs stats` — verify total asset count increased as expected.
-5. **Atomic Commit**:
-   - Commit on `main` after EVERY passing iteration with a descriptive message (never leave broken/uncommitted changes in case tokens run out mid-run!).
-   - Append a 3-line summary (`Iteration N`, added IDs/brands, total asset count, build status) to `OVERNIGHT_LOG.md`.
-6. **Safety**:
-   - NEVER create `.agents/agents/*` or custom agent files.
-   - NEVER print or commit any API keys, tokens, or secrets.
-   - Do NOT kill or break the Vite dev server on port `5174`.
+## 2. Golden Visual Standard & Hard Constraints
+- **Visual Benchmark**: `AppleControlCenter` (macOS Control Center Sliders) in `src/demos/BigTechAuthenticCasesDemos.tsx`. Every component MUST use authentic official brand tokens, `w-full` natural height for dynamic Masonry cards (NO `max-w-[280px]` toy boxes, NO heavy gray outer wrapper stages), and crisp Light/Dark dual-theme support.
+- **Clean Chrome**: NO numbered sub-headers (`一、`, `二十五、`, `29、`); single-row normalized tag bar; dynamic Masonry card sizing.
+- **Zero External Image URLs**: only `/images/portrait.jpg`, `/images/abstract-art.jpg`, `/images/macro-watch.jpg` (respecting `BASE_URL`) or pure CSS/SVG/Canvas/`lucide-react`.
+- **End-to-End Wiring**: Every new asset MUST be registered in `src/data/catalog.json`, `src/demos/DemoRegistry.tsx`, `src/App.tsx` (`BRAND_SECTIONS` if new brand), and synced via `node scripts/generate-snippets.mjs`.
+- **Validation Gate**: Before ending each iteration, run `npx tsc --noEmit && npm run build` and `node bin/vibe-dict.mjs stats` (must exit 0). Append a 3-line summary to `OVERNIGHT_LOG.md`.
+- **Git Note**: Do NOT waste turns trying to run `git commit` inside the sandbox (`.git/index.lock` is blocked in sandbox); the outer runner script automatically verifies `tsc + build` and commits atomically on `main` after each iteration!
+- **Safety**: Never create `.agents/agents/*`, never leak secrets/tokens, never break `http://localhost:5174/`.
