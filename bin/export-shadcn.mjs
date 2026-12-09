@@ -1,6 +1,6 @@
-import { randomUUID } from 'node:crypto'
 import fs from 'node:fs'
 import path from 'node:path'
+import { checkExportFile, publishExportFile } from './export-file.mjs'
 import { checkExportDirectory } from './check-export.mjs'
 import { selectedProjectAssets } from './curation-rules.mjs'
 import { createRegistryItemReader, registryEntry, registryIndex, registryItemSchema } from './shadcn-item.mjs'
@@ -72,24 +72,7 @@ export function exportShadcn(root, effects, library, output, { registry, check, 
 
   const bytes = Buffer.from(JSON.stringify(block, null, 2) + '\n')
   const report = { destination, components: assets.length, dependencies: block.dependencies }
-  if (check) {
-    const issues = []
-    const file = path.basename(destination)
-    if (!entry) issues.push({ file, issue: 'missing' })
-    else if (!entry.isFile()) issues.push({ file, issue: 'wrong-type' })
-    else if (!fs.readFileSync(destination).equals(bytes)) issues.push({ file, issue: 'different' })
-    return { ...report, ok: !issues.length, issues }
-  }
-
-  const directory = path.dirname(destination)
-  fs.mkdirSync(directory, { recursive: true })
-  const temporary = path.join(directory, '.' + randomUUID() + '.tmp')
-  try {
-    fs.writeFileSync(temporary, bytes, { flag: 'wx' })
-    // Publish complete JSON only if another exporter has not claimed this name.
-    fs.linkSync(temporary, destination)
-  } finally {
-    fs.rmSync(temporary, { force: true })
-  }
+  if (check) return { ...report, ...checkExportFile(destination, bytes) }
+  publishExportFile(destination, bytes)
   return report
 }

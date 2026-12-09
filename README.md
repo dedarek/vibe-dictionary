@@ -173,6 +173,15 @@ Run `vibe-dict add --favorites --dry-run --json` to preview installing the curre
 
 To share your favorites, run `vibe-dict export-kit ./design-kit` with a new directory name. The kit contains one TSX file per favorite under `components/`. Use `manifest.json` to find each file’s named export and the combined list of packages your app needs. For example, a favorited Control Center exports `AppleControlCenter` from `components/CaseAppleControlCenter.tsx`. Use the same Tailwind setup as for `add`.
 
+To share the kit as one compressed file, use a fresh filename. Extract it to an empty directory to get the same files as a directory export.
+
+```sh
+vibe-dict export-kit ./design-kit.zip --zip --shared-media
+vibe-dict export-kit ./design-kit.zip --zip --shared-media --check
+```
+
+ZIP export also accepts `--from` and `--package`. With the same options and Node.js toolchain, `--check` compares archive bytes and exits 1 on drift. To check the contents after extraction, run the directory check on the extracted folder.
+
 To package search results directly, save the selection and pass it to both export and verification.
 
 ```sh

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- The offline CLI can export favorites or a shortlist to a ZIP with `export-kit --zip`. Shared images and private npm package files use the same layout as directory exports.
+
 - Gallery cards share one viewport observer. Each demo loads within 500 px of the viewport, and filtering releases pending cards from observation.
 
 - Tool-only MCP clients can install components, shared images and license notices through `read_resource`. Its byte-limited pages resume with a cursor and recheck the resource on each read.

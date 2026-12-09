@@ -153,6 +153,15 @@ vibe-dict list --brand apple --fields slug | vibe-dict add --from - --dry-run --
 
 要把收藏组件交给另一个项目，运行 `vibe-dict export-kit ./design-kit`，使用新的目录名。每个收藏的 TSX 都在 `components/` 下。`manifest.json` 列出文件、命名导出和合并去重的依赖。接收方按清单安装依赖，沿用上面的 Tailwind 配置即可使用组件。
 
+分享单个压缩文件时，给 ZIP 指定一个新文件名。解压到空目录后，文件与目录版设计包相同。
+
+```sh
+vibe-dict export-kit ./design-kit.zip --zip --shared-media
+vibe-dict export-kit ./design-kit.zip --zip --shared-media --check
+```
+
+ZIP 导出也支持 `--from` 和 `--package`。使用相同选项和 Node.js 工具链时，`--check` 逐字节比对压缩包，发现差异即以 1 退出。解压后也可对目标目录运行目录版核对命令。
+
 要把搜索结果直接打包，可保存清单，并在导出和核对时使用同一份文件。
 
 ```sh

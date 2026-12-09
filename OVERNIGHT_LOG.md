@@ -223,3 +223,6 @@ Desktop light and mobile dark checks, all 404 snippets, offline CLI/MCP, TypeScr
 Iteration 76 — The gallery drawer and toast use native browser animations. Neumorphism and Claymorphism load their spring runtime on demand.
 Gallery startup fell from 203,867 to 161,309 gzipped JS bytes (20.9%) and from seven JS files to five. Browser checks covered drawer focus return, reduced motion, overlapping notifications and undo.
 All 404 snippets, offline CLI/MCP, TypeScript, production and Pages checks passed. Stats: 404 allowed, 0 favorites, 0 banned.
+Iteration 77 — `vibe-dict export-kit --zip` writes favorites or a ranked shortlist to one offline archive, with shared-media and npm package options.
+The full shared-media npm kit fit 433 files in 1,438,151 bytes. Its extracted contents matched the directory export, and archive checks detected a same-length edit.
+All 404 snippets, offline CLI/MCP, TypeScript, production and Pages checks passed. Stats: 404 allowed, 0 favorites, 0 banned.
