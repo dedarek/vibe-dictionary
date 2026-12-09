@@ -112,13 +112,15 @@ function pageSource(slug, code, pageBytes, cursor) {
   }
 }
 
+function imageReference(slug, file, bytes) {
+  return { file, uri: componentMediaUri(slug, file), mimeType: mediaMimeType(file), bytes: bytes.length }
+}
+
 function sharedSource(asset, snippet) {
   const { code, media } = withSharedMedia(snippet.code)
   return {
     ...kitComponent(asset, snippet), code, sourceType: snippet.sourceType, sourceFile: null,
-    media: [...media].map(([file, bytes]) => ({
-      file, uri: componentMediaUri(asset.slug, file), mimeType: mediaMimeType(file), bytes: bytes.length,
-    })),
+    media: [...media].map(([file, bytes]) => imageReference(asset.slug, file, bytes)),
   }
 }
 
@@ -142,7 +144,7 @@ function getAssetCode({ slug, pageBytes, cursor, mediaMode }) {
   return result
 }
 
-function getInstallManifest({ assets }) {
+function getInstallManifest({ assets, mediaMode = 'embedded' }) {
   const selection = resolveShortlist(assets, bySlug)
   const { deleted } = libraryStore.read()
   const banned = selection.find(asset => deleted.has(asset.id))
@@ -150,11 +152,17 @@ function getInstallManifest({ assets }) {
 
   const digests = selection.length ? readIntegrityManifest(path.join(root, integrityFile)) : null
   const requiredNotices = new Set()
+  const images = new Map()
   const components = selection.map(({ slug }) => {
     const snippet = readMcpSnippet(root, slug, digests)
     for (const notice of componentNotices(snippet)) requiredNotices.add(notice)
+    if (mediaMode === 'shared') {
+      for (const [file, bytes] of withSharedMedia(snippet.code, '.').media) {
+        if (!images.has(file)) images.set(file, imageReference(slug, file, bytes))
+      }
+    }
     return {
-      slug, file: componentBasename(slug) + '.tsx', uri: componentSourceUri(slug),
+      slug, file: componentBasename(slug) + '.tsx', uri: componentSourceUri(slug, mediaMode),
       componentName: snippet.componentName, dependencies: snippet.dependencies,
     }
   })
@@ -163,7 +171,7 @@ function getInstallManifest({ assets }) {
     return noticeReference(notice)
   })
   const dependencies = [...new Set(components.flatMap(component => component.dependencies))].sort()
-  return { components, dependencies, notices }
+  return { components, dependencies, notices, ...(mediaMode === 'shared' && { media: [...images.values()] }) }
 }
 
 function toggleFavorite({ slug }) {
@@ -252,10 +260,11 @@ const tools = [
   },
   {
     name: 'get_install_manifest',
-    description: 'Plan an embedded-image install for a shortlist from list_assets or search_assets. Returns TSX filenames, named exports, package names and license notices. Read each component and notice URI with resources/read and save its text at file relative to the component directory. Checks current bans and package integrity. Writes no files.',
+    description: 'Plan an install for a shortlist from list_assets or search_assets. Returns TSX filenames, named exports, package names and license notices. Read each component and notice URI with resources/read and save its text at file relative to the component directory. With shared images, also decode each media resource blob from base64 and save it at file under the same directory. Checks current bans and package integrity. Writes no files.',
     inputSchema: inputSchema({
       assets: { type: 'array', items: { type: 'object', properties: slugInput.properties, required: ['slug'] },
         description: 'Catalog rows containing slug. Keeps the first occurrence in shortlist order. Extra row fields are ignored.' },
+      mediaMode: { type: 'string', enum: ['embedded', 'shared'], description: 'Defaults to embedded images. Use shared for one media file per distinct image across the shortlist.' },
     }, ['assets']),
     handler: getInstallManifest,
   },

@@ -218,6 +218,8 @@ CI 可运行 `vibe-dict audit --json`。每个已识别组件分别报告源码�
 
 通过 MCP 批量安装组件时，把 `search_assets` 或 `list_assets` 返回的行传给 `get_install_manifest`，例如 `{"assets":[{"slug":"token-input"},{"slug":"case-apple-control-center"}]}`。它会核对当前项目的黑名单、组件源码和许可文件，按首次出现的顺序返回每个组件的文件名、具名导出，以及整批所需的依赖和许可。对 `components` 和 `notices` 中的每个 `uri` 调用 `resources/read`，把 `contents[0].text` 写到组件目录下对应的 `file`。图片已嵌入 TSX。将搜索结果另存为 `shortlist.json` 后，可运行 `vibe-dict audit --out <dir> --require-from shortlist.json --require-notices` 核对安装结果。
 
+批量安装时，在 `assets` 同级传入 `"mediaMode":"shared"`，清单的 `media` 数组会按图片内容去重。读取每个图片 URI，将 `contents[0].blob` 按 base64 解码，保存到组件目录下对应的 `file`。从同一份清单的组件 URI 读取 TSX，源码里的 `./media/` 路径与 `vibe-dict add --shared-media` 一致。
+
 MCP 每次读取源码、续读分页或提取图片时，都会用离线包的 SHA-256 清单核对所选组件。读取许可声明 URI 时也会核对该文件。文件缺失或摘要不符时，请求返回出错文件的路径。运行 `vibe-dict doctor` 可检查整个安装包。
 
 在客户端的 MCP 资源选择器里，选择 **Project design rules**（`vibe://project/rules.md`）即可附上当前项目的精简 Markdown 规则。收藏组件后，刷新列表即可选择它的 TSX。收藏项按目录顺序分页。

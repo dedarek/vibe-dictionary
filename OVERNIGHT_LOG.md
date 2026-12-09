@@ -208,3 +208,6 @@ All 404 snippets, offline CLI/MCP, TypeScript, production and Pages checks passe
 Iteration 71 — MCP get_install_manifest returns filenames, named exports, dependencies and license URIs for a ranked shortlist in one call.
 The manifest matched the CLI install plan for all 404 components. Three components installed from its resource URIs passed source and license audit.
 Snippet sync, TypeScript, production build and Pages checks passed. Stats: 404 allowed, 0 favorites, 0 banned.
+Iteration 72 — MCP get_install_manifest accepts mediaMode "shared" and returns one download per distinct image across the selected components.
+All 404 components, 21 shared images and three notices installed from manifest URIs matched CLI output byte for byte and passed audit.
+Snippet sync, TypeScript, production build and Pages checks passed. Stats: 404 allowed, 0 favorites, 0 banned.

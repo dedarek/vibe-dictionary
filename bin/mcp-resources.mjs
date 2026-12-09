@@ -12,8 +12,13 @@ const source = {
   uriTemplate: 'vibe://components/{slug}.tsx', name: 'Component TSX', mimeType: 'text/plain',
   description: 'Standalone TSX for a component allowed by this project. Use a catalog slug.',
 }
-export function componentSourceUri(slug) {
-  return source.uriTemplate.replace('{slug}', slug)
+const sharedInstallSource = {
+  ...source, uriTemplate: source.uriTemplate + '?media=shared', name: 'Component TSX with shared images',
+  description: 'TSX for an install alongside a media/ directory. Use the image paths from get_install_manifest.',
+}
+export function componentSourceUri(slug, mediaMode = 'embedded') {
+  const template = mediaMode === 'shared' ? sharedInstallSource : source
+  return template.uriTemplate.replace('{slug}', slug)
 }
 export function componentMediaUri(slug, file) {
   return `vibe://components/${slug}/${file}`
@@ -83,7 +88,9 @@ export function createProjectResources(root, effects, store) {
       return { contents: [{ uri, mimeType: rules.mimeType, text }] }
     }
     const media = /^vibe:\/\/components\/([a-z0-9-]+)\/(media\/[a-f0-9]{64}\.[a-z]+)$/.exec(uri)
-    const sourceUri = media ? componentSourceUri(media[1]) : uri
+    const sharedInstall = /^vibe:\/\/components\/([a-z0-9-]+)\.tsx\?media=shared$/.exec(uri)
+    const slug = media?.[1] ?? sharedInstall?.[1]
+    const sourceUri = slug ? componentSourceUri(slug) : uri
     const asset = effects[positions.get(sourceUri)]
     if (!asset || library.deleted.has(asset.id)) throw new ResourceError(-32002, 'Resource unavailable in this project.')
     const { code } = readMcpSnippet(root, asset.slug)
@@ -93,14 +100,15 @@ export function createProjectResources(root, effects, store) {
       if (!bytes) throw new ResourceError(-32002, 'Image unavailable for this component.')
       return { contents: [{ uri, mimeType: mediaMimeType(file), blob: bytes.toString('base64') }] }
     }
-    return { contents: [{ uri, mimeType: source.mimeType, text: code }] }
+    const text = sharedInstall ? withSharedMedia(code, '.').code : code
+    return { contents: [{ uri, mimeType: source.mimeType, text }] }
   }
 
   return {
     'resources/list': list,
     'resources/templates/list': ({ cursor }) => {
       if (cursor !== undefined) throw new ResourceError(-32602, 'Invalid resource template list cursor.')
-      return { resourceTemplates: [source, image, license] }
+      return { resourceTemplates: [source, image, license, sharedInstallSource] }
     },
     'resources/read': read,
   }
