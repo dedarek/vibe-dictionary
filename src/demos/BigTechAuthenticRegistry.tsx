@@ -12,6 +12,10 @@ const figma = demoPack(() => import('./authentic/Figma'))
 const notion = demoPack(() => import('./authentic/Notion'))
 const stripe = demoPack(() => import('./authentic/Stripe'))
 
+const microsoft = demoPack(() => import('./authentic/VSCode'))
+const alibaba = demoPack(() => import('./authentic/AntDesign'))
+const github = demoPack(() => import('./authentic/GitHub'))
+
 type CaseSlug = (typeof BIGTECH_AUTHENTIC_EFFECTS)[number]['slug']
 
 const demos = {
@@ -60,6 +64,21 @@ const demos = {
   'case-stripe-subscription-quantity': stripe(m => m.StripeSubscriptionQuantity),
   'case-stripe-payout': stripe(m => m.StripePayout),
   'case-stripe-event-deliveries': stripe(m => m.StripeEventDeliveries),
+  'case-vscode-folding': microsoft(m => m.VSCodeFolding),
+  'case-vscode-staging': microsoft(m => m.VSCodeStaging),
+  'case-vscode-breakpoints': microsoft(m => m.VSCodeBreakpoints),
+  'case-vscode-problems': microsoft(m => m.VSCodeProblems),
+  'case-vscode-find': microsoft(m => m.VSCodeFind),
+  'case-ant-transfer': alibaba(m => m.AntTransfer),
+  'case-ant-steps': alibaba(m => m.AntSteps),
+  'case-ant-directory': alibaba(m => m.AntDirectory),
+  'case-ant-editable-tags': alibaba(m => m.AntEditableTags),
+  'case-ant-pagination': alibaba(m => m.AntPagination),
+  'case-github-checks': github(m => m.GitHubChecks),
+  'case-github-viewed-diff': github(m => m.GitHubViewedDiff),
+  'case-github-issues': github(m => m.GitHubIssueList),
+  'case-github-task-list': github(m => m.GitHubTaskList),
+  'case-github-labels': github(m => m.GitHubLabels),
 } satisfies Record<CaseSlug, DemoEntry>
 
 export const BIGTECH_AUTHENTIC_DEMO_MAP: Record<string, DemoEntry> = demos

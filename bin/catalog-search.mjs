@@ -58,6 +58,7 @@ export function normalizeTag(raw) {
 
 const brandAliases = new Map([
   ['apple', '苹果'], ['google', '谷歌'], ['tencent', '腾讯'], ['aws', '亚马逊云'],
+  ['microsoft', '微软 VS Code'], ['alibaba', '阿里巴巴 蚂蚁 Ant Design'], ['github', 'GitHub Primer'],
 ])
 
 const normalize = value => value.normalize('NFKC').toLowerCase().trim().replace(/\s+/gu, ' ')

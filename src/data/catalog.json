@@ -7009,6 +7009,261 @@
         "workbench"
       ],
       "vibePrompt": "Render selectable endpoint deliveries with HTTP response codes and timestamps. Bind the detail status and JSON event summary to the selected attempt."
+    },
+    {
+      "id": 446,
+      "slug": "case-vscode-folding",
+      "name": "VS Code Code Folding",
+      "description": "折叠标记收起函数体，保留相邻代码的原始行号。",
+      "category": "big-tech-authentic",
+      "interactionHint": "点击函数左侧箭头，收起并展开函数体。",
+      "brands": [
+        "microsoft"
+      ],
+      "tags": [
+        "editor",
+        "folding",
+        "gutter"
+      ],
+      "vibePrompt": "Fold one function behind its declaration. Preserve document line numbers and expose the fold state on the gutter button."
+    },
+    {
+      "id": 447,
+      "slug": "case-vscode-staging",
+      "name": "VS Code Source Control",
+      "description": "暂存和未暂存分组列出工作区文件，计数随文件移动更新。",
+      "category": "big-tech-authentic",
+      "interactionHint": "点击文件右侧的加号暂存，再用减号撤回。",
+      "brands": [
+        "microsoft"
+      ],
+      "tags": [
+        "git",
+        "staging",
+        "source-control"
+      ],
+      "vibePrompt": "Move a modified file between Changes and Staged Changes. Derive both group counts from the staged set."
+    },
+    {
+      "id": 448,
+      "slug": "case-vscode-breakpoints",
+      "name": "VS Code Line Breakpoints",
+      "description": "编辑器行旁的红色断点与调试面板中的断点列表保持同步。",
+      "category": "big-tech-authentic",
+      "interactionHint": "点击行号旁的圆点，添加或移除断点。",
+      "brands": [
+        "microsoft"
+      ],
+      "tags": [
+        "debugger",
+        "breakpoints",
+        "gutter"
+      ],
+      "vibePrompt": "Use a red gutter dot for an active breakpoint and list the file and line of each enabled stop below the editor."
+    },
+    {
+      "id": 449,
+      "slug": "case-vscode-problems",
+      "name": "VS Code Problems Panel",
+      "description": "错误与警告显示诊断文本和行号，选择后定位源码。",
+      "category": "big-tech-authentic",
+      "interactionHint": "选择黄色警告，查看对应源码行。",
+      "brands": [
+        "microsoft"
+      ],
+      "tags": [
+        "diagnostics",
+        "problems",
+        "editor"
+      ],
+      "vibePrompt": "Use distinct error and warning icons. Selecting a diagnostic reveals its source text and original line number."
+    },
+    {
+      "id": 450,
+      "slug": "case-vscode-find",
+      "name": "VS Code Find Widget",
+      "description": "文件内查找突出所有匹配项，当前位置以橙色边框标记。",
+      "category": "big-tech-authentic",
+      "interactionHint": "修改搜索词，用上下箭头切换匹配项。",
+      "brands": [
+        "microsoft"
+      ],
+      "tags": [
+        "find",
+        "search",
+        "editor"
+      ],
+      "vibePrompt": "Highlight literal matches in the editor. Move the active outline and match counter together when stepping through results."
+    },
+    {
+      "id": 451,
+      "slug": "case-ant-transfer",
+      "name": "Ant Design Transfer",
+      "description": "穿梭框按勾选状态在可选区和已选区之间移动部署区域。",
+      "category": "big-tech-authentic",
+      "interactionHint": "勾选杭州，点向右箭头加入已选区域。",
+      "brands": [
+        "alibaba"
+      ],
+      "tags": [
+        "transfer",
+        "checkbox",
+        "region"
+      ],
+      "vibePrompt": "Place available and selected regions in bordered lists. Enable each transfer arrow only for checked entries on its source side."
+    },
+    {
+      "id": 452,
+      "slug": "case-ant-steps",
+      "name": "Ant Design Steps Form",
+      "description": "三步创建流程在填写、确认和完成之间保留项目名称。",
+      "category": "big-tech-authentic",
+      "interactionHint": "填写名称后前往确认，或返回修改再创建。",
+      "brands": [
+        "alibaba"
+      ],
+      "tags": [
+        "steps",
+        "form",
+        "wizard"
+      ],
+      "vibePrompt": "Advance a named project through entry, confirmation and completion. Use blue numbered circles for the current step and ticks for completed steps."
+    },
+    {
+      "id": 453,
+      "slug": "case-ant-directory",
+      "name": "Ant Design Directory Tree",
+      "description": "文档树独立展开各文件夹，选中文件后显示完整路径。",
+      "category": "big-tech-authentic",
+      "interactionHint": "展开产品文档并选择发布计划。",
+      "brands": [
+        "alibaba"
+      ],
+      "tags": [
+        "directory",
+        "tree",
+        "selection"
+      ],
+      "vibePrompt": "Indent file rows beneath expandable directory buttons. Keep the selected file path when its parent is collapsed."
+    },
+    {
+      "id": 454,
+      "slug": "case-ant-editable-tags",
+      "name": "Ant Design Editable Tags",
+      "description": "标签行支持移除，虚线入口在原位展开输入框。",
+      "category": "big-tech-authentic",
+      "interactionHint": "点击新标签，输入名称后按回车添加。",
+      "brands": [
+        "alibaba"
+      ],
+      "tags": [
+        "tags",
+        "input",
+        "editable"
+      ],
+      "vibePrompt": "Keep the add-tag action inline with removable tags. Commit trimmed unique names with Enter and cancel the editor with Escape."
+    },
+    {
+      "id": 455,
+      "slug": "case-ant-pagination",
+      "name": "Ant Design Table Pagination",
+      "description": "物流记录按页切换，分页控件显示当前页和边界状态。",
+      "category": "big-tech-authentic",
+      "interactionHint": "切到第 3 页，核对单号及下一页按钮。",
+      "brands": [
+        "alibaba"
+      ],
+      "tags": [
+        "table",
+        "pagination",
+        "logistics"
+      ],
+      "vibePrompt": "Pair a compact shipment table with numbered pagination. Derive the visible rows and disabled arrows from the selected page."
+    },
+    {
+      "id": 456,
+      "slug": "case-github-checks",
+      "name": "GitHub Pull Request Checks",
+      "description": "合并检查摘要可展开，逐项显示 CI 任务和耗时。",
+      "category": "big-tech-authentic",
+      "interactionHint": "展开绿色检查摘要查看各任务。",
+      "brands": [
+        "github"
+      ],
+      "tags": [
+        "pull-request",
+        "checks",
+        "ci"
+      ],
+      "vibePrompt": "Reveal individual job results beneath a successful pull request check summary using an inline disclosure."
+    },
+    {
+      "id": 457,
+      "slug": "case-github-viewed-diff",
+      "name": "GitHub Viewed File Diff",
+      "description": "差异文件的已读状态与折叠状态可分别操作。",
+      "category": "big-tech-authentic",
+      "interactionHint": "勾选 Viewed，再展开箭头复查已读文件。",
+      "brands": [
+        "github"
+      ],
+      "tags": [
+        "diff",
+        "review",
+        "files-changed"
+      ],
+      "vibePrompt": "Use red and green diff rows under a file header. Marking a file Viewed collapses it, and manual expansion preserves its reviewed state."
+    },
+    {
+      "id": 458,
+      "slug": "case-github-issues",
+      "name": "GitHub Issue State Filters",
+      "description": "议题列表按打开与已关闭筛选，并显示各自计数。",
+      "category": "big-tech-authentic",
+      "interactionHint": "切换到 Closed 查看已关闭的议题。",
+      "brands": [
+        "github"
+      ],
+      "tags": [
+        "issues",
+        "filter",
+        "repository"
+      ],
+      "vibePrompt": "Filter a repository issue list by open or closed state, showing the matching count and state icon for each result."
+    },
+    {
+      "id": 459,
+      "slug": "case-github-task-list",
+      "name": "GitHub Issue Task List",
+      "description": "议题任务清单将勾选项汇总为进度条和完成计数。",
+      "category": "big-tech-authentic",
+      "interactionHint": "勾选检查项并核对进度。",
+      "brands": [
+        "github"
+      ],
+      "tags": [
+        "markdown",
+        "checklist",
+        "progress"
+      ],
+      "vibePrompt": "Bind Markdown-style task checkboxes to a completion count and slim green progress bar."
+    },
+    {
+      "id": 460,
+      "slug": "case-github-labels",
+      "name": "GitHub Issue Labels",
+      "description": "标签选择器支持按名称筛选，多选结果即时显示在议题上。",
+      "category": "big-tech-authentic",
+      "interactionHint": "打开 Edit labels，搜索 bug 并勾选。",
+      "brands": [
+        "github"
+      ],
+      "tags": [
+        "labels",
+        "multi-select",
+        "filter"
+      ],
+      "vibePrompt": "Filter repository labels by name and mirror checked labels as colored tokens on the issue."
     }
   ]
 }

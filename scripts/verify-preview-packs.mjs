@@ -29,6 +29,19 @@ for (const key of packs) {
 }
 console.log(`Verified independent production loading for ${packs.size} BoardUI preview packs.`)
 
+const brandPacks = Object.keys(manifest).filter(key =>
+  key === 'src/demos/BigTechAuthenticCasesDemos.tsx' || key.startsWith('src/demos/authentic/'),
+).filter(key => manifest[key].isDynamicEntry)
+for (const brand of ['VSCode', 'AntDesign', 'GitHub']) {
+  assert.ok(brandPacks.includes(`src/demos/authentic/${brand}.tsx`), `Missing lazy brand pack: ${brand}`)
+}
+for (const pack of brandPacks) {
+  assert.ok(!initial.has(pack) && !preview.has(pack), `Startup loads ${pack}`)
+  const loaded = dependencies(pack)
+  assert.deepEqual(brandPacks.filter(key => loaded.has(key)), [pack], `Coupled packs: ${pack}`)
+}
+console.log(`Verified independent production loading for ${brandPacks.length} authentic brand packs.`)
+
 // A brand can pull another brand's CSS through a shared JS dependency.
 // Inspect the whole static import closure, including the initial gallery.
 const studyFamilies = {

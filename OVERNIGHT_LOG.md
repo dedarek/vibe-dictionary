@@ -97,3 +97,6 @@ Snippet freshness, standalone TSX, offline CLI/MCP, shadcn registry, TypeScript,
 Iteration 34 — Gallery, CLI and MCP searches share relevance ranking. Every exact slug now ranks first (389/389, up from 373/389), with identical match sets across 1,702 queries.
 The jump palette supports arrow keys and Enter. Desktop light and mobile dark checks passed for selection, repeated jumps, focus return and empty results.
 All 389 snippets, standalone TSX, offline CLI/MCP, shadcn registry, TypeScript and production build passed. Stats: 389 allowed, 0 favorites, 0 banned.
+Iteration 35 — Added 15 interactive VS Code, Ant Design and GitHub Primer studies (#446–460) in three lazy brand packs, bringing the authentic collection to 60.
+All 15 passed desktop light and mobile dark interaction checks. Each gallery Code view matched its standalone TSX byte-for-byte.
+All 404 snippets, offline CLI/MCP, TypeScript, production and Pages builds, shadcn registry and stats passed (404 allowed, 0 favorites, 0 banned).

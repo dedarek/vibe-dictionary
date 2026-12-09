@@ -27,6 +27,9 @@ type FilterKey =
   | 'brand:figma'
   | 'brand:notion'
   | 'brand:stripe'
+  | 'brand:microsoft'
+  | 'brand:alibaba'
+  | 'brand:github'
   | 'base:form'
   | 'base:nav'
   | 'base:data'
@@ -54,6 +57,9 @@ const BRAND_SECTIONS: Array<{ key: FilterKey; brand: string; label: string; subt
   { key: 'brand:figma', brand: 'figma', label: 'Figma · 设计面板', subtitle: 'Layers, Layout & Properties' },
   { key: 'brand:notion', brand: 'notion', label: 'Notion · 文档与数据库', subtitle: 'Blocks, Views & Properties' },
   { key: 'brand:stripe', brand: 'stripe', label: 'Stripe · 支付与账单', subtitle: 'Payments, Billing & Workbench' },
+  { key: 'brand:microsoft', brand: 'microsoft', label: 'Microsoft · VS Code', subtitle: 'Editor, Debug & Source Control' },
+  { key: 'brand:alibaba', brand: 'alibaba', label: '阿里巴巴 · Ant Design', subtitle: 'Tables, Trees & Forms' },
+  { key: 'brand:github', brand: 'github', label: 'GitHub · Primer', subtitle: 'Issues, Reviews & Checks' },
 ]
 
 const BASE_SECTIONS: Array<{ key: FilterKey; label: string; subtitle: string }> = [

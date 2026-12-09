@@ -17,6 +17,8 @@ npm run dev -- --port 5174
 
 复制地址栏即可分享当前组件的预览或 Code 标签。卡片的放大入口支持右键复制链接和在新标签页打开。从画廊进入后，按浏览器后退会回到原来的筛选结果。接收方的项目黑名单仍然生效。[本地控制中心预览](http://localhost:5174/#/asset/case-apple-control-center) · [直接查看源码](http://localhost:5174/#/asset/case-apple-control-center/code)
 
+也可以从侧栏打开 Microsoft、阿里巴巴和 GitHub 专区，每组有 5 个可交互案例。[试用 VS Code 文件暂存](http://localhost:5174/#/asset/case-vscode-staging) · [移动 Ant Design 穿梭框条目](http://localhost:5174/#/asset/case-ant-transfer) · [标记 GitHub 文件已读](http://localhost:5174/#/asset/case-github-viewed-diff)
+
 ## 为项目设定偏好
 
 在「预设」中选择 Apple、OpenAI、Google、AWS 或 Linear / Vercel 作为起点。应用预设会替换当前收藏和黑名单。需要保留原有选择时，先导出 `vibe-library.json`。

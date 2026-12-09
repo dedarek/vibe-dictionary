@@ -6,7 +6,7 @@ Vibe Dictionary is a React gallery of interactive UI components, motion effects,
 
 ## Light-First Gallery
 
-The gallery opens in a light theme and includes a dark mode switch. Browse the Big Tech style zones for Apple, Google Material, OpenAI, AWS, Tencent, Linear / Vercel, Figma, Notion, and Stripe, or filter by asset category and tag. Favorites are preferred assets. Removing an asset adds it to your ban list and marks it **NEVER USE** in the agent prompt.
+The gallery opens in a light theme and includes a dark mode switch. Browse the Big Tech style zones for Apple, Google Material, OpenAI, AWS, Tencent, Linear / Vercel, Figma, Notion, Stripe, Microsoft VS Code, Ant Design, and GitHub Primer, or filter by asset category and tag. Favorites are preferred assets. Removing an asset adds it to your ban list and marks it **NEVER USE** in the agent prompt.
 
 From the checkout, use Node.js 22 (the version used in CI).
 
@@ -21,11 +21,14 @@ Expand a card and use **桌面** or **手机** to test its responsive layout. De
 
 Copy the address bar to share the current Preview or Code tab. You can also right-click a card’s expand link to copy it or open it in another tab. Back returns to your filters. Shared links use the recipient’s project bans. [Try the local Control Center preview](http://localhost:5174/#/asset/case-apple-control-center) · [Open its source](http://localhost:5174/#/asset/case-apple-control-center/code)
 
-Three studies to try from the brand sidebar:
+Studies to try from the brand sidebar:
 
 - **Figma Auto Layout Inspector** — switch the frame to vertical flow and change the gap between its children. [Figma auto layout guide](https://help.figma.com/hc/en-us/articles/360040451373-Guide-to-auto-layout-in-Figma)
 - **Notion Synced Block** — edit the handbook or the planning page to update both copies. [Notion synced blocks](https://www.notion.com/help/synced-blocks)
 - **Stripe Payout Reconciliation** — select a sample payout and trace its net amount to charges, refunds, and fees. [Stripe payout reconciliation](https://docs.stripe.com/reports/payout-reconciliation)
+- **VS Code Source Control** — stage a modified file, then unstage it to move it back to Changes. [VS Code staging guide](https://code.visualstudio.com/docs/sourcecontrol/staging-commits)
+- **Ant Design Transfer** — select deployment regions and move them between the source and target lists. [Ant Design Transfer](https://ant.design/components/transfer/)
+- **GitHub Viewed File Diff** — mark a file as viewed, then reopen its diff to inspect it again. [GitHub file review guide](https://docs.github.com/en/pull-requests/how-tos/review-pull-requests/reviewing-proposed-changes-in-a-pull-request#marking-a-file-as-viewed)
 
 ## Style Presets
 

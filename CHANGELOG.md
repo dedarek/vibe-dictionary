@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Added 15 interactive VS Code, Ant Design and GitHub Primer studies with standalone TSX and three brand filters.
+
 - Gallery, CLI and MCP searches share relevance ranking. The jump palette supports arrow-key selection and Enter focuses the chosen card.
 
 - MCP resource pickers can attach current project rules and favorited TSX. A resource template exposes every allowed component by slug and respects bans on each read.
