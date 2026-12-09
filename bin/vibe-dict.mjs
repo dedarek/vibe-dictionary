@@ -119,7 +119,7 @@ function printHelp() {
   console.log(`vibe-dict — 个人设计系统与 AI 素材库 CLI (共 ${loadCatalog().effects.length} 个资产)
 
 用法:
-  vibe-dict list [--favorites] [--category <id>] [--search <q>] [--json]
+  vibe-dict list [--favorites] [--brand <name>] [--tag <tag>] [--category <id>] [--search <q>] [--json]
   vibe-dict prompt [--favorites]        输出给 AI 读取的「★ 喜爱 / ✓ 允许 / ✕ 严禁」规范
   vibe-dict export-skill [output-file] 导出可挂载到任意 Agent 的 SKILL.md 约束文件
   vibe-dict add <id-or-slug> [--out <dir>]  复制组件真实源码到目标目录 (默认 ./components/vibe)
@@ -177,6 +177,10 @@ if (cmd === 'stats') {
 if (cmd === 'list') {
   let items = allowedEffects
   if (hasFlag('--favorites')) items = items.filter((e) => favSet.has(e.id))
+  const brand = getOpt('--brand')
+  if (brand) items = items.filter((e) => (e.brands || []).includes(brand.toLowerCase()))
+  const tag = getOpt('--tag')
+  if (tag) items = items.filter((e) => (e.tags || []).includes(tag))
   const cat = getOpt('--category')
   if (cat) items = items.filter((e) => e.category === cat)
   const search = getOpt('--search')

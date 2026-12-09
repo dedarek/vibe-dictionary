@@ -2,9 +2,9 @@ import { useState, useMemo, useEffect, useCallback } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import {
   Search, Sparkles, Command, X, Copy, Check, Star, RotateCcw,
-  Menu, ChevronDown, LayoutGrid, Layers, Ban
+  Menu, ChevronDown, LayoutGrid, Layers, Ban, Sun, Moon
 } from 'lucide-react'
-import { CATEGORIES, EFFECTS, type EffectCategoryId, type EffectItem } from './data/effects'
+import { CATEGORIES, EFFECTS, type EffectItem } from './data/effects'
 import { EffectCard } from './components/EffectCard'
 import { CurationDeck } from './components/CurationDeck'
 import { GlobalCommandPalette } from './components/GlobalCommandPalette'
@@ -13,70 +13,76 @@ import { EffectDemoStage } from './demos/DemoRegistry'
 const LS_KEY = 'vibe-dict-preferences-v1'
 
 type FilterKey =
-  | EffectCategoryId
   | 'all'
   | 'favorites'
   | 'banned'
-  | 'scope-vibe'
-  | 'scope-ux'
-  | 'scope-infra'
+  | 'brand:apple'
+  | 'brand:google'
+  | 'brand:openai'
+  | 'brand:aws'
+  | 'brand:tencent'
+  | 'brand:linear'
+  | 'base:form'
+  | 'base:nav'
+  | 'base:data'
+  | 'base:ai'
+  | 'base:feedback'
+  | 'base:templates'
+  | 'ux:visual'
+  | 'ux:motion'
+  | 'ux:scroll-text-layout'
+  | 'ux:patterns'
 
-const SIDEBAR_GROUPS: Array<{
-  scopeKey: 'scope-vibe' | 'scope-ux' | 'scope-infra'
-  label: string
-  categoryIds: EffectCategoryId[]
-}> = [
-  {
-    scopeKey: 'scope-vibe',
-    label: '动效与视觉',
-    categoryIds: [
-      'visual-style',
-      'lighting-texture',
-      'animation',
-      'mouse-interaction',
-      'scroll-effect',
-      'text-effect',
-      'page-layout',
-      'interaction-pattern',
-    ],
-  },
-  {
-    scopeKey: 'scope-ux',
-    label: 'UI/UX 原理',
-    categoryIds: [
-      'tactile-precision',
-      'responsiveness-motion',
-      'state-continuity',
-      'architecture-reliability',
-      'hci-cognition',
-      'info-arch',
-      'visual-perception',
-      'ergonomics',
-      'craft-typography',
-      'a11y-inclusive',
-      'ai-interaction',
-    ],
-  },
-  {
-    scopeKey: 'scope-infra',
-    label: '组件基础设施',
-    categoryIds: [
-      'boardui-base',
-      'boardui-ai-blocks',
-      'boardui-app-blocks',
-      'boardui-charts',
-      'boardui-templates',
-    ],
-  },
+const BRAND_SECTIONS: Array<{ key: FilterKey; brand: string; label: string; subtitle: string }> = [
+  { key: 'brand:apple', brand: 'apple', label: 'Apple · 苹果风格', subtitle: 'Apple HIG · Liquid Glass & Spring' },
+  { key: 'brand:google', brand: 'google', label: 'Google · Material 3', subtitle: 'Material 3 · Gemini & Elevation' },
+  { key: 'brand:openai', brand: 'openai', label: 'OpenAI · AI 原生', subtitle: 'ChatGPT · Agents & Composers' },
+  { key: 'brand:aws', brand: 'aws', label: 'AWS · 云控制台', subtitle: 'Cloudscape · Tables & Reliability' },
+  { key: 'brand:tencent', brand: 'tencent', label: '腾讯 · TDesign / 微信', subtitle: 'TDesign · Mobile & Enterprise' },
+  { key: 'brand:linear', brand: 'linear', label: 'Linear / Vercel · 极简开发', subtitle: 'Linear / Vercel · Command & Speed' },
 ]
 
+const BASE_SECTIONS: Array<{ key: FilterKey; label: string; subtitle: string }> = [
+  { key: 'base:form', label: '表单与输入', subtitle: 'Forms & Inputs' },
+  { key: 'base:nav', label: '导航与浮层', subtitle: 'Navigation & Overlays' },
+  { key: 'base:data', label: '数据与图表', subtitle: 'Tables, Grids & Charts' },
+  { key: 'base:ai', label: 'AI 智能体组件', subtitle: 'AI Agentic Blocks' },
+  { key: 'base:feedback', label: '反馈与状态', subtitle: 'Feedback & Status' },
+  { key: 'base:templates', label: '整页模板', subtitle: 'Full-Page Templates' },
+]
+
+const UX_SECTIONS: Array<{ key: FilterKey; label: string; subtitle: string }> = [
+  { key: 'ux:visual', label: '视觉风格与光影', subtitle: 'Visual Style & Lighting (1–20)' },
+  { key: 'ux:motion', label: '动效与鼠标交互', subtitle: 'Motion & Mouse Physics (21–42)' },
+  { key: 'ux:scroll-text-layout', label: '滚动、文字与布局', subtitle: 'Scroll, Typography & Layout (43–72)' },
+  { key: 'ux:patterns', label: '交互模式与 UX 原理', subtitle: 'Interaction & HCI Principles (73–149)' },
+]
+
+function matchesFilter(e: EffectItem, key: FilterKey): boolean {
+  if (key === 'all') return true
+  if (key.startsWith('brand:')) return (e.brands || []).includes(key.slice(6))
+  if (key === 'base:form') return (e.tags || []).includes('表单')
+  if (key === 'base:nav') return (e.tags || []).includes('导航')
+  if (key === 'base:data') return (e.tags || []).includes('数据图表')
+  if (key === 'base:ai') return (e.tags || []).includes('AI 智能体')
+  if (key === 'base:feedback') return (e.tags || []).includes('反馈')
+  if (key === 'base:templates') return e.category === 'boardui-templates'
+  if (key === 'ux:visual') return e.id >= 1 && e.id <= 20
+  if (key === 'ux:motion') return e.id >= 21 && e.id <= 42
+  if (key === 'ux:scroll-text-layout') return e.id >= 43 && e.id <= 72
+  if (key === 'ux:patterns') return e.id >= 73 && e.id <= 149
+  return true
+}
+
 export function App() {
-  const [selectedCategory, setSelectedCategory] = useState<FilterKey>('scope-infra')
+  const [selectedFilter, setSelectedFilter] = useState<FilterKey>('brand:apple')
+  const [activeTag, setActiveTag] = useState<string | null>(null)
   const [viewMode, setViewMode] = useState<'grid' | 'deck'>('grid')
+  const [darkMode, setDarkMode] = useState(false)
   const [openGroups, setOpenGroups] = useState<Record<string, boolean>>({
-    'scope-vibe': false,
-    'scope-ux': false,
-    'scope-infra': true,
+    brands: true,
+    base: true,
+    ux: false,
   })
   const [searchQuery, setSearchQuery] = useState('')
   const [paletteOpen, setPaletteOpen] = useState(false)
@@ -87,6 +93,10 @@ export function App() {
 
   const [favorites, setFavorites] = useState<number[]>([])
   const [deleted, setDeleted] = useState<number[]>([])
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', darkMode)
+  }, [darkMode])
 
   useEffect(() => {
     let active = true
@@ -183,7 +193,8 @@ export function App() {
   }, [])
 
   const handleJumpToEffect = useCallback((effect: EffectItem) => {
-    setSelectedCategory('all')
+    setSelectedFilter('all')
+    setActiveTag(null)
     setViewMode('grid')
     setSearchQuery('')
     setHighlightedId(effect.id)
@@ -195,7 +206,8 @@ export function App() {
   }, [])
 
   const selectFilter = useCallback((key: FilterKey) => {
-    setSelectedCategory(key)
+    setSelectedFilter(key)
+    setActiveTag(null)
     setMobileNavOpen(false)
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }, [])
@@ -210,33 +222,39 @@ export function App() {
     [deletedIds]
   )
 
+  const sectionBaseEffects = useMemo(() => {
+    if (selectedFilter === 'banned') return []
+    if (selectedFilter === 'favorites') return allowedEffects.filter((e) => favoriteIds.has(e.id))
+    return allowedEffects.filter((e) => matchesFilter(e, selectedFilter))
+  }, [allowedEffects, favoriteIds, selectedFilter])
+
+  const availableTags = useMemo(() => {
+    const counts = new Map<string, number>()
+    for (const e of sectionBaseEffects) {
+      for (const t of e.tags || []) {
+        counts.set(t, (counts.get(t) || 0) + 1)
+      }
+    }
+    return Array.from(counts.entries())
+      .sort((a, b) => b[1] - a[1])
+      .map(([tag, count]) => ({ tag, count }))
+  }, [sectionBaseEffects])
+
   const filteredEffects = useMemo(() => {
     const q = searchQuery.trim().toLowerCase()
-    if (selectedCategory === 'banned') return []
-    return allowedEffects.filter((e) => {
-      if (selectedCategory === 'favorites' && !favoriteIds.has(e.id)) return false
-      if (selectedCategory === 'scope-vibe' && e.id > 85) return false
-      if (selectedCategory === 'scope-ux' && (e.id < 86 || e.id > 149)) return false
-      if (selectedCategory === 'scope-infra' && e.id < 150) return false
-      if (
-        selectedCategory !== 'all' &&
-        selectedCategory !== 'favorites' &&
-        selectedCategory !== 'scope-vibe' &&
-        selectedCategory !== 'scope-ux' &&
-        selectedCategory !== 'scope-infra' &&
-        e.category !== selectedCategory
-      ) {
-        return false
-      }
+    return sectionBaseEffects.filter((e) => {
+      if (activeTag && !(e.tags || []).includes(activeTag)) return false
       if (!q) return true
       return (
         e.name.toLowerCase().includes(q) ||
         e.description.toLowerCase().includes(q) ||
         (e.aliases && e.aliases.some((a) => a.toLowerCase().includes(q))) ||
+        (e.tags && e.tags.some((t) => t.toLowerCase().includes(q))) ||
+        (e.brands && e.brands.some((b) => b.toLowerCase().includes(q))) ||
         String(e.id) === q
       )
     })
-  }, [allowedEffects, favoriteIds, selectedCategory, searchQuery])
+  }, [sectionBaseEffects, activeTag, searchQuery])
 
   const groupedSections = useMemo(() => {
     return CATEGORIES.map((cat) => ({
@@ -245,23 +263,77 @@ export function App() {
     })).filter((g) => g.items.length > 0)
   }, [filteredEffects])
 
-  const categoryCounts = useMemo(() => {
-    const counts: Record<string, number> = {
+  const counts = useMemo(() => {
+    const map: Record<string, number> = {
       all: allowedEffects.length,
       favorites: allowedEffects.filter((e) => favoriteIds.has(e.id)).length,
       banned: bannedEffects.length,
-      'scope-vibe': allowedEffects.filter((e) => e.id <= 85).length,
-      'scope-ux': allowedEffects.filter((e) => e.id >= 86 && e.id <= 149).length,
-      'scope-infra': allowedEffects.filter((e) => e.id >= 150).length,
     }
-    for (const c of CATEGORIES) counts[c.id] = 0
-    for (const e of allowedEffects) counts[e.category]++
-    return counts
+    for (const b of BRAND_SECTIONS) map[b.key] = allowedEffects.filter((e) => matchesFilter(e, b.key)).length
+    for (const b of BASE_SECTIONS) map[b.key] = allowedEffects.filter((e) => matchesFilter(e, b.key)).length
+    for (const u of UX_SECTIONS) map[u.key] = allowedEffects.filter((e) => matchesFilter(e, u.key)).length
+    return map
   }, [allowedEffects, bannedEffects.length, favoriteIds])
 
-  const categoryById = useMemo(() => {
-    return new Map(CATEGORIES.map((c) => [c.id, c]))
-  }, [])
+  const activeHeader = useMemo(() => {
+    if (selectedFilter === 'all') return { title: '全部可用资产', subtitle: 'All Curated Assets' }
+    if (selectedFilter === 'favorites') return { title: '★ 已收藏资产', subtitle: 'Prioritized for AI Agents' }
+    if (selectedFilter === 'banned') return { title: '已删除黑名单', subtitle: 'NEVER USE' }
+    const found =
+      BRAND_SECTIONS.find((x) => x.key === selectedFilter) ||
+      BASE_SECTIONS.find((x) => x.key === selectedFilter) ||
+      UX_SECTIONS.find((x) => x.key === selectedFilter)
+    return found ? { title: found.label, subtitle: found.subtitle } : { title: '设计资产', subtitle: '' }
+  }, [selectedFilter])
+
+  const renderSidebarGroup = (
+    groupKey: string,
+    groupTitle: string,
+    items: Array<{ key: FilterKey; label: string }>
+  ) => {
+    const isOpen = openGroups[groupKey] ?? false
+    return (
+      <div className="space-y-1">
+        <button
+          onClick={() => setOpenGroups((g) => ({ ...g, [groupKey]: !isOpen }))}
+          className="w-full px-2.5 py-1.5 rounded-lg text-[11px] font-bold tracking-wider uppercase flex items-center justify-between text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-200 cursor-pointer"
+        >
+          <span>{groupTitle}</span>
+          <ChevronDown
+            className={`w-3.5 h-3.5 transition-transform duration-150 ${isOpen ? 'rotate-180' : ''}`}
+          />
+        </button>
+
+        {isOpen && (
+          <div className="space-y-0.5 pl-1">
+            {items.map((item) => {
+              const active = selectedFilter === item.key
+              return (
+                <button
+                  key={item.key}
+                  onClick={() => selectFilter(item.key)}
+                  className={`w-full px-2.5 py-1.5 rounded-lg text-xs flex items-center justify-between gap-2 text-left transition-colors cursor-pointer ${
+                    active
+                      ? 'bg-zinc-900 text-white font-semibold dark:bg-zinc-100 dark:text-zinc-950'
+                      : 'text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-white/[0.05] dark:hover:text-zinc-100'
+                  }`}
+                >
+                  <span className="truncate">{item.label}</span>
+                  <span
+                    className={`font-mono text-[10px] shrink-0 ${
+                      active ? 'text-zinc-300 dark:text-zinc-600' : 'text-zinc-400 dark:text-zinc-600'
+                    }`}
+                  >
+                    {counts[item.key] ?? 0}
+                  </span>
+                </button>
+              )
+            })}
+          </div>
+        )}
+      </div>
+    )
+  }
 
   const renderSidebarContent = () => (
     <div className="flex flex-col justify-between h-full">
@@ -270,145 +342,93 @@ export function App() {
           <button
             onClick={() => selectFilter('all')}
             className={`w-full px-3 py-2 rounded-xl text-xs font-medium flex items-center justify-between transition-colors cursor-pointer ${
-              selectedCategory === 'all'
-                ? 'bg-zinc-100 text-zinc-950 font-semibold'
-                : 'text-zinc-300 hover:bg-white/[0.05]'
+              selectedFilter === 'all'
+                ? 'bg-zinc-900 text-white font-semibold dark:bg-zinc-100 dark:text-zinc-950'
+                : 'text-zinc-700 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-white/[0.05]'
             }`}
           >
             <span>全部可用</span>
-            <span className="font-mono text-[11px] opacity-75">{categoryCounts.all}</span>
+            <span className="font-mono text-[11px] opacity-75">{counts.all}</span>
           </button>
           <button
             onClick={() => selectFilter('favorites')}
             className={`w-full px-3 py-2 rounded-xl text-xs font-medium flex items-center justify-between transition-colors cursor-pointer ${
-              selectedCategory === 'favorites'
+              selectedFilter === 'favorites'
                 ? 'bg-amber-400 text-zinc-950 font-semibold'
-                : 'text-amber-200 hover:bg-amber-500/10'
+                : 'text-amber-700 hover:bg-amber-50 dark:text-amber-200 dark:hover:bg-amber-500/10'
             }`}
           >
             <span className="flex items-center gap-1.5">
               <Star className="w-3.5 h-3.5 fill-current" />
               <span>已收藏</span>
             </span>
-            <span className="font-mono text-[11px] opacity-80">{categoryCounts.favorites}</span>
+            <span className="font-mono text-[11px] opacity-80">{counts.favorites}</span>
           </button>
         </div>
 
-        {SIDEBAR_GROUPS.map((group) => {
-          const isOpen = openGroups[group.scopeKey] ?? false
-          return (
-            <div key={group.scopeKey} className="space-y-1">
-              <div className="flex items-center gap-1">
-                <button
-                  onClick={() => selectFilter(group.scopeKey)}
-                  className={`flex-1 px-2.5 py-1.5 rounded-lg text-[11px] font-bold tracking-wider uppercase flex items-center justify-between transition-colors cursor-pointer ${
-                    selectedCategory === group.scopeKey
-                      ? 'bg-white/10 text-white'
-                      : 'text-zinc-500 hover:text-zinc-200 hover:bg-white/[0.04]'
-                  }`}
-                >
-                  <span>{group.label}</span>
-                  <span className="font-mono">{categoryCounts[group.scopeKey]}</span>
-                </button>
-                <button
-                  onClick={() => setOpenGroups((g) => ({ ...g, [group.scopeKey]: !isOpen }))}
-                  aria-label={`展开或收起 ${group.label}`}
-                  className="p-1.5 rounded-lg text-zinc-500 hover:text-zinc-200 hover:bg-white/[0.04] cursor-pointer"
-                >
-                  <ChevronDown
-                    className={`w-3.5 h-3.5 transition-transform duration-150 ${isOpen ? 'rotate-180' : ''}`}
-                  />
-                </button>
-              </div>
-
-              {isOpen && (
-                <div className="space-y-0.5 pl-1">
-                  {group.categoryIds.map((catId) => {
-                    const cat = categoryById.get(catId)
-                    if (!cat) return null
-                    const active = selectedCategory === cat.id
-                    return (
-                      <button
-                        key={cat.id}
-                        onClick={() => selectFilter(cat.id)}
-                        className={`w-full px-2.5 py-1.5 rounded-lg text-xs flex items-center justify-between gap-2 text-left transition-colors cursor-pointer ${
-                          active
-                            ? 'bg-zinc-100 text-zinc-950 font-semibold'
-                            : 'text-zinc-400 hover:bg-white/[0.05] hover:text-zinc-100'
-                        }`}
-                      >
-                        <span className="truncate">
-                          {cat.number}、{cat.title}
-                        </span>
-                        <span className={`font-mono text-[10px] shrink-0 ${active ? 'text-zinc-700' : 'text-zinc-600'}`}>
-                          {categoryCounts[cat.id]}
-                        </span>
-                      </button>
-                    )
-                  })}
-                </div>
-              )}
-            </div>
-          )
-        })}
+        {renderSidebarGroup('brands', '大厂风格区', BRAND_SECTIONS)}
+        {renderSidebarGroup('base', '基础组件区', BASE_SECTIONS)}
+        {renderSidebarGroup('ux', '动效与 UX 原理', UX_SECTIONS)}
       </nav>
 
       {/* Sidebar Curation Status Footer */}
-      <div className="p-3 border-t border-white/[0.07] space-y-1.5">
+      <div className="p-3 border-t border-zinc-200 dark:border-white/[0.07]">
         <button
           onClick={() => selectFilter('banned')}
           className={`w-full px-3 py-2 rounded-xl text-xs flex items-center justify-between transition-colors cursor-pointer ${
-            selectedCategory === 'banned'
-              ? 'bg-rose-500/20 text-rose-200 border border-rose-400/35'
-              : 'text-zinc-500 hover:text-zinc-300 hover:bg-white/[0.04]'
+            selectedFilter === 'banned'
+              ? 'bg-rose-50 text-rose-700 border border-rose-200 dark:bg-rose-500/20 dark:text-rose-200 dark:border-rose-400/35'
+              : 'text-zinc-500 hover:text-zinc-800 hover:bg-zinc-100 dark:hover:text-zinc-300 dark:hover:bg-white/[0.04]'
           }`}
         >
           <span className="flex items-center gap-1.5">
             <Ban className="w-3.5 h-3.5" />
             <span>已删除黑名单</span>
           </span>
-          <span className="font-mono text-[11px]">{categoryCounts.banned}</span>
+          <span className="font-mono text-[11px]">{counts.banned}</span>
         </button>
       </div>
     </div>
   )
 
   return (
-    <div className="min-h-screen bg-[#09090b] text-zinc-100">
+    <div className="min-h-screen bg-[#F7F7F8] text-zinc-900 dark:bg-[#09090b] dark:text-zinc-100 transition-colors">
       {/* Compact Sticky Top Bar */}
-      <header className="sticky top-0 z-40 h-[57px] border-b border-white/[0.08] bg-[#09090b]/90 backdrop-blur-xl">
+      <header className="sticky top-0 z-40 h-[57px] border-b border-zinc-200 dark:border-white/[0.08] bg-white/90 dark:bg-[#09090b]/90 backdrop-blur-xl">
         <div className="h-full px-4 sm:px-6 flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5 min-w-0">
             <button
               onClick={() => setMobileNavOpen(true)}
               aria-label="打开分类侧边栏"
-              className="lg:hidden p-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-zinc-200 cursor-pointer"
+              className="lg:hidden p-1.5 rounded-lg bg-zinc-100 hover:bg-zinc-200 dark:bg-white/5 dark:hover:bg-white/10 border border-zinc-200 dark:border-white/10 text-zinc-700 dark:text-zinc-200 cursor-pointer"
             >
               <Menu className="w-4 h-4" />
             </button>
-            <div className="w-8 h-8 rounded-xl bg-zinc-100 text-zinc-950 flex items-center justify-center shrink-0">
+            <div className="w-8 h-8 rounded-xl bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-950 flex items-center justify-center shrink-0">
               <Sparkles className="w-4 h-4" />
             </div>
             <div className="min-w-0">
               <div className="flex items-center gap-2">
-                <h1 className="text-base font-black tracking-tight text-white">VIBE.DICT</h1>
-                <span className="px-2 py-0.5 rounded-full bg-white/[0.06] border border-white/10 text-[11px] font-mono text-zinc-300 whitespace-nowrap shrink-0">
+                <h1 className="text-base font-black tracking-tight text-zinc-900 dark:text-white">VIBE.DICT</h1>
+                <span className="px-2 py-0.5 rounded-full bg-zinc-100 dark:bg-white/[0.06] border border-zinc-200 dark:border-white/10 text-[11px] font-mono text-zinc-600 dark:text-zinc-300 whitespace-nowrap shrink-0">
                   {allowedEffects.length} / {EFFECTS.length}
                 </span>
               </div>
               <p className="text-[11px] text-zinc-500 hidden xl:block truncate">
-                个人设计系统素材库 · 收藏即优先 · 删除即禁用 · <code className="text-zinc-300">vibe-dict</code> CLI
+                个人设计系统素材库 · 大厂风格与组件策展 · <code className="text-zinc-700 dark:text-zinc-300">vibe-dict</code> CLI
               </p>
             </div>
           </div>
 
           <div className="flex items-center gap-2 flex-1 sm:flex-initial justify-end">
             {/* Gallery Grid / Focus Curation Deck Switcher */}
-            <div className="hidden sm:flex items-center p-0.5 rounded-xl bg-zinc-900 border border-white/[0.08]">
+            <div className="hidden sm:flex items-center p-0.5 rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-white/[0.08]">
               <button
                 onClick={() => setViewMode('grid')}
                 className={`flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium cursor-pointer transition-colors ${
-                  viewMode === 'grid' ? 'bg-zinc-100 text-zinc-950 font-semibold' : 'text-zinc-400 hover:text-zinc-200'
+                  viewMode === 'grid'
+                    ? 'bg-white text-zinc-950 shadow-2xs font-semibold dark:bg-zinc-100 dark:text-zinc-950'
+                    : 'text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-200'
                 }`}
               >
                 <LayoutGrid className="w-3.5 h-3.5" />
@@ -417,7 +437,9 @@ export function App() {
               <button
                 onClick={() => setViewMode('deck')}
                 className={`flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium cursor-pointer transition-colors ${
-                  viewMode === 'deck' ? 'bg-zinc-100 text-zinc-950 font-semibold' : 'text-zinc-400 hover:text-zinc-200'
+                  viewMode === 'deck'
+                    ? 'bg-white text-zinc-950 shadow-2xs font-semibold dark:bg-zinc-100 dark:text-zinc-950'
+                    : 'text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-200'
                 }`}
               >
                 <Layers className="w-3.5 h-3.5" />
@@ -425,18 +447,18 @@ export function App() {
               </button>
             </div>
 
-            <div className="relative flex-1 sm:w-56">
-              <Search className="w-3.5 h-3.5 text-zinc-500 absolute left-3 top-1/2 -translate-y-1/2" />
+            <div className="relative flex-1 sm:w-52">
+              <Search className="w-3.5 h-3.5 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="筛选中英文词条..."
-                className="w-full pl-8 pr-7 py-1.5 rounded-xl bg-zinc-900 border border-white/[0.08] focus:border-zinc-500 text-xs text-white outline-none placeholder:text-zinc-500"
+                placeholder="筛选词条 / 标签..."
+                className="w-full pl-8 pr-7 py-1.5 rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-white/[0.08] focus:border-zinc-400 dark:focus:border-zinc-500 text-xs text-zinc-900 dark:text-white outline-none placeholder:text-zinc-400 dark:placeholder:text-zinc-500"
               />
               {searchQuery && (
                 <button
                   onClick={() => setSearchQuery('')}
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-white cursor-pointer"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-900 dark:hover:text-white cursor-pointer"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
@@ -444,12 +466,21 @@ export function App() {
             </div>
 
             <button
-              onClick={() => setPaletteOpen(true)}
-              className="shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-white/[0.08] text-xs text-zinc-300 cursor-pointer"
+              onClick={() => setDarkMode((d) => !d)}
+              title={darkMode ? '切换浅色画廊' : '切换暗色画廊'}
+              aria-label="切换明暗主题"
+              className="p-2 rounded-xl bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-900 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-white/[0.08] text-zinc-700 dark:text-zinc-300 cursor-pointer"
             >
-              <Command className="w-3.5 h-3.5 text-zinc-400" />
+              {darkMode ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
+            </button>
+
+            <button
+              onClick={() => setPaletteOpen(true)}
+              className="shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-900 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-white/[0.08] text-xs text-zinc-700 dark:text-zinc-300 cursor-pointer"
+            >
+              <Command className="w-3.5 h-3.5 text-zinc-500 dark:text-zinc-400" />
               <span className="hidden md:inline">跳转</span>
-              <kbd className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-white/10 text-zinc-300">
+              <kbd className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-white dark:bg-white/10 text-zinc-600 dark:text-zinc-300 border border-zinc-200 dark:border-transparent">
                 ⌘K
               </kbd>
             </button>
@@ -459,7 +490,7 @@ export function App() {
 
       {/* Two-Column Body */}
       <div className="flex min-h-[calc(100vh-57px)]">
-        <aside className="hidden lg:block w-64 shrink-0 border-r border-white/[0.07] bg-[#0b0b0e] sticky top-[57px] h-[calc(100vh-57px)] overflow-y-auto mini-scroll">
+        <aside className="hidden lg:block w-64 shrink-0 border-r border-zinc-200 dark:border-white/[0.07] bg-white dark:bg-[#0b0b0e] sticky top-[57px] h-[calc(100vh-57px)] overflow-y-auto mini-scroll">
           {renderSidebarContent()}
         </aside>
 
@@ -471,20 +502,20 @@ export function App() {
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
                 onClick={() => setMobileNavOpen(false)}
-                className="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs lg:hidden"
+                className="fixed inset-0 z-50 bg-black/40 dark:bg-black/70 backdrop-blur-xs lg:hidden"
               />
               <motion.aside
                 initial={{ x: '-100%' }}
                 animate={{ x: 0 }}
                 exit={{ x: '-100%' }}
                 transition={{ type: 'spring', stiffness: 360, damping: 32 }}
-                className="fixed inset-y-0 left-0 z-50 w-72 bg-[#0b0b0e] border-r border-white/15 overflow-y-auto mini-scroll lg:hidden"
+                className="fixed inset-y-0 left-0 z-50 w-72 bg-white dark:bg-[#0b0b0e] border-r border-zinc-200 dark:border-white/15 overflow-y-auto mini-scroll lg:hidden"
               >
-                <div className="px-4 py-3 border-b border-white/10 flex items-center justify-between">
-                  <span className="text-xs font-bold text-white">分类导航</span>
+                <div className="px-4 py-3 border-b border-zinc-200 dark:border-white/10 flex items-center justify-between">
+                  <span className="text-xs font-bold text-zinc-900 dark:text-white">分类导航</span>
                   <button
                     onClick={() => setMobileNavOpen(false)}
-                    className="p-1 rounded-lg hover:bg-white/10 text-zinc-400 hover:text-white cursor-pointer"
+                    className="p-1 rounded-lg hover:bg-zinc-100 dark:hover:bg-white/10 text-zinc-500 hover:text-zinc-900 dark:hover:text-white cursor-pointer"
                   >
                     <X className="w-4 h-4" />
                   </button>
@@ -496,14 +527,57 @@ export function App() {
         </AnimatePresence>
 
         {/* Main Stage */}
-        <main className="flex-1 min-w-0 px-4 sm:px-6 lg:px-8 py-7 space-y-12">
-          {selectedCategory === 'banned' ? (
+        <main className="flex-1 min-w-0 px-4 sm:px-6 lg:px-8 py-7 space-y-8">
+          {/* Active Section Header + Clickable Tag Bar */}
+          {selectedFilter !== 'banned' && (
+            <div className="space-y-3 border-b border-zinc-200 dark:border-white/[0.08] pb-4">
+              <div className="flex items-baseline justify-between gap-4">
+                <div className="flex items-baseline gap-3">
+                  <h2 className="text-xl font-bold text-zinc-900 dark:text-white tracking-tight">
+                    {activeHeader.title}
+                  </h2>
+                  <span className="text-xs font-mono text-zinc-500">{activeHeader.subtitle}</span>
+                </div>
+                <span className="text-xs font-mono text-zinc-500">{filteredEffects.length} 项</span>
+              </div>
+
+              {availableTags.length > 0 && (
+                <div className="flex items-center gap-1.5 flex-wrap">
+                  <button
+                    onClick={() => setActiveTag(null)}
+                    className={`px-2.5 py-1 rounded-full text-[11px] font-medium transition-colors cursor-pointer ${
+                      activeTag === null
+                        ? 'bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-950 font-semibold'
+                        : 'bg-white border border-zinc-200 text-zinc-600 hover:bg-zinc-100 dark:bg-white/[0.04] dark:border-white/10 dark:text-zinc-400 dark:hover:bg-white/10'
+                    }`}
+                  >
+                    全部 ({sectionBaseEffects.length})
+                  </button>
+                  {availableTags.map(({ tag, count }) => (
+                    <button
+                      key={tag}
+                      onClick={() => setActiveTag(activeTag === tag ? null : tag)}
+                      className={`px-2.5 py-1 rounded-full text-[11px] font-medium transition-colors cursor-pointer ${
+                        activeTag === tag
+                          ? 'bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-950 font-semibold'
+                          : 'bg-white border border-zinc-200 text-zinc-600 hover:bg-zinc-100 dark:bg-white/[0.04] dark:border-white/10 dark:text-zinc-400 dark:hover:bg-white/10'
+                      }`}
+                    >
+                      {tag} ({count})
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
+
+          {selectedFilter === 'banned' ? (
             <section className="space-y-4 max-w-4xl">
-              <div className="border-b border-white/[0.08] pb-3 flex items-baseline justify-between">
+              <div className="border-b border-zinc-200 dark:border-white/[0.08] pb-3 flex items-baseline justify-between">
                 <div>
-                  <h2 className="text-lg font-bold text-white">已删除黑名单 (NEVER USE)</h2>
-                  <p className="text-xs text-zinc-400 mt-0.5">
-                    这里的效果在浏览中隐藏，且通过 <code className="text-zinc-200">vibe-dict prompt</code> 会显式禁止 Agent 使用
+                  <h2 className="text-lg font-bold text-zinc-900 dark:text-white">已删除黑名单 (NEVER USE)</h2>
+                  <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
+                    这里的效果在浏览中隐藏，且通过 <code className="text-zinc-800 dark:text-zinc-200">vibe-dict prompt</code> 会显式禁止 Agent 使用
                   </p>
                 </div>
                 <span className="text-xs font-mono text-zinc-500">{bannedEffects.length} 项</span>
@@ -515,18 +589,18 @@ export function App() {
                   {bannedEffects.map((e) => (
                     <div
                       key={e.id}
-                      className="px-4 py-3 rounded-xl bg-[#111114] border border-white/[0.07] flex items-center justify-between gap-4"
+                      className="px-4 py-3 rounded-xl bg-white dark:bg-[#111114] border border-zinc-200 dark:border-white/[0.07] flex items-center justify-between gap-4"
                     >
                       <div className="min-w-0">
-                        <div className="text-sm font-semibold text-white">
-                          <span className="font-mono text-xs text-zinc-500 mr-2">#{e.id}</span>
+                        <div className="text-sm font-semibold text-zinc-900 dark:text-white">
+                          <span className="font-mono text-xs text-zinc-400 mr-2">#{e.id}</span>
                           {e.name}
                         </div>
-                        <div className="text-xs text-zinc-400 truncate mt-0.5">{e.description}</div>
+                        <div className="text-xs text-zinc-500 dark:text-zinc-400 truncate mt-0.5">{e.description}</div>
                       </div>
                       <button
                         onClick={() => handleUndoDelete(e.id)}
-                        className="shrink-0 flex items-center gap-1 px-3 py-1.5 rounded-lg bg-white/[0.06] hover:bg-white/[0.12] text-xs font-medium text-zinc-200 cursor-pointer"
+                        className="shrink-0 flex items-center gap-1 px-3 py-1.5 rounded-lg bg-zinc-100 hover:bg-zinc-200 dark:bg-white/[0.06] dark:hover:bg-white/[0.12] text-xs font-medium text-zinc-800 dark:text-zinc-200 cursor-pointer"
                       >
                         <RotateCcw className="w-3.5 h-3.5" /> 恢复
                       </button>
@@ -545,50 +619,55 @@ export function App() {
             />
           ) : groupedSections.length === 0 ? (
             <div className="py-24 text-center">
-              <p className="text-sm text-zinc-400">
-                {selectedCategory === 'favorites'
+              <p className="text-sm text-zinc-500 dark:text-zinc-400">
+                {selectedFilter === 'favorites'
                   ? '暂无收藏的设计效果，点击卡片右下角星标即可收藏'
                   : '没有找到匹配的动效词条'}
               </p>
               <button
                 onClick={() => {
-                  setSelectedCategory('all')
+                  setSelectedFilter('all')
+                  setActiveTag(null)
                   setSearchQuery('')
                 }}
-                className="mt-3 px-4 py-1.5 rounded-xl bg-zinc-100 text-zinc-950 text-xs font-semibold cursor-pointer"
+                className="mt-3 px-4 py-1.5 rounded-xl bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-950 text-xs font-semibold cursor-pointer"
               >
                 查看全部可用词条
               </button>
             </div>
           ) : (
-            groupedSections.map(({ category, items }) => (
-              <section key={category.id} className="space-y-4">
-                <div className="flex items-baseline justify-between border-b border-white/[0.08] pb-2.5">
-                  <div className="flex items-baseline gap-2.5">
-                    <h2 className="text-base font-bold text-white tracking-tight">
-                      {category.number}、{category.title}
-                    </h2>
-                    <span className="text-xs font-mono text-zinc-500">{category.subtitle}</span>
+            <div className="space-y-10">
+              {groupedSections.map(({ category, items }) => (
+                <section key={category.id} className="space-y-4">
+                  <div className="flex items-baseline justify-between">
+                    <div className="flex items-baseline gap-2.5">
+                      <h3 className="text-sm font-bold text-zinc-800 dark:text-zinc-200 tracking-tight">
+                        {category.number}、{category.title}
+                      </h3>
+                      <span className="text-[11px] font-mono text-zinc-400">{category.subtitle}</span>
+                    </div>
+                    <span className="text-[11px] font-mono text-zinc-400">{items.length} 项</span>
                   </div>
-                  <span className="text-xs font-mono text-zinc-500">{items.length} 项</span>
-                </div>
 
-                <div className="grid grid-cols-1 xl:grid-cols-2 2xl:grid-cols-3 gap-6">
-                  {items.map((effect) => (
-                    <EffectCard
-                      key={effect.id}
-                      effect={effect}
-                      highlighted={highlightedId === effect.id}
-                      isFavorite={favoriteIds.has(effect.id)}
-                      onToggleFavorite={handleToggleFavorite}
-                      onDelete={handleDelete}
-                      onCopy={handleCopy}
-                      onExpand={setExpandedEffect}
-                    />
-                  ))}
-                </div>
-              </section>
-            ))
+                  <div className="grid grid-cols-1 xl:grid-cols-2 2xl:grid-cols-3 gap-6">
+                    {items.map((effect) => (
+                      <EffectCard
+                        key={effect.id}
+                        effect={effect}
+                        highlighted={highlightedId === effect.id}
+                        isFavorite={favoriteIds.has(effect.id)}
+                        activeTag={activeTag}
+                        onSelectTag={(t) => setActiveTag((prev) => (prev === t ? null : t))}
+                        onToggleFavorite={handleToggleFavorite}
+                        onDelete={handleDelete}
+                        onCopy={handleCopy}
+                        onExpand={setExpandedEffect}
+                      />
+                    ))}
+                  </div>
+                </section>
+              ))}
+            </div>
           )}
         </main>
       </div>
@@ -610,36 +689,36 @@ export function App() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setExpandedEffect(null)}
-            className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4"
+            className="fixed inset-0 z-50 bg-black/50 dark:bg-black/80 backdrop-blur-sm flex items-center justify-center p-4"
           >
             <motion.div
               initial={{ scale: 0.94, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.94, opacity: 0 }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-xl rounded-2xl bg-[#111114] border border-white/15 overflow-hidden shadow-2xl"
+              className="w-full max-w-xl rounded-2xl bg-white dark:bg-[#111114] border border-zinc-200 dark:border-white/15 overflow-hidden shadow-2xl"
             >
-              <div className="px-4 py-3 border-b border-white/10 flex items-center justify-between">
+              <div className="px-4 py-3 border-b border-zinc-200 dark:border-white/10 flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <span className="text-xs font-mono text-zinc-400">
                     #{String(expandedEffect.id).padStart(3, '0')}
                   </span>
-                  <h3 className="text-base font-bold text-white">{expandedEffect.name}</h3>
+                  <h3 className="text-base font-bold text-zinc-900 dark:text-white">{expandedEffect.name}</h3>
                 </div>
                 <button
                   onClick={() => setExpandedEffect(null)}
-                  className="p-1 rounded-lg hover:bg-white/10 text-zinc-400 hover:text-white cursor-pointer"
+                  className="p-1 rounded-lg hover:bg-zinc-100 dark:hover:bg-white/10 text-zinc-500 hover:text-zinc-900 dark:hover:text-white cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>
               </div>
-              <div className="h-80 w-full bg-[#0b0b0e] border-b border-white/10">
+              <div className="h-80 w-full bg-zinc-50 dark:bg-[#0b0b0e] border-b border-zinc-200 dark:border-white/10">
                 <EffectDemoStage effectId={expandedEffect.id} />
               </div>
               <div className="p-4 space-y-3">
-                <p className="text-sm text-zinc-300">{expandedEffect.description}</p>
-                <div className="p-3 rounded-xl bg-black/40 border border-white/10 flex items-start justify-between gap-3">
-                  <code className="text-xs text-zinc-200 leading-relaxed">
+                <p className="text-sm text-zinc-600 dark:text-zinc-300">{expandedEffect.description}</p>
+                <div className="p-3 rounded-xl bg-zinc-50 dark:bg-black/40 border border-zinc-200 dark:border-white/10 flex items-start justify-between gap-3">
+                  <code className="text-xs text-zinc-700 dark:text-zinc-200 leading-relaxed">
                     {expandedEffect.vibePrompt}
                   </code>
                   <button
@@ -649,7 +728,7 @@ export function App() {
                         expandedEffect.name
                       )
                     }
-                    className="shrink-0 flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-zinc-100 hover:bg-white text-zinc-950 text-xs font-semibold cursor-pointer"
+                    className="shrink-0 flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 dark:bg-zinc-100 dark:hover:bg-white text-white dark:text-zinc-950 text-xs font-semibold cursor-pointer"
                   >
                     <Copy className="w-3.5 h-3.5" />
                     复制
@@ -668,7 +747,7 @@ export function App() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 16 }}
-            className="fixed bottom-5 right-5 z-50 px-4 py-2 rounded-xl bg-zinc-900 border border-white/15 text-xs font-medium text-zinc-100 shadow-xl flex items-center gap-3"
+            className="fixed bottom-5 right-5 z-50 px-4 py-2 rounded-xl bg-zinc-900 text-white border border-white/15 text-xs font-medium shadow-xl flex items-center gap-3"
           >
             <span className="flex items-center gap-1.5">
               <Check className="w-3.5 h-3.5 text-emerald-400" />

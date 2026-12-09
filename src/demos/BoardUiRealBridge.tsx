@@ -1,5 +1,5 @@
 import React from 'react'
-import { FREE_COMPONENT_PREVIEWS } from '@/components/application/docs/component-previews-free'
+import { FREE_COMPONENT_PREVIEWS, FREE_PREVIEW_OPTIONS } from '@/components/application/docs/component-previews-free'
 import { ComposerLoader } from '@/components/application/composer-loader/composer-loader'
 import type { PreviewHref } from '@/components/application/docs/component-preview-hrefs'
 
@@ -17,28 +17,13 @@ class PreviewBoundary extends React.Component<
   render() {
     if (this.state.hasError) {
       return (
-        <div className="h-full w-full flex items-center justify-center text-xs text-zinc-400">
+        <div className="h-full w-full flex items-center justify-center text-xs text-zinc-500">
           Preview error ({this.props.label})
         </div>
       )
     }
     return this.props.children
   }
-}
-
-const SCALE_PROFILES: Partial<Record<PreviewHref, { w: number; h: number; scale: number }>> = {
-  '/components/auth-card': { w: 460, h: 480, scale: 0.48 },
-  '/components/data-grid': { w: 580, h: 360, scale: 0.56 },
-  '/components/data-table': { w: 680, h: 380, scale: 0.48 },
-  '/components/notification-center': { w: 460, h: 380, scale: 0.58 },
-  '/components/settings-modal': { w: 680, h: 440, scale: 0.46 },
-  '/components/sidebar': { w: 540, h: 380, scale: 0.54 },
-  '/components/stat-cards': { w: 660, h: 320, scale: 0.5 },
-  '/components/revenue-chart-card': { w: 540, h: 340, scale: 0.58 },
-  '/components/chat-starter': { w: 680, h: 440, scale: 0.46 },
-  '/components/table': { w: 560, h: 320, scale: 0.56 },
-  '/components/date-picker': { w: 520, h: 360, scale: 0.56 },
-  '/components/file-upload': { w: 460, h: 340, scale: 0.62 },
 }
 
 export function createBoardUiDemo(href: PreviewHref): React.ComponentType {
@@ -51,28 +36,13 @@ export function createBoardUiDemo(href: PreviewHref): React.ComponentType {
         </div>
       )
     }
-
-    const profile = SCALE_PROFILES[href]
-
+    const opts = FREE_PREVIEW_OPTIONS[href]
     return (
-      <div className="relative h-full w-full overflow-hidden bg-[#101013] text-fg-primary flex items-center justify-center">
+      <div className="relative h-full w-full overflow-hidden bg-bg-secondary text-fg-primary">
         <PreviewBoundary label={href}>
-          {profile ? (
-            <div
-              className="shrink-0 relative flex items-center justify-center"
-              style={{
-                width: profile.w,
-                height: profile.h,
-                transform: `scale(${profile.scale})`,
-                transformOrigin: 'center center',
-              }}
-            >
-              <Comp />
-            </div>
-          ) : (
-            <div className="relative h-full w-full">
-              <Comp />
-            </div>
+          <Comp />
+          {opts?.fade && (
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-bg-secondary to-transparent z-10" />
           )}
         </PreviewBoundary>
       </div>
@@ -82,12 +52,12 @@ export function createBoardUiDemo(href: PreviewHref): React.ComponentType {
 }
 
 export const RealComposerLoaderDemo = React.memo(() => (
-  <div className="relative h-full w-full overflow-hidden bg-[#101013] text-fg-primary flex items-center justify-center p-4">
+  <div className="relative h-full w-full overflow-hidden bg-bg-secondary text-fg-primary flex items-center justify-center p-4">
     <PreviewBoundary label="composer-loader">
       <div className="w-full max-w-[260px]">
         <ComposerLoader active>
           <div className="rounded-xl bg-bg-primary border border-border-secondary px-3 py-2.5 text-xs text-fg-secondary">
-            Generating with BoardUI ComposerLoader...
+            Generating with ComposerLoader...
           </div>
         </ComposerLoader>
       </div>

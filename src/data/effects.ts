@@ -41,6 +41,8 @@ export interface EffectItem {
   category: EffectCategoryId
   interactionHint: string
   aliases?: string[]
+  brands?: string[]
+  tags?: string[]
   vibePrompt: string
 }
 
