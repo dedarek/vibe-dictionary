@@ -183,6 +183,17 @@ vibe-dict export-kit ./design-kit.tgz --tarball --check
 
 在应用的 Tailwind v4 样式表中，紧跟 Tailwind 的导入添加 `@import "@vibe-dictionary/kit/tailwind.css";`，让 Tailwind 扫描包内的 TSX，并沿用上文的 `.dark` 配置。新导出的共享图片 npm 包使用静态图片导入。即使通过团队组件包二次导出，Vite 默认的依赖预打包也能解析图片。已有的包可重新导出并安装以获得修复。
 
+同一个应用需要安装多份设计包时，给每份包起独立的名字。例如，把 Bento Grid 导出为 `@studio/layout`，与默认设计包一起使用。
+
+```sh
+vibe-dict list --search bento-grid --limit 1 --fields slug > layout.json
+vibe-dict export-kit ./layout.tgz --tarball --from layout.json --package-name @studio/layout
+vibe-dict export-kit ./layout.tgz --tarball --from layout.json --package-name @studio/layout --check
+npm install ./layout.tgz
+```
+
+从 `@studio/layout/bento-grid` 导入 `BentoGridDemo`，并在 Tailwind 导入后添加 `@import "@studio/layout/tailwind.css";`。包名参与版本号计算。目录和 ZIP 导出也可直接使用 `--package-name` 生成 npm 包，包名也支持 `studio-layout` 这样的无作用域写法。
+
 Vite 客户端项目可运行 `vibe-dict export-kit ./design-kit --shared-media`，让多个组件共用同一张图片。复制 `components/` 时一起复制同级的 `media/`；清单中每个组件的 `media` 数组列出它用到的文件。Vite 构建时会按部署路径生成图片地址。默认导出仍将图片嵌入 TSX，适合单文件复用。
 
 `export-kit` 和 `export-shadcn` 会按离线包的 SHA-256 清单核对所选组件和导出所含的许可证，`--check` 也会核对。源文件损坏时命令以状态码 1 退出，目标位置不会出现残缺的导出。使用 `--json` 时，`error` 字段指出出错的路径。

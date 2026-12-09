@@ -207,6 +207,17 @@ import { AppleControlCenter } from '@vibe-dictionary/kit/case-apple-control-cent
 
 Add `@import "@vibe-dictionary/kit/tailwind.css";` just after the Tailwind import in the app’s v4 stylesheet. This registers the installed components for utility generation. Keep the root `.dark` variant described above. New shared-media npm kits use static image imports. Vite resolves those images with its default dependency optimizer, including when another package re-exports a component. Re-export and reinstall older kits to pick up this change.
 
+To install multiple kits in one app, give each its own package name. For example, export a shortlist containing Bento Grid and install the tarball alongside your default kit.
+
+```sh
+vibe-dict list --search bento-grid --limit 1 --fields slug > layout.json
+vibe-dict export-kit ./layout.tgz --tarball --from layout.json --package-name @studio/layout
+vibe-dict export-kit ./layout.tgz --tarball --from layout.json --package-name @studio/layout --check
+npm install ./layout.tgz
+```
+
+Import `BentoGridDemo` from `@studio/layout/bento-grid` and add `@import "@studio/layout/tailwind.css";` after the Tailwind import. The package name is part of the content-derived version. `--package-name` also enables npm packaging for directory and ZIP exports and accepts an unscoped name such as `studio-layout`.
+
 For a client-side Vite app, run `vibe-dict export-kit ./design-kit --shared-media` to store each distinct image once. Copy `components/` and its sibling `media/` together. Each component’s `media` array in the manifest lists the files it uses. Vite resolves the module-relative image URLs against your deployment base. The default export keeps images embedded for single-file reuse.
 
 From the project that owns the curation, run `vibe-dict export-kit ./design-kit --check` to verify a complete kit before sharing it. Include `--shared-media` when checking a shared-media export. The check compares the entire directory with a fresh export from the installed dictionary and active project preferences, including the manifest, rules and license notices. Keep the kit in a dedicated directory. Exit status 0 means an exact match. On drift, `--json` lists the relative paths and reasons in `issues` and the command exits with status 1. Checking only reads files.

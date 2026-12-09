@@ -5,7 +5,7 @@ import path from 'node:path'
 import tailwindcss from '@tailwindcss/vite'
 import { build, createServer } from 'vite'
 
-export async function checkPackageInstall(root, directory, app, tarball) {
+export async function checkPackageInstall(root, directory, app, tarball, layoutTarball) {
   fs.mkdirSync(app)
   const cli = process.env.npm_execpath
   const npm = args => execFileSync(cli ? process.execPath : 'npm', cli ? [cli, ...args] : args, {
@@ -24,7 +24,7 @@ export async function checkPackageInstall(root, directory, app, tarball) {
   assert.ok(files.includes('licenses/BoardUI-MIT.txt') && files.includes('AGENTS.md'))
   assert.ok(!files.includes('components/BentoGrid.tsx'))
   fs.writeFileSync(path.join(app, 'package.json'), '{"name":"kit-consumer","private":true,"type":"module"}')
-  npm(['install', '--ignore-scripts', '--no-audit', '--no-fund', tarball, ...dependencies.map(name => './' + name)])
+  npm(['install', '--ignore-scripts', '--no-audit', '--no-fund', tarball, layoutTarball, ...dependencies.map(name => './' + name)])
   const installed = path.join(app, 'node_modules', kit.name)
   for (const file of files) {
     assert.deepEqual(fs.readFileSync(path.join(installed, file)), fs.readFileSync(path.join(directory, file)), file)
@@ -36,10 +36,12 @@ export async function checkPackageInstall(root, directory, app, tarball) {
     'import "./app.css"',
     'export { AppleControlCenter } from "@vibe-dictionary/kit/case-apple-control-center"',
     'export { DuotoneDemo } from "@vibe-dictionary/kit/duotone"',
+    'export { BentoGridDemo } from "@studio/layout/bento-grid"',
   ].join('\n'))
   fs.writeFileSync(path.join(app, 'app.css'), [
     '@import "tailwindcss" source(none);',
     '@import "@vibe-dictionary/kit/tailwind.css";',
+    '@import "@studio/layout/tailwind.css";',
     '@custom-variant dark (&:where(.dark, .dark *));',
   ].join('\n'))
   // Type-check a consumer that imports TSX without global Vite image declarations.
@@ -56,9 +58,10 @@ export async function checkPackageInstall(root, directory, app, tarball) {
     },
   })
   const entry = output.find(item => item.isEntry)
-  assert.deepEqual(entry.exports.sort(), ['AppleControlCenter', 'DuotoneDemo'])
+  assert.deepEqual(entry.exports.sort(), ['AppleControlCenter', 'BentoGridDemo', 'DuotoneDemo'])
   const css = output.find(item => item.fileName.endsWith('.css')).source
   assert.match(css, /\.object-top\b/, 'Tailwind did not scan the installed TSX')
+  assert.match(css, /\.grid-rows-3\b/, 'Tailwind did not scan Bento Grid in the named kit')
   assert.match(css, /bg-zinc-950/, 'Missing dark surface from the installed component')
   const image = output.find(item => item.fileName.endsWith('.webp'))
   assert.ok(image && entry.code.includes('/consumer/' + image.fileName), 'Unable to resolve the installed shared image')
@@ -90,5 +93,5 @@ export async function checkPackageInstall(root, directory, app, tarball) {
   } finally {
     await server.close()
   }
-  console.log('Offline npm kit passed slug imports, Tailwind, production subpath and default Vite pre-bundling through a team package. Dev and production images matched byte for byte.')
+  console.log('Two offline npm kits passed strict TSX imports and Tailwind compilation in one app. Production subpath and default Vite pre-bundling preserved image bytes.')
 }

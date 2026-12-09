@@ -1861,7 +1861,28 @@ async function checkExportKit({ project, nested, run, installedSnippets, gallery
   const tarball = exportTo('Installable.tgz', '--tarball', '--shared-media')
   assert.equal(tarball.packageVersion, sample.packageVersion)
   assert.ok(check('Installable.tgz', '--tarball', '--shared-media').ok)
-  await checkPackageInstall(root, kit('Installable'), path.join(project, 'package-consumer'), tarball.archive)
+  assert.ok(check('Installable.tgz', '--tarball', '--shared-media', '--package-name', '@vibe-dictionary/kit').ok)
+  assert.deepEqual(drift('Installable', ['--shared-media', '--package-name', 'studio-controls']),
+    [{ file: 'package.json', issue: 'different' }])
+  const renamed = exportTo('Controls.zip', '--zip', '--package-name', 'studio-controls', '--shared-media')
+  assert.equal(renamed.packageName, 'studio-controls')
+  assert.notEqual(renamed.packageVersion, sample.packageVersion)
+  assert.ok(check('Controls.zip', '--zip', '--package-name', 'studio-controls', '--shared-media').ok)
+
+  setSelection(['bento-grid'], [])
+  const layoutName = ['--package-name', '@studio/layout']
+  const layoutDir = exportTo('Layout', ...layoutName)
+  const layoutTar = exportTo('Layout.tgz', '--tarball', ...layoutName)
+  assert.ok(check('Layout.tgz', '--tarball', ...layoutName).ok)
+  assert.equal(layoutDir.packageVersion, layoutTar.packageVersion)
+  assert.equal(readJson(kit('Layout/package.json')).name, '@studio/layout')
+  for (const args of [[''], ['../layout'], ['@studio/'], ['Studio'], ['a'.repeat(215)], ['node_modules'],
+    ['react'], ['lucide-react'], ['a', '--package-name', 'b']]) {
+    assert.throws(() => exportTo('Invalid.tgz', '--tarball', '--package-name', ...args),
+      error => error.status === 1 && JSON.parse(error.stdout).error.includes('--package-name'))
+    assert.ok(!fs.existsSync(kit('Invalid.tgz')))
+  }
+  await checkPackageInstall(root, kit('Installable'), path.join(project, 'package-consumer'), tarball.archive, layoutTar.archive)
   setSelection([], ['bento-grid'])
   exportTo('Empty package', '--package')
   const empty = readJson(kit('Empty package/package.json'))

@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto'
 import { deflateRawSync } from 'node:zlib'
 import fs from 'node:fs'
+import { isBuiltin } from 'node:module'
 import path from 'node:path'
 import { readComponentSnippet } from './add-component.mjs'
 import { integrityFile, readIntegrityManifest, readVerifiedAsset } from './asset-integrity.mjs'
@@ -19,9 +20,10 @@ const notices = [
   ['src/boardui/components/base/token-input/LICENSE', 'licenses/token-input-Apache-2.0.txt'],
 ]
 
-const packageName = '@vibe-dictionary/kit'
+const defaultPackageName = '@vibe-dictionary/kit'
 
-function packageManifest(root, components, packages) {
+function packageManifest(root, name, components, packages) {
+  if (packages.includes(name)) throw new Error(`--package-name 与所选组件的依赖重名: ${name}`)
   const { devDependencies } = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'))
   const dependencies = {}
   const peerDependencies = {}
@@ -32,7 +34,7 @@ function packageManifest(root, components, packages) {
     target[name] = range
   }
   return {
-    name: packageName, private: true, type: 'module',
+    name, private: true, type: 'module',
     exports: {
       ...Object.fromEntries(components.map(({ slug, file }) => ['./' + slug, './' + file])),
       './tailwind.css': './tailwind.css',
@@ -44,7 +46,13 @@ function packageManifest(root, components, packages) {
 
 function emitKit(root, chosen, options, { mkdir, write: writeFile }) {
   // Older callers pass the shared-media flag as the fifth argument.
-  const { sharedMedia, npmPackage } = typeof options === 'boolean' ? { sharedMedia: options } : options
+  const { sharedMedia, packageName = defaultPackageName } = typeof options === 'boolean' ? { sharedMedia: options } : options
+  const npmPackage = options.npmPackage || options.packageName !== undefined
+  const portableName = /^(?:@[a-z0-9][a-z0-9._-]*\/)?[a-z0-9][a-z0-9._-]*$/
+  if (npmPackage && (!portableName.test(packageName) || packageName.length > 214
+    || ['node_modules', 'favicon.ico'].includes(packageName) || isBuiltin(packageName))) {
+    throw new Error('--package-name 需要小写 npm 包名，例如 studio-ui 或 @studio/controls')
+  }
   const digests = readIntegrityManifest(path.join(root, integrityFile))
   const digest = npmPackage ? createHash('sha256') : null
   function write(file, bytes) {
@@ -80,7 +88,7 @@ function emitKit(root, chosen, options, { mkdir, write: writeFile }) {
   let packageVersion
   if (npmPackage) {
     write('tailwind.css', components.length ? '@source "./components";\n' : '/* No favorite components. */\n')
-    const manifest = packageManifest(root, components, dependencies)
+    const manifest = packageManifest(root, packageName, components, dependencies)
     const revision = digest.update(JSON.stringify(manifest)).digest('hex').slice(0, 16)
     packageVersion = '0.0.0-kit-' + revision
     writeFile('package.json', JSON.stringify({ ...manifest, version: packageVersion }, null, 2) + '\n')

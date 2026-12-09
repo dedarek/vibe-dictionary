@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- `export-kit --package-name @studio/layout` gives a curated npm kit its own import path so multiple kits can be installed in one app. Directory, ZIP and tarball exports support named packages and byte-for-byte checks.
+
 - Shared-media npm kits use static image imports so Vite can pre-bundle components re-exported by another package and resolve their local images.
 
 - `vibe-dict export-kit --tarball` writes a local npm-installable `.tgz` from favorites or a ranked shortlist. It supports shared images and byte-for-byte verification.

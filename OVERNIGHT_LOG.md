@@ -232,3 +232,6 @@ All 404 snippets, offline CLI/MCP, TypeScript, production and Pages checks passe
 Iteration 79 — Shared-media npm kits use typed static image imports so Vite can pre-bundle components re-exported by a team package with its default settings.
 All 39 image-bearing components resolved their 21 shared images in development and reproduced the original image bytes in a production subpath build.
 All 404 snippets, offline CLI/MCP, strict TypeScript consumer, production and Pages checks passed. Stats: 404 allowed, 0 favorites, 0 banned.
+Iteration 80 — `export-kit --package-name` gives directory, ZIP and tarball exports distinct npm names so one app can install multiple design kits.
+An offline app installed @studio/layout beside @vibe-dictionary/kit and built Bento Grid, Apple Control Center and Duotone with both Tailwind sources. A default three-component tarball from iteration 79 passed the new byte check.
+All 404 snippets, CLI/MCP regressions, TypeScript, production and Pages checks passed. Stats: 404 allowed, 0 favorites, 0 banned.
