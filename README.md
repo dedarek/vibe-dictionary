@@ -76,6 +76,8 @@ args = ["/absolute/path/to/vibe-dictionary/bin/vibe-dict-mcp.mjs"]
 
 ## Verifying a contribution
 
+Register a demo with its pack in `src/demos/`. For example, `apple(m => m.AppleControlCenter)` selects the same export for the live preview and the snippet generator. The gallery requests the pack when a card approaches the viewport and reuses it in the expanded preview and curation deck.
+
 After `npm ci`, run `npm run verify` to check catalog IDs and slugs, gallery registrations, packaged snippets, and literal external image URLs. The check compiles every exported TSX file outside the gallery source tree and verifies that its advertised component is exported. It also compares the Apple Control Center source returned by CLI and MCP, then checks that a favorite saved by MCP is visible to the CLI. These smoke tests use temporary preferences.
 
 修改演示后先运行 `node scripts/generate-snippets.mjs` 同步源码，再运行 `npm run verify` 和 `npm run build`。GitHub Pages 在构建前执行同一套校验。

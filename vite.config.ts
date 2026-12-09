@@ -71,6 +71,18 @@ function preferencesApiPlugin(): Plugin {
 export default defineConfig({
   base: process.env.GITHUB_PAGES ? '/vibe-dictionary/' : '/',
   plugins: [react(), tailwindcss(), preferencesApiPlugin()],
+  build: {
+    rollupOptions: {
+      output: {
+        // Share icons across demo packs without a separate HTTP request per glyph.
+        onlyExplicitManualChunks: true,
+        manualChunks(id) {
+          if (id.includes('/node_modules/lucide-react/')) return 'icons'
+          if (/\/node_modules\/(react|react-dom|scheduler)\//.test(id)) return 'react'
+        },
+      },
+    },
+  },
   resolve: {
     alias: {
       '@': path.resolve(__dirname, 'src/boardui'),

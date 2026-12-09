@@ -68,13 +68,22 @@ async function checkStages(temp) {
     optimizeDeps: { noDiscovery: true, include: [] },
   })
   try {
-    const { EffectDemoStage } = await vite.ssrLoadModule('/src/demos/DemoRegistry.tsx')
+    const { EffectDemoStage, getDemoEntry } = await vite.ssrLoadModule('/src/demos/DemoRegistry.tsx')
     const render = (effectId) => renderToStaticMarkup(React.createElement(EffectDemoStage, { effectId }))
     const missing = /Demo #-?\d+ not found/
     assert.match(render(-1), missing, 'Expected the unregistered demo fallback for ID -1')
     for (const { id, slug } of effects) {
+      const entry = getDemoEntry(id)
+      assert.ok(entry, `Missing gallery demo: #${id} ${slug}`)
       const html = render(id)
       assert.ok(html && !missing.test(html), `Missing gallery demo: #${id} ${slug}`)
+      assert.equal(entry.current, undefined, `Loaded before entering the viewport: ${slug}`)
+      const pending = entry.load()
+      assert.equal(entry.load(), pending, `Concurrent loads were not shared: ${slug}`)
+      const component = await pending
+      assert.ok(typeof component === 'function' || component?.$$typeof === Symbol.for('react.memo'),
+        `Invalid demo export: #${id} ${slug}`)
+      assert.equal(entry.current, component, `Missing cached demo: ${slug}`)
     }
   } finally {
     await vite.close()

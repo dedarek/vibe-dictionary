@@ -1,290 +1,290 @@
 import React, { useState, useEffect, useRef } from 'react'
-import * as Visual from './VisualStyleDemos'
-import * as Lighting from './LightingTextureDemos'
-import * as Anim from './AnimationDemos'
-import * as Mouse from './MouseInteractionDemos'
-import * as Scroll from './ScrollEffectDemos'
-import * as Text from './TextEffectDemos'
-import * as Layout from './LayoutDemos'
-import * as Interact from './InteractionPatternDemos'
-import * as Tactile from './TactileAndMotionDemos'
-import * as StateArch from './StateAndArchDemos'
-import * as Hci from './HciAndPerceptionDemos'
-import * as Ergo from './ErgonomicsCraftAiDemos'
-import * as BBase1 from './BoardUiBase1Demos'
-import * as BBase2 from './BoardUiBase2Demos'
-import * as BBlocks from './BoardUiBlocksDemos'
-import * as BCharts from './BoardUiChartsDemos'
-import * as BTemplates from './BoardUiTemplatesDemos'
-import { createBoardUiDemo, RealComposerLoaderDemo } from './BoardUiRealBridge'
 import { COMMUNITY_DEMO_MAP } from './CommunityDemoRegistry'
 import { BIGTECH_AUTHENTIC_DEMO_MAP } from './BigTechAuthenticRegistry'
 import { EFFECTS } from '../data/effects'
+import { demoPack, type DemoEntry } from './demoPack'
 
-const DEMO_MAP: Record<number, React.ComponentType> = {
-  1: Visual.BentoGridDemo,
-  2: Visual.GlassmorphismDemo,
-  3: Visual.NeumorphismDemo,
-  4: Visual.ClaymorphismDemo,
-  5: Visual.NeobrutalismDemo,
-  6: Visual.MeshGradientDemo,
-  7: Visual.AuroraGradientDemo,
-  8: Visual.FilmGrainDemo,
-  9: Visual.HalftoneDemo,
-  10: Visual.DuotoneDemo,
+const visual = demoPack(() => import('./VisualStyleDemos'))
+const lighting = demoPack(() => import('./LightingTextureDemos'))
+const anim = demoPack(() => import('./AnimationDemos'))
+const mouse = demoPack(() => import('./MouseInteractionDemos'))
+const scroll = demoPack(() => import('./ScrollEffectDemos'))
+const text = demoPack(() => import('./TextEffectDemos'))
+const layout = demoPack(() => import('./LayoutDemos'))
+const interact = demoPack(() => import('./InteractionPatternDemos'))
+const tactile = demoPack(() => import('./TactileAndMotionDemos'))
+const stateArch = demoPack(() => import('./StateAndArchDemos'))
+const hci = demoPack(() => import('./HciAndPerceptionDemos'))
+const ergo = demoPack(() => import('./ErgonomicsCraftAiDemos'))
+const boardBlocks = demoPack(() => import('./BoardUiBlocksDemos'))
+const boardCharts = demoPack(() => import('./BoardUiChartsDemos'))
+const boardTemplates = demoPack(() => import('./BoardUiTemplatesDemos'))
+const board = demoPack(() => import('./BoardUiRealBridge'))
 
-  11: Lighting.GlowEffectDemo,
-  12: Lighting.InnerShadowDemo,
-  13: Lighting.LayeredShadowsDemo,
-  14: Lighting.AmbientShadowDemo,
-  15: Lighting.BackdropBlurDemo,
-  16: Lighting.SpotlightEffectDemo,
-  17: Lighting.GradientBorderDemo,
-  18: Lighting.SpecularHighlightDemo,
-  19: Lighting.ChromaticAberrationDemo,
-  20: Lighting.LiquidGlassDemo,
+const DEMO_MAP: Record<number, DemoEntry> = {
+  1: visual(m => m.BentoGridDemo),
+  2: visual(m => m.GlassmorphismDemo),
+  3: visual(m => m.NeumorphismDemo),
+  4: visual(m => m.ClaymorphismDemo),
+  5: visual(m => m.NeobrutalismDemo),
+  6: visual(m => m.MeshGradientDemo),
+  7: visual(m => m.AuroraGradientDemo),
+  8: visual(m => m.FilmGrainDemo),
+  9: visual(m => m.HalftoneDemo),
+  10: visual(m => m.DuotoneDemo),
 
-  21: Anim.StaggeredAnimationDemo,
-  22: Anim.SpringAnimationDemo,
-  23: Anim.EasingDemo,
-  24: Anim.FadeInDemo,
-  25: Anim.SlideInDemo,
-  26: Anim.ScaleAnimationDemo,
-  27: Anim.MorphingDemo,
-  28: Anim.SharedElementDemo,
-  29: Anim.FlipAnimationDemo,
-  30: Anim.OvershootDemo,
-  31: Anim.HitstopDemo,
-  32: Anim.ImpactFrameDemo,
+  11: lighting(m => m.GlowEffectDemo),
+  12: lighting(m => m.InnerShadowDemo),
+  13: lighting(m => m.LayeredShadowsDemo),
+  14: lighting(m => m.AmbientShadowDemo),
+  15: lighting(m => m.BackdropBlurDemo),
+  16: lighting(m => m.SpotlightEffectDemo),
+  17: lighting(m => m.GradientBorderDemo),
+  18: lighting(m => m.SpecularHighlightDemo),
+  19: lighting(m => m.ChromaticAberrationDemo),
+  20: lighting(m => m.LiquidGlassDemo),
 
-  33: Mouse.MagneticButtonDemo,
-  34: Mouse.Tilt3DDemo,
-  35: Mouse.HoverRevealDemo,
-  36: Mouse.HoverLiftDemo,
-  37: Mouse.CursorTrailDemo,
-  38: Mouse.CustomCursorDemo,
-  39: Mouse.ImageMagnifierDemo,
-  40: Mouse.RippleEffectDemo,
-  41: Mouse.ParticleTrailDemo,
-  42: Mouse.CursorGradientDemo,
+  21: anim(m => m.StaggeredAnimationDemo),
+  22: anim(m => m.SpringAnimationDemo),
+  23: anim(m => m.EasingDemo),
+  24: anim(m => m.FadeInDemo),
+  25: anim(m => m.SlideInDemo),
+  26: anim(m => m.ScaleAnimationDemo),
+  27: anim(m => m.MorphingDemo),
+  28: anim(m => m.SharedElementDemo),
+  29: anim(m => m.FlipAnimationDemo),
+  30: anim(m => m.OvershootDemo),
+  31: anim(m => m.HitstopDemo),
+  32: anim(m => m.ImpactFrameDemo),
 
-  43: Scroll.ParallaxScrollingDemo,
-  44: Scroll.ScrollRevealDemo,
-  45: Scroll.ScrollSnapDemo,
-  46: Scroll.ScrollDrivenDemo,
-  47: Scroll.StickyScrollDemo,
-  48: Scroll.HorizontalScrollDemo,
-  49: Scroll.ScrollProgressDemo,
-  50: Scroll.ScrollScrubbingDemo,
-  51: Scroll.ScrollytellingDemo,
-  52: Scroll.InfiniteScrollDemo,
+  33: mouse(m => m.MagneticButtonDemo),
+  34: mouse(m => m.Tilt3DDemo),
+  35: mouse(m => m.HoverRevealDemo),
+  36: mouse(m => m.HoverLiftDemo),
+  37: mouse(m => m.CursorTrailDemo),
+  38: mouse(m => m.CustomCursorDemo),
+  39: mouse(m => m.ImageMagnifierDemo),
+  40: mouse(m => m.RippleEffectDemo),
+  41: mouse(m => m.ParticleTrailDemo),
+  42: mouse(m => m.CursorGradientDemo),
 
-  53: Text.KineticTypographyDemo,
-  54: Text.TypewriterDemo,
-  55: Text.TextScrambleDemo,
-  56: Text.GradientTextDemo,
-  57: Text.TextRevealDemo,
-  58: Text.TextMarqueeDemo,
-  59: Text.CountUpDemo,
-  60: Text.VariableFontDemo,
-  61: Text.TextStrokeDemo,
-  62: Text.GlitchEffectDemo,
+  43: scroll(m => m.ParallaxScrollingDemo),
+  44: scroll(m => m.ScrollRevealDemo),
+  45: scroll(m => m.ScrollSnapDemo),
+  46: scroll(m => m.ScrollDrivenDemo),
+  47: scroll(m => m.StickyScrollDemo),
+  48: scroll(m => m.HorizontalScrollDemo),
+  49: scroll(m => m.ScrollProgressDemo),
+  50: scroll(m => m.ScrollScrubbingDemo),
+  51: scroll(m => m.ScrollytellingDemo),
+  52: scroll(m => m.InfiniteScrollDemo),
 
-  63: Layout.MasonryLayoutDemo,
-  64: Layout.SplitScreenDemo,
-  65: Layout.AsymmetricLayoutDemo,
-  66: Layout.HeroSectionDemo,
-  67: Layout.StickyNavigationDemo,
-  68: Layout.ResponsiveGridDemo,
-  69: Layout.FabDemo,
-  70: Layout.BottomSheetDemo,
-  71: Layout.DrawerDemo,
-  72: Layout.LightboxDemo,
+  53: text(m => m.KineticTypographyDemo),
+  54: text(m => m.TypewriterDemo),
+  55: text(m => m.TextScrambleDemo),
+  56: text(m => m.GradientTextDemo),
+  57: text(m => m.TextRevealDemo),
+  58: text(m => m.TextMarqueeDemo),
+  59: text(m => m.CountUpDemo),
+  60: text(m => m.VariableFontDemo),
+  61: text(m => m.TextStrokeDemo),
+  62: text(m => m.GlitchEffectDemo),
 
-  73: Interact.CommandPaletteDemo,
-  74: Interact.DragAndDropDemo,
-  75: Interact.AutocompleteDemo,
-  76: Interact.DebounceDemo,
-  77: Interact.InlineEditingDemo,
-  78: Interact.ProgressiveDisclosureDemo,
-  79: Interact.UndoPatternDemo,
-  80: Interact.LongPressDemo,
-  81: Interact.SwipeActionsDemo,
-  82: Interact.RubberBandingDemo,
-  83: Interact.CoyoteTimeDemo,
-  84: Interact.OptimisticUIDemo,
-  85: Interact.PerceivedLatencyDemo,
+  63: layout(m => m.MasonryLayoutDemo),
+  64: layout(m => m.SplitScreenDemo),
+  65: layout(m => m.AsymmetricLayoutDemo),
+  66: layout(m => m.HeroSectionDemo),
+  67: layout(m => m.StickyNavigationDemo),
+  68: layout(m => m.ResponsiveGridDemo),
+  69: layout(m => m.FabDemo),
+  70: layout(m => m.BottomSheetDemo),
+  71: layout(m => m.DrawerDemo),
+  72: layout(m => m.LightboxDemo),
 
-  86: Tactile.TouchSlopDemo,
-  87: Tactile.HysteresisDemo,
-  88: Tactile.InputBufferingDemo,
-  89: Tactile.GestureDisambiguationDemo,
-  90: Tactile.PointerCaptureDemo,
-  91: Tactile.PointerCancellationDemo,
-  92: Tactile.HapticFeedbackDemo,
-  93: Tactile.MomentumScrollingDemo,
-  94: Tactile.HoverIntentDemo,
-  95: Tactile.FramePacingDemo,
-  96: Tactile.InterruptibleAnimationDemo,
-  97: Tactile.VelocityContinuityDemo,
-  98: Tactile.ObjectConstancyDemo,
-  99: Tactile.SpatialContinuityDemo,
-  100: Tactile.ProgressiveRenderingDemo,
+  73: interact(m => m.CommandPaletteDemo),
+  74: interact(m => m.DragAndDropDemo),
+  75: interact(m => m.AutocompleteDemo),
+  76: interact(m => m.DebounceDemo),
+  77: interact(m => m.InlineEditingDemo),
+  78: interact(m => m.ProgressiveDisclosureDemo),
+  79: interact(m => m.UndoPatternDemo),
+  80: interact(m => m.LongPressDemo),
+  81: interact(m => m.SwipeActionsDemo),
+  82: interact(m => m.RubberBandingDemo),
+  83: interact(m => m.CoyoteTimeDemo),
+  84: interact(m => m.OptimisticUIDemo),
+  85: interact(m => m.PerceivedLatencyDemo),
 
-  101: StateArch.ScrollAnchoringDemo,
-  102: StateArch.ScrollRestorationDemo,
-  103: StateArch.StatePersistenceDemo,
-  104: StateArch.StateRestorationDemo,
-  105: StateArch.FocusManagementDemo,
-  106: StateArch.ResumptionLagDemo,
-  107: StateArch.GracefulDegradationDemo,
-  108: StateArch.ProgressiveEnhancementDemo,
-  109: StateArch.LocalFirstDemo,
-  110: StateArch.OfflineFirstDemo,
-  111: StateArch.IdempotencyDemo,
-  112: StateArch.RaceConditionDemo,
-  113: StateArch.EventualConsistencyDemo,
-  114: StateArch.FiniteStateMachineDemo,
+  86: tactile(m => m.TouchSlopDemo),
+  87: tactile(m => m.HysteresisDemo),
+  88: tactile(m => m.InputBufferingDemo),
+  89: tactile(m => m.GestureDisambiguationDemo),
+  90: tactile(m => m.PointerCaptureDemo),
+  91: tactile(m => m.PointerCancellationDemo),
+  92: tactile(m => m.HapticFeedbackDemo),
+  93: tactile(m => m.MomentumScrollingDemo),
+  94: tactile(m => m.HoverIntentDemo),
+  95: tactile(m => m.FramePacingDemo),
+  96: tactile(m => m.InterruptibleAnimationDemo),
+  97: tactile(m => m.VelocityContinuityDemo),
+  98: tactile(m => m.ObjectConstancyDemo),
+  99: tactile(m => m.SpatialContinuityDemo),
+  100: tactile(m => m.ProgressiveRenderingDemo),
 
-  115: Hci.DirectManipulationDemo,
-  116: Hci.NaturalMappingDemo,
-  117: Hci.AffordanceDemo,
-  118: Hci.GulfOfExecutionDemo,
-  119: Hci.GulfOfEvaluationDemo,
-  120: Hci.ModeErrorDemo,
-  121: Hci.CognitiveOffloadingDemo,
-  122: Hci.ViscosityDemo,
-  123: Hci.PrematureCommitmentDemo,
-  124: Hci.InformationScentDemo,
-  125: Hci.InformationForagingDemo,
-  126: Hci.FacetedNavigationDemo,
-  127: Hci.SemanticDistanceDemo,
-  128: Hci.ChangeBlindnessDemo,
-  129: Hci.InattentionalBlindnessDemo,
-  130: Hci.AttentionalCaptureDemo,
-  131: Hci.PopOutEffectDemo,
-  132: Hci.FigureGroundDemo,
-  133: Hci.VisualWeightDemo,
-  134: Hci.VisualRhythmDemo,
-  135: Hci.PerceptualUniformityDemo,
+  101: stateArch(m => m.ScrollAnchoringDemo),
+  102: stateArch(m => m.ScrollRestorationDemo),
+  103: stateArch(m => m.StatePersistenceDemo),
+  104: stateArch(m => m.StateRestorationDemo),
+  105: stateArch(m => m.FocusManagementDemo),
+  106: stateArch(m => m.ResumptionLagDemo),
+  107: stateArch(m => m.GracefulDegradationDemo),
+  108: stateArch(m => m.ProgressiveEnhancementDemo),
+  109: stateArch(m => m.LocalFirstDemo),
+  110: stateArch(m => m.OfflineFirstDemo),
+  111: stateArch(m => m.IdempotencyDemo),
+  112: stateArch(m => m.RaceConditionDemo),
+  113: stateArch(m => m.EventualConsistencyDemo),
+  114: stateArch(m => m.FiniteStateMachineDemo),
 
-  136: Ergo.FittsLawDemo,
-  137: Ergo.SteeringLawDemo,
-  138: Ergo.OpticalAlignmentDemo,
-  139: Ergo.OpticalCenteringDemo,
-  140: Ergo.OpticalSizingDemo,
-  141: Ergo.GlyphOvershootDemo,
-  142: Ergo.BaselineAlignmentDemo,
-  143: Ergo.TabularNumeralsDemo,
-  144: Ergo.KerningDemo,
-  145: Ergo.DynamicTypeDemo,
-  146: Ergo.SituationalDisabilityDemo,
-  147: Ergo.MixedInitiativeDemo,
-  148: Ergo.AdjustableAutonomyDemo,
-  149: Ergo.TrustCalibrationDemo,
+  115: hci(m => m.DirectManipulationDemo),
+  116: hci(m => m.NaturalMappingDemo),
+  117: hci(m => m.AffordanceDemo),
+  118: hci(m => m.GulfOfExecutionDemo),
+  119: hci(m => m.GulfOfEvaluationDemo),
+  120: hci(m => m.ModeErrorDemo),
+  121: hci(m => m.CognitiveOffloadingDemo),
+  122: hci(m => m.ViscosityDemo),
+  123: hci(m => m.PrematureCommitmentDemo),
+  124: hci(m => m.InformationScentDemo),
+  125: hci(m => m.InformationForagingDemo),
+  126: hci(m => m.FacetedNavigationDemo),
+  127: hci(m => m.SemanticDistanceDemo),
+  128: hci(m => m.ChangeBlindnessDemo),
+  129: hci(m => m.InattentionalBlindnessDemo),
+  130: hci(m => m.AttentionalCaptureDemo),
+  131: hci(m => m.PopOutEffectDemo),
+  132: hci(m => m.FigureGroundDemo),
+  133: hci(m => m.VisualWeightDemo),
+  134: hci(m => m.VisualRhythmDemo),
+  135: hci(m => m.PerceptualUniformityDemo),
 
-  150: createBoardUiDemo('/components/color'),
-  151: createBoardUiDemo('/components/typography'),
-  152: createBoardUiDemo('/components/accordion'),
-  153: createBoardUiDemo('/components/announcement'),
-  154: createBoardUiDemo('/components/avatar'),
-  155: createBoardUiDemo('/components/breadcrumb'),
-  156: createBoardUiDemo('/components/button'),
-  157: createBoardUiDemo('/components/button-group'),
-  158: createBoardUiDemo('/components/carousel'),
-  159: createBoardUiDemo('/components/checkbox'),
-  160: createBoardUiDemo('/components/chip'),
-  161: createBoardUiDemo('/components/close-button'),
-  162: createBoardUiDemo('/components/token-input'),
-  163: createBoardUiDemo('/components/context-menu'),
-  164: createBoardUiDemo('/components/color-picker'),
-  165: createBoardUiDemo('/components/combobox'),
-  166: createBoardUiDemo('/components/date-calendar'),
-  167: createBoardUiDemo('/components/date-picker'),
-  168: createBoardUiDemo('/components/divider'),
-  169: createBoardUiDemo('/components/dropdown'),
-  170: createBoardUiDemo('/components/file-upload'),
-  171: createBoardUiDemo('/components/icon-button'),
-  172: createBoardUiDemo('/components/input'),
-  173: createBoardUiDemo('/components/input-otp'),
-  174: createBoardUiDemo('/components/link-button'),
+  136: ergo(m => m.FittsLawDemo),
+  137: ergo(m => m.SteeringLawDemo),
+  138: ergo(m => m.OpticalAlignmentDemo),
+  139: ergo(m => m.OpticalCenteringDemo),
+  140: ergo(m => m.OpticalSizingDemo),
+  141: ergo(m => m.GlyphOvershootDemo),
+  142: ergo(m => m.BaselineAlignmentDemo),
+  143: ergo(m => m.TabularNumeralsDemo),
+  144: ergo(m => m.KerningDemo),
+  145: ergo(m => m.DynamicTypeDemo),
+  146: ergo(m => m.SituationalDisabilityDemo),
+  147: ergo(m => m.MixedInitiativeDemo),
+  148: ergo(m => m.AdjustableAutonomyDemo),
+  149: ergo(m => m.TrustCalibrationDemo),
 
-  175: createBoardUiDemo('/components/meter'),
-  176: createBoardUiDemo('/components/modal'),
-  177: createBoardUiDemo('/components/notification'),
-  178: createBoardUiDemo('/components/number-field'),
-  179: createBoardUiDemo('/components/pagination'),
-  180: createBoardUiDemo('/components/popover'),
-  181: createBoardUiDemo('/components/progress'),
-  182: createBoardUiDemo('/components/radio'),
-  183: createBoardUiDemo('/components/segmented-control'),
-  184: createBoardUiDemo('/components/search-field'),
-  185: createBoardUiDemo('/components/select'),
-  186: createBoardUiDemo('/components/skeleton'),
-  187: createBoardUiDemo('/components/slider'),
-  188: createBoardUiDemo('/components/social-button'),
-  189: createBoardUiDemo('/components/spinner'),
-  190: createBoardUiDemo('/components/switch'),
-  191: createBoardUiDemo('/components/table'),
-  192: createBoardUiDemo('/components/tabs'),
-  193: createBoardUiDemo('/components/tag-group'),
-  194: createBoardUiDemo('/components/textarea'),
-  195: createBoardUiDemo('/components/time-field'),
-  196: createBoardUiDemo('/components/toast'),
-  197: createBoardUiDemo('/components/tree-view'),
-  198: createBoardUiDemo('/components/tooltip'),
+  150: board(m => m.createBoardUiDemo('/components/color')),
+  151: board(m => m.createBoardUiDemo('/components/typography')),
+  152: board(m => m.createBoardUiDemo('/components/accordion')),
+  153: board(m => m.createBoardUiDemo('/components/announcement')),
+  154: board(m => m.createBoardUiDemo('/components/avatar')),
+  155: board(m => m.createBoardUiDemo('/components/breadcrumb')),
+  156: board(m => m.createBoardUiDemo('/components/button')),
+  157: board(m => m.createBoardUiDemo('/components/button-group')),
+  158: board(m => m.createBoardUiDemo('/components/carousel')),
+  159: board(m => m.createBoardUiDemo('/components/checkbox')),
+  160: board(m => m.createBoardUiDemo('/components/chip')),
+  161: board(m => m.createBoardUiDemo('/components/close-button')),
+  162: board(m => m.createBoardUiDemo('/components/token-input')),
+  163: board(m => m.createBoardUiDemo('/components/context-menu')),
+  164: board(m => m.createBoardUiDemo('/components/color-picker')),
+  165: board(m => m.createBoardUiDemo('/components/combobox')),
+  166: board(m => m.createBoardUiDemo('/components/date-calendar')),
+  167: board(m => m.createBoardUiDemo('/components/date-picker')),
+  168: board(m => m.createBoardUiDemo('/components/divider')),
+  169: board(m => m.createBoardUiDemo('/components/dropdown')),
+  170: board(m => m.createBoardUiDemo('/components/file-upload')),
+  171: board(m => m.createBoardUiDemo('/components/icon-button')),
+  172: board(m => m.createBoardUiDemo('/components/input')),
+  173: board(m => m.createBoardUiDemo('/components/input-otp')),
+  174: board(m => m.createBoardUiDemo('/components/link-button')),
 
-  199: createBoardUiDemo('/components/agent-thinking'),
-  200: RealComposerLoaderDemo,
-  201: BBlocks.ComposerPanelDemo,
-  202: BBlocks.ComposerAttachmentsDemo,
-  203: BBlocks.WebSearchTrailDemo,
-  204: BBlocks.AgentTaskListDemo,
-  205: BBlocks.AgentLimitsDemo,
-  206: BBlocks.QuestionnaireDemo,
-  207: BBlocks.AgentCreatorDemo,
-  208: BBlocks.AgentProgressDemo,
-  209: createBoardUiDemo('/components/auth-card'),
-  210: BBlocks.CalendarBoardDemo,
-  211: createBoardUiDemo('/components/data-grid'),
-  212: createBoardUiDemo('/components/data-table'),
-  213: createBoardUiDemo('/components/notification-center'),
-  214: createBoardUiDemo('/components/settings-modal'),
-  215: createBoardUiDemo('/components/sidebar'),
-  216: createBoardUiDemo('/components/stat-cards'),
+  175: board(m => m.createBoardUiDemo('/components/meter')),
+  176: board(m => m.createBoardUiDemo('/components/modal')),
+  177: board(m => m.createBoardUiDemo('/components/notification')),
+  178: board(m => m.createBoardUiDemo('/components/number-field')),
+  179: board(m => m.createBoardUiDemo('/components/pagination')),
+  180: board(m => m.createBoardUiDemo('/components/popover')),
+  181: board(m => m.createBoardUiDemo('/components/progress')),
+  182: board(m => m.createBoardUiDemo('/components/radio')),
+  183: board(m => m.createBoardUiDemo('/components/segmented-control')),
+  184: board(m => m.createBoardUiDemo('/components/search-field')),
+  185: board(m => m.createBoardUiDemo('/components/select')),
+  186: board(m => m.createBoardUiDemo('/components/skeleton')),
+  187: board(m => m.createBoardUiDemo('/components/slider')),
+  188: board(m => m.createBoardUiDemo('/components/social-button')),
+  189: board(m => m.createBoardUiDemo('/components/spinner')),
+  190: board(m => m.createBoardUiDemo('/components/switch')),
+  191: board(m => m.createBoardUiDemo('/components/table')),
+  192: board(m => m.createBoardUiDemo('/components/tabs')),
+  193: board(m => m.createBoardUiDemo('/components/tag-group')),
+  194: board(m => m.createBoardUiDemo('/components/textarea')),
+  195: board(m => m.createBoardUiDemo('/components/time-field')),
+  196: board(m => m.createBoardUiDemo('/components/toast')),
+  197: board(m => m.createBoardUiDemo('/components/tree-view')),
+  198: board(m => m.createBoardUiDemo('/components/tooltip')),
 
-  217: createBoardUiDemo('/components/revenue-chart-card'),
-  218: BCharts.ActivityRingsDemo,
-  219: BCharts.AreaChartDemo,
-  220: BCharts.BarListDemo,
-  221: BCharts.ComboChartDemo,
-  222: BCharts.ContributionsHeatmapDemo,
-  223: BCharts.EarningsChartDemo,
-  224: BCharts.FunnelChartDemo,
-  225: BCharts.HeatmapChartDemo,
-  226: BCharts.MostActiveDaysDemo,
-  227: BCharts.RadarChartDemo,
-  228: BCharts.RadialGaugeDemo,
-  229: BCharts.LineChartDemo,
-  230: BCharts.SankeyChartDemo,
-  231: BCharts.ScatterChartDemo,
-  232: BCharts.SleepScoreCardDemo,
-  233: BCharts.StageBarsDemo,
-  234: BCharts.StepsChartDemo,
+  199: board(m => m.createBoardUiDemo('/components/agent-thinking')),
+  200: board(m => m.RealComposerLoaderDemo),
+  201: boardBlocks(m => m.ComposerPanelDemo),
+  202: boardBlocks(m => m.ComposerAttachmentsDemo),
+  203: boardBlocks(m => m.WebSearchTrailDemo),
+  204: boardBlocks(m => m.AgentTaskListDemo),
+  205: boardBlocks(m => m.AgentLimitsDemo),
+  206: boardBlocks(m => m.QuestionnaireDemo),
+  207: boardBlocks(m => m.AgentCreatorDemo),
+  208: boardBlocks(m => m.AgentProgressDemo),
+  209: board(m => m.createBoardUiDemo('/components/auth-card')),
+  210: boardBlocks(m => m.CalendarBoardDemo),
+  211: board(m => m.createBoardUiDemo('/components/data-grid')),
+  212: board(m => m.createBoardUiDemo('/components/data-table')),
+  213: board(m => m.createBoardUiDemo('/components/notification-center')),
+  214: board(m => m.createBoardUiDemo('/components/settings-modal')),
+  215: board(m => m.createBoardUiDemo('/components/sidebar')),
+  216: board(m => m.createBoardUiDemo('/components/stat-cards')),
 
-  235: createBoardUiDemo('/components/chat-starter'),
-  236: BTemplates.MultiAgentChatDemo,
-  237: BTemplates.AiChatStudioDemo,
-  238: BTemplates.AiImageGenDemo,
-  239: BTemplates.AiProfileDemo,
-  240: BTemplates.FinanceDashboardDemo,
-  241: BTemplates.HomeDashboardDemo,
-  242: BTemplates.MarketingDashboardDemo,
-  243: BTemplates.MedicalProfileDemo,
-  244: BTemplates.ProjectBoardDemo,
+  217: board(m => m.createBoardUiDemo('/components/revenue-chart-card')),
+  218: boardCharts(m => m.ActivityRingsDemo),
+  219: boardCharts(m => m.AreaChartDemo),
+  220: boardCharts(m => m.BarListDemo),
+  221: boardCharts(m => m.ComboChartDemo),
+  222: boardCharts(m => m.ContributionsHeatmapDemo),
+  223: boardCharts(m => m.EarningsChartDemo),
+  224: boardCharts(m => m.FunnelChartDemo),
+  225: boardCharts(m => m.HeatmapChartDemo),
+  226: boardCharts(m => m.MostActiveDaysDemo),
+  227: boardCharts(m => m.RadarChartDemo),
+  228: boardCharts(m => m.RadialGaugeDemo),
+  229: boardCharts(m => m.LineChartDemo),
+  230: boardCharts(m => m.SankeyChartDemo),
+  231: boardCharts(m => m.ScatterChartDemo),
+  232: boardCharts(m => m.SleepScoreCardDemo),
+  233: boardCharts(m => m.StageBarsDemo),
+  234: boardCharts(m => m.StepsChartDemo),
+
+  235: board(m => m.createBoardUiDemo('/components/chat-starter')),
+  236: boardTemplates(m => m.MultiAgentChatDemo),
+  237: boardTemplates(m => m.AiChatStudioDemo),
+  238: boardTemplates(m => m.AiImageGenDemo),
+  239: boardTemplates(m => m.AiProfileDemo),
+  240: boardTemplates(m => m.FinanceDashboardDemo),
+  241: boardTemplates(m => m.HomeDashboardDemo),
+  242: boardTemplates(m => m.MarketingDashboardDemo),
+  243: boardTemplates(m => m.MedicalProfileDemo),
+  244: boardTemplates(m => m.ProjectBoardDemo),
 }
 
-const SLUG_DEMO_MAP: Record<string, React.ComponentType> = {
+const SLUG_DEMO_MAP: Record<string, DemoEntry> = {
   ...COMMUNITY_DEMO_MAP,
   ...BIGTECH_AUTHENTIC_DEMO_MAP,
 }
@@ -295,9 +295,39 @@ for (const item of EFFECTS) {
   }
 }
 
+export function getDemoEntry(effectId: number): DemoEntry | undefined {
+  return DEMO_MAP[effectId]
+}
+
+function MountedDemo({ entry, placeholder }: { entry: DemoEntry; placeholder: React.ReactElement }) {
+  const [Component, setComponent] = useState(() => entry.current)
+  const [failed, setFailed] = useState(false)
+
+  useEffect(() => {
+    if (Component || failed) return
+    let active = true
+    entry.load().then(
+      loaded => { if (active) setComponent(() => loaded) },
+      () => { if (active) setFailed(true) },
+    )
+    return () => { active = false }
+  }, [entry, Component, failed])
+
+  if (Component) return <Component />
+  if (failed) {
+    return (
+      <div className="flex min-h-[120px] w-full items-center justify-center gap-3 text-xs">
+        <span role="status">演示加载失败</span>
+        <button type="button" className="rounded px-2 py-1 underline" onClick={() => setFailed(false)}>重试</button>
+      </div>
+    )
+  }
+  return placeholder
+}
+
 export const EffectDemoStage: React.FC<{ effectId: number; dynamicHeight?: boolean }> = React.memo(({ effectId, dynamicHeight = false }) => {
   const ref = useRef<HTMLDivElement>(null)
-  const [mounted, setMounted] = useState(effectId <= 18)
+  const [mounted, setMounted] = useState(false)
 
   useEffect(() => {
     if (mounted) return
@@ -319,27 +349,25 @@ export const EffectDemoStage: React.FC<{ effectId: number; dynamicHeight?: boole
     return () => obs.disconnect()
   }, [mounted])
 
-  const Component = DEMO_MAP[effectId]
-  if (!Component) {
+  const entry = getDemoEntry(effectId)
+  if (!entry) {
     return (
       <div className="h-full w-full flex items-center justify-center text-xs text-zinc-500">
         Demo #{effectId} not found
       </div>
     )
   }
+  const placeholder = (
+    <div
+      aria-busy="true"
+      className={dynamicHeight
+        ? 'min-h-[120px] w-full bg-zinc-100/60 dark:bg-zinc-900/40'
+        : 'h-full w-full bg-zinc-100/70 dark:bg-zinc-950'}
+    />
+  )
   return (
     <div ref={ref} className={dynamicHeight ? 'w-full' : 'h-full w-full'}>
-      {mounted ? (
-        <Component />
-      ) : (
-        <div
-          className={
-            dynamicHeight
-              ? 'min-h-[120px] w-full bg-zinc-100/60 dark:bg-zinc-900/40'
-              : 'h-full w-full bg-zinc-100/70 dark:bg-zinc-950'
-          }
-        />
-      )}
+      {mounted ? <MountedDemo key={effectId} entry={entry} placeholder={placeholder} /> : placeholder}
     </div>
   )
 })

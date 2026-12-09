@@ -81,8 +81,12 @@ function entryFor({ id, slug }) {
     return { componentName: primary.name, sourceType: 'boardui', exports }
   }
 
-  const demo = demos.get(id) ?? slugDemos.get(slug)
-  if (demo && ts.isCallExpression(demo) && demo.expression.getText() === 'createBoardUiDemo') {
+  const registration = demos.get(id) ?? slugDemos.get(slug)
+  const selector = registration && ts.isCallExpression(registration) && registration.arguments[0]
+  if (!selector || !ts.isArrowFunction(selector)) throw new Error(`Missing demo selector for ${slug}`)
+  const demo = selector.body
+  if (ts.isCallExpression(demo) && ts.isPropertyAccessExpression(demo.expression)
+    && demo.expression.name.text === 'createBoardUiDemo') {
     const preview = boardPreviews.properties.find((entry) => entry.name?.text === demo.arguments[0].text)
     if (!preview) throw new Error(`Missing BoardUI preview for ${slug}`)
     if (ts.isArrowFunction(preview.initializer)) {
@@ -95,7 +99,7 @@ function entryFor({ id, slug }) {
     }
   }
 
-  const symbol = demo && checker.getSymbolAtLocation(demo)
+  const symbol = checker.getSymbolAtLocation(demo)
   if (!symbol) throw new Error(`No registered source for ${id} (${slug})`)
   return { componentName: symbol.name, sourceType: 'demo', exports: [symbol] }
 }
