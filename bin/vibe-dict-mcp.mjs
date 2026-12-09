@@ -73,6 +73,11 @@ function requireAsset(slug) {
   return asset
 }
 
+function getAssetDetails({ slug }) {
+  const asset = requireAsset(slug)
+  return { ...asset, status: assetStatus(asset, libraryStore.read()) }
+}
+
 function readSnippet({ slug }) {
   try {
     const { componentName, sourceType, dependencies, code } = JSON.parse(
@@ -129,13 +134,13 @@ function pageSource(slug, code, pageBytes, cursor) {
 }
 
 function getAssetCode({ slug, pageBytes, cursor }) {
-  const asset = requireAsset(slug)
-  const status = assetStatus(asset, libraryStore.read())
+  const asset = getAssetDetails({ slug })
+  if (asset.status === 'deleted') throw new Error(`Source is banned by project curation: ${asset.slug}`)
   const source = readSnippet(asset) ?? readComponentSource(asset)
   if (pageBytes !== undefined || cursor !== undefined) {
-    return { ...asset, status, ...source, ...pageSource(asset.slug, source.code, pageBytes, cursor) }
+    return { ...asset, ...source, ...pageSource(asset.slug, source.code, pageBytes, cursor) }
   }
-  return { ...asset, status, ...source }
+  return { ...asset, ...source }
 }
 
 function toggleFavorite({ slug }) {
@@ -161,6 +166,7 @@ const pagination = {
   offset: { type: 'integer', minimum: 0, description: 'Number of filtered matches to skip in catalog order. Defaults to zero.' },
   limit: { type: 'integer', minimum: 1, description: 'Maximum matches to return. Omit to return all remaining matches.' },
 }
+const statusFilter = { type: 'string', enum: statuses, description: 'Defaults to all. Allowed includes favorites and excludes banned assets.' }
 
 const tools = [
   {
@@ -170,7 +176,7 @@ const tools = [
       category: describeString('Exact category ID, such as animation or boardui-ai-blocks.'),
       brand: describeString('Exact brand tag, such as apple, openai, google, aws, tencent, or linear.'),
       tag: describeString('Exact catalog tag, such as 视觉风格 or 表单.'),
-      status: { type: 'string', enum: statuses, description: 'Defaults to all. Allowed includes favorites and excludes banned assets.' },
+      status: statusFilter,
       ...pagination,
     }),
     handler: findAssets,
@@ -178,8 +184,14 @@ const tools = [
   {
     name: 'search_assets',
     description: 'Search names, slugs, descriptions, aliases, prompts, categories, brands, and tags. Results identify banned assets.',
-    inputSchema: inputSchema({ query: describeString('Space-separated terms across catalog fields, e.g. apple slider. Use #403 for an exact ID.'), ...pagination }, ['query']),
+    inputSchema: inputSchema({ query: describeString('Space-separated terms across catalog fields, e.g. apple slider. Use #403 for an exact ID.'), status: statusFilter, ...pagination }, ['query']),
     handler: findAssets,
+  },
+  {
+    name: 'get_asset_details',
+    description: 'Read a catalog entry, including its interaction hint, design prompt and current project status, without loading source.',
+    inputSchema: slugInput,
+    handler: getAssetDetails,
   },
   {
     name: 'get_design_system_prompt',
@@ -191,7 +203,7 @@ const tools = [
   },
   {
     name: 'get_asset_code',
-    description: 'Return metadata, curation status and source. Use pageBytes (e.g. 8192) for large components and pass page.nextCursor until null. With slug alone, code is the full source or null when unavailable.',
+    description: 'Return metadata and source for a permitted asset. Project bans are checked on each call. Use pageBytes (e.g. 8192) for large components and pass page.nextCursor until null. With slug alone, code is the full source or null when unavailable.',
     inputSchema: inputSchema({
       ...slugInput.properties,
       pageBytes: { type: 'integer', minimum: 4, description: 'Maximum UTF-8 bytes of code per page. The cursor remembers this budget.' },

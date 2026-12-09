@@ -110,7 +110,9 @@ CI 可运行 `vibe-dict audit --json`。每个已识别组件分别报告源码�
 }
 ```
 
-用 `list_assets` 按品牌列出资产，传入 `status: "allowed"` 可只看项目允许使用的组件。`search_assets` 按文本搜索并返回策展状态，`get_asset_code` 读取指定 slug 的源码。`get_design_system_prompt` 输出项目设计规则，`toggle_favorite` 和 `ban_asset` 写回同一份偏好文件。[Codex 配置示例和工具参数](README.md#vibe-dict-mcp-mcp-server)
+用 `list_assets` 按品牌列出资产，或用 `search_assets` 搜索文本。两个工具都可传入 `status: "allowed"`，仅在项目可用的组件中分页。`get_asset_details` 按 slug 读取词条、交互说明、实现提示词和当前策展状态，无需加载源码。`get_asset_code` 读取完整源码或单页源码，每次调用都会检查项目黑名单。组件被拉黑后，用已有游标继续读取也会返回工具错误。
+
+`get_design_system_prompt` 输出项目设计规则，`toggle_favorite` 和 `ban_asset` 写回同一份偏好文件。[Codex 配置示例和工具参数](README.md#vibe-dict-mcp-mcp-server)
 
 ## 从演示到源码
 

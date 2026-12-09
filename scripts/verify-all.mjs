@@ -338,6 +338,10 @@ function checkSourcePages(mcp, installedSnippets) {
     return chunks.length
   }
   const count = reconstruct(snippet.code, 8192)
+  const details = mcp('get_asset_details', { slug }).content[0].text
+  const full = mcp('get_asset_code', { slug }).content[0].text
+  assert.deepEqual(JSON.parse(details), { ...effects.find(asset => asset.slug === slug), status: 'allowed' })
+  console.log(`MCP ${slug} details: ${Buffer.byteLength(details)} bytes; full source response: ${Buffer.byteLength(full)} bytes.`)
   const cursor = get({ pageBytes: 8192 }).page.nextCursor
   assert.deepEqual(get({ cursor }), get({ cursor }), 'Retry returned different source')
   const fails = (args, pattern) => {
@@ -356,6 +360,53 @@ function checkSourcePages(mcp, installedSnippets) {
   assert.equal(get({}).page, undefined)
   fs.writeFileSync(file, original)
   console.log(`MCP reconstructed ${slug} (${Buffer.byteLength(snippet.code)} bytes in ${count} pages) and preserved UTF-8 boundaries.`)
+}
+
+function checkMcpAssetAccess({ project, nested, run }) {
+  const prefs = path.join(project, 'mcp-access.json')
+  const call = (name, args) => ({ name, arguments: args })
+  function session(calls) {
+    const input = calls.map((params, id) => JSON.stringify({ jsonrpc: '2.0', id, method: 'tools/call', params })).join('\n')
+    const output = run('vibe-dict-mcp.mjs', [], input + '\n', nested, prefs)
+    const replies = output.trimEnd().split('\n').map(line => JSON.parse(line))
+    assert.deepEqual(replies.map(r => r.id), calls.map((_, i) => i))
+    return replies.map(r => r.result)
+  }
+  function assertBanned(reply, slug) {
+    assert.deepEqual(reply, { isError: true, content: [{ type: 'text', text: `Source is banned by project curation: ${slug}` }] })
+  }
+  const allBanned = JSON.stringify({ favorites: effects.map(a => a.id), deleted: effects.map(a => a.slug) })
+  fs.writeFileSync(prefs, allBanned)
+  const replies = session(effects.flatMap(({ slug }) => [
+    call('get_asset_details', { slug }), call('get_asset_code', { slug }),
+  ]))
+  for (const [i, asset] of effects.entries()) {
+    assert.deepEqual(JSON.parse(replies[2 * i].content[0].text), { ...asset, status: 'deleted' })
+    assertBanned(replies[2 * i + 1], asset.slug)
+  }
+  assert.equal(read(prefs), allBanned)
+
+  const slug = 'case-apple-control-center'
+  fs.writeFileSync(prefs, JSON.stringify({ favorites: [slug], deleted: [] }))
+  const [first] = session([call('get_asset_code', { slug, pageBytes: 128 })])
+  const page = JSON.parse(first.content[0].text)
+  const cursor = page.page.nextCursor
+  assert.ok(cursor)
+  const [favorite, ban, blocked, blockedResume, restore, resumed] = session([
+    call('get_asset_details', { slug }), call('ban_asset', { slug }),
+    call('get_asset_code', { slug, pageBytes: 128 }), call('get_asset_code', { slug, cursor }),
+    call('curate_assets', { changes: [{ slug, to: 'allowed' }] }), call('get_asset_code', { slug, cursor }),
+  ])
+  assert.equal(JSON.parse(favorite.content[0].text).status, 'favorite')
+  assert.equal(JSON.parse(ban.content[0].text).status, 'deleted')
+  assertBanned(blocked, slug)
+  assertBanned(blockedResume, slug)
+  assert.equal(JSON.parse(restore.content[0].text).changed, 1)
+  const next = JSON.parse(resumed.content[0].text)
+  assert.equal(next.status, 'allowed')
+  assert.equal(next.page.offset, Buffer.byteLength(page.code))
+  assert.ok(readJson(path.join(snippetsDir, slug + '.json')).code.startsWith(page.code + next.code))
+  console.log(`Verified metadata and project bans for all ${effects.length} assets, including MCP cursor access after a ban and restoration.`)
 }
 
 function checkBatchCuration({ project, nested, run, mcp }) {
@@ -443,6 +494,7 @@ function checkTools(temp, galleryRules) {
     return JSON.parse(run('vibe-dict-mcp.mjs', [], JSON.stringify(request) + '\n', nested, override)).result
   }
   const board = JSON.parse(cli('show', '159'))
+  checkMcpAssetAccess({ project, nested, run })
   checkExportKit({ project, nested, run, installedSnippets, galleryRules })
   checkInstalledAudit({ checkout, project, nested, run, mcp })
   checkBatchCuration({ project, nested, run, mcp })
@@ -569,6 +621,7 @@ function checkTools(temp, galleryRules) {
   const [hello, list, source, favorite] = replies.map((msg) => msg.result)
   assert.equal(hello.protocolVersion, '2025-03-26')
   assert.ok(list.tools.some((tool) => tool.name === 'get_asset_code'))
+  assert.equal(list.tools.find(tool => tool.name === 'get_asset_details').annotations.readOnlyHint, true)
   const batch = list.tools.find(tool => tool.name === 'curate_assets')
   assert.equal(batch.annotations.idempotentHint, true)
   assert.deepEqual(batch.inputSchema.properties.changes.items.required, ['slug', 'to'])
@@ -586,6 +639,10 @@ function checkTools(temp, galleryRules) {
   assert.deepEqual(cliList('--search', 'apple #403'), [])
   assert.equal(mcpRows('search_assets', { query: 'apple #403' })[0].status, 'deleted')
   assert.equal(mcpRows('search_assets', { query: slug })[0].status, 'deleted')
+  const appleAllowed = mcpRows('search_assets', { query: 'apple' }).filter(row => row.status !== 'deleted')
+  assert.deepEqual(mcpRows('search_assets', { query: 'apple', status: 'allowed', ...page }), appleAllowed.slice(page.offset, page.offset + page.limit))
+  assert.deepEqual(mcpRows('search_assets', { query: slug, status: 'allowed' }), [])
+  assert.equal(mcpRows('search_assets', { query: slug, status: 'deleted' })[0].slug, slug)
   assert.deepEqual(ids(mcpRows('list_assets', { status: 'allowed' })), ids(effects.filter((asset) => asset.id !== id)))
   assert.throws(() => cli('add', slug, '--out', 'blocked', '--force'), /已被用户拉黑/)
   assert.ok(!fs.existsSync(path.join(nested, 'blocked')))

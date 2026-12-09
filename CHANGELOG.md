@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- MCP clients can filter search results by curation status and read a component’s design prompt with `get_asset_details`. Project bans now block both full source reads and subsequent pages from an existing cursor.
+
 - Gallery cards link to shareable Preview and Code tabs. Direct links respect local bans, and browser Back returns to the filtered gallery.
 
 - Expanded gallery previews support desktop and mobile browser widths and retain interaction state across width and Code tab changes.

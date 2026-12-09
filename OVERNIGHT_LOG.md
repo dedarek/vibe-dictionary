@@ -79,3 +79,6 @@ All 389 snippets matched regeneration. Registry, standalone TSX, offline CLI/MCP
 Iteration 28 — All 389 gallery cards now have shareable Preview and Code links. Back restores the previous filters and keyboard focus.
 Apple Control Center passed desktop light and mobile dark checks. On the Pages build, its Code link fetched one snippet, and a project ban prevented both the source fetch and the preview.
 All 778 routes, snippet regeneration, standalone TSX, offline CLI/MCP, TypeScript, production and Pages builds passed. Stats: 389 allowed, 0 favorites, 0 banned.
+Iteration 29 — MCP search now filters by project status. Reading Chat Starter with get_asset_details returns its design prompt in 552 bytes of metadata, versus 562,579 bytes with source.
+All 389 banned assets remained inspectable and returned zero source bytes. The Apple Control Center cursor stopped at the ban and resumed at the same offset after restoration.
+All 389 snippets matched regeneration. Registry, standalone TSX, offline CLI/MCP, TypeScript, production build and stats passed (389 allowed, 0 favorites, 0 banned).

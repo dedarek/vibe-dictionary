@@ -152,9 +152,10 @@ args = ["/absolute/path/to/vibe-dictionary/bin/vibe-dict-mcp.mjs"]
 | Tool | Arguments and result |
 | --- | --- |
 | `list_assets` | Filter by `category`, `brand`, `tag`, or `status`, then page with optional `offset` and `limit`. Status defaults to `all` and accepts `favorite`, `allowed`, or `deleted`. `allowed` includes favorites. |
-| `search_assets` | `query` searches catalog text and returns matches with their curation status, including bans. Use optional `offset` and `limit` to page through matches. |
+| `search_assets` | Search catalog text with `query`. The optional `status` filter works like `list_assets` and applies before `offset` and `limit`. |
+| `get_asset_details` | Pass a `slug` to read the catalog entry, interaction hint, implementation prompt and current project status. This reads only the catalog and preferences, including for banned assets. |
 | `get_design_system_prompt` | Pass `{"format":"compact"}` for the gallery’s Markdown rules. Omit `format` or use `"full"` to list all allowed entries as well. |
-| `get_asset_code` | `slug` returns metadata, `vibePrompt`, and full source when available. Supply `pageBytes` for a source page or `cursor` to resume. |
+| `get_asset_code` | For an allowed or favorite `slug`, read metadata and full source when available. Supply `pageBytes` for a source page or `cursor` to resume. A project ban returns a tool error on both full and paged reads. |
 | `curate_assets` | Set one or more explicit target statuses in a single write. Pass the same `changes` array as CLI `curate`. |
 | `toggle_favorite` | `slug` adds or removes a favorite. Use `curate_assets` with `to: "allowed"` to restore a banned asset first. |
 | `ban_asset` | `slug` bans an asset, removes its favorite status, and saves the change. |
