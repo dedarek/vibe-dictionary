@@ -288,7 +288,7 @@ const tools = [
     description: 'Apply a changes list from vibe-dict diff or supply one change per slug in an atomic batch. An empty list makes no changes. Replaying the same targets skips already applied changes. Use from to detect conflicting edits.',
     inputSchema: batchInput,
     annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: true },
-    handler: libraryStore.curate,
+    handler: ({ changes, includeUndo }) => libraryStore.curate({ changes }, includeUndo),
   },
   {
     name: 'toggle_favorite',

@@ -1071,6 +1071,7 @@ function checkCurationCommands({ project, nested, run }) {
     const plan = cli(command, ...inputs, '--dry-run')
     assert.deepEqual(plan, { changes: rows.map(([asset, from, to]) => ({ slug: asset.slug, from, to })) })
     assert.deepEqual(cli(command, '--from', shortlist, '--dry-run'), plan)
+    assert.throws(() => cli(command, ...inputs, '--dry-run', '--print-undo'), /--print-undo/)
     for (const args of [[...inputs, '--dryrun'], [...inputs, 'missing-slug'], [], [a.slug, '--from', shortlist], ['--from', shortlist, '--from', shortlist]]) {
       assert.throws(() => cli(command, ...args), error => error.status === 1 && !!JSON.parse(error.stdout).error)
     }
@@ -1093,6 +1094,14 @@ function checkCurationCommands({ project, nested, run }) {
     assert.deepEqual(piped, report)
     assert.deepEqual(readJson(file).favorites, applied.favorites)
     assert.deepEqual(readJson(file).deleted, applied.deleted)
+    fs.writeFileSync(file, seed)
+    const undo = cli(command, '--from', shortlist, '--print-undo')
+    assert.deepEqual(undo.changes, rows.map(([asset, from, to]) => ({ slug: asset.slug, from: to, to: from })))
+    assert.deepEqual(cli(command, ...inputs, '--print-undo'), { changes: [] })
+    const redo = run('vibe-dict.mjs', ['curate', '-', '--print-undo'], JSON.stringify(undo), nested, file)
+    assert.deepEqual(JSON.parse(redo), plan)
+    assert.deepEqual(readJson(file).favorites, [b.id])
+    assert.deepEqual(readJson(file).deleted, [a.id])
   }
   console.log('All four curation commands passed read-only previews, mixed ID/slug batches, invalid input, guarded plan replay and no-op timestamp checks.')
 }
@@ -1189,6 +1198,29 @@ function checkBatchCuration({ project, nested, run, mcp }) {
   assert.equal(read(file), before)
   fs.unlinkSync(file + '.lock')
   console.log(`Installed CLI/MCP passed atomic batches across all ${effects.length} assets, including replay, conflict and rollback checks.`)
+
+  // One asset is already banned when the agent applies the batch. Its next
+  // edit belongs to the user and must survive undoing the agent's changes.
+  fs.writeFileSync(file, JSON.stringify({ favorites: [second.id], deleted: [first.id], label: seed.label }))
+  const banAll = { changes: effects.map(({ slug }) => ({ slug, to: 'deleted' })), includeUndo: true }
+  const applied = JSON.parse(call(banAll).content[0].text)
+  assert.equal(applied.changed, effects.length - 1)
+  assert.deepEqual(applied.undo.changes, effects.slice(1).map(({ slug, id }) => ({
+    slug, from: 'deleted', to: id === second.id ? 'favorite' : 'allowed',
+  })))
+  assert.deepEqual(JSON.parse(call(banAll).content[0].text).undo, { changes: [] })
+  const last = effects.at(-1)
+  cli({ changes: [first, last].map(({ slug }) => ({ slug, to: 'favorite' })) })
+  const conflicted = read(file)
+  assert.throws(() => cli(applied.undo), error => error.status === 1 && JSON.parse(error.stdout).error.includes(last.slug))
+  assert.equal(read(file), conflicted)
+  cli({ changes: [{ slug: last.slug, to: 'deleted' }] })
+  assert.equal(cli(applied.undo).changed, applied.changed)
+  assert.deepEqual(new Set(readJson(file).favorites), new Set([first.id, second.id]))
+  assert.deepEqual(readJson(file).deleted, [])
+  assert.equal(readJson(file).label, seed.label)
+  assert.equal(JSON.parse(call(applied.undo).content[0].text).changed, 0)
+  console.log(`Undid ${applied.changed} actual edits from a ${effects.length}-asset MCP batch through the CLI, preserving a later favorite and rejecting a conflicting undo atomically.`)
 }
 
 function checkCurationDiff({ project, nested, run, mcp, backup }) {

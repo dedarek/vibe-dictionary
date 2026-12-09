@@ -141,12 +141,13 @@ function printHelp() {
   vibe-dict audit [--out <dir>] [--require-kit <dir|file.zip|file.tgz>] [--require-from <file|->] [--require-favorites] [--exact] [--require-notices] [--package-json <file>] [--json]
                                        检查已安装组件、许可和依赖；--exact 也检查指定清单以外的顶层 TSX
   vibe-dict diff <library.json|-> [--json]  对比项目与目标策展，生成可应用的变更清单
-  vibe-dict curate <file|-> [--json]    从 JSON 文件或标准输入一次设置多个资产的状态
+  vibe-dict curate <file|-> [--print-undo] [--json]    从 JSON 文件或标准输入一次设置多个资产的状态
   vibe-dict favorite <id-or-slug...>    收藏效果
   vibe-dict unfavorite <id-or-slug...>  取消收藏
   vibe-dict delete <id-or-slug...>      删除并拉黑效果（Agent 严禁使用）
   vibe-dict restore <id-or-slug...>     从黑名单恢复
                                        以上四条命令均可用 --from <file|-> 读取 slug 清单。用 --dry-run --json 预览，再交给 curate。
+                                       执行时可用 --print-undo 输出撤销清单，交给 curate 即可恢复本次更改。
 `)
 }
 
@@ -318,19 +319,21 @@ function main(args) {
 
   if (cmd === 'curate') {
     const [, file, ...flags] = args
-    if (!file || file.startsWith('--') || flags.some(flag => flag !== '--json')) {
-      throw new Error('用法: vibe-dict curate <file|-> [--json]')
+    if (!file || file.startsWith('--') || flags.some(flag => !['--json', '--print-undo'].includes(flag))) {
+      throw new Error('用法: vibe-dict curate <file|-> [--print-undo] [--json]')
     }
     const input = fs.readFileSync(file === '-' ? 0 : file, 'utf8')
-    const report = store.curate(JSON.parse(input))
-    if (hasFlag('--json')) console.log(JSON.stringify(report))
+    const report = store.curate(JSON.parse(input), hasFlag('--print-undo'))
+    if (report.undo) console.log(JSON.stringify(report.undo, null, 2))
+    else if (hasFlag('--json')) console.log(JSON.stringify(report))
     else console.log(`已更改 ${report.changed} 项，${report.unchanged} 项已是目标状态 · ${report.preferencesFile}`)
     return 0
   }
 
   if (curationCommands.includes(cmd)) {
     const { positionals, values } = parseArgs({ args: args.slice(1), allowPositionals: true,
-      options: { from: { type: 'string', multiple: true }, 'dry-run': { type: 'boolean' }, json: { type: 'boolean' } } })
+      options: { from: { type: 'string', multiple: true }, 'dry-run': { type: 'boolean' }, 'print-undo': { type: 'boolean' }, json: { type: 'boolean' } } })
+    if (values['dry-run'] && values['print-undo']) throw new Error('--print-undo 仅用于实际写入，不能与 --dry-run 同用')
     const from = shortlistArgument(values.from)
     if (from && positionals.length) throw new Error('--from 与位置参数不能同时使用')
     if (!from && !positionals.length) throw new Error(`用法: vibe-dict ${cmd} <id-or-slug... | --from <file|->> [--dry-run] [--json]`)
@@ -351,11 +354,12 @@ function main(args) {
     }
     const saved = store.update(library => {
       const changes = changesFor(library)
-      applyBatch(library, changes)
-      return { changed: changes.length, unchanged: assets.length - changes.length,
+      const result = applyBatch(library, changes, values['print-undo'])
+      return { ...result, unchanged: assets.length - changes.length,
         favorites: library.favorites.size, banned: library.deleted.size }
     }, result => result.changed > 0)
-    if (values.json) console.log(JSON.stringify(saved))
+    if (saved.undo) console.log(JSON.stringify(saved.undo, null, 2))
+    else if (values.json) console.log(JSON.stringify(saved))
     else {
       const [first] = assets
       const target = assets.length === 1 ? `#${first.id} ${first.name}` : `${saved.changed} 项，${saved.unchanged} 项保持原状`

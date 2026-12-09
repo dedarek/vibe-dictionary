@@ -11,7 +11,10 @@ const row = {
 }
 export const batchInput = {
   type: 'object', required: ['changes'], additionalProperties: false,
-  properties: { changes: { type: 'array', items: row } },
+  properties: {
+    changes: { type: 'array', items: row },
+    includeUndo: { type: 'boolean', description: 'Include an undo object for just the changes made by this call. Pass that object to curate_assets to restore their previous statuses.' },
+  },
 }
 
 export function selectionChanges(effects, current, targetStatus) {
@@ -44,19 +47,21 @@ export function prepareBatch(input, bySlug) {
   })
 }
 
-export function applyBatch(library, changes) {
+export function applyBatch(library, changes, includeUndo = false) {
   let changed = 0
+  const undo = includeUndo ? { changes: [] } : undefined
   for (const { asset, from, to } of changes) {
     const current = assetStatus(asset, library)
     if (current === to) continue
     if (from !== undefined && from !== current) {
       throw new Error(`Curation conflict for ${asset.slug}: expected ${from}, found ${current}.`)
     }
+    undo?.changes.push({ slug: asset.slug, from: to, to: current })
     library.favorites.delete(asset.id)
     library.deleted.delete(asset.id)
     if (to === 'favorite') library.favorites.add(asset.id)
     if (to === 'deleted') library.deleted.add(asset.id)
     changed++
   }
-  return { changed, unchanged: changes.length - changed }
+  return { changed, unchanged: changes.length - changed, ...(undo && { undo }) }
 }

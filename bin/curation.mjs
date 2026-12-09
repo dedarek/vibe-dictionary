@@ -119,9 +119,9 @@ export function createCurationStore(checkout, bySlug) {
       })
     },
     update,
-    curate(input) {
+    curate(input, includeUndo = false) {
       const changes = prepareBatch(input, bySlug)
-      return update(library => applyBatch(library, changes), result => result.changed > 0)
+      return update(library => applyBatch(library, changes, includeUndo), result => result.changed > 0)
     },
   }
 }

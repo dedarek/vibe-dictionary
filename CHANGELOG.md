@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add `--print-undo` to a CLI curation batch or request `includeUndo` from MCP `curate_assets` to receive a plan that restores just the statuses changed by that call.
+
 - `vibe-dict list --status deleted` lists project bans. Pass a filtered shortlist to `favorite`, `unfavorite`, `delete`, or `restore` with `--from <file|->`. Use `--dry-run --json` to review the changes before applying them with `curate`.
 
 - `favorite`, `unfavorite`, `delete` and `restore` now apply multiple IDs or slugs atomically. Previously these commands ignored trailing arguments and could write preferences during a requested dry run. Use `--dry-run --json` to produce a reviewable plan for `vibe-dict curate`.

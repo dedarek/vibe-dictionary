@@ -349,6 +349,15 @@ To curate several assets together, save the following JSON as `changes.json` and
 
 Each slug may appear once. Set `to` to `favorite`, `deleted` (banned), or `allowed` (clears a favorite or ban). Include `from` to check a previously observed status before changing it. An entry already at its target counts as unchanged. An invalid entry or conflicting status cancels the entire batch. The result gives the changed and unchanged counts and the active preferences path. Replaying a completed batch preserves the file timestamp.
 
+To apply a batch and keep a way back, save the undo plan to a fresh file. Run the second command in the same project when you want to restore the previous statuses.
+
+```sh
+vibe-dict curate changes.json --print-undo > undo.json
+vibe-dict curate undo.json
+```
+
+`favorite`, `unfavorite`, `delete`, and `restore` also accept `--print-undo`. The plan contains only entries changed by that invocation. Undo skips an entry already restored and rejects the whole batch if an entry has moved to a third status. For MCP, pass `"includeUndo": true` to `curate_assets` and save the response’s `undo` object.
+
 Run `vibe-dict doctor` from the consumer project to see which preferences file the tools will read. It checks that file, catalog IDs and slugs, and the dependency index. It also compares every packaged snippet (TSX and metadata) and all three license notices with the SHA-256 manifest shipped in the archive. Exit status 0 means all checks passed. On status 1, `doctor --json` lists the affected paths and reasons in `issues`. The check is read-only. For a damaged installation, reinstall from the original archive. In a source checkout, run `node scripts/generate-snippets.mjs` after intentional source changes, then use `npm run verify` to check freshness and compile the exports.
 
 The CLI and MCP use the same lookup order. An explicit `VIBE_LIBRARY_PATH` takes priority, followed by the nearest `vibe-library.json` in the working directory or its ancestors, then an existing library in the dictionary checkout. A fresh archive starts with empty preferences. Its first edit creates the file beside the nearest project `package.json`, or in the working directory when there is no project manifest. For a desktop MCP client with a different working directory, set `VIBE_LIBRARY_PATH` to the project's absolute file path in the server environment. The catalog and snippets come from the installed dictionary.

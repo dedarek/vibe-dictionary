@@ -302,6 +302,15 @@ vibe-dict curate restore-plan.json
 
 每个 slug 只写一次。`to` 可填 `favorite`（收藏）、`deleted`（拉黑）或 `allowed`（清除收藏和拉黑）。可选的 `from` 用来核对上次看到的状态。已达到目标的条目会跳过，其余条目只要有一项发生冲突或输入无效，整批都保留原状。结果返回实际改动数、已达目标数和偏好文件路径。重复提交同一批次会保留文件时间戳。
 
+执行时加上 `--print-undo`，将撤销清单存到一个新文件。之后要恢复原状态，在同一项目运行第二条命令。
+
+```sh
+vibe-dict curate changes.json --print-undo > undo.json
+vibe-dict curate undo.json
+```
+
+`favorite`、`unfavorite`、`delete` 和 `restore` 也支持 `--print-undo`。清单只包含本次实际改动的组件。撤销时会跳过已经恢复的组件，遇到转为第三种状态的组件则整批停止。通过 MCP 调用 `curate_assets` 时传入 `"includeUndo": true`，保存结果中的 `undo` 对象即可。
+
 ## 接入 MCP
 
 在支持 MCP 提示词的客户端里，选择 **design-system** 可插入与 `vibe-dict prompt --compact` 相同的项目规则。选择 **implement-component**，输入 `case-apple-control-center` 等 slug，即可取得设计规格、要验证的交互和源码 URI。客户端支持参数补全时，也可按名称、品牌、标签或编号（如 `#403`）查找组件。补全和读取每次都检查当前项目的禁用项。
