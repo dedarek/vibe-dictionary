@@ -214,3 +214,6 @@ Snippet sync, TypeScript, production build and Pages checks passed. Stats: 404 a
 Iteration 73 — MCP get_install_manifest accepts includeIntegrity to return the byte count and SHA-256 of each destination file in embedded or shared media mode.
 A clean 428-file shared install needed zero resource reads. Two same-length edits and one missing image required three reads to repair and passed audit.
 All 404 snippets, TypeScript, production build and Pages checks passed. Stats: 404 allowed, 0 favorites, 0 banned.
+Iteration 74 — MCP read_resource lets tool-only clients download TSX, shared images and license notices in resumable pages of 8192 bytes by default.
+A tool-only install of three components reproduced all 12 CLI files byte for byte and passed audit. Resuming after a ban, a package edit or a rules change returned an error.
+All 404 snippets, TypeScript, production build and Pages checks passed. Stats: 404 allowed, 0 favorites, 0 banned.

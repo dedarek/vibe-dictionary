@@ -5,7 +5,7 @@ import { createCurationStore } from './curation.mjs'
 import { batchInput } from './curation-batch.mjs'
 import { compactRules, selectedAssets } from './curation-rules.mjs'
 import { listPresets, usePreset } from './presets.mjs'
-import { componentMediaUri, componentSourceUri, createProjectResources, noticeReference, readMcpSnippet, ResourceError } from './mcp-resources.mjs'
+import { componentMediaUri, componentSourceUri, contentPage, createProjectResources, noticeReference, readMcpSnippet, ResourceError } from './mcp-resources.mjs'
 import { componentBasename } from './component-source.mjs'
 import { integrityFile, readIntegrityManifest, readVerifiedAsset, sha256 } from './asset-integrity.mjs'
 import { resolveShortlist } from './shortlist.mjs'
@@ -82,35 +82,6 @@ function getAssetDetails({ slug }) {
   return { ...asset, status: assetStatus(asset, libraryStore.read()) }
 }
 
-function pageSource(slug, code, pageBytes, cursor) {
-  if (typeof code !== 'string') throw new Error(`No source available to page for ${slug}.`)
-  const bytes = Buffer.from(code, 'utf8')
-  const digest = sha256(bytes)
-  let offset = 0
-  if (cursor !== undefined) {
-    const parts = /^([a-z0-9-]+):([a-f0-9]{64}):([1-9]\d*):([1-9]\d*)$/.exec(cursor)
-    if (!parts || parts[1] !== slug) throw new Error(`Invalid source cursor for ${slug}.`)
-    if (parts[2] !== digest) throw new Error('Source changed. Restart without the cursor.')
-    offset = Number(parts[3])
-    pageBytes ??= Number(parts[4])
-    if (offset >= bytes.length || (bytes[offset] & 0xc0) === 0x80 ||
-        !Number.isSafeInteger(Number(parts[4])) || Number(parts[4]) < 4) {
-      throw new Error(`Invalid source cursor for ${slug}.`)
-    }
-  }
-
-  let end = Math.min(bytes.length, offset + pageBytes)
-  // Keep a UTF-8 scalar intact even when the requested cut falls inside it.
-  while (end < bytes.length && (bytes[end] & 0xc0) === 0x80) end--
-  return {
-    code: bytes.toString('utf8', offset, end),
-    page: {
-      offset, totalBytes: bytes.length,
-      nextCursor: end < bytes.length ? `${slug}:${digest}:${end}:${pageBytes}` : null,
-    },
-  }
-}
-
 function imageReference(slug, file, bytes) {
   return { file, uri: componentMediaUri(slug, file), mimeType: mediaMimeType(file), bytes: bytes.length }
 }
@@ -136,9 +107,9 @@ function getAssetCode({ slug, pageBytes, cursor, mediaMode }) {
   const notices = componentNotices(snippet).map(noticeReference)
   const result = { ...asset, ...source, notices }
   if (pageBytes !== undefined || cursor !== undefined) {
-    const part = pageSource(asset.slug, source.code, pageBytes, sharedCursor ? cursor.slice(sharedPrefix.length) : cursor)
-    if (shared && part.page.nextCursor) part.page.nextCursor = sharedPrefix + part.page.nextCursor
-    return { ...result, ...part }
+    const { chunk, page } = contentPage(asset.slug, source.code, pageBytes, sharedCursor ? cursor.slice(sharedPrefix.length) : cursor)
+    if (shared && page.nextCursor) page.nextCursor = sharedPrefix + page.nextCursor
+    return { ...result, code: chunk.toString('utf8'), page }
   }
   return result
 }
@@ -270,7 +241,7 @@ const tools = [
   },
   {
     name: 'get_install_manifest',
-    description: 'Plan an install for a shortlist from list_assets or search_assets. Returns TSX filenames, named exports, package names and license notices. Read each component and notice URI with resources/read and save its text at file relative to the component directory. With shared images, also decode each media resource blob from base64 and save it at file under the same directory. Checks current bans and package integrity. Writes no files.',
+    description: 'Plan an install for a shortlist from list_assets or search_assets. Returns TSX filenames, named exports, package names and license notices. Read each URI with resources/read or the read_resource tool. Save component and notice text at file relative to the component directory. With shared images, also decode each media resource blob from base64 and save it at file under the same directory. Checks current bans and package integrity. Writes no files.',
     inputSchema: inputSchema({
       assets: { type: 'array', items: { type: 'object', properties: slugInput.properties, required: ['slug'] },
         description: 'Catalog rows containing slug. Keeps the first occurrence in shortlist order. Extra row fields are ignored.' },
@@ -278,6 +249,16 @@ const tools = [
       includeIntegrity: { type: 'boolean', description: 'Include bytes and sha256 for every destination file. Compare with local files to skip matching downloads. Hash UTF-8 text or decoded image bytes.' },
     }, ['assets']),
     handler: getInstallManifest,
+  },
+  {
+    name: 'read_resource',
+    description: 'Read a Vibe resource by URI, including files from get_install_manifest. Append each text page as UTF-8 or decode each blob page separately from base64. Repeat with the same URI and page.nextCursor until null.',
+    inputSchema: inputSchema({
+      uri: describeString('Exact vibe:// URI from a manifest or resource listing.'),
+      pageBytes: { type: 'integer', minimum: 4, description: 'Maximum file bytes per page before encoding. Defaults to 8192 on the first read.' },
+      cursor: describeString('Previous page.nextCursor for this URI. Retains the page size.'),
+    }, ['uri']),
+    handler: resourceMethods.readPage,
   },
   {
     name: 'get_asset_code',

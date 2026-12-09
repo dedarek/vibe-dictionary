@@ -1,4 +1,4 @@
-import { readVerifiedAsset } from './asset-integrity.mjs'
+import { readVerifiedAsset, sha256 } from './asset-integrity.mjs'
 import { readComponentSnippet } from './add-component.mjs'
 import { allComponentNotices } from './component-notices.mjs'
 import { compactRules, selectedAssets } from './curation-rules.mjs'
@@ -44,6 +44,36 @@ export class ResourceError extends Error {
   }
 }
 
+export function contentPage(key, content, pageBytes, cursor) {
+  const text = typeof content === 'string'
+  const bytes = text ? Buffer.from(content) : content
+  const digest = sha256(bytes)
+  let offset = 0
+  if (cursor !== undefined) {
+    const parts = /^(.+):([a-f0-9]{64}):([1-9]\d*):([1-9]\d*)$/.exec(cursor)
+    if (!parts || parts[1] !== key) throw new Error(`Invalid source cursor for ${key}.`)
+    if (parts[2] !== digest) throw new Error('Source changed. Restart without the cursor.')
+    offset = Number(parts[3])
+    pageBytes ??= Number(parts[4])
+    if (offset >= bytes.length || (text && (bytes[offset] & 0xc0) === 0x80) ||
+        !Number.isSafeInteger(Number(parts[4])) || Number(parts[4]) < 4) {
+      throw new Error(`Invalid source cursor for ${key}.`)
+    }
+  }
+
+  pageBytes ??= 8192
+  let end = Math.min(bytes.length, offset + pageBytes)
+  // Keep a UTF-8 scalar intact even when the requested cut falls inside it.
+  while (text && end < bytes.length && (bytes[end] & 0xc0) === 0x80) end--
+  return {
+    chunk: bytes.subarray(offset, end),
+    page: {
+      offset, totalBytes: bytes.length,
+      nextCursor: end < bytes.length ? `${key}:${digest}:${end}:${pageBytes}` : null,
+    },
+  }
+}
+
 export function readMcpSnippet(root, slug, digests) {
   return readComponentSnippet(root, slug, digests)
 }
@@ -75,17 +105,17 @@ export function createProjectResources(root, effects, store) {
     return { resources }
   }
 
-  function read({ uri }) {
+  function resourceContent(uri) {
     if (typeof uri !== 'string' || !uri.trim()) throw new ResourceError(-32602, 'Expected a resource URI.')
     const licenseSource = licenseSources.get(uri)
     if (licenseSource) {
       const text = readVerifiedAsset(root, licenseSource).toString('utf8')
-      return { contents: [{ uri, mimeType: license.mimeType, text }] }
+      return { mimeType: license.mimeType, content: text }
     }
     const library = store.read()
     if (uri === rules.uri) {
       const text = compactRules(selectedAssets(effects, library.favorites, library.deleted))
-      return { contents: [{ uri, mimeType: rules.mimeType, text }] }
+      return { mimeType: rules.mimeType, content: text }
     }
     const media = /^vibe:\/\/components\/([a-z0-9-]+)\/(media\/[a-f0-9]{64}\.[a-z]+)$/.exec(uri)
     const sharedInstall = /^vibe:\/\/components\/([a-z0-9-]+)\.tsx\?media=shared$/.exec(uri)
@@ -98,10 +128,10 @@ export function createProjectResources(root, effects, store) {
       const file = media[2]
       const bytes = withSharedMedia(code).media.get(file)
       if (!bytes) throw new ResourceError(-32002, 'Image unavailable for this component.')
-      return { contents: [{ uri, mimeType: mediaMimeType(file), blob: bytes.toString('base64') }] }
+      return { mimeType: mediaMimeType(file), content: bytes }
     }
     const text = sharedInstall ? withSharedMedia(code, '.').code : code
-    return { contents: [{ uri, mimeType: source.mimeType, text }] }
+    return { mimeType: source.mimeType, content: text }
   }
 
   return {
@@ -110,6 +140,16 @@ export function createProjectResources(root, effects, store) {
       if (cursor !== undefined) throw new ResourceError(-32602, 'Invalid resource template list cursor.')
       return { resourceTemplates: [source, image, license, sharedInstallSource] }
     },
-    'resources/read': read,
+    'resources/read': ({ uri }) => {
+      const { mimeType, content } = resourceContent(uri)
+      const data = typeof content === 'string' ? { text: content } : { blob: content.toString('base64') }
+      return { contents: [{ uri, mimeType, ...data }] }
+    },
+    readPage({ uri, pageBytes, cursor }) {
+      const { mimeType, content } = resourceContent(uri)
+      const { chunk, page } = contentPage(uri, content, pageBytes, cursor)
+      const data = typeof content === 'string' ? { text: chunk.toString('utf8') } : { blob: chunk.toString('base64') }
+      return { uri, mimeType, ...data, page }
+    },
   }
 }

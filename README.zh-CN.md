@@ -220,6 +220,8 @@ CI 可运行 `vibe-dict audit --json`。每个已识别组件分别报告源码�
 
 批量安装时，在 `assets` 同级传入 `"mediaMode":"shared"`，清单的 `media` 数组会按图片内容去重。读取每个图片 URI，将 `contents[0].blob` 按 base64 解码，保存到组件目录下对应的 `file`。从同一份清单的组件 URI 读取 TSX，源码里的 `./media/` 路径与 `vibe-dict add --shared-media` 一致。
 
+只开放工具调用的 MCP 客户端可以用 `read_resource` 读取清单中的任意文件。例如，传入 `{"uri":"vibe://components/masonry-layout.tsx?media=shared"}`，将每页 `text` 按 UTF-8 依次写入。读取图片时，逐页解码 base64 字段 `blob`，再拼接解码后的字节。下一次调用沿用同一 `uri`，把返回的 `page.nextCursor` 传给 `cursor`，直到它为 `null`。每页默认读取 8192 个文件字节，首次调用可用 `pageBytes` 调整，最小值为 4。每页都会核对当前权限和文件内容。文件在读取期间更新时，重新获取清单，从第一页开始读取并核对摘要。
+
 增量安装时，给 `get_install_manifest` 传入 `"includeIntegrity":true`。每个组件、许可和共享图片都会带有目标文件的字节数 `bytes` 与小写十六进制摘要 `sha256`。本地文件匹配即可跳过。遇到缺失或有改动的文件，再读取对应 URI，按 UTF-8 文本或 base64 解码后的图片字节核对后保存。组件摘要对应本次所选图片模式下的 TSX。
 
 MCP 每次读取源码、续读分页或提取图片时，都会用离线包的 SHA-256 清单核对所选组件。读取许可声明 URI 时也会核对该文件。文件缺失或摘要不符时，请求返回出错文件的路径。运行 `vibe-dict doctor` 可检查整个安装包。

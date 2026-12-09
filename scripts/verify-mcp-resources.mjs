@@ -18,6 +18,12 @@ export function checkMcpResources({ effects, project, nested, run, installedSnip
   const rules = 'vibe://project/rules.md'
   const uriFor = slug => `vibe://components/${slug}.tsx`
   const read = uri => ['resources/read', { uri }]
+  const toolRead = (uri, args) => ['tools/call', { name: 'read_resource', arguments: { uri, ...args } }]
+  function readPage(uri, args) {
+    const { result } = call(...toolRead(uri, args))
+    assert.ok(!result.isError, result.content[0].text.slice(0, 200))
+    return JSON.parse(result.content[0].text)
+  }
   const slugs = effects.map(asset => asset.slug)
   const manifest = (assets, mediaMode, includeIntegrity) => ['tools/call', { name: 'get_install_manifest', arguments: { assets, mediaMode, includeIntegrity } }]
   const fingerprint = content => ({
@@ -127,6 +133,34 @@ export function checkMcpResources({ effects, project, nested, run, installedSnip
   const directory = path.join(project, 'mcp-manifest-install')
   const picks = ['token-input', 'masonry-layout', 'case-apple-control-center']
   const rows = picks.map(slug => ({ slug, status: 'allowed' }))
+  const toolPlan = plan(rows, 'shared', true)
+  const toolFiles = [...toolPlan.components, ...toolPlan.media, ...toolPlan.notices]
+  const toolDir = path.join(project, 'tool-only-install')
+  for (const item of toolFiles) {
+    let cursor
+    let offset = 0
+    const chunks = []
+    do {
+      const part = readPage(item.uri, { cursor })
+      assert.equal(part.uri, item.uri)
+      assert.equal(part.page.offset, offset)
+      assert.equal(part.page.totalBytes, item.bytes)
+      const bytes = item.mimeType ? Buffer.from(part.blob, 'base64') : Buffer.from(part.text)
+      assert.ok(bytes.length > 0 && bytes.length <= 8192)
+      chunks.push(bytes)
+      offset += bytes.length
+      cursor = part.page.nextCursor
+    } while (cursor)
+    const content = Buffer.concat(chunks)
+    assert.deepEqual(fingerprint(content), { bytes: item.bytes, sha256: item.sha256 }, item.file)
+    assert.ok(content.equals(fs.readFileSync(path.join(cliDirectory, item.file))), item.file)
+    const target = path.join(toolDir, item.file)
+    fs.mkdirSync(path.dirname(target), { recursive: true })
+    fs.writeFileSync(target, content, { flag: 'wx' })
+  }
+  assert.ok(JSON.parse(run('vibe-dict.mjs', ['audit', '--out', toolDir, '--require-from', '-', '--require-notices', '--json'],
+    JSON.stringify(rows), nested, prefs)).ok)
+  console.log(`Tool-only MCP install reproduced ${toolFiles.length} CLI files and passed shortlist and license audit.`)
   const selected = plan([...rows, rows[0]])
   assert.deepEqual(selected.components.map(item => item.slug), picks)
   const files = [...selected.components, ...selected.notices]
@@ -233,6 +267,17 @@ export function checkMcpResources({ effects, project, nested, run, installedSnip
   const licenseFile = path.join(checkout, 'LICENSE')
   const originalLicense = fs.readFileSync(licenseFile)
   const licenseRead = read('vibe://licenses/vibe-dictionary-MIT.txt')
+  const nextImage = { cursor: readPage(uri, { pageBytes: 5 }).page.nextCursor }
+  const firstImage = Buffer.from(call(...read(uri)).result.contents[0].blob, 'base64')
+  assert.deepEqual(Buffer.from(readPage(uri, nextImage).blob, 'base64'), firstImage.subarray(5, 10))
+  const embeddedUri = uriFor(slug)
+  const embedded = readPage(embeddedUri, { pageBytes: 1024 })
+  assert.deepEqual(embedded.text, JSON.parse(originalSnippet).code.slice(0, embedded.text.length))
+  const wrongUri = call(...toolRead(embeddedUri + '?media=shared', { cursor: embedded.page.nextCursor }))
+  assert.ok(wrongUri.result.isError)
+  assert.match(wrongUri.result.content[0].text, /cursor/i)
+  assert.ok(call(...toolRead('file:///package.json')).result.isError)
+  assert.ok(call(...toolRead(uri, { pageBytes: 3 })).result.isError)
   try {
     // An edit to metadata alone leaves the TSX and its media hashes intact.
     fs.writeFileSync(snippetFile, JSON.stringify({ ...JSON.parse(originalSnippet), componentName: 'Edited' }))
@@ -242,6 +287,14 @@ export function checkMcpResources({ effects, project, nested, run, installedSnip
       const reply = call(...manifest([{ slug: asset }]))
       assert.equal(reply.result.isError, true)
       assert.match(reply.result.content[0].text, diagnostic)
+    }
+    for (const [request, message] of [
+      [toolRead(uri, nextImage), /masonry-layout\.json: SHA-256/],
+      [toolRead(licenseRead[1].uri), /LICENSE: SHA-256/],
+    ]) {
+      const { result } = call(...request)
+      assert.ok(result.isError)
+      assert.match(result.content[0].text, message)
     }
     const [embedded, shared, resumed, source, image, license, details] = session([
       sharedCode(slug, { mediaMode: 'embedded' }), sharedCode(slug), sharedCode(slug, cursorArgs),
@@ -282,6 +335,10 @@ export function checkMcpResources({ effects, project, nested, run, installedSnip
   assert.equal(stale.error.code, -32002)
   assert.equal(denied.result.isError, true)
 
+  const bannedPage = call(...toolRead(uri, nextImage))
+  assert.ok(bannedPage.result.isError)
+  assert.match(bannedPage.result.content[0].text, /unavailable/)
+  const rulesPage = readPage(rules, { pageBytes: 16 })
   const apple = 'case-apple-control-center'
   select([apple], [])
   const [before, ban, after, blocked, current] = session([
@@ -295,6 +352,9 @@ export function checkMcpResources({ effects, project, nested, run, installedSnip
   const compact = run('vibe-dict.mjs', ['prompt', '--compact'], undefined, nested, prefs)
   assert.deepEqual(current.result.contents, [{ uri: rules, mimeType: 'text/markdown', text: compact }])
 
+  const staleRules = call(...toolRead(rules, { cursor: rulesPage.page.nextCursor }))
+  assert.ok(staleRules.result.isError)
+  assert.match(staleRules.result.content[0].text, /changed/)
   select(slugs, effects.map(asset => asset.id))
   assert.deepEqual(call('resources/list').result.resources.map(r => r.uri), [rules])
   for (const reply of session(slugs.map(slug => read(uriFor(slug))))) {

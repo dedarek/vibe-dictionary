@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Tool-only MCP clients can install components, shared images and license notices through `read_resource`. Its byte-limited pages resume with a cursor and recheck the resource on each read.
+
 - MCP install manifests accept `includeIntegrity: true` to report the byte count and SHA-256 of each installable file. Clients can skip matching files and verify individual repairs in either media mode.
 
 - MCP install manifests support `mediaMode: "shared"`. Each distinct image has one download URI, and the TSX uses the same relative paths as `vibe-dict add --shared-media`.
