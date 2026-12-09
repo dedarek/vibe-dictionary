@@ -157,3 +157,6 @@ Concurrent installs, conflict repair, 404 snippets, offline CLI/MCP, TypeScript,
 Iteration 54 — CLI `add --favorites` installs a project's favorites into an existing component directory, with a dry run and conflict checks across the full selection.
 One offline command installed 404 components and 21 shared images. Four concurrent runs created each file once, and a pre-existing conflict in the last component blocked every write.
 All 404 snippets, offline CLI/MCP, TypeScript, production and Pages checks passed. Stats: 404 allowed, 0 favorites, 0 banned.
+Iteration 55 — `vibe-dict audit --require-favorites` reports each missing favorite by slug and expected TSX filename for CI.
+The offline audit found all 404 missing before installation, passed after installation, then reported a single removed file alongside a banned component and missing package declarations.
+Snippet sync, CLI/MCP, TypeScript, production and Pages checks passed. Stats: 404 allowed, 0 favorites, 0 banned.

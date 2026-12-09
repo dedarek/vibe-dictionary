@@ -50,6 +50,8 @@ function checkFavoriteInstall({ project, nested, run }) {
 
   select([])
   assert.deepEqual(install().components, [])
+  const auditFavorites = (...args) => cli('audit', '--require-favorites', ...args)
+  assert.deepEqual(auditFavorites().missingFavorites, [])
   assert.ok(!fs.existsSync(directory))
   const [first, second] = effects
   select([second.slug, first.id], [second.id])
@@ -58,6 +60,14 @@ function checkFavoriteInstall({ project, nested, run }) {
   const plan = install('--dry-run')
   assert.deepEqual(plan.components.map(item => item.slug), effects.map(item => item.slug))
   assert.equal(new Set(plan.media.map(image => image.file)).size, plan.media.length)
+  const missing = plan.components.map(({ slug, destination }) => ({ slug, file: path.basename(destination) }))
+  assert.throws(auditFavorites, error => {
+    assert.equal(error.status, 1)
+    const report = JSON.parse(error.stdout)
+    assert.equal(report.ok, false)
+    assert.deepEqual(report.missingFavorites, missing)
+    return true
+  })
   assert.ok(!fs.existsSync(directory))
 
   // A conflict on the last component must block the first TSX and every image.
@@ -80,10 +90,25 @@ function checkFavoriteInstall({ project, nested, run }) {
   assert.equal(read(unrelated), 'keep')
   const audit = cli('audit')
   assert.ok(audit.ok && audit.components.length === effects.length)
+  assert.deepEqual(auditFavorites(), { ...audit, missingFavorites: [] })
   assert.ok(audit.components.every(item => item.status === 'favorite'))
   assert.deepEqual(fs.readdirSync(path.join(directory, 'media')).sort(), plan.media.map(item => path.basename(item.file)).sort())
   const replay = install()
   assert.ok(replay.ok && [...replay.components, ...replay.media].every(file => file.action === 'skip'))
+  fs.unlinkSync(plan.components[0].destination)
+  assert.equal(cli('audit').ok, true)
+  select([first.slug, second.slug], [second.id])
+  const manifest = path.join(project, 'consumer-dependencies.json')
+  fs.writeFileSync(manifest, '{}')
+  assert.throws(() => auditFavorites('--package-json', manifest), error => {
+    assert.equal(error.status, 1)
+    const report = JSON.parse(error.stdout)
+    assert.deepEqual(report.missingFavorites, missing.slice(0, 1))
+    assert.equal(report.components.find(item => item.slug === second.slug).status, 'deleted')
+    assert.ok(report.missingDependencies.length)
+    return true
+  })
+  console.log(`Favorites audit identified all ${missing.length} missing TSX files before installation and one missing file alongside a ban and missing packages.`)
   console.log(`Installed ${plan.components.length} favorites and ${plan.media.length} distinct images in one offline command. Verified conflict preflight, forced repair, replay and audit.`)
 }
 

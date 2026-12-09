@@ -148,6 +148,8 @@ Vite 客户端项目可运行 `vibe-dict export-kit ./design-kit --shared-media`
 
 更新词典或调整黑名单后，在执行 `add` 的工作目录运行 `vibe-dict audit`，可一次检查已安装的组件。自定义安装目录用 `--out <dir>` 指定。命令按 CLI 文件名识别该目录顶层的 TSX，逐字节比对当前词典源码，同时读取项目收藏和黑名单。改过名字的文件及其他未识别的 TSX 列入 `unrecognized`，供人工核对。
 
+采用整批收藏安装的项目，可在 CI 运行 `vibe-dict audit --require-favorites --json`。漏装时命令以 1 退出，`missingFavorites` 列出每个缺失组件的 slug 和预期 TSX 文件名。已安装的其他词典组件也会接受常规审计。自定义路径时，`--out` 应与安装时一致。运行 `vibe-dict add --favorites` 可补回缺件。
+
 CI 可运行 `vibe-dict audit --json`。每个已识别组件分别报告源码比对结果 `source`（`identical`、`different`、`unavailable`）和策展状态 `status`。发现禁用组件、源码差异或读取失败时退出码为 1。未识别的文件名仅作提示。整个检查只读，源码差异可能来自项目修改或词典升级。
 
 运行 `vibe-dict audit --package-json ./package.json --json` 可检查业务项目是否声明了已复制组件所需的包。例如，Apple Control Center 和 Bento Grid 都用到 `lucide-react`。若项目漏写这个包，命令以 1 退出，`missingDependencies` 只列一次该包，并给出词典使用的版本范围以及 `requiredBy` 中的两个组件 slug。检查按原版组件所需的包名核对 dependencies、devDependencies、peerDependencies 和 optionalDependencies。实际安装版本及本地改写新增的导入需另行核对。
