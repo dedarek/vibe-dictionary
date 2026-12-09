@@ -25,3 +25,24 @@ for (const key of packs) {
   }
 }
 console.log(`Verified independent production loading for ${packs.size} BoardUI preview packs.`)
+
+// A brand can pull another brand's CSS through a shared JS dependency.
+// Inspect the whole static import closure, including the initial gallery.
+const studyFamilies = {
+  'index.html': [],
+  'src/demos/BigTechAuthenticCasesDemos.tsx': ['apple'],
+  'src/demos/authentic/Google.tsx': ['google'],
+  'src/demos/authentic/OpenAI.tsx': ['openai'],
+  'src/demos/authentic/AWS.tsx': ['aws'],
+  'src/demos/authentic/Tencent.tsx': ['tencent', 'wechat'],
+  'src/demos/authentic/LinearVercel.tsx': ['linear', 'vercel'],
+}
+for (const [entry, expected] of Object.entries(studyFamilies)) {
+  const families = new Set()
+  for (const key of dependencies(entry)) {
+    const source = fs.readFileSync(path.join(dist, manifest[key].file), 'utf8')
+    for (const match of source.matchAll(/\.bt-study\[data-family="([a-z]+)"\]/g)) families.add(match[1])
+  }
+  assert.deepEqual([...families].sort(), expected, `Unexpected study styles loaded by ${entry}`)
+}
+console.log('Verified on-demand loading of eight study family styles in six production packs.')

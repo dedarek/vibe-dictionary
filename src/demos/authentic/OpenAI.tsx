@@ -2,7 +2,63 @@ import { useState } from 'react'
 import {
   ArrowUp, Brain, Check, CircleCheck, Code, GitBranch, GitPullRequest, Globe, PanelTop,
 } from 'lucide-react'
-import { Study, Tag, Range, Attachments, AttachButton } from './Study'
+import { createStudy, Tag, Range, Attachments, AttachButton } from './Study'
+
+const OpenAIStudy = createStudy('openai', `
+.bt-study[data-family="openai"] {
+  --font: "OpenAI Sans", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --surface: light-dark(#fff, #212121);
+  --soft: light-dark(#f4f4f4, #2f2f2f); --ink: light-dark(#0d0d0d, #ececec);
+  --muted: light-dark(#5d5d5d, #b4b4b4); --line: light-dark(#dedede, #454545);
+  --accent: light-dark(#0d0d0d, #fff); --on-accent: light-dark(#fff, #0d0d0d);
+  --radius: 16px; --control: 9px;
+}
+
+.bt-chat .bt-composer { padding: 8px; border-radius: 27px; }
+.bt-chat .bt-composer .bt-button { min-height: 34px; }
+.bt-chat .bt-composer .bt-button[aria-pressed="true"] { background: var(--selected); border-color: var(--line); }
+.bt-chat-model { min-height: 30px; padding: 2px 8px; border-radius: 999px; background: var(--soft); font-size: 12px; }
+.bt-reasoning > .bt-disclosure > summary { color: var(--muted); font-size: 13px; }
+.bt-reasoning > p { line-height: 1.6; }
+.bt-timeline { display: grid; gap: 4px; padding-inline-start: 14px; border-inline-start: 1px solid var(--line); margin-inline-start: 7px; font-size: 13px; }
+.bt-timeline > li { position: relative; }
+.bt-timeline > li::before { position: absolute; content: ''; inset: 11px auto auto -18px; width: 7px; height: 7px; border-radius: 50%; background: var(--muted); border: 1px solid var(--surface); }
+.bt-timeline summary { font-weight: 500; }
+.bt-playground :is(h3, .bt-label) { font-size: 13px; font-weight: 550; }
+.bt-playground textarea { line-height: 1.5; font-weight: 400; }
+.bt-parameters { align-content: start; padding-inline-start: 13px; border-inline-start: 1px solid var(--line); }
+.bt-parameters .bt-number, .bt-usage .bt-number {
+  padding: 1px 6px; border-radius: 5px; background: var(--soft); font: 12px/1.6 ui-monospace, monospace;
+}
+.bt-range {
+  appearance: none; height: 6px; margin: 7px 0; border-radius: 99px; cursor: pointer;
+  background: linear-gradient(to right, var(--accent) var(--fill), var(--soft) var(--fill));
+}
+.bt-range::-webkit-slider-thumb {
+  appearance: none; width: 15px; height: 15px; border: 1px solid var(--line);
+  border-radius: 50%; background: var(--surface); box-shadow: 0 1px 4px #0003;
+}
+.bt-range::-moz-range-thumb {
+  width: 13px; height: 13px; border: 1px solid var(--line);
+  border-radius: 50%; background: var(--surface); box-shadow: 0 1px 4px #0003;
+}
+.bt-usage .bt-meter { height: 6px; }
+.bt-usage .bt-select { justify-self: start; }
+.bt-codex .bt-diff-count { font-weight: 650; }
+.bt-codex-branch { padding: 3px 7px; border-radius: 5px; background: var(--soft); overflow-wrap: anywhere; }
+.bt-codex .bt-pre { padding: 0; }
+.bt-codex .bt-pre span { display: block; padding: 4px 9px; background: color-mix(in srgb, currentColor 10%, transparent); }
+.bt-codex .bt-tag.bt-good, .bt-usage .bt-tag.bt-good { background: color-mix(in srgb, var(--good) 10%, var(--surface)); border-color: transparent; }
+.bt-meter { display: block; appearance: none; width: 100%; height: 8px; border: 0; border-radius: 8px; overflow: hidden; background: var(--soft); }
+.bt-meter::-webkit-progress-bar { background: var(--soft); }
+.bt-meter::-webkit-progress-value { background: var(--good); border-radius: 8px; }
+.bt-meter::-moz-progress-bar { background: var(--good); border-radius: 8px; }
+.bt-meter[data-warning="true"]::-webkit-progress-value { background: var(--warning); }
+.bt-meter[data-warning="true"]::-moz-progress-bar { background: var(--warning); }
+@container (max-width: 350px) {
+  .bt-parameters { padding-inline-start: 0; border-inline-start: 0; padding-block-start: 10px; border-block-start: 1px solid var(--line); }
+}
+`)
 
 const chatTools = [
   { label: 'Search', icon: Globe },
@@ -22,7 +78,7 @@ export function OpenAiChatComposer() {
   }
 
   return (
-    <Study family="openai">
+    <OpenAIStudy>
       <section className="bt-panel bt-stack bt-chat">
         <div className="bt-row">
           <h2>ChatGPT</h2>
@@ -62,7 +118,7 @@ export function OpenAiChatComposer() {
           </div>
         </form>
       </section>
-    </Study>
+    </OpenAIStudy>
   )
 }
 
@@ -74,7 +130,7 @@ const reasoningSummary = [
 
 export function OpenAiReasoningTrace() {
   return (
-    <Study family="openai">
+    <OpenAIStudy>
       <article className="bt-panel bt-stack bt-reasoning">
         <details className="bt-disclosure" open>
           <summary><Brain size={14} /> Thought for 12s</summary>
@@ -90,7 +146,7 @@ export function OpenAiReasoningTrace() {
         </details>
         <p>An east-facing window gives your herbs gentle morning light while keeping them out of the hottest afternoon sun.</p>
       </article>
-    </Study>
+    </OpenAIStudy>
   )
 }
 
@@ -108,7 +164,7 @@ export function OpenAiPlayground() {
   }
 
   return (
-    <Study family="openai">
+    <OpenAIStudy>
       <div className="bt-panel bt-stack bt-playground">
         <div className="bt-row bt-between"><h2>Playground</h2><Tag>gpt-4.1-mini</Tag></div>
         <div className="bt-split">
@@ -127,7 +183,7 @@ export function OpenAiPlayground() {
         </div>
         {showRequest && <pre className="bt-pre" aria-label="Request JSON">{JSON.stringify(request, null, 2)}</pre>}
       </div>
-    </Study>
+    </OpenAIStudy>
   )
 }
 
@@ -141,7 +197,7 @@ export function OpenAiUsageMeter() {
   const { rpm, tpm } = usageRows[selected]
 
   return (
-    <Study family="openai">
+    <OpenAIStudy>
       <section className="bt-panel bt-stack bt-usage">
         <div className="bt-row bt-between"><h2>Rate limits</h2><Tag tone="good"><span className="bt-dot" />Usage tier 1</Tag></div>
         <select className="bt-select" aria-label="Usage model" value={selected} onChange={event => setSelected(Number(event.target.value))}>
@@ -157,7 +213,7 @@ export function OpenAiUsageMeter() {
           )
         })}
       </section>
-    </Study>
+    </OpenAIStudy>
   )
 }
 
@@ -167,7 +223,7 @@ export function OpenAiCodexTask() {
   const [savedTitle, setSavedTitle] = useState('')
 
   return (
-    <Study family="openai">
+    <OpenAIStudy>
       <section className="bt-panel bt-stack bt-codex">
         <div className="bt-row bt-between"><h2 className="bt-row"><GitPullRequest size={18} />Add keyboard navigation</h2><Tag tone="good"><CircleCheck size={14} />Checks passed</Tag></div>
         <div className="bt-row bt-between">
@@ -208,6 +264,6 @@ export function OpenAiCodexTask() {
           </div>
         )}
       </section>
-    </Study>
+    </OpenAIStudy>
   )
 }

@@ -122,6 +122,8 @@ function checkExports(temp) {
     const snippet = readJson(path.join(snippetsDir, slug + '.json'))
     assert.equal(snippet.slug, slug, `Mislabeled snippet: ${slug}`)
     assert.ok(snippet.code?.trim(), `Empty snippet: ${slug}`)
+    const families = new Set(Array.from(snippet.code.matchAll(/\.bt-study\[data-family="([a-z]+)"\]/g), m => m[1]))
+    assert.ok(families.size <= 1, `${slug}: standalone source includes styles from multiple study families`)
     checkImageUrls(slug + '.tsx', snippet.code)
     assert.doesNotMatch(snippet.code, /import\.meta\.env\.BASE_URL|["'`(]\/(?:images|avatars|brand|ai-chat|templates|carousel)\/[^"'()`\s]+\.(?:jpg|png|svg|webp)/,
       `${slug}: standalone export depends on gallery media paths`)

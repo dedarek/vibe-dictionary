@@ -3,7 +3,71 @@ import {
   ChevronDown, ChevronRight, Circle, CircleAlert, CircleCheck, Info, Menu,
   SlidersHorizontal, TriangleAlert, X,
 } from 'lucide-react'
-import { Study, IconButton, CopyButton, Tag, Toggle } from './Study'
+import { createStudy, IconButton, CopyButton, Tag, Toggle } from './Study'
+
+const AwsStudy = createStudy('aws', `
+.bt-study[data-family="aws"] {
+  --font: "Amazon Ember", "Helvetica Neue", Arial, sans-serif;
+  --surface: light-dark(#fff, #192534);
+  --soft: light-dark(#f4f4f4, #243344); --ink: light-dark(#16191f, #f2f8fd);
+  --muted: light-dark(#414d5c, #b4c0cc); --line: light-dark(#c6c6cd, #526273);
+  --accent: light-dark(#0972d3, #89bdee); --on-accent: light-dark(#fff, #0f1b2a);
+  --selected: light-dark(#e9f2fc, #273d55); --selected-ink: var(--ink);
+  --good: light-dark(#037f0c, #67d66c); --bad: light-dark(#d91515, #ff8d8d);
+  --radius: 16px; --control: 18px;
+}
+
+.bt-study[data-family="aws"] h2 { letter-spacing: -.02em; font-weight: 700; }
+.bt-study[data-family="aws"] .bt-button:not(.bt-primary, .bt-quiet) { color: var(--accent); border-color: var(--accent); }
+.bt-flash {
+  display: grid; grid-template-columns: auto minmax(0,1fr) auto; align-items: start; gap: 9px;
+  padding: 8px 7px 8px 12px; border-radius: 10px; background: var(--flash); color: var(--flash-ink, #fff);
+}
+.bt-flash > svg { margin-top: 4px; }
+.bt-flash p { margin-top: 1px; }
+.bt-flash .bt-icon { margin-top: -3px; }
+.bt-flash .bt-button { color: inherit; }
+.bt-flash .bt-button:hover { background: #0002; }
+.bt-flash .bt-button:focus-visible { outline-color: var(--flash-ink, #fff); }
+.bt-flash[data-level="info"] { --flash: light-dark(#0972d3, #144a7c); }
+.bt-flash[data-level="success"] { --flash: light-dark(#037f0c, #095521); }
+.bt-flash[data-level="warning"] { --flash: light-dark(#f2c94c, #e5b746); --flash-ink: #261b00; }
+.bt-flash[data-level="error"] { --flash: light-dark(#d91515, #901d21); }
+.bt-kv { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); column-gap: 10px; row-gap: 13px; }
+.bt-kv > div { min-width: 0; }
+.bt-kv > div:nth-child(-n+3):not(:first-child) { padding-inline-start: 8px; border-inline-start: 1px solid var(--line); }
+.bt-kv dt { font-size: 12px; font-weight: 700; margin-bottom: 3px; }
+.bt-kv dd { overflow-wrap: anywhere; }
+.bt-arn { grid-column: 1 / -1; padding-top: 8px; border-top: 1px solid var(--line); }
+.bt-arn code { flex: 1 1 180px; }
+.bt-cloud-table .bt-table { min-width: 360px; }
+.bt-cloud-table .bt-table th { box-shadow: inset -1px 0 var(--line); }
+.bt-cloud-table .bt-table th:last-child { box-shadow: none; }
+.bt-cloud-table .bt-table td:first-child { font-weight: 650; }
+.bt-cloud-table .bt-table tr:hover td { background: var(--soft); }
+.bt-cloud-table .bt-table td { white-space: nowrap; }
+.bt-cloud-table .bt-tag { border-color: var(--accent); background: var(--selected); }
+.bt-property-options { padding: 8px; border: 1px solid var(--line); border-radius: 10px; background: var(--soft); }
+.bt-console { padding: 0; overflow: hidden; }
+.bt-console-chrome { background: #232f3e; color: #fff; padding: 4px 10px; }
+.bt-console-chrome .bt-button { color: white; }
+.bt-console-chrome .bt-button:hover { background: #ffffff25; }
+.bt-console-content { display: grid; grid-template-columns: minmax(0, 1fr); }
+.bt-console-content[data-open="true"] { grid-template-columns: minmax(90px, 27%) minmax(0,1fr); }
+.bt-console-content > nav { border-inline-end: 1px solid var(--line); padding: 7px; }
+.bt-console-content > nav .bt-button { width: 100%; justify-content: start; text-align: start; font-size: 12px; border-radius: 5px; }
+.bt-console-content > nav .bt-button[aria-current="page"] { border-color: transparent; color: var(--accent); }
+.bt-console-main { padding: 9px 12px 16px; }
+.bt-breadcrumb .bt-button { color: var(--accent); padding: 0 3px; }
+.bt-iam-tabs { gap: 14px; border-bottom: 1px solid var(--line); }
+.bt-study[data-family="aws"] .bt-iam-tabs .bt-button {
+  border: 0; border-radius: 0; border-bottom: 3px solid transparent; background: transparent; color: var(--muted); padding-inline: 6px;
+}
+.bt-study[data-family="aws"] .bt-iam-tabs .bt-button[aria-pressed="true"] { border-bottom-color: var(--accent); color: var(--accent); }
+.bt-policy .bt-pre { border: 1px solid var(--line); tab-size: 2; }
+.bt-policy .bt-cell { padding-inline: 0; }
+.bt-policy .bt-cell small { display: block; overflow-wrap: anywhere; }
+`)
 
 const flashItems = [
   { level: 'info', icon: Info, label: 'Info', message: 'Scheduled maintenance at 02:00 UTC.' },
@@ -17,7 +81,7 @@ export function AwsFlashbar() {
   const active = flashItems.filter(item => !dismissed.includes(item.level))
 
   return (
-    <Study family="aws">
+    <AwsStudy>
       <section className="bt-panel bt-stack" aria-label="Service notifications">
         {active.map(({ level, icon: Icon, label, message }) => (
           <div className="bt-flash" data-level={level} key={level}>
@@ -28,7 +92,7 @@ export function AwsFlashbar() {
         {active.length === 0 && <p role="status">All notifications dismissed.</p>}
         <div><button type="button" className="bt-button" disabled={!dismissed.length} onClick={() => setDismissed([])}>Reset alerts</button></div>
       </section>
-    </Study>
+    </AwsStudy>
   )
 }
 
@@ -50,7 +114,7 @@ export function AwsKeyValueSummary() {
   const arn = `arn:aws:ec2:us-east-1:111122223333:instance/${instance.id}`
 
   return (
-    <Study family="aws">
+    <AwsStudy>
       <section className="bt-panel bt-stack">
         <div className="bt-row bt-between">
           <h2>Instance summary</h2>
@@ -67,7 +131,7 @@ export function AwsKeyValueSummary() {
           <div className="bt-arn"><dt>Instance ARN</dt><dd className="bt-row"><code>{arn}</code><CopyButton key={arn} value={arn} label="Copy ARN" /></dd></div>
         </dl>
       </section>
-    </Study>
+    </AwsStudy>
   )
 }
 
@@ -88,7 +152,7 @@ export function AwsEc2Table() {
   }
 
   return (
-    <Study family="aws">
+    <AwsStudy>
       <section className="bt-panel bt-stack bt-cloud-table">
         <h2>Instances <small className="bt-muted" aria-live="polite">({visible.length})</small></h2>
         <div className="bt-row bt-toolbar">
@@ -127,7 +191,7 @@ export function AwsEc2Table() {
           </table>
         </div>
       </section>
-    </Study>
+    </AwsStudy>
   )
 }
 
@@ -143,7 +207,7 @@ export function AwsNavigationBreadcrumb() {
   const [nav, setNav] = useState(true)
 
   return (
-    <Study family="aws">
+    <AwsStudy>
       <section className="bt-panel bt-console">
         <div className="bt-console-chrome bt-row bt-between">
           <div className="bt-row"><IconButton label={nav ? 'Collapse navigation' : 'Expand navigation'} pressed={nav} onClick={() => setNav(!nav)}><Menu size={17} /></IconButton><strong>EC2 Console</strong></div>
@@ -166,7 +230,7 @@ export function AwsNavigationBreadcrumb() {
           </div>
         </div>
       </section>
-    </Study>
+    </AwsStudy>
   )
 }
 
@@ -184,7 +248,7 @@ export function AwsIamPolicy() {
   }, null, 2)
 
   return (
-    <Study family="aws">
+    <AwsStudy>
       <section className="bt-panel bt-stack bt-policy">
         <h2>Policy editor</h2>
         <div className="bt-row bt-iam-tabs" role="group" aria-label="Policy view">
@@ -209,6 +273,6 @@ export function AwsIamPolicy() {
           </>
         )}
       </section>
-    </Study>
+    </AwsStudy>
   )
 }

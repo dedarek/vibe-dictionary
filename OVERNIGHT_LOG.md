@@ -58,3 +58,6 @@ All 389 snippets matched regeneration. Registry, standalone TSX, offline CLI/MCP
 Iteration 21 — Added CLI curate and MCP curate_assets to set favorites, bans and restorations in one atomic batch.
 The offline tools applied three 389-asset batches. Replays preserved file timestamps, and invalid entries or conflicting edits left the whole file intact.
 All 389 snippets matched regeneration. Registry, standalone TSX, offline CLI/MCP, TypeScript, production build and stats passed (389 allowed, 0 favorites, 0 banned).
+Iteration 22 — Split eight design families’ styles across six lazy preview packs. The 30 affected snippet files shrank 57.0%, from 1,256,661 to 539,787 bytes.
+All 30 exports matched their original computed styles in desktop light and mobile dark. Apple Control Center fell from 38,090 to 17,352 bytes and passed toggle and keyboard slider checks.
+All 389 snippets matched regeneration. Registry, standalone TSX, offline CLI/MCP, TypeScript, production build, Pages and stats passed (389 allowed, 0 favorites, 0 banned).

@@ -3,7 +3,82 @@ import {
   Bell, BellOff, Check, ChevronRight, CircleDot, Coffee, MoreHorizontal, Pin, Search,
   Users,
 } from 'lucide-react'
-import { Study, IconButton, Tag, Toggle, LocalSheet } from './Study'
+import { createStudy, IconButton, Tag, Toggle, LocalSheet } from './Study'
+
+const TencentStudy = createStudy('tencent', `
+.bt-study[data-family="tencent"] {
+  --font: "Tencent Sans", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --surface: light-dark(#fff, #242424);
+  --soft: light-dark(#f3f3f3, #303030); --ink: light-dark(#181818, #f3f3f3);
+  --muted: light-dark(#5e5e5e, #bcbcbc); --line: light-dark(#dcdcdc, #505050);
+  --accent: light-dark(#0052d9, #4582e6); --on-accent: light-dark(#fff, #10131a);
+  --selected: light-dark(#ecf2fe, #253858); --selected-ink: light-dark(#003cab, #c4d9ff);
+  --good: light-dark(#008858, #56d6a4); --radius: 6px; --control: 3px;
+}
+
+.bt-tdesign .bt-table th { background: var(--soft); }
+.bt-tdesign .bt-table th, .bt-tdesign .bt-table td { padding: 9px 8px; }
+.bt-tdesign .bt-tag { border: 0; background: var(--selected); color: var(--selected-ink); }
+.bt-tdesign .bt-tag.bt-good { color: var(--good); background: color-mix(in srgb, var(--good) 10%, var(--surface)); }
+.bt-tdesign .bt-tag.bt-warning { color: var(--warning); background: color-mix(in srgb, var(--warning) 10%, var(--surface)); }
+.bt-tdesign .bt-button { font-weight: 500; }
+.bt-steps { display: grid; gap: 8px; }
+.bt-step { display: grid; grid-template-columns: 25px minmax(0, 1fr); align-items: start; gap: 8px; position: relative; }
+.bt-step:not(:last-child)::before { content: ''; position: absolute; inset: 24px auto -8px 11px; width: 1px; background: var(--line); }
+.bt-step[data-state="done"]::before { background: var(--accent); }
+.bt-marker { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); }
+.bt-step[data-state="current"] .bt-marker { color: var(--on-accent); background: var(--accent); border-color: var(--accent); }
+.bt-step[data-state="done"] .bt-marker { color: var(--accent); background: var(--selected); border-color: transparent; }
+.bt-step > div { min-width: 0; }
+.bt-step .bt-button { width: 100%; justify-content: space-between; min-height: 26px; padding: 3px 5px; }
+.bt-step[data-state="current"] .bt-button > span:first-child { color: var(--accent); font-weight: 650; }
+.bt-step .bt-button .bt-muted { font-size: 12px; }
+.bt-step p { padding-inline: 5px; font-size: 13px; }
+
+.bt-monitor-value { font-size: 27px; line-height: 1; letter-spacing: -.045em; }
+.bt-spark { display: block; width: 100%; height: 78px; color: var(--accent); border-block-end: 1px solid var(--line); background: repeating-linear-gradient(0deg, transparent 0 calc(33.33% - 1px), var(--line) calc(33.33% - 1px) 33.33%); }
+`)
+
+const WeChatStudy = createStudy('wechat', `
+.bt-study[data-family="wechat"] {
+  --font: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+  --surface: light-dark(#fff, #191919);
+  --soft: light-dark(#f7f7f7, #242424); --ink: light-dark(#191919, #ededed);
+  --muted: light-dark(#666, #aaa); --line: light-dark(#dedede, #383838);
+  --accent: #07c160; --on-accent: #082617;
+  --selected: light-dark(#e6f8ef, #173729); --selected-ink: light-dark(#006b34, #75e0a6);
+  --radius: 8px; --control: 8px;
+}
+
+.bt-sheet-stage { isolation: isolate; position: relative; display: grid; padding: 0; overflow: hidden; background: var(--soft); }
+.bt-sheet-stage > * { grid-area: 1 / 1; min-width: 0; }
+.bt-sheet {
+  z-index: 1; align-self: end; margin-top: 52px;
+  background: var(--surface); border-radius: 16px 16px 0 0; box-shadow: 0 -4px 20px #0002;
+  animation: bt-sheet-in 180ms ease-out;
+}
+.bt-sheet h3 { padding: 13px 16px; text-align: center; color: var(--muted); font-weight: 500; }
+.bt-scrim { position: absolute; inset: 0; border: 0; background: #0006; cursor: pointer; }
+@keyframes bt-sheet-in { from { transform: translateY(20px); opacity: .4; } }
+.bt-sheet .bt-cell { background: var(--surface); border-block-start: 1px solid var(--line); text-align: center; }
+.bt-sheet .bt-cell:hover { background: var(--soft); }
+.bt-sheet .bt-cell:last-child { border-block-start: 6px solid var(--soft); }
+
+.bt-weui-cells { background: var(--surface); }
+.bt-weui-cells .bt-cell, .bt-sheet .bt-cell { min-height: 51px; padding-inline: 15px; }
+.bt-weui-cells .bt-avatar { border-radius: 7px; background: #07c160; color: #062d18; }
+.bt-weui-action { color: var(--selected-ink); }
+.bt-mini-header { min-height: 50px; padding: 7px 10px; gap: 5px; background: var(--surface); }
+.bt-mini-service { width: calc(100% - 16px); padding: 13px 12px; margin: 6px 8px 8px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); text-align: start; }
+.bt-mini-service .bt-avatar { border-radius: 9px; }
+.bt-pickup { border: 0; padding: 0 13px 13px; }
+.bt-pickup .bt-button[aria-pressed="true"] { color: var(--selected-ink); }
+.bt-pickup .bt-primary { font-weight: 700; }
+.bt-capsule { gap: 0; border: 1px solid var(--line); border-radius: 999px; padding: 1px 3px; }
+.bt-capsule .bt-button { border-radius: 999px; min-height: 30px; width: 31px; }
+.bt-capsule > span { width: 1px; height: 16px; background: var(--line); }
+.bt-sheet::before { content: ''; display: block; width: 28px; height: 3px; margin: 6px auto 0; border-radius: 99px; background: var(--line); }
+`)
 
 const tencentTasks = [
   { name: '控制台视觉检查', owner: '陈宁', status: '进行中' },
@@ -18,7 +93,7 @@ export function TencentTDesignToolbar() {
   const visible = tencentTasks.filter(item => item.name.includes(filter.name) && (!filter.status || item.status === filter.status))
 
   return (
-    <Study family="tencent">
+    <TencentStudy>
       <section className="bt-panel bt-stack bt-tdesign">
         <h2>任务列表</h2>
         <form className="bt-row bt-toolbar" onSubmit={event => { event.preventDefault(); setFilter({ name: name.trim(), status }) }}>
@@ -41,7 +116,7 @@ export function TencentTDesignToolbar() {
           </table>
         </div>
       </section>
-    </Study>
+    </TencentStudy>
   )
 }
 
@@ -57,7 +132,7 @@ export function TencentApprovalStepper() {
   const [open, setOpen] = useState<number | null>(1)
 
   return (
-    <Study family="tencent">
+    <TencentStudy>
       <section className="bt-panel bt-stack bt-tdesign">
         <h2>访问申请</h2>
         <ol className="bt-steps">
@@ -83,7 +158,7 @@ export function TencentApprovalStepper() {
             : <button type="button" className="bt-button bt-primary" onClick={() => { setCurrent(current + 1); setOpen(Math.min(current + 1, approvalSteps.length - 1)) }}>通过当前步骤</button>}
         </div>
       </section>
-    </Study>
+    </TencentStudy>
   )
 }
 
@@ -94,7 +169,7 @@ export function TencentWeUiActionSheet() {
   const close = () => setOpen(false)
 
   return (
-    <Study family="wechat">
+    <WeChatStudy>
       <LocalSheet title="会话操作" open={open} close={close} content={
         <div className="bt-list bt-weui-cells">
           <div className="bt-cell bt-row"><span className="bt-avatar"><Users size={16} /></span><h2>设计协作群</h2></div>
@@ -107,7 +182,7 @@ export function TencentWeUiActionSheet() {
         <button type="button" className="bt-cell" onClick={() => { setMuted(!muted); close() }}>{muted ? '关闭消息免打扰' : '开启消息免打扰'}</button>
         <button type="button" className="bt-cell" onClick={close}>取消</button>
       </LocalSheet>
-    </Study>
+    </WeChatStudy>
   )
 }
 
@@ -127,7 +202,7 @@ export function TencentWechatCapsule() {
   }
 
   return (
-    <Study family="wechat">
+    <WeChatStudy>
       {active ? (
         <LocalSheet title={sheet === 'menu' ? '小程序菜单' : '预约取餐'} open={sheet !== null} close={close} content={
           <div>
@@ -163,7 +238,7 @@ export function TencentWechatCapsule() {
           )}
         </LocalSheet>
       ) : <div className="bt-panel"><button type="button" className="bt-button bt-primary" onClick={() => setActive(true)}>打开街角咖啡</button></div>}
-    </Study>
+    </WeChatStudy>
   )
 }
 
@@ -183,7 +258,7 @@ export function TencentCloudMonitor() {
   const points = samples.map((value, index) => `${index * 240 / (samples.length - 1)},${70 - value * 65 / ceiling}`).join(' ')
 
   return (
-    <Study family="tencent">
+    <TencentStudy>
       <section className="bt-panel bt-stack">
         <div className="bt-row bt-between"><h2>实例监控</h2><Tag tone="good"><span className="bt-dot" />运行正常</Tag></div>
         <div className="bt-row bt-between">
@@ -201,6 +276,6 @@ export function TencentCloudMonitor() {
           <polyline points={points} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
         </svg>
       </section>
-    </Study>
+    </TencentStudy>
   )
 }

@@ -4,7 +4,67 @@ import {
   Check, ChevronDown, Circle, GitBranch, Globe, LayoutGrid, List, ShieldCheck,
   SlidersHorizontal, X,
 } from 'lucide-react'
-import { Study, IconButton, CopyButton, Tag, Toggle } from './Study'
+import { createStudy, IconButton, CopyButton, Tag, Toggle } from './Study'
+
+const LinearStudy = createStudy('linear', `
+.bt-study[data-family="linear"] {
+  --font: Inter, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --surface: light-dark(#fff, #19191b);
+  --soft: light-dark(#f2f3f5, #232326); --ink: light-dark(#17181c, #f7f8f8);
+  --muted: light-dark(#62666d, #aaabb4); --line: light-dark(#e0e1e6, #36363c);
+  --accent: light-dark(#5e6ad2, #a0a4ff); --on-accent: light-dark(#fff, #111124);
+  --selected: light-dark(#ebecff, #2a2b43); --selected-ink: var(--ink);
+  --radius: 8px; --control: 6px;
+}
+
+.bt-linear-issues > header { padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+.bt-linear-issues h2 { font-size: 14px; letter-spacing: -.01em; }
+.bt-linear-done { color: var(--accent); }
+.bt-issue { gap: 4px; padding: 3px; border-radius: 6px; background: var(--soft); }
+.bt-issue .bt-icon { width: 28px; min-height: 28px; }
+.bt-issue-title { flex: 1 1 125px; text-align: start; justify-content: flex-start; padding-inline: 4px; }
+.bt-issue > .bt-button:last-child { min-height: 25px; padding: 3px 6px; font-size: 12px; }
+.bt-issue .bt-icon[aria-pressed="true"] { border-color: transparent; color: var(--accent); }
+.bt-keys { gap: 3px; }
+.bt-keys .bt-button { min-height: 30px; padding: 2px 4px; }
+.bt-keys kbd, .bt-linear-filters kbd { min-width: 20px; padding: 2px 4px; border: 1px solid var(--line); border-radius: 4px; text-align: center; background: var(--soft); box-shadow: 0 1px var(--line); }
+.bt-linear-filters .bt-button { min-height: 29px; font-size: 12px; }
+.bt-linear-filters .bt-cell { min-height: 34px; padding-inline: 3px; }
+.bt-board { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; }
+.bt-board > section { min-width: 0; background: var(--soft); padding: 8px; border-radius: var(--radius); overflow-wrap: anywhere; }
+.bt-command { padding: 8px; box-shadow: var(--shadow); }
+.bt-command .bt-button { justify-content: flex-start; }
+`)
+
+const VercelStudy = createStudy('vercel', `
+.bt-study[data-family="vercel"] {
+  --font: "Geist", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --surface: light-dark(#fff, #000);
+  --soft: light-dark(#f2f2f2, #1a1a1a); --ink: light-dark(#171717, #ededed);
+  --muted: light-dark(#666, #a1a1a1); --line: light-dark(#e5e5e5, #333);
+  --good: light-dark(#087f5b, #45dec0); --radius: 8px; --control: 6px;
+}
+
+.bt-vercel-title { font-size: 16px; letter-spacing: -.03em; }
+.bt-deploy-meta { padding: 9px; border-radius: 6px; background: var(--soft); font-size: 13px; }
+.bt-deploy-meta .bt-dot, .bt-edge .bt-dot { color: light-dark(#00a87e, #45dec0); }
+.bt-deploy-source { gap: 6px; }
+.bt-deploy-source .bt-row { flex-wrap: nowrap; }
+.bt-edge .bt-cell { padding-inline: 0; }
+.bt-edge .bt-tag { border-color: transparent; }
+.bt-edge .bt-region-code { border-radius: 5px; padding: 2px 5px; background: var(--soft); }
+.bt-cli { position: relative; border: 1px solid var(--line); border-radius: 6px; background: var(--soft); }
+.bt-cli-tabs { gap: 0; padding-inline: 7px; border-bottom: 1px solid var(--line); }
+.bt-cli-tabs .bt-button, .bt-cli-tabs .bt-button[aria-pressed="true"] {
+  border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: transparent; color: var(--muted);
+}
+.bt-cli-tabs .bt-button[aria-pressed="true"] { border-bottom-color: var(--ink); color: var(--ink); }
+.bt-cli-command { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: start; gap: 6px; padding: 6px 8px 6px 11px; }
+.bt-cli-command > code { align-self: start; padding-block: 7px; }
+.bt-cli-command > .bt-row:has(.bt-copy-fallback) { grid-column: 1 / -1; }
+.bt-toast { width: fit-content; border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; background: var(--surface); box-shadow: var(--shadow); }
+.bt-cli .bt-toast { position: absolute; inset: auto 4px calc(100% + 4px) auto; z-index: 1; }
+`)
 
 const issueOptions = {
   Priority: ['High', 'Medium', 'Low'],
@@ -65,7 +125,7 @@ export function LinearIssueRow() {
   }
 
   return (
-    <Study family="linear">
+    <LinearStudy>
       <section className="bt-panel bt-stack bt-linear-issues" tabIndex={0} aria-label="Issue ENG-412" onKeyDown={handleShortcut}>
         <header><h2>Platform issues</h2></header>
         <div className="bt-issue bt-row">
@@ -97,7 +157,7 @@ export function LinearIssueRow() {
           <button type="button" className="bt-button bt-quiet" aria-label="Change priority (Shift+P)" onClick={() => setEditing('Priority')}><kbd>⇧P</kbd></button>
         </div>
       </section>
-    </Study>
+    </LinearStudy>
   )
 }
 
@@ -128,7 +188,7 @@ export function LinearViewFilter() {
   }
 
   return (
-    <Study family="linear">
+    <LinearStudy>
       <section className="bt-panel bt-stack bt-linear-filters" aria-label="Project issues" tabIndex={0} onKeyDown={event => {
         if (event.key === 'Escape' && command) {
           event.stopPropagation()
@@ -174,7 +234,7 @@ export function LinearViewFilter() {
           </div>
         )}
       </section>
-    </Study>
+    </LinearStudy>
   )
 }
 
@@ -192,7 +252,7 @@ export function VercelDeploymentCard() {
   const deployment = deployments[selected]
 
   return (
-    <Study family="vercel">
+    <VercelStudy>
       <section className="bt-panel bt-stack">
         <div className="bt-row bt-between">
           <h2 className="bt-vercel-title bt-row"><VercelMark />Deployment</h2>
@@ -213,7 +273,7 @@ export function VercelDeploymentCard() {
           <ol className="bt-stack">{deployment.steps.map(step => <li key={step} className="bt-row"><Check className="bt-good" size={14} />{step}</li>)}</ol>
         </details>
       </section>
-    </Study>
+    </VercelStudy>
   )
 }
 
@@ -227,7 +287,7 @@ export function VercelEdgeRegions() {
   const [selected, setSelected] = useState<number | null>(null)
 
   return (
-    <Study family="vercel">
+    <VercelStudy>
       <section className="bt-panel bt-stack bt-edge" aria-label="Edge regions">
         <div className="bt-row bt-between">
           <h2 className="bt-vercel-title bt-row bt-wrap"><Globe size={16} />studio.example.com</h2><Tag tone="good"><ShieldCheck size={14} />TLS active</Tag>
@@ -245,7 +305,7 @@ export function VercelEdgeRegions() {
           ))}
         </ul>
       </section>
-    </Study>
+    </VercelStudy>
   )
 }
 
@@ -254,7 +314,7 @@ export function VercelGeistCli() {
   const snippet = manager === 'npx' ? 'npx vercel deploy' : 'pnpm dlx vercel deploy'
 
   return (
-    <Study family="vercel">
+    <VercelStudy>
       <section className="bt-panel bt-stack">
         <h2 className="bt-vercel-title bt-row"><VercelMark />Deploy with the CLI</h2>
         <div className="bt-cli">
@@ -268,6 +328,6 @@ export function VercelGeistCli() {
           </div>
         </div>
       </section>
-    </Study>
+    </VercelStudy>
   )
 }
