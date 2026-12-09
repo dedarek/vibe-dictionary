@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- `export-kit --component-styles` adds a Tailwind v4 stylesheet import per selected slug to npm kits. Apps can generate utilities for the components they render.
+
 - MCP clients can download several sources, images and notices per call with `read_resources`, sharing one byte budget and resuming a partial file by cursor.
 
 - `export-kit --lazy` adds a typed `react/lazy` entry to npm kits. Apps can look up a selected slug and load its component on demand.

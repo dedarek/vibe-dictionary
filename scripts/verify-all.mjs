@@ -16,7 +16,7 @@ import { checkGalleryPreferences } from './verify-gallery-preferences.mjs'
 import { checkMcpResources } from './verify-mcp-resources.mjs'
 import { checkRenderParity, renderExport } from './verify-rendered-exports.mjs'
 import { checkSharedMedia, checkSharedMediaAdd } from './verify-shared-media.mjs'
-import { checkPackageInstall } from './verify-package-kit.mjs'
+import { checkComponentStyles, checkPackageInstall } from './verify-package-kit.mjs'
 import { checkDependencyFilter } from './verify-dependency-filter.mjs'
 import { componentBasename } from '../bin/add-component.mjs'
 import { catalogIssues } from '../bin/doctor.mjs'
@@ -1855,7 +1855,7 @@ async function checkExportKit({ project, nested, run, installedSnippets, gallery
   fs.writeFileSync(kit('Package/package.json'), '{}')
   assert.deepEqual(drift('Package', ['--package']), [{ file: 'package.json', issue: 'different' }])
   setSelection(['case-apple-control-center', 'duotone', 'bento-grid'], ['bento-grid'])
-  const lazyFlags = ['--lazy', '--shared-media']
+  const lazyFlags = ['--lazy', '--shared-media', '--component-styles']
   const sample = exportTo('Installable', ...lazyFlags)
   assert.ok(check('Installable', ...lazyFlags).ok)
   assert.notEqual(complete.packageVersion, sample.packageVersion)
@@ -1871,7 +1871,7 @@ async function checkExportKit({ project, nested, run, installedSnippets, gallery
   assert.ok(check('Controls.zip', '--zip', '--package-name', 'studio-controls', ...lazyFlags).ok)
 
   setSelection(['bento-grid'], [])
-  const layoutName = ['--package-name', '@studio/layout']
+  const layoutName = ['--package-name', '@studio/layout', '--component-styles']
   const layoutDir = exportTo('Layout', ...layoutName)
   const layoutTar = exportTo('Layout.tgz', '--tarball', ...layoutName)
   assert.ok(check('Layout.tgz', '--tarball', ...layoutName).ok)
@@ -1885,7 +1885,7 @@ async function checkExportKit({ project, nested, run, installedSnippets, gallery
   }
   await checkPackageInstall(root, kit('Installable'), path.join(project, 'package-consumer'), tarball.archive, layoutTar.archive)
   setSelection([], ['bento-grid'])
-  exportTo('Empty package', '--package')
+  exportTo('Empty package', '--component-styles')
   const empty = readJson(kit('Empty package/package.json'))
   assert.deepEqual(empty.exports, { './tailwind.css': './tailwind.css' })
   assert.deepEqual(empty.dependencies, {})
@@ -1897,7 +1897,7 @@ async function checkExportKit({ project, nested, run, installedSnippets, gallery
   const shortlist = path.join(project, 'zip-shortlist.json')
   const ordered = effects.toReversed().map(({ slug }) => ({ slug }))
   fs.writeFileSync(shortlist, JSON.stringify([...ordered, ordered[0]]))
-  const flags = ['--from', shortlist, '--shared-media', '--lazy']
+  const flags = ['--from', shortlist, '--shared-media', '--lazy', '--component-styles']
   assert.throws(() => exportTo('Banned.zip', '--zip', ...flags),
     error => error.status === 1 && JSON.parse(error.stdout).error.includes('bento-grid'))
   assert.ok(!fs.existsSync(kit('Banned.zip')))
@@ -1914,6 +1914,7 @@ async function checkExportKit({ project, nested, run, installedSnippets, gallery
   execFileSync('tar', ['-xzf', fullTar.archive, '-C', untarred])
   assert.deepEqual(fs.readdirSync(untarred), ['package'])
   assert.ok(check('Extracted tarball/package', ...flags).ok)
+  await checkComponentStyles(root, path.join(untarred, 'package'), path.join(project, 'tailwind consumer'))
   const packageAudit = () => JSON.parse(run('vibe-dict.mjs', ['audit', '--out',
     path.join(untarred, 'package/components'), '--require-from', shortlist, '--json'], undefined, nested, prefs))
   assert.ok(packageAudit().ok)

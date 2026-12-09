@@ -194,6 +194,16 @@ npm install ./layout.tgz
 
 从 `@studio/layout/bento-grid` 导入 `BentoGridDemo`，并在 Tailwind 导入后添加 `@import "@studio/layout/tailwind.css";`。包名参与版本号计算。目录和 ZIP 导出也可直接使用 `--package-name` 生成 npm 包，包名也支持 `studio-layout` 这样的无作用域写法。
 
+多个应用共用一个大型设计包时，可用 `vibe-dict export-kit ./design-kit.tgz --tarball --component-styles` 导出按组件拆分的 Tailwind 入口。例如，只用 Bento Grid 的应用可把整包的样式导入换成下面的写法。
+
+```css
+@import "tailwindcss";
+@import "@vibe-dictionary/kit/styles/bento-grid.css";
+@custom-variant dark (&:where(.dark, .dark *));
+```
+
+每个实际渲染的 slug 各导入一条，包括通过 `React.lazy` 加载的组件。自定义包名时替换导入路径中的包名。能展示整包组件的选择器可继续使用 `tailwind.css` 一次注册所有组件。目录和 ZIP 导出也支持 `--component-styles`，运行 `--check` 时带上相同参数。
+
 组件选择器可以按 slug 加载设计包里的组件。例如，先收藏 Apple Control Center，运行 `vibe-dict export-kit controls.tgz --tarball --lazy`，再安装生成的包。`react/lazy` 入口按清单顺序导出每个入选组件的加载函数。
 
 ```tsx

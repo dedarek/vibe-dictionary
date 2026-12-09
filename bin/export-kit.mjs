@@ -22,7 +22,7 @@ const notices = [
 
 const defaultPackageName = '@vibe-dictionary/kit'
 
-function packageManifest(root, name, components, packages, lazy) {
+function packageManifest(root, name, components, packages, { lazy, componentStyles }) {
   if (packages.includes(name)) throw new Error(`--package-name 与所选组件的依赖重名: ${name}`)
   const { devDependencies } = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'))
   const dependencies = {}
@@ -38,9 +38,11 @@ function packageManifest(root, name, components, packages, lazy) {
     exports: {
       ...Object.fromEntries(components.map(({ slug, file }) => ['./' + slug, './' + file])),
       './tailwind.css': './tailwind.css',
+      ...(componentStyles && components.length > 0 && { './styles/*.css': './styles/*.css' }),
       ...(lazy && { './react/lazy': './lazy.ts' }),
     },
-    files: ['components', 'media', 'tailwind.css', 'manifest.json', 'vibe-library.json', 'AGENTS.md', 'licenses', 'LICENSE', ...(lazy ? ['lazy.ts'] : [])],
+    files: ['components', 'media', 'tailwind.css', 'manifest.json', 'vibe-library.json', 'AGENTS.md', 'licenses', 'LICENSE',
+      ...(lazy ? ['lazy.ts'] : []), ...(componentStyles && components.length ? ['styles'] : [])],
     dependencies, peerDependencies,
   }
 }
@@ -48,7 +50,7 @@ function packageManifest(root, name, components, packages, lazy) {
 function emitKit(root, chosen, options, { mkdir, write: writeFile }) {
   // Older callers pass the shared-media flag as the fifth argument.
   const { sharedMedia, packageName = defaultPackageName } = typeof options === 'boolean' ? { sharedMedia: options } : options
-  const npmPackage = options.npmPackage || options.packageName !== undefined || options.lazy
+  const npmPackage = options.npmPackage || options.packageName !== undefined || options.lazy || options.componentStyles
   const portableName = /^(?:@[a-z0-9][a-z0-9._-]*\/)?[a-z0-9][a-z0-9._-]*$/
   if (npmPackage && (!portableName.test(packageName) || packageName.length > 214
     || ['node_modules', 'favicon.ico'].includes(packageName) || isBuiltin(packageName))) {
@@ -89,6 +91,12 @@ function emitKit(root, chosen, options, { mkdir, write: writeFile }) {
   let packageVersion
   if (npmPackage) {
     write('tailwind.css', components.length ? '@source "./components";\n' : '/* No favorite components. */\n')
+    if (options.componentStyles && components.length) {
+      mkdir('styles')
+      for (const { slug, file } of components) {
+        write(`styles/${slug}.css`, `@source "../${file}";\n`)
+      }
+    }
     if (options.lazy) {
       const loaders = components.map(({ slug, componentName }) => {
         const specifier = JSON.stringify(packageName + '/' + slug)
@@ -96,7 +104,7 @@ function emitKit(root, chosen, options, { mkdir, write: writeFile }) {
       })
       write('lazy.ts', ['export const componentLoaders = {', ...loaders, '} as const', ''].join('\n'))
     }
-    const manifest = packageManifest(root, packageName, components, dependencies, options.lazy)
+    const manifest = packageManifest(root, packageName, components, dependencies, options)
     const revision = digest.update(JSON.stringify(manifest)).digest('hex').slice(0, 16)
     packageVersion = '0.0.0-kit-' + revision
     writeFile('package.json', JSON.stringify({ ...manifest, version: packageVersion }, null, 2) + '\n')

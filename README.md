@@ -207,6 +207,16 @@ import { AppleControlCenter } from '@vibe-dictionary/kit/case-apple-control-cent
 
 Add `@import "@vibe-dictionary/kit/tailwind.css";` just after the Tailwind import in the app’s v4 stylesheet. This registers the installed components for utility generation. Keep the root `.dark` variant described above. New shared-media npm kits use static image imports. Vite resolves those images with its default dependency optimizer, including when another package re-exports a component. Re-export and reinstall older kits to pick up this change.
 
+A team can share one large npm kit while each app generates Tailwind utilities for just the components it uses. Export with `vibe-dict export-kit ./design-kit.tgz --tarball --component-styles`. In an app using Bento Grid, replace the whole-kit stylesheet import with the component import below.
+
+```css
+@import "tailwindcss";
+@import "@vibe-dictionary/kit/styles/bento-grid.css";
+@custom-variant dark (&:where(.dark, .dark *));
+```
+
+Add a stylesheet import for each slug the app renders, including components loaded with `React.lazy`. Use the kit’s own package name for custom kits. The whole-kit `tailwind.css` entry covers pickers that can render every component. Directory and ZIP exports also accept `--component-styles`. Pass the same flag when running `--check`.
+
 To install multiple kits in one app, give each its own package name. For example, export a shortlist containing Bento Grid and install the tarball alongside your default kit.
 
 ```sh

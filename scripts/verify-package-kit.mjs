@@ -2,8 +2,43 @@ import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
 import fs from 'node:fs'
 import path from 'node:path'
+import { gzipSync } from 'node:zlib'
 import tailwindcss from '@tailwindcss/vite'
 import { build, createServer } from 'vite'
+
+export async function checkComponentStyles(root, directory, app) {
+  const modules = path.join(app, 'node_modules')
+  fs.mkdirSync(path.join(modules, '@vibe-dictionary'), { recursive: true })
+  fs.symlinkSync(directory, path.join(modules, '@vibe-dictionary/kit'), 'junction')
+  fs.symlinkSync(path.join(root, 'node_modules/tailwindcss'), path.join(modules, 'tailwindcss'), 'junction')
+  const { components } = JSON.parse(fs.readFileSync(path.join(directory, 'manifest.json'), 'utf8'))
+  assert.deepEqual(fs.readdirSync(path.join(directory, 'styles')).sort(), components.map(c => c.slug + '.css').sort())
+  for (const { slug, file } of components) {
+    assert.equal(fs.readFileSync(path.join(directory, 'styles', slug + '.css'), 'utf8'), `@source "../${file}";\n`)
+  }
+
+  async function compile(name, sources) {
+    const input = path.join(app, name + '.css')
+    fs.writeFileSync(input, ['@import "tailwindcss" source(none);', ...sources,
+      '@custom-variant dark (&:where(.dark, .dark *));'].join('\n'))
+    const { output } = await build({
+      root: app, configFile: false, envFile: false, logLevel: 'silent', plugins: [tailwindcss()],
+      build: { write: false, rollupOptions: { input } },
+    })
+    return output.find(item => item.fileName.endsWith('.css')).source
+  }
+  const all = await compile('all', ['@import "@vibe-dictionary/kit/tailwind.css";'])
+  const bento = await compile('bento', ['@import "@vibe-dictionary/kit/styles/bento-grid.css";'])
+  fs.copyFileSync(path.join(directory, 'components/BentoGrid.tsx'), path.join(app, 'BentoGrid.tsx'))
+  const reference = await compile('reference', ['@source "./BentoGrid.tsx";'])
+  assert.equal(bento, reference, 'Component import must produce the same CSS as scanning its standalone TSX')
+  assert.match(bento, /\.grid-rows-3\b/)
+  assert.match(bento, /dark\\:bg-zinc-950/)
+  assert.match(all, /\.object-top\b/)
+  assert.doesNotMatch(bento, /\.object-top\b/)
+  assert.ok(gzipSync(bento).length < gzipSync(all).length)
+  console.log(`Tailwind CSS for Bento Grid from a ${components.length}-component kit: ${gzipSync(bento).length} bytes gzipped vs ${gzipSync(all).length} for the whole kit. The scoped CSS matched the standalone TSX scan byte for byte.`)
+}
 
 export async function checkPackageInstall(root, directory, app, tarball, layoutTarball) {
   fs.mkdirSync(app)
@@ -21,6 +56,8 @@ export async function checkPackageInstall(root, directory, app, tarball, layoutT
   assert.ok(files.includes('components/CaseAppleControlCenter.tsx'))
   assert.ok(files.includes('components/Duotone.tsx'))
   assert.ok(files.includes('lazy.ts'))
+  assert.deepEqual(files.filter(file => file.startsWith('styles/')).sort(),
+    ['styles/case-apple-control-center.css', 'styles/duotone.css'])
   assert.ok(files.some(file => file.startsWith('media/')))
   assert.ok(files.includes('licenses/BoardUI-MIT.txt') && files.includes('AGENTS.md'))
   assert.ok(!files.includes('components/BentoGrid.tsx'))
@@ -41,8 +78,9 @@ export async function checkPackageInstall(root, directory, app, tarball, layoutT
   ].join('\n'))
   fs.writeFileSync(path.join(app, 'app.css'), [
     '@import "tailwindcss" source(none);',
-    '@import "@vibe-dictionary/kit/tailwind.css";',
-    '@import "@studio/layout/tailwind.css";',
+    '@import "@vibe-dictionary/kit/styles/case-apple-control-center.css";',
+    '@import "@vibe-dictionary/kit/styles/duotone.css";',
+    '@import "@studio/layout/styles/bento-grid.css";',
     '@custom-variant dark (&:where(.dark, .dark *));',
   ].join('\n'))
   fs.writeFileSync(path.join(app, 'lazy.ts'), [

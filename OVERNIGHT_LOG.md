@@ -241,3 +241,6 @@ Snippet sync, offline CLI/MCP, production build and Pages checks passed. Stats: 
 Iteration 82 — MCP read_resources downloads up to 32 ordered resources per call with a shared byte budget and a cursor for partial files.
 At 64 KiB per call, 63 batch reads reproduced all 428 files from the CLI shared-media install byte for byte, down from 428 single-resource reads.
 All 404 snippets, TypeScript, production build and Pages checks passed. Stats: 404 allowed, 0 favorites, 0 banned.
+Iteration 83 — `export-kit --component-styles` adds one Tailwind v4 stylesheet import per selected slug to directory, ZIP and tarball npm kits.
+In a 404-component kit, importing Bento Grid’s styles cut gzipped CSS from 33,746 to 3,604 bytes (89.3%) and matched a direct scan of its TSX byte for byte.
+All 404 snippets, offline CLI/MCP, TypeScript, production build and Pages checks passed. Stats: 404 allowed, 0 favorites, 0 banned.
