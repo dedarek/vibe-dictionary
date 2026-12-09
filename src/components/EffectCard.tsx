@@ -95,6 +95,11 @@ export const EffectCard: React.FC<EffectCardProps> = React.memo(
                 源码
               </span>
             )}
+            {effect.category === 'big-tech-authentic' && (
+              <span className="px-1.5 py-0.5 rounded-md bg-blue-600/90 dark:bg-blue-500/30 backdrop-blur-md text-[10px] font-semibold text-white dark:text-blue-200">
+                原版 Case
+              </span>
+            )}
             {isFavorite && (
               <span className="px-2 py-0.5 rounded-md bg-amber-400/90 dark:bg-amber-500/25 backdrop-blur-md border border-amber-500/50 text-[10px] font-semibold text-zinc-950 dark:text-amber-200">
                 ★ 已收藏

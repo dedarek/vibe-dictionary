@@ -2,12 +2,13 @@ import { useState, useMemo, useEffect, useCallback } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import {
   Search, Sparkles, Command, X, Copy, Check, Star, RotateCcw,
-  Menu, ChevronDown, LayoutGrid, Layers, Ban, Sun, Moon
+  Menu, ChevronDown, LayoutGrid, Layers, Ban, Sun, Moon, SlidersHorizontal
 } from 'lucide-react'
 import { CATEGORIES, EFFECTS, type EffectItem } from './data/effects'
 import { EffectCard } from './components/EffectCard'
 import { CurationDeck } from './components/CurationDeck'
 import { GlobalCommandPalette } from './components/GlobalCommandPalette'
+import { PresetSwitcherModal } from './components/PresetSwitcherModal'
 import { EffectDemoStage } from './demos/DemoRegistry'
 
 const LS_KEY = 'vibe-dict-preferences-v1'
@@ -32,8 +33,14 @@ type FilterKey =
   | 'ux:motion'
   | 'ux:scroll-text-layout'
   | 'ux:patterns'
+  | 'pack:authentic'
+  | 'pack:origin'
+  | 'pack:magic'
+  | 'pack:bits'
+  | 'pack:bigtech'
 
 const BRAND_SECTIONS: Array<{ key: FilterKey; brand: string; label: string; subtitle: string }> = [
+  { key: 'pack:authentic', brand: 'authentic', label: '★ 大厂原版 Case', subtitle: 'Official Design Systems (30)' },
   { key: 'brand:apple', brand: 'apple', label: 'Apple · 苹果风格', subtitle: 'Apple HIG · Liquid Glass & Spring' },
   { key: 'brand:google', brand: 'google', label: 'Google · Material 3', subtitle: 'Material 3 · Gemini & Elevation' },
   { key: 'brand:openai', brand: 'openai', label: 'OpenAI · AI 原生', subtitle: 'ChatGPT · Agents & Composers' },
@@ -58,8 +65,20 @@ const UX_SECTIONS: Array<{ key: FilterKey; label: string; subtitle: string }> = 
   { key: 'ux:patterns', label: '交互模式与 UX 原理', subtitle: 'Interaction & HCI Principles (73–149)' },
 ]
 
+const PACK_SECTIONS: Array<{ key: FilterKey; label: string; subtitle: string }> = [
+  { key: 'pack:origin', label: 'Origin UI 精选', subtitle: 'Forms, Steppers & Inputs (25)' },
+  { key: 'pack:magic', label: 'Magic UI 动效', subtitle: 'Beams, Shimmer & Dock (25)' },
+  { key: 'pack:bits', label: 'React Bits 交互', subtitle: 'Text, Tilt & Kinetic UI (25)' },
+  { key: 'pack:bigtech', label: '大厂级设计模式', subtitle: 'Modern Product Patterns (25)' },
+]
+
 function matchesFilter(e: EffectItem, key: FilterKey): boolean {
   if (key === 'all') return true
+  if (key === 'pack:authentic') return e.category === 'big-tech-authentic'
+  if (key === 'pack:origin') return e.category === 'origin-ui-pack'
+  if (key === 'pack:magic') return e.category === 'magic-ui-pack'
+  if (key === 'pack:bits') return e.category === 'react-bits-pack'
+  if (key === 'pack:bigtech') return e.category === 'big-tech-patterns'
   if (key.startsWith('brand:')) return (e.brands || []).includes(key.slice(6))
   if (key === 'base:form') return (e.tags || []).includes('表单')
   if (key === 'base:nav') return (e.tags || []).includes('导航')
@@ -82,10 +101,12 @@ export function App() {
   const [openGroups, setOpenGroups] = useState<Record<string, boolean>>({
     brands: true,
     base: true,
+    packs: true,
     ux: false,
   })
   const [searchQuery, setSearchQuery] = useState('')
   const [paletteOpen, setPaletteOpen] = useState(false)
+  const [presetModalOpen, setPresetModalOpen] = useState(false)
   const [mobileNavOpen, setMobileNavOpen] = useState(false)
   const [highlightedId, setHighlightedId] = useState<number | null>(null)
   const [expandedEffect, setExpandedEffect] = useState<EffectItem | null>(null)
@@ -135,6 +156,41 @@ export function App() {
 
   const favoriteIds = useMemo(() => new Set(favorites), [favorites])
   const deletedIds = useMemo(() => new Set(deleted), [deleted])
+
+  const slugById = useMemo(() => new Map(EFFECTS.map((e) => [e.id, e.slug])), [])
+  const idBySlug = useMemo(() => new Map(EFFECTS.map((e) => [e.slug, e.id])), [])
+
+  const activeFavoriteSlugs = useMemo(
+    () => favorites.map((id) => slugById.get(id)).filter((s): s is string => Boolean(s)),
+    [favorites, slugById]
+  )
+  const activeDeletedSlugs = useMemo(
+    () => deleted.map((id) => slugById.get(id)).filter((s): s is string => Boolean(s)),
+    [deleted, slugById]
+  )
+
+  const handleApplyPreset = useCallback(
+    (favSlugs: string[], delSlugs: string[]) => {
+      const nextFavs = favSlugs.map((s) => idBySlug.get(s)).filter((id): id is number => id !== undefined)
+      const nextDels = delSlugs.map((s) => idBySlug.get(s)).filter((id): id is number => id !== undefined)
+      setFavorites(nextFavs)
+      setDeleted(nextDels)
+      persistPreferences(nextFavs, nextDels)
+      setPresetModalOpen(false)
+      setToast({ text: `已应用风格预设（收藏 ${nextFavs.length} 项，屏蔽 ${nextDels.length} 项）` })
+      setTimeout(() => setToast(null), 3000)
+    },
+    [idBySlug, persistPreferences]
+  )
+
+  const handleResetCuration = useCallback(() => {
+    setFavorites([])
+    setDeleted([])
+    persistPreferences([], [])
+    setPresetModalOpen(false)
+    setToast({ text: '已重置全部收藏与黑名单' })
+    setTimeout(() => setToast(null), 2500)
+  }, [persistPreferences])
 
   const handleToggleFavorite = useCallback(
     (id: number) => {
@@ -257,10 +313,15 @@ export function App() {
   }, [sectionBaseEffects, activeTag, searchQuery])
 
   const groupedSections = useMemo(() => {
-    return CATEGORIES.map((cat) => ({
+    const groups = CATEGORIES.map((cat) => ({
       category: cat,
       items: filteredEffects.filter((e) => e.category === cat.id),
     })).filter((g) => g.items.length > 0)
+    return groups.sort((a, b) => {
+      if (a.category.id === 'big-tech-authentic') return -1
+      if (b.category.id === 'big-tech-authentic') return 1
+      return 0
+    })
   }, [filteredEffects])
 
   const counts = useMemo(() => {
@@ -271,6 +332,7 @@ export function App() {
     }
     for (const b of BRAND_SECTIONS) map[b.key] = allowedEffects.filter((e) => matchesFilter(e, b.key)).length
     for (const b of BASE_SECTIONS) map[b.key] = allowedEffects.filter((e) => matchesFilter(e, b.key)).length
+    for (const p of PACK_SECTIONS) map[p.key] = allowedEffects.filter((e) => matchesFilter(e, p.key)).length
     for (const u of UX_SECTIONS) map[u.key] = allowedEffects.filter((e) => matchesFilter(e, u.key)).length
     return map
   }, [allowedEffects, bannedEffects.length, favoriteIds])
@@ -282,6 +344,7 @@ export function App() {
     const found =
       BRAND_SECTIONS.find((x) => x.key === selectedFilter) ||
       BASE_SECTIONS.find((x) => x.key === selectedFilter) ||
+      PACK_SECTIONS.find((x) => x.key === selectedFilter) ||
       UX_SECTIONS.find((x) => x.key === selectedFilter)
     return found ? { title: found.label, subtitle: found.subtitle } : { title: '设计资产', subtitle: '' }
   }, [selectedFilter])
@@ -368,6 +431,7 @@ export function App() {
 
         {renderSidebarGroup('brands', '大厂风格区', BRAND_SECTIONS)}
         {renderSidebarGroup('base', '基础组件区', BASE_SECTIONS)}
+        {renderSidebarGroup('packs', '开源扩展包', PACK_SECTIONS)}
         {renderSidebarGroup('ux', '动效与 UX 原理', UX_SECTIONS)}
       </nav>
 
@@ -464,6 +528,15 @@ export function App() {
                 </button>
               )}
             </div>
+
+            <button
+              onClick={() => setPresetModalOpen(true)}
+              title="风格预设与配置导入导出"
+              className="shrink-0 flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-900 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-white/[0.08] text-xs text-zinc-700 dark:text-zinc-300 cursor-pointer"
+            >
+              <SlidersHorizontal className="w-3.5 h-3.5 text-zinc-500 dark:text-zinc-400" />
+              <span className="hidden md:inline">预设</span>
+            </button>
 
             <button
               onClick={() => setDarkMode((d) => !d)}
@@ -679,6 +752,16 @@ export function App() {
         deletedIds={deletedIds}
         onClose={() => setPaletteOpen(false)}
         onSelect={handleJumpToEffect}
+      />
+
+      {/* Preset Switcher & Import/Export Modal */}
+      <PresetSwitcherModal
+        isOpen={presetModalOpen}
+        onClose={() => setPresetModalOpen(false)}
+        activeFavorites={activeFavoriteSlugs}
+        activeDeleted={activeDeletedSlugs}
+        onApplyPreset={handleApplyPreset}
+        onResetCuration={handleResetCuration}
       />
 
       {/* Expanded Focus Modal */}

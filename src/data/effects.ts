@@ -25,6 +25,11 @@ export type EffectCategoryId =
   | 'boardui-app-blocks'
   | 'boardui-charts'
   | 'boardui-templates'
+  | 'origin-ui-pack'
+  | 'magic-ui-pack'
+  | 'react-bits-pack'
+  | 'big-tech-patterns'
+  | 'big-tech-authentic'
 
 export interface EffectCategory {
   id: EffectCategoryId

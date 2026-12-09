@@ -4,7 +4,8 @@
   "version": "1.0.0",
   "type": "module",
   "bin": {
-    "vibe-dict": "./bin/vibe-dict.mjs"
+    "vibe-dict": "./bin/vibe-dict.mjs",
+    "vibe-dict-mcp": "./bin/vibe-dict-mcp.mjs"
   },
   "scripts": {
     "dev": "vite",

@@ -17,6 +17,9 @@ import * as BBlocks from './BoardUiBlocksDemos'
 import * as BCharts from './BoardUiChartsDemos'
 import * as BTemplates from './BoardUiTemplatesDemos'
 import { createBoardUiDemo, RealComposerLoaderDemo } from './BoardUiRealBridge'
+import { COMMUNITY_DEMO_MAP } from './CommunityDemoRegistry'
+import { BIGTECH_AUTHENTIC_DEMO_MAP } from './BigTechAuthenticRegistry'
+import { EFFECTS } from '../data/effects'
 
 const DEMO_MAP: Record<number, React.ComponentType> = {
   1: Visual.BentoGridDemo,
@@ -281,6 +284,17 @@ const DEMO_MAP: Record<number, React.ComponentType> = {
   244: BTemplates.ProjectBoardDemo,
 }
 
+const SLUG_DEMO_MAP: Record<string, React.ComponentType> = {
+  ...COMMUNITY_DEMO_MAP,
+  ...BIGTECH_AUTHENTIC_DEMO_MAP,
+}
+
+for (const item of EFFECTS) {
+  if (!DEMO_MAP[item.id] && SLUG_DEMO_MAP[item.slug]) {
+    DEMO_MAP[item.id] = SLUG_DEMO_MAP[item.slug]
+  }
+}
+
 export const EffectDemoStage: React.FC<{ effectId: number }> = React.memo(({ effectId }) => {
   const ref = useRef<HTMLDivElement>(null)
   const [mounted, setMounted] = useState(effectId <= 18)
@@ -315,7 +329,7 @@ export const EffectDemoStage: React.FC<{ effectId: number }> = React.memo(({ eff
   }
   return (
     <div ref={ref} className="h-full w-full">
-      {mounted ? <Component /> : <div className="h-full w-full bg-zinc-950" />}
+      {mounted ? <Component /> : <div className="h-full w-full bg-zinc-100/70 dark:bg-zinc-950" />}
     </div>
   )
 })

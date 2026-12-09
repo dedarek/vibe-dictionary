@@ -69,6 +69,7 @@ function preferencesApiPlugin(): Plugin {
 }
 
 export default defineConfig({
+  base: process.env.GITHUB_PAGES ? '/vibe-dictionary/' : '/',
   plugins: [react(), tailwindcss(), preferencesApiPlugin()],
   resolve: {
     alias: {

@@ -47,6 +47,14 @@ for (const file of program.getSourceFiles()) {
 const demos = new Map(objectInitializer(source('src/demos/DemoRegistry.tsx'), 'DEMO_MAP').properties.map(
   (entry) => [Number(entry.name.text), entry.initializer],
 ))
+const unwrapObj = (node) => (ts.isSatisfiesExpression(node) || ts.isAsExpression(node) ? unwrapObj(node.expression) : node)
+const slugDemos = new Map([
+  ...unwrapObj(objectInitializer(source('src/demos/CommunityDemoRegistry.tsx'), 'COMMUNITY_DEMO_MAP')).properties,
+  ...unwrapObj(objectInitializer(source('src/demos/BigTechAuthenticRegistry.tsx'), 'demos')).properties,
+].filter((entry) => ts.isPropertyAssignment(entry) && entry.name).map((entry) => [
+  entry.name.text ?? entry.name.getText().replace(/^['"]|['"]$/g, ''),
+  entry.initializer,
+]))
 const boardPreviews = objectInitializer(
   source('src/boardui/components/application/docs/component-previews-free.tsx'), 'FREE_COMPONENT_PREVIEWS',
 )
@@ -73,7 +81,7 @@ function entryFor({ id, slug }) {
     return { componentName: primary.name, sourceType: 'boardui', exports }
   }
 
-  const demo = demos.get(id)
+  const demo = demos.get(id) ?? slugDemos.get(slug)
   if (demo && ts.isCallExpression(demo) && demo.expression.getText() === 'createBoardUiDemo') {
     const preview = boardPreviews.properties.find((entry) => entry.name?.text === demo.arguments[0].text)
     if (!preview) throw new Error(`Missing BoardUI preview for ${slug}`)
