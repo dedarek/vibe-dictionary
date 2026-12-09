@@ -154,3 +154,6 @@ Desktop light and mobile dark downloads, snippet sync, offline CLI/MCP, TypeScri
 Iteration 53 — CLI `add --shared-media` installs components with deduplicated local images. Dry runs preview each file and audit checks the installed bytes.
 Across 39 image-bearing components, 87 image references used 21 files. Installed TSX and images totaled 1,403,535 bytes versus 2,532,890 embedded (44.6% smaller).
 Concurrent installs, conflict repair, 404 snippets, offline CLI/MCP, TypeScript, production and Pages checks passed. Stats: 404 allowed, 0 favorites, 0 banned.
+Iteration 54 — CLI `add --favorites` installs a project's favorites into an existing component directory, with a dry run and conflict checks across the full selection.
+One offline command installed 404 components and 21 shared images. Four concurrent runs created each file once, and a pre-existing conflict in the last component blocked every write.
+All 404 snippets, offline CLI/MCP, TypeScript, production and Pages checks passed. Stats: 404 allowed, 0 favorites, 0 banned.

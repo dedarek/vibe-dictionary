@@ -41,15 +41,14 @@ function inspect(file, code, force) {
   return { action: force ? 'replace' : 'conflict', mode: stat.mode }
 }
 
-function publish(destination, code, force, { action, mode }) {
-  if (action === 'skip' || action === 'conflict') return action
+function publish({ destination, bytes, action, mode }, force) {
   const directory = path.dirname(destination)
   fs.mkdirSync(directory, { recursive: true })
   const temporary = path.join(directory, '.' + randomUUID() + '.tmp')
   const fd = fs.openSync(temporary, 'wx')
   try {
     try {
-      fs.writeFileSync(fd, code)
+      fs.writeFileSync(fd, bytes)
     } finally {
       fs.closeSync(fd)
     }
@@ -59,7 +58,7 @@ function publish(destination, code, force, { action, mode }) {
         fs.linkSync(temporary, destination)
       } catch (error) {
         if (error.code !== 'EEXIST') throw error
-        const current = inspect(destination, code, force)
+        const current = inspect(destination, bytes, force)
         if (current.action === 'create') throw new Error(`目标文件已变动，请重试: ${destination}`)
         action = current.action
         mode = current.mode
@@ -75,45 +74,56 @@ function publish(destination, code, force, { action, mode }) {
   }
 }
 
-export function addComponent(root, asset, args) {
+export function addComponents(root, assets, args) {
   const { out, dryRun, force, sharedMedia } = addOptions(args)
-  const snippet = readComponentSnippet(root, asset.slug)
-  const basename = componentBasename(asset.slug)
   const directory = path.resolve(out)
-  const destination = path.join(directory, basename + '.tsx')
-  const { code, media } = sharedMedia ? withSharedMedia(snippet.code, '.') : snippet
-  const source = Buffer.from(code)
-  const component = inspect(destination, source, force)
-  const report = {
-    slug: asset.slug, destination, dryRun, componentName: snippet.componentName,
-    importStatement: `import { ${snippet.componentName} } from './${basename}'`,
-    dependencies: snippet.dependencies, action: component.action,
+  const images = new Map()
+  function plan(file, bytes) {
+    const destination = path.join(directory, file)
+    return { file, destination, bytes, ...inspect(destination, bytes, force) }
   }
-  if (sharedMedia) {
-    if (media.size) {
+
+  // Inspect the entire selection before publishing even its first image.
+  const components = assets.map(asset => {
+    const snippet = readComponentSnippet(root, asset.slug)
+    const basename = componentBasename(asset.slug)
+    const { code, media } = sharedMedia ? withSharedMedia(snippet.code, '.') : { code: snippet.code }
+    if (media?.size && !images.size) {
       const mediaDir = path.join(directory, 'media')
       const stat = fs.lstatSync(mediaDir, { throwIfNoEntry: false })
       if (stat && !stat.isDirectory()) throw new Error(`图片目标不是普通目录: ${mediaDir}`)
     }
-    const images = Array.from(media, ([file, bytes]) => {
-      const target = path.join(directory, file)
-      return { file, target, bytes, plan: inspect(target, bytes, force) }
-    })
-    report.media = images.map(({ file, plan }) => ({ file, action: plan.action }))
-    if (images.some(({ plan }) => plan.action === 'conflict')) report.action = 'conflict'
-    if (dryRun) return report
-    // Publish complete, content-addressed images before making the TSX visible.
-    // Concurrent installs can reuse them, including after an interrupted install.
-    for (const [index, { target, bytes, plan }] of images.entries()) {
-      if (report.action === 'conflict') {
-        if (['create', 'replace'].includes(plan.action)) report.media[index].action = 'blocked'
-        continue
-      }
-      const action = publish(target, bytes, force, plan)
-      report.media[index].action = action
-      if (action === 'conflict') report.action = 'conflict'
+    for (const [file, bytes] of media ?? []) {
+      if (!images.has(file)) images.set(file, plan(file, bytes))
+    }
+    const source = plan(basename + '.tsx', Buffer.from(code))
+    return {
+      source, slug: asset.slug, componentName: snippet.componentName,
+      importStatement: `import { ${snippet.componentName} } from './${basename}'`,
+      dependencies: snippet.dependencies,
+    }
+  })
+
+  // Publish shared files first so every published TSX has its images. A retry
+  // after interruption reuses complete files via the same single-file installer.
+  const files = [...images.values(), ...components.map(component => component.source)]
+  let ok = files.every(file => file.action !== 'conflict')
+  if (!dryRun) {
+    for (const file of files) {
+      if (file.action !== 'create' && file.action !== 'replace') continue
+      file.action = ok ? publish(file, force) : 'blocked'
+      if (file.action === 'conflict') ok = false
     }
   }
-  if (!dryRun && report.action !== 'conflict') report.action = publish(destination, source, force, component)
-  return report
+  return {
+    ok, directory, dryRun,
+    components: components.map(({ source, ...metadata }) => ({ ...metadata, destination: source.destination, action: source.action })),
+    dependencies: [...new Set(components.flatMap(component => component.dependencies))].sort(),
+    ...(sharedMedia && { media: Array.from(images.values(), ({ file, action }) => ({ file, action })) }),
+  }
+}
+
+export function addComponent(root, asset, args) {
+  const { components: [component], dryRun, media, ok } = addComponents(root, [asset], args)
+  return { ...component, dryRun, ...(media && { media }), action: ok ? component.action : 'conflict' }
 }

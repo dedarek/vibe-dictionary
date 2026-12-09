@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 import fs from 'node:fs'
-import { addComponent } from './add-component.mjs'
+import { addComponent, addComponents } from './add-component.mjs'
 import { auditComponents, printAudit } from './audit-components.mjs'
 import { assetFields, assetStatus, queryAssets } from './catalog-query.mjs'
 import { createCatalogSearch } from './catalog-search.mjs'
 import { createCurationStore, normalizeSelection } from './curation.mjs'
 import { selectionChanges } from './curation-batch.mjs'
-import { compactRules, selectedAssets } from './curation-rules.mjs'
+import { compactRules, selectedAssets, selectedProjectAssets } from './curation-rules.mjs'
 import { diagnose } from './doctor.mjs'
 import { manifestDependencies } from './dependency-filter.mjs'
 import { checkKit, exportKit } from './export-kit.mjs'
@@ -116,7 +116,7 @@ function printHelp() {
   vibe-dict export-kit <dir> [--package] [--shared-media] [--check] [--json] 导出收藏组件、生成本地 npm 包或核对设计包
   vibe-dict export-shadcn <file.json> [--check] [--json] 导出或核对收藏组件的 shadcn 安装文件
   vibe-dict export-shadcn <dir> --registry [--check] [--json] 导出或核对可按组件安装的静态 shadcn 注册表
-  vibe-dict add <id-or-slug> [--out <dir>] [--shared-media] [--dry-run] [--force] [--json]
+  vibe-dict add <id-or-slug | --favorites> [--out <dir>] [--shared-media] [--dry-run] [--force] [--json]
                                        安装组件并列出导入语句和依赖（默认 ./src/components/vibe）
   vibe-dict show <id-or-slug>           查看单个资产详情与 Prompt
   vibe-dict stats [--json]              查看总数 / 允许数 / 收藏数 / 黑名单数
@@ -482,21 +482,33 @@ Before writing any frontend/UI code, you MUST query the user's curated design li
   }
 
   if (cmd === 'add') {
-    const eff = resolveEffect(catalog, args[1])
-    if (!eff) throw new Error(`未找到词条: ${args[1]}`)
-    if (delSet.has(eff.id)) throw new Error(`拒绝安装: #${eff.id} ${eff.name} 已被用户拉黑删除`)
-    const report = addComponent(ROOT, eff, args.slice(2))
-    const conflict = report.action === 'conflict'
+    const batch = args[1] === '--favorites'
+    let report
+    if (batch) {
+      const { preferred } = selectedProjectAssets(catalog.effects, library)
+      report = addComponents(ROOT, preferred, args.slice(2))
+    } else {
+      const eff = resolveEffect(catalog, args[1])
+      if (!eff) throw new Error(`未找到词条: ${args[1]}`)
+      if (delSet.has(eff.id)) throw new Error(`拒绝安装: #${eff.id} ${eff.name} 已被用户拉黑删除`)
+      report = addComponent(ROOT, eff, args.slice(2))
+    }
+    const ok = batch ? report.ok : report.action !== 'conflict'
     if (hasFlag('--json')) {
       console.log(JSON.stringify(report, null, 2))
     } else {
       const labels = { create: '新建', replace: '替换', skip: '内容一致，跳过', conflict: '文件冲突', blocked: '因冲突跳过' }
-      console.log(`${report.dryRun ? '预览' : '安装'} · ${labels[report.action]}: ${report.destination}`)
+      const components = batch ? report.components : [report]
+      if (batch) console.log(`收藏组件: ${components.length} · ${report.directory}`)
+      for (const item of components) {
+        console.log(`${report.dryRun ? '预览' : '安装'} · ${labels[item.action]}: ${item.destination}`)
+        if (ok) console.log(item.importStatement)
+      }
       for (const image of report.media ?? []) console.log(`  ${image.file} · ${labels[image.action]}`)
-      if (conflict) console.error('目标文件内容不同。指定 --force 可替换文件。')
-      else console.log(`${report.importStatement}\n依赖: ${report.dependencies.join(', ')}`)
+      if (!ok) console.error('目标文件内容不同。指定 --force 可替换文件。')
+      else if (components.length) console.log(`依赖: ${report.dependencies.join(', ')}`)
     }
-    return conflict ? 1 : 0
+    return ok ? 0 : 1
   }
 
   if (cmd === 'show') {

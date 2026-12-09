@@ -140,6 +140,8 @@ Run the same command without `--dry-run` to install. The JSON report’s `action
 
 For a Vite app, run `vibe-dict add masonry-layout --shared-media` to install TSX with local image files. Each distinct image is stored once in `media/` inside the component output directory. Keep that folder beside the TSX when moving components. Use `--dry-run --json` to preview each image path and action. Repeating the install restores missing images. Run `vibe-dict audit` to verify the installed source and image bytes.
 
+Run `vibe-dict add --favorites --dry-run --json` to preview installing the current project’s favorites into your app. The report lists each component’s destination and named import and the combined package requirements. Add `--shared-media` to list each distinct image once. Remove `--dry-run` to install. The installer checks all selected files before writing. A pre-existing conflict stops the batch with exit status 1. `--force` replaces conflicting files in the selection. Repeating the command skips identical files. Removing a favorite leaves its installed copy in place.
+
 To share your favorites, run `vibe-dict export-kit ./design-kit` with a new directory name. The kit contains one TSX file per favorite under `components/`. Use `manifest.json` to find each file’s named export and the combined list of packages your app needs. For example, a favorited Control Center exports `AppleControlCenter` from `components/CaseAppleControlCenter.tsx`. Use the same Tailwind setup as for `add`.
 
 To install the favorites as a private npm package in a React 19 app that compiles TSX, export and pack them in the curated project.

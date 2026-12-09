@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- `vibe-dict add --favorites` installs all project favorites into an existing app directory in one command, with batch conflict checks and optional shared images.
+
 - `vibe-dict add --shared-media` installs individual components with reusable local images inside the output directory. Dry runs list each image and `audit` verifies its bytes.
 
 - The gallery compresses design kit ZIP downloads with native DEFLATE when available. The extracted files match the offline CLI export.

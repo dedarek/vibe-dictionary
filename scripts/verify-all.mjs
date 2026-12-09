@@ -41,6 +41,52 @@ function checkCatalog() {
   assert.equal(files.size, 0, `Orphan snippets: ${[...files].join(', ')}`)
 }
 
+function checkFavoriteInstall({ project, nested, run }) {
+  const directory = path.join(project, 'favorite components')
+  const prefs = path.join(project, 'favorite-install.json')
+  const select = (favorites, deleted = []) => fs.writeFileSync(prefs, JSON.stringify({ favorites, deleted }))
+  const cli = (...args) => JSON.parse(run('vibe-dict.mjs', [...args, '--out', directory, '--json'], undefined, nested, prefs))
+  const install = (...flags) => cli('add', '--favorites', '--shared-media', ...flags)
+
+  select([])
+  assert.deepEqual(install().components, [])
+  assert.ok(!fs.existsSync(directory))
+  const [first, second] = effects
+  select([second.slug, first.id], [second.id])
+  assert.deepEqual(install('--dry-run').components.map(item => item.slug), [first.slug])
+  select(effects.map(item => item.slug).reverse())
+  const plan = install('--dry-run')
+  assert.deepEqual(plan.components.map(item => item.slug), effects.map(item => item.slug))
+  assert.equal(new Set(plan.media.map(image => image.file)).size, plan.media.length)
+  assert.ok(!fs.existsSync(directory))
+
+  // A conflict on the last component must block the first TSX and every image.
+  fs.mkdirSync(directory)
+  const unrelated = path.join(directory, 'local.txt')
+  fs.writeFileSync(unrelated, 'keep')
+  const last = plan.components.at(-1)
+  fs.writeFileSync(last.destination, 'local edit')
+  assert.throws(install, error => {
+    const report = JSON.parse(error.stdout)
+    return error.status === 1 && !report.ok && report.components.at(-1).action === 'conflict'
+      && report.components.slice(0, -1).every(item => item.action === 'blocked')
+      && report.media.every(item => item.action === 'blocked')
+  })
+  assert.deepEqual(fs.readdirSync(directory).sort(), [path.basename(last.destination), 'local.txt'].sort())
+  const forced = install('--dry-run', '--force')
+  assert.equal(forced.components.at(-1).action, 'replace')
+  assert.equal(read(last.destination), 'local edit')
+  assert.deepEqual(install('--force'), { ...forced, dryRun: false })
+  assert.equal(read(unrelated), 'keep')
+  const audit = cli('audit')
+  assert.ok(audit.ok && audit.components.length === effects.length)
+  assert.ok(audit.components.every(item => item.status === 'favorite'))
+  assert.deepEqual(fs.readdirSync(path.join(directory, 'media')).sort(), plan.media.map(item => path.basename(item.file)).sort())
+  const replay = install()
+  assert.ok(replay.ok && [...replay.components, ...replay.media].every(file => file.action === 'skip'))
+  console.log(`Installed ${plan.components.length} favorites and ${plan.media.length} distinct images in one offline command. Verified conflict preflight, forced repair, replay and audit.`)
+}
+
 function checkInstalledAudit({ checkout, project, nested, run, mcp }) {
   const prefs = path.join(project, 'audit-library.json')
   const cli = (...args) => run('vibe-dict.mjs', args, undefined, nested, prefs)
@@ -724,6 +770,7 @@ async function checkTools(temp, { rules: galleryRules, backup }) {
   checkMcpResources({ effects, project, nested, run, installedSnippets })
   await checkExportKit({ project, nested, run, installedSnippets, galleryRules })
   checkShadcnExport({ project, nested, run, installedSnippets })
+  checkFavoriteInstall({ project, nested, run })
   checkInstalledAudit({ checkout, project, nested, run, mcp })
   checkBatchCuration({ project, nested, run, mcp })
   checkCurationDiff({ project, nested, run, mcp, backup })
