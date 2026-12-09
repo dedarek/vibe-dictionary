@@ -345,13 +345,15 @@ Before writing any frontend/UI code, you MUST query the user's curated design li
       console.error(`未找到词条: ${args[1]}`)
       return 1
     }
+    const sourceFile = BOARDUI_SOURCE_MAP[eff.id]
     console.log(
       JSON.stringify(
         {
           ...eff,
           favorite: favSet.has(eff.id),
           deleted: delSet.has(eff.id),
-          sourceFile: BOARDUI_SOURCE_MAP[eff.id] || null,
+          sourceFile: sourceFile && fs.existsSync(path.join(ROOT, sourceFile)) ? sourceFile : null,
+          snippetFile: `public/snippets/${eff.slug}.json`,
         },
         null,
         2

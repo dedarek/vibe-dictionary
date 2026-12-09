@@ -149,25 +149,47 @@ function checkExports(temp) {
   }
 }
 
+function installTools(temp, project, env) {
+  function npm(args, cwd, input) {
+    const cli = process.env.npm_execpath
+    return execFileSync(cli ? process.execPath : 'npm', cli ? [cli, ...args] : args, {
+      cwd, encoding: 'utf8', input, stdio: 'pipe', timeout: 60_000,
+      env: { ...env, npm_config_cache: path.join(temp, 'npm-cache'), npm_config_offline: 'true' },
+    })
+  }
+  const [archive] = JSON.parse(npm(['pack', '--json', '--ignore-scripts', '--pack-destination', temp], root))
+  const expected = [
+    'package.json', 'src/data/catalog.json', 'LICENSE', 'src/boardui/LICENSE',
+    'src/boardui/components/base/token-input/LICENSE', 'README.md', 'README.zh-CN.md', 'CHANGELOG.md', 'CONTRIBUTING.md',
+    ...fs.readdirSync(path.join(root, 'bin')).filter(name => name.endsWith('.mjs')).map(name => 'bin/' + name),
+    ...effects.map(({ slug }) => `public/snippets/${slug}.json`),
+  ]
+  assert.deepEqual(archive.files.map(file => file.path).sort(), expected.sort(), 'Unexpected npm archive contents')
+  fs.writeFileSync(path.join(project, 'package.json'), '{"name":"vibe-consumer","private":true}')
+  npm(['install', '--ignore-scripts', '--no-audit', '--no-fund', path.join(temp, archive.filename)], project)
+  assert.deepEqual(Object.keys(readJson(path.join(project, 'package-lock.json')).packages), ['', 'node_modules/' + archive.name])
+  const stats = JSON.parse(npm(['exec', '--', 'vibe-dict', 'stats', '--json'], project))
+  assert.equal(stats.total, effects.length)
+  assert.equal(stats.preferencesFile, path.join(project, 'vibe-library.json'))
+  const ping = '{"jsonrpc":"2.0","id":1,"method":"ping"}\n'
+  assert.deepEqual(JSON.parse(npm(['exec', '--', 'vibe-dict-mcp'], project, ping)).result, {})
+  console.log(`Offline npm install passed for both commands (${archive.size} compressed bytes, zero runtime dependencies).`)
+  return path.join(project, 'node_modules', archive.name)
+}
+
 function checkTools(temp) {
-  const checkout = path.join(temp, 'tool-checkout')
   const project = path.join(temp, 'consumer project')
   const nested = path.join(project, 'src', 'nested')
   fs.mkdirSync(nested, { recursive: true })
-  fs.cpSync(path.join(root, 'bin'), path.join(checkout, 'bin'), { recursive: true })
-  fs.mkdirSync(path.join(checkout, 'src/data'), { recursive: true })
-  fs.copyFileSync(path.join(root, 'src/data/catalog.json'), path.join(checkout, 'src/data/catalog.json'))
+  const env = { ...process.env }
+  delete env.VIBE_LIBRARY_PATH
+  const checkout = installTools(temp, project, env)
   const installedSnippets = path.join(checkout, 'public/snippets')
-  fs.cpSync(snippetsDir, installedSnippets, { recursive: true })
   const slug = 'case-apple-control-center'
   const fixture = slug + '.json'
   const defaults = JSON.stringify({ favorites: [slug], deleted: [] })
   const checkoutFile = path.join(checkout, 'vibe-library.json')
   const projectFile = path.join(project, 'vibe-library.json')
-  fs.writeFileSync(checkoutFile, defaults)
-  // A contributor's real environment override must never reach these disposable processes.
-  const env = { ...process.env }
-  delete env.VIBE_LIBRARY_PATH
   const run = (script, args, input, cwd = nested, override) => execFileSync(process.execPath, [path.join(checkout, 'bin', script), ...args], {
     cwd, encoding: 'utf8', input, timeout: 15_000, stdio: 'pipe',
     maxBuffer: 1024 * 1024 + Buffer.byteLength(JSON.stringify(effects, null, 2)) * 2,
@@ -178,6 +200,14 @@ function checkTools(temp) {
     const request = { jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name, arguments: args } }
     return JSON.parse(run('vibe-dict-mcp.mjs', [], JSON.stringify(request) + '\n', nested, override)).result
   }
+  const board = JSON.parse(cli('show', '159'))
+  assert.equal(board.sourceFile, null)
+  assert.equal(readJson(path.join(checkout, board.snippetFile)).slug, board.slug)
+  cli('favorite', slug)
+  assert.equal(JSON.parse(cli('stats', '--json')).preferencesFile, projectFile)
+  assert.ok(!fs.existsSync(checkoutFile))
+  fs.unlinkSync(projectFile)
+  fs.writeFileSync(checkoutFile, defaults)
   const fallback = JSON.parse(cli('stats', '--json'))
   assert.equal(fallback.favorites, 1)
   assert.equal(fallback.preferencesFile, checkoutFile)
@@ -341,7 +371,9 @@ const temp = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'vibe-verify-
 try {
   await checkStages(temp)
   console.log(`Gallery registry covers all ${effects.length} catalog assets.`)
-  checkExports(temp)
+  const exportsDir = path.join(temp, 'exports')
+  fs.mkdirSync(exportsDir)
+  checkExports(exportsDir)
   console.log(`All ${effects.length} standalone TSX exports passed type and image checks.`)
   checkTools(temp)
   console.log('CLI and MCP passed source parity, project isolation, and curation write checks.')

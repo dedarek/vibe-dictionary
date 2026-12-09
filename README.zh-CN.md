@@ -23,7 +23,15 @@ npm run dev -- --port 5174
 
 ## 在业务项目里使用 CLI
 
-在本仓库运行 `npm link`，然后在业务项目根目录执行以下命令。
+在本仓库运行 `npm link`，即可在业务项目中直接使用 `vibe-dict`。离线安装时，在词典仓库运行 `npm pack`，把生成的压缩包复制到业务项目，在项目根目录执行下面的命令。
+
+```sh
+npm install --offline --save-dev ./vibe-dictionary-1.0.0.tgz
+npx vibe-dict init
+npx vibe-dict doctor
+```
+
+压缩包内含 CLI、MCP、资产目录、独立 TSX 源码包和许可文件。两个工具仅依赖 Node.js。将 TSX 接入应用时，在画廊的 Code 标签或 MCP 返回值中查看该组件的依赖。离线安装后，以 `npx vibe-dict` 运行下面的命令。
 
 ```sh
 vibe-dict init
@@ -35,13 +43,13 @@ vibe-dict add case-apple-control-center --out ./src/components/vibe
 vibe-dict stats
 ```
 
-`init` 保留已有偏好。`delete` 拉黑，`restore` 恢复，`unfavorite` 取消收藏。`stats` 会打印实际读取的偏好文件路径。显式设置的 `VIBE_LIBRARY_PATH` 优先，其次是从工作目录向上找到的最近偏好文件，最后才使用本仓库的偏好。分页读取时，给 `list` 传入 `--offset` 和 `--limit`。
+`init` 保留已有偏好。`delete` 拉黑，`restore` 恢复，`unfavorite` 取消收藏。`stats` 会打印实际读取的偏好文件路径。显式设置的 `VIBE_LIBRARY_PATH` 优先，其次是从工作目录向上找到的最近偏好文件，再其次是词典仓库已有的偏好文件。离线包以空偏好开始，首次编辑时写入最近的 `package.json` 所在目录。没有项目清单时写入工作目录。分页读取时，给 `list` 传入 `--offset` 和 `--limit`。
 
 在业务项目中运行 `vibe-dict doctor` 可检查当前偏好文件、资产 ID 与 slug，以及各组件源码包的内容和元数据。命令只读，通过时退出码为 0。失败时退出码为 1，用 `doctor --json` 可在 `issues` 中读取每个问题的文件路径和原因。源码包损坏时，在词典仓库运行 `node scripts/generate-snippets.mjs` 重新生成，再用 `npm run verify` 核对文件并编译导出组件。
 
 ## 接入 MCP
 
-服务通过标准输入输出通信。Claude Desktop、Cursor 等客户端可在 MCP 配置中添加以下服务，把两个示例路径替换为本机绝对路径。偏好文件可先用 `vibe-dict init` 创建。
+服务通过标准输入输出通信。Claude Desktop、Cursor 等客户端可在 MCP 配置中添加以下服务，把两个示例路径替换为本机绝对路径。使用离线包时，脚本位于业务项目的 `node_modules/vibe-dictionary/bin/vibe-dict-mcp.mjs`。偏好文件可先用 `vibe-dict init` 创建。
 
 ```json
 {

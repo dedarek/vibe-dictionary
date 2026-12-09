@@ -17,13 +17,16 @@ export function createCurationStore(checkout, bySlug) {
   function preferencesFile() {
     if (explicitFile) return existingFile(explicitFile) ?? explicitFile
     let directory = process.cwd()
+    let projectDirectory
     while (true) {
       const candidate = existingFile(path.join(directory, filename))
       if (candidate) return candidate
+      if (!projectDirectory && fs.existsSync(path.join(directory, 'package.json'))) projectDirectory = directory
       const parent = path.dirname(directory)
-      if (directory === parent) return existingFile(checkoutFile) ?? checkoutFile
+      if (directory === parent) break
       directory = parent
     }
+    return existingFile(checkoutFile) ?? path.join(projectDirectory ?? process.cwd(), filename)
   }
 
   function read(file) {
@@ -33,7 +36,7 @@ export function createCurationStore(checkout, bySlug) {
     } catch (error) {
       if (error instanceof SyntaxError) throw new Error(`Invalid JSON in ${file}.`)
       if (error.code !== 'ENOENT') throw error
-      if (explicitFile || file !== checkoutFile) throw new Error(`Missing ${file}. Run vibe-dict init to create it.`)
+      if (explicitFile || file !== preferencesFile()) throw new Error(`Missing ${file}. Run vibe-dict init to create it.`)
       data = { favorites: [], deleted: [] }
     }
     function assetIds(field) {

@@ -41,6 +41,16 @@ Open **预设 → 导出当前策展** and click a filename. `AGENTS.md`, `CLAUD
 
 Run the CLI from the checkout with `node bin/vibe-dict.mjs`, or run `npm link` to make `vibe-dict` available from other directories.
 
+To use both tools offline, run `npm pack` in the dictionary checkout and copy the resulting `.tgz` into your project. From the project root:
+
+```sh
+npm install --offline --save-dev ./vibe-dictionary-1.0.0.tgz
+npx vibe-dict init
+npx vibe-dict doctor
+```
+
+The archive contains the CLI, MCP server, catalog, standalone snippets, and license notices. The tools use Node.js alone. When integrating a TSX file, use the component dependencies listed in the gallery’s Code tab or the MCP response. For a desktop MCP client, point `command` at Node and `args` at the absolute path to `node_modules/vibe-dictionary/bin/vibe-dict-mcp.mjs` in your project.
+
 ```bash
 vibe-dict stats
 vibe-dict doctor --json
@@ -60,7 +70,7 @@ Run `vibe-dict init` from a project's root to create an empty `vibe-library.json
 
 Run `vibe-dict doctor` from the consumer project to see which preferences file the tools will read. It checks that file, catalog IDs and slugs, and the packaged source and metadata for each slug using Node alone. Exit status 0 means all checks passed. On status 1, `doctor --json` lists the affected paths and reasons in `issues`. The check is read-only. To rebuild damaged snippets, run `node scripts/generate-snippets.mjs` in the dictionary checkout. Use `npm run verify` there to check freshness and compile the exports.
 
-The CLI and MCP use the same lookup order. An explicit `VIBE_LIBRARY_PATH` takes priority, followed by the nearest `vibe-library.json` in the working directory or its ancestors, then the dictionary checkout. For a desktop MCP client with a different working directory, set `VIBE_LIBRARY_PATH` to the project's absolute file path in the server environment. The catalog and snippet sources always come from the dictionary checkout.
+The CLI and MCP use the same lookup order. An explicit `VIBE_LIBRARY_PATH` takes priority, followed by the nearest `vibe-library.json` in the working directory or its ancestors, then an existing library in the dictionary checkout. A fresh archive starts with empty preferences. Its first edit creates the file beside the nearest project `package.json`, or in the working directory when there is no project manifest. For a desktop MCP client with a different working directory, set `VIBE_LIBRARY_PATH` to the project's absolute file path in the server environment. The catalog and snippets come from the installed dictionary.
 
 在业务项目根目录运行 `vibe-dict init`，或将画廊导出的 `vibe-library.json` 放到该目录。随后在项目子目录运行 `vibe-dict stats` 即可核对生效的文件。给桌面 MCP 客户端配置同一路径后，它和 CLI 就会共用收藏与黑名单。
 
