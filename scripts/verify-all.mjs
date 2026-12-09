@@ -250,7 +250,7 @@ async function checkStages(temp, renderedExports) {
       if (renderedExports.has(slug)) checkRenderParity(slug, component, renderedExports.get(slug))
     }
     console.log(`Initial markup matched the gallery for all ${renderedExports.size} standalone studio demos.`)
-    return rules
+    return { rules, backup }
   } finally {
     await vite.close()
   }
@@ -487,7 +487,7 @@ function checkBatchCuration({ project, nested, run, mcp }) {
     [{ changes: [change, { slug: 'absent-from-catalog', to: 'allowed' }] }, /unknown asset slug/],
     [{ changes: [change, { slug: second.slug, to: 'all' }] }, /status/i],
     [{ changes: [change, { ...change, form: 'deleted' }] }, /changes\[1\]/],
-    [{ changes: [] }, /non-empty/],
+    [{ changes: null }, /changes array/],
   ]
   for (const [payload, reason] of invalid) {
     const reply = call(payload)
@@ -501,6 +501,58 @@ function checkBatchCuration({ project, nested, run, mcp }) {
   assert.equal(read(file), before)
   fs.unlinkSync(file + '.lock')
   console.log(`Installed CLI/MCP passed atomic batches across all ${effects.length} assets, including replay, conflict and rollback checks.`)
+}
+
+function checkCurationDiff({ project, nested, run, mcp, backup }) {
+  const file = path.join(project, 'diff-project.json')
+  const snapshot = path.join(nested, 'gallery backup.json')
+  const cli = (args, body) => run('vibe-dict.mjs', args, body, nested, file)
+  const diff = target => JSON.parse(cli(['diff', '-', '--json'], JSON.stringify(target)))
+  const apply = plan => JSON.parse(cli(['curate', '-', '--json'], JSON.stringify(plan)))
+  const [favorite, banned, restored, concurrent] = effects
+  const seed = { favorites: [banned.slug, 'future-favorite'], deleted: [restored.id, 999999], label: 'project metadata' }
+  fs.writeFileSync(file, JSON.stringify(seed))
+  fs.writeFileSync(snapshot, JSON.stringify(backup))
+  const before = read(file)
+  const plan = JSON.parse(cli(['diff', path.basename(snapshot), '--json']))
+  assert.deepEqual(plan.changes, [
+    { slug: favorite.slug, from: 'allowed', to: 'favorite' },
+    { slug: banned.slug, from: 'favorite', to: 'deleted' },
+    { slug: restored.slug, from: 'deleted', to: 'allowed' },
+  ])
+  assert.ok(cli(['diff', snapshot]).includes(restored.slug + ': deleted → allowed'))
+  assert.deepEqual(diff({ favorites: [favorite.slug, banned.slug, favorite.id], deleted: [banned.id] }), plan)
+  for (const target of [{ favorites: [], deleted: ['unknown-ban'] }, { favorites: [999998], deleted: [] }, { favorites: [] }]) {
+    assert.throws(() => diff(target), error => error.status === 1 && Boolean(JSON.parse(error.stdout).error))
+  }
+  assert.equal(read(file), before)
+  cli(['favorite', concurrent.slug])
+  assert.equal(apply(plan).changed, 3)
+  const saved = readJson(file)
+  assert.deepEqual(new Set(saved.favorites), new Set(['future-favorite', concurrent.id, favorite.id]))
+  assert.deepEqual(new Set(saved.deleted), new Set([999999, banned.id]))
+  assert.equal(saved.label, seed.label)
+  assert.equal(apply(plan).changed, 0)
+  cli(['unfavorite', concurrent.slug])
+
+  const empty = diff(backup)
+  assert.deepEqual(empty, { changes: [] })
+  fs.utimesSync(file, 1, 1)
+  assert.equal(apply(empty).changed, 0)
+  assert.deepEqual(JSON.parse(mcp('curate_assets', empty, file).content[0].text), { changed: 0, unchanged: 0, preferencesFile: file })
+  assert.equal(fs.statSync(file).mtimeMs, 1000)
+
+  const all = diff({ favorites: effects.map(asset => asset.slug), deleted: [] })
+  assert.equal(all.changes.length, effects.length - 1)
+  cli(['delete', effects.at(-1).slug])
+  const conflicting = read(file)
+  assert.throws(() => apply(all), error => /Curation conflict/.test(JSON.parse(error.stdout).error))
+  assert.equal(read(file), conflicting)
+  cli(['restore', effects.at(-1).slug])
+  assert.equal(JSON.parse(mcp('curate_assets', all, file).content[0].text).changed, all.changes.length)
+  assert.deepEqual(diff({ favorites: effects.map(asset => asset.id), deleted: [] }), { changes: [] })
+  assert.deepEqual(readJson(snapshot), backup)
+  console.log(`Gallery snapshot diff and offline CLI/MCP application passed across ${effects.length} assets, including conflicts and empty-plan replay.`)
 }
 
 function checkRuleSync({ project, nested, run, mcp }) {
@@ -623,7 +675,7 @@ function checkPresets({ project, nested, run, mcp }) {
   console.log(`Verified ${presets.length} offline presets across CLI and MCP, including preview, replacement, stale review and replay.`)
 }
 
-async function checkTools(temp, galleryRules) {
+async function checkTools(temp, { rules: galleryRules, backup }) {
   const project = path.join(temp, 'consumer project')
   const nested = path.join(project, 'src', 'nested')
   fs.mkdirSync(nested, { recursive: true })
@@ -653,6 +705,7 @@ async function checkTools(temp, galleryRules) {
   checkShadcnExport({ project, nested, run, installedSnippets })
   checkInstalledAudit({ checkout, project, nested, run, mcp })
   checkBatchCuration({ project, nested, run, mcp })
+  checkCurationDiff({ project, nested, run, mcp, backup })
   checkPresets({ project, nested, run, mcp })
   checkRuleSync({ project, nested, run, mcp })
   assert.equal(board.sourceFile, null)
@@ -1100,9 +1153,9 @@ try {
   fs.mkdirSync(exportsDir)
   const rendered = await checkExports(exportsDir)
   console.log(`All ${effects.length} standalone TSX exports passed type, image and runtime import checks.`)
-  const galleryRules = await checkStages(temp, rendered)
+  const galleryExports = await checkStages(temp, rendered)
   console.log(`Gallery registry covers all ${effects.length} catalog assets.`)
-  await checkTools(temp, galleryRules)
+  await checkTools(temp, galleryExports)
   console.log('CLI and MCP passed source parity, project isolation, and curation write checks.')
 } finally {
   fs.rmSync(temp, { recursive: true, force: true })

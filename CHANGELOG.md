@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Added `vibe-dict diff <library.json> --json` to turn a gallery or design-kit snapshot into a reviewable batch for CLI `curate` or MCP `curate_assets`.
+
 - Standalone previews load a compact component index. The gallery shares that index and loads descriptions, search terms and design prompts in its own entry.
 
 - `vibe-dict export-kit <dir> --check` verifies a complete embedded or shared-media kit against current project curation and reports missing, changed, unexpected or wrong-type paths for CI.

@@ -1,7 +1,6 @@
 import { createHash } from 'node:crypto'
 import fs from 'node:fs'
-import { assetStatus } from './catalog-query.mjs'
-import { applyBatch } from './curation-batch.mjs'
+import { applyBatch, selectionChanges } from './curation-batch.mjs'
 
 export function listPresets() {
   return JSON.parse(fs.readFileSync(new URL('../src/data/design-presets.json', import.meta.url), 'utf8'))
@@ -14,12 +13,8 @@ export function usePreset(store, effects, id, { preview = false, expectedRevisio
   const deleted = new Set(preset.deleted)
 
   function plan(library) {
-    const changes = []
-    for (const asset of effects) {
-      const from = assetStatus(asset, library)
-      const to = deleted.has(asset.slug) ? 'deleted' : favorites.has(asset.slug) ? 'favorite' : 'allowed'
-      if (from !== to) changes.push({ asset, from, to })
-    }
+    const changes = selectionChanges(effects, library, asset =>
+      deleted.has(asset.slug) ? 'deleted' : favorites.has(asset.slug) ? 'favorite' : 'allowed')
     const rows = changes.map(({ asset, from, to }) => ({ slug: asset.slug, from, to }))
     const revision = createHash('sha256').update(JSON.stringify([id, rows])).digest('hex')
     if (!preview && changes.length) {

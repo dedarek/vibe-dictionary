@@ -112,3 +112,6 @@ All 404 snippets, offline CLI/MCP, TypeScript, production and Pages checks passe
 Iteration 39 — The gallery and standalone previews share a compact route index. Cold preview startup JS fell from 441,009 to 293,825 bytes (33.4%). Gallery startup grew by 751 bytes.
 Including the Apple Control Center pack, cold preview JS fell from 522,540 to 375,356 bytes. Desktop light and mobile dark interactions passed, including state retention across gallery viewport and Code tab switches.
 All 404 preview routes and snippets, offline CLI/MCP, TypeScript, production and Pages checks passed. Stats: 404 allowed, 0 favorites, 0 banned.
+Iteration 40 — Added `vibe-dict diff` to turn a gallery or design-kit snapshot into a list of status changes for CLI or MCP.
+Tests applied a gallery export and a full-catalog selection, preserved unrelated edits, rejected a conflicting batch and replayed an empty diff without rewriting preferences.
+All 404 snippets, offline CLI/MCP, TypeScript, production and Pages checks passed. Stats: 404 allowed, 0 favorites, 0 banned.

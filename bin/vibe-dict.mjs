@@ -2,9 +2,10 @@
 import fs from 'node:fs'
 import { addComponent } from './add-component.mjs'
 import { auditComponents, printAudit } from './audit-components.mjs'
-import { queryAssets } from './catalog-query.mjs'
+import { assetStatus, queryAssets } from './catalog-query.mjs'
 import { createCatalogSearch } from './catalog-search.mjs'
-import { createCurationStore } from './curation.mjs'
+import { createCurationStore, normalizeSelection } from './curation.mjs'
+import { selectionChanges } from './curation-batch.mjs'
 import { compactRules, selectedAssets } from './curation-rules.mjs'
 import { diagnose } from './doctor.mjs'
 import { checkKit, exportKit } from './export-kit.mjs'
@@ -119,6 +120,7 @@ function printHelp() {
   vibe-dict preset apply <id> [--expect <revision>] [--json] 用预设替换当前词典的收藏和黑名单
   vibe-dict doctor [--json]             检查资产目录、源码包与当前项目偏好
   vibe-dict audit [--out <dir>] [--json] 检查已安装组件的源码差异和禁用状态
+  vibe-dict diff <library.json|-> [--json]  对比项目与目标策展，生成可应用的变更清单
   vibe-dict curate <file|-> [--json]    从 JSON 文件或标准输入一次设置多个资产的状态
   vibe-dict favorite <id-or-slug>       收藏效果
   vibe-dict unfavorite <id-or-slug>     取消收藏
@@ -159,7 +161,8 @@ function main(args) {
   }
 
   const catalog = loadCatalog()
-  const store = createCurationStore(ROOT, new Map(catalog.effects.map(effect => [effect.slug, effect])))
+  const bySlug = new Map(catalog.effects.map(effect => [effect.slug, effect]))
+  const store = createCurationStore(ROOT, bySlug)
 
   if (cmd === 'preset') {
     const [action, id, ...rest] = args.slice(1).filter(arg => arg !== '--json')
@@ -186,6 +189,30 @@ function main(args) {
   if (cmd === 'init') {
     const { created, preferencesFile } = store.init()
     console.log(`${created ? '已创建' : '已存在'}: ${preferencesFile}`)
+    return 0
+  }
+
+  if (cmd === 'diff') {
+    const [, file, ...flags] = args
+    if (!file || file.startsWith('--') || flags.some(flag => flag !== '--json')) {
+      throw new Error('用法: vibe-dict diff <library.json|-> [--json]')
+    }
+    const data = JSON.parse(fs.readFileSync(file === '-' ? 0 : file, 'utf8'))
+    const target = normalizeSelection(data, bySlug, file)
+    const knownIds = new Set(catalog.effects.map(asset => asset.id))
+    for (const [field, ids] of Object.entries(target)) {
+      for (const id of ids) {
+        if (!knownIds.has(id)) throw new Error(`${file}: unknown asset in ${field}: ${id}`)
+      }
+    }
+    const current = store.read()
+    const changes = selectionChanges(catalog.effects, current, asset => assetStatus(asset, target))
+      .map(({ asset, from, to }) => ({ slug: asset.slug, from, to }))
+    if (hasFlag('--json')) console.log(JSON.stringify({ changes }, null, 2))
+    else {
+      for (const row of changes) console.log(`${row.slug}: ${row.from} → ${row.to}`)
+      console.log(`共 ${changes.length} 项差异 · ${current.preferencesFile}`)
+    }
     return 0
   }
 
@@ -462,7 +489,7 @@ Before writing any frontend/UI code, you MUST query the user's curated design li
 try {
   process.exitCode = main(process.argv.slice(2))
 } catch (error) {
-  if (['add', 'audit', 'curate', 'export-kit', 'export-shadcn', 'preset', 'sync-rules'].includes(process.argv[2]) && process.argv.slice(3).includes('--json')) console.log(JSON.stringify({ error: error.message }))
+  if (['add', 'audit', 'curate', 'diff', 'export-kit', 'export-shadcn', 'preset', 'sync-rules'].includes(process.argv[2]) && process.argv.slice(3).includes('--json')) console.log(JSON.stringify({ error: error.message }))
   else console.error(error.message)
   process.exitCode = 1
 }

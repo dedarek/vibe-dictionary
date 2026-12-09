@@ -5,6 +5,22 @@ import { applyBatch, prepareBatch } from './curation-batch.mjs'
 
 const filename = 'vibe-library.json'
 
+export function normalizeSelection(data, bySlug, file) {
+  function assetIds(field) {
+    const entries = data?.[field]
+    if (!Array.isArray(entries)) throw new Error(`${file}: ${field} must be an array.`)
+    return new Set(entries.map(entry => {
+      if (typeof entry === 'string' && entry.trim()) return bySlug.get(entry)?.id ?? entry
+      if (Number.isSafeInteger(entry) && entry > 0) return entry
+      throw new Error(`${file}: invalid asset in ${field}.`)
+    }))
+  }
+  const deleted = assetIds('deleted')
+  const favorites = assetIds('favorites')
+  for (const id of deleted) favorites.delete(id)
+  return { favorites, deleted }
+}
+
 export function createCurationStore(checkout, bySlug) {
   const checkoutFile = path.join(checkout, filename)
   const explicitFile = process.env.VIBE_LIBRARY_PATH && path.resolve(process.env.VIBE_LIBRARY_PATH)
@@ -40,19 +56,7 @@ export function createCurationStore(checkout, bySlug) {
       if (explicitFile || file !== preferencesFile()) throw new Error(`Missing ${file}. Run vibe-dict init to create it.`)
       data = { favorites: [], deleted: [] }
     }
-    function assetIds(field) {
-      const entries = data?.[field]
-      if (!Array.isArray(entries)) throw new Error(`${file}: ${field} must be an array.`)
-      return new Set(entries.map(entry => {
-        if (typeof entry === 'string' && entry.trim()) return bySlug.get(entry)?.id ?? entry
-        if (Number.isSafeInteger(entry) && entry > 0) return entry
-        throw new Error(`${file}: invalid asset in ${field}.`)
-      }))
-    }
-    const deleted = assetIds('deleted')
-    const favorites = assetIds('favorites')
-    for (const id of deleted) favorites.delete(id)
-    return { data, favorites, deleted, preferencesFile: file }
+    return { data, ...normalizeSelection(data, bySlug, file), preferencesFile: file }
   }
 
   function withLock(file, action) {

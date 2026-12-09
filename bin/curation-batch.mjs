@@ -11,12 +11,22 @@ const row = {
 }
 export const batchInput = {
   type: 'object', required: ['changes'], additionalProperties: false,
-  properties: { changes: { type: 'array', minItems: 1, items: row } },
+  properties: { changes: { type: 'array', items: row } },
+}
+
+export function selectionChanges(effects, current, targetStatus) {
+  const changes = []
+  for (const asset of effects) {
+    const from = assetStatus(asset, current)
+    const to = targetStatus(asset)
+    if (from !== to) changes.push({ asset, from, to })
+  }
+  return changes
 }
 
 export function prepareBatch(input, bySlug) {
-  if (!Array.isArray(input?.changes) || !input.changes.length || Object.keys(input).length !== 1) {
-    throw new Error('Expected an object containing only a non-empty changes array.')
+  if (!Array.isArray(input?.changes) || Object.keys(input).length !== 1) {
+    throw new Error('Expected an object containing only a changes array.')
   }
   const seen = new Set()
   return input.changes.map((change, index) => {

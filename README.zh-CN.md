@@ -23,6 +23,15 @@ npm run dev -- --port 5174
 
 在「预设」中选择 Apple、OpenAI、Google、AWS 或 Linear / Vercel 作为起点。应用预设会替换当前收藏和黑名单。需要保留原有选择时，先导出 `vibe-library.json`。
 
+把画廊或设计包导出的 `vibe-library.json` 应用到已有项目时，在项目目录中运行第一条命令。打开 `changes.json`，核对每个组件的原状态和目标状态，尤其是即将解除的禁用项，再运行第二条。也可把同一份 JSON 传给 MCP 的 `curate_assets`。
+
+```sh
+vibe-dict diff ./design-kit/vibe-library.json --json > changes.json
+vibe-dict curate changes.json
+```
+
+快照的收藏和黑名单都可使用 ID 或 slug。两个列表都未收录的组件将恢复为允许，同时出现在两处的组件按禁用处理。遇到目标快照里的未知资产，命令会报出对应条目。应用清单会保留项目元数据及清单以外的编辑，遇到状态冲突则整批取消。两边一致时生成空清单，可重复应用。省略 `--json` 可直接阅读差异，文件名用 `-` 可从标准输入读取快照。
+
 离线使用时，运行 `vibe-dict preset list` 查看预设 ID，再运行 `vibe-dict preset preview apple-minimal` 逐项检查将新增或移除的收藏和禁用项。预览会打印带 `--expect <revision>` 的应用命令，写入前会核对这份变更清单。也可用 `vibe-dict preset apply apple-minimal` 直接替换当前词典内资产的状态。三个命令均支持 `--json`。其他版本独有的资产偏好会保留，重复应用同一结果会跳过写入。
 
 MCP 对应工具为 `list_presets`、`preview_preset` 和 `apply_preset`。后两者均接受预设 `id`，把预览返回的 `revision` 传给 `apply_preset` 的 `expectedRevision` 即可核对变更。
