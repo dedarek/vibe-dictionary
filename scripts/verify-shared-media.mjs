@@ -3,6 +3,63 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { build } from 'vite'
 
+export function checkSharedMediaAdd({ kit, directory, cli }) {
+  const { components } = JSON.parse(fs.readFileSync(path.join(kit, 'manifest.json')))
+  const illustrated = components.filter(component => component.media.length)
+  const sample = illustrated.find(component => component.media.length >= 2)
+  const add = (slug, ...flags) => cli('add', slug, '--out', directory, '--shared-media', ...flags)
+  const audit = () => cli('audit', '--out', directory)
+  const preview = add(sample.slug, '--dry-run')
+  assert.deepEqual(preview.media, sample.media.map(file => ({ file, action: 'create' })))
+  assert.ok(!fs.existsSync(directory))
+  const plain = components.find(component => !component.media.length)
+  assert.deepEqual(add(plain.slug).media, [])
+  assert.ok(!fs.existsSync(path.join(directory, 'media')))
+
+  const seen = new Set()
+  let installed = 0
+  for (const item of illustrated) {
+    const result = add(item.slug)
+    assert.equal(result.action, 'create')
+    assert.deepEqual(result.media, item.media.map(file => ({ file, action: seen.has(file) ? 'skip' : 'create' })))
+    const actual = fs.readFileSync(result.destination, 'utf8')
+    const kitSource = fs.readFileSync(path.join(kit, item.file), 'utf8')
+    assert.equal(actual, kitSource.replaceAll('new URL("../media/', 'new URL("./media/'))
+    installed += Buffer.byteLength(actual)
+    for (const file of item.media) seen.add(file)
+  }
+  assert.equal(fs.readdirSync(path.join(directory, 'media')).length, seen.size)
+  for (const file of seen) {
+    const bytes = fs.readFileSync(path.join(directory, file))
+    assert.deepEqual(bytes, fs.readFileSync(path.join(kit, file)))
+    installed += bytes.length
+  }
+  assert.equal(audit().ok, true)
+
+  const [missing, changed] = sample.media
+  fs.unlinkSync(path.join(directory, missing))
+  fs.writeFileSync(path.join(directory, changed), 'edited')
+  assert.throws(audit, error => {
+    const row = JSON.parse(error.stdout).components.find(item => item.slug === sample.slug)
+    return error.status === 1 && row.mediaIssues.some(i => i.file === missing && i.issue === 'missing')
+      && row.mediaIssues.some(i => i.file === changed && i.issue === 'different')
+  })
+  assert.throws(() => add(sample.slug), error => {
+    const report = JSON.parse(error.stdout)
+    return error.status === 1 && report.action === 'conflict'
+      && report.media.find(image => image.file === missing).action === 'blocked'
+  })
+  assert.ok(!fs.existsSync(path.join(directory, missing)))
+  const repair = add(sample.slug, '--force', '--dry-run')
+  assert.equal(repair.action, 'skip')
+  assert.deepEqual(repair.media.slice(0, 2), [{ file: missing, action: 'create' }, { file: changed, action: 'replace' }])
+  assert.equal(fs.readFileSync(path.join(directory, changed), 'utf8'), 'edited')
+  assert.deepEqual(add(sample.slug, '--force'), { ...repair, dryRun: false })
+  assert.ok(add(sample.slug).media.every(image => image.action === 'skip'))
+  assert.equal(audit().ok, true)
+  console.log(`Individual offline installs: ${illustrated.length} image-bearing components, ${seen.size} images, ${installed} TSX + image bytes. Verified deduplication, conflict and repair.`)
+}
+
 export async function checkSharedMedia({ root, directory, report, snippets, audit }) {
   const read = file => fs.readFileSync(path.join(directory, file))
   const { components } = JSON.parse(read('manifest.json'))

@@ -138,6 +138,8 @@ To match the gallery’s theme switch, put `.dark` on the root element in dark m
 
 Run the same command without `--dry-run` to install. The JSON report’s `action` is `create` for a new file or `skip` for identical source. When the destination has different contents, `add` preserves it, reports `conflict` and exits with status 1. Pass `--force` to replace that file, or combine `--force --dry-run` to preview the replacement. Project bans apply to every mode.
 
+For a Vite app, run `vibe-dict add masonry-layout --shared-media` to install TSX with local image files. Each distinct image is stored once in `media/` inside the component output directory. Keep that folder beside the TSX when moving components. Use `--dry-run --json` to preview each image path and action. Repeating the install restores missing images. Run `vibe-dict audit` to verify the installed source and image bytes.
+
 To share your favorites, run `vibe-dict export-kit ./design-kit` with a new directory name. The kit contains one TSX file per favorite under `components/`. Use `manifest.json` to find each file’s named export and the combined list of packages your app needs. For example, a favorited Control Center exports `AppleControlCenter` from `components/CaseAppleControlCenter.tsx`. Use the same Tailwind setup as for `add`.
 
 To install the favorites as a private npm package in a React 19 app that compiles TSX, export and pack them in the curated project.

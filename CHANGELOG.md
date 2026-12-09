@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- `vibe-dict add --shared-media` installs individual components with reusable local images inside the output directory. Dry runs list each image and `audit` verifies its bytes.
+
 - The gallery compresses design kit ZIP downloads with native DEFLATE when available. The extracted files match the offline CLI export.
 
 - CLI `list --fields` and MCP `list_assets` and `search_assets` return selected fields. A query can retrieve slugs, design prompts and dependency names together without opening any component source.

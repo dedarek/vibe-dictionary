@@ -116,7 +116,7 @@ function printHelp() {
   vibe-dict export-kit <dir> [--package] [--shared-media] [--check] [--json] 导出收藏组件、生成本地 npm 包或核对设计包
   vibe-dict export-shadcn <file.json> [--check] [--json] 导出或核对收藏组件的 shadcn 安装文件
   vibe-dict export-shadcn <dir> --registry [--check] [--json] 导出或核对可按组件安装的静态 shadcn 注册表
-  vibe-dict add <id-or-slug> [--out <dir>] [--dry-run] [--force] [--json]
+  vibe-dict add <id-or-slug> [--out <dir>] [--shared-media] [--dry-run] [--force] [--json]
                                        安装组件并列出导入语句和依赖（默认 ./src/components/vibe）
   vibe-dict show <id-or-slug>           查看单个资产详情与 Prompt
   vibe-dict stats [--json]              查看总数 / 允许数 / 收藏数 / 黑名单数
@@ -490,8 +490,9 @@ Before writing any frontend/UI code, you MUST query the user's curated design li
     if (hasFlag('--json')) {
       console.log(JSON.stringify(report, null, 2))
     } else {
-      const labels = { create: '新建', replace: '替换', skip: '源码一致，跳过', conflict: '保留已有文件' }
+      const labels = { create: '新建', replace: '替换', skip: '内容一致，跳过', conflict: '文件冲突', blocked: '因冲突跳过' }
       console.log(`${report.dryRun ? '预览' : '安装'} · ${labels[report.action]}: ${report.destination}`)
+      for (const image of report.media ?? []) console.log(`  ${image.file} · ${labels[image.action]}`)
       if (conflict) console.error('目标文件内容不同。指定 --force 可替换文件。')
       else console.log(`${report.importStatement}\n依赖: ${report.dependencies.join(', ')}`)
     }

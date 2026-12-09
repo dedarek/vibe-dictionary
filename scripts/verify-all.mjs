@@ -14,7 +14,7 @@ import { checkGalleryKit } from './verify-gallery-kit.mjs'
 import { checkGalleryPreferences } from './verify-gallery-preferences.mjs'
 import { checkMcpResources } from './verify-mcp-resources.mjs'
 import { checkRenderParity, renderExport } from './verify-rendered-exports.mjs'
-import { checkSharedMedia } from './verify-shared-media.mjs'
+import { checkSharedMedia, checkSharedMediaAdd } from './verify-shared-media.mjs'
 import { checkPackageInstall } from './verify-package-kit.mjs'
 import { checkDependencyFilter } from './verify-dependency-filter.mjs'
 import { componentBasename } from '../bin/add-component.mjs'
@@ -1313,6 +1313,10 @@ async function checkExportKit({ project, nested, run, installedSnippets, gallery
   const shared = exportTo('Shared', '--shared-media')
   assert.deepEqual(check('Shared', '--shared-media'), { ...shared, preferencesFile: prefs, ok: true, issues: [] })
   assert.ok(drift('Shared').some(issue => issue.file === 'manifest.json' && issue.issue === 'different'))
+  checkSharedMediaAdd({
+    kit: kit('Shared'), directory: path.join(project, 'individual components'),
+    cli: (...args) => JSON.parse(run('vibe-dict.mjs', [...args, '--json'], undefined, nested, prefs)),
+  })
   await checkSharedMedia({
     root, directory: kit('Shared'), report: shared, snippets: installedSnippets,
     audit: () => run('vibe-dict.mjs', ['audit', '--out', 'components', '--json'], undefined, kit('Shared')),

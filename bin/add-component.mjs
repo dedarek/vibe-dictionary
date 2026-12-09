@@ -2,6 +2,7 @@ import { randomUUID } from 'node:crypto'
 import fs from 'node:fs'
 import path from 'node:path'
 import { componentBasename, snippetIssue } from './component-source.mjs'
+import { withSharedMedia } from './shared-media.mjs'
 
 export { componentBasename }
 
@@ -23,6 +24,7 @@ function addOptions(args) {
         options.out = args[++i]
         break
       case '--force': options.force = true; break
+      case '--shared-media': options.sharedMedia = true; break
       case '--dry-run': options.dryRun = true; break
       case '--json': break
       default: throw new Error(`未知 add 参数: ${args[i]}`)
@@ -39,21 +41,9 @@ function inspect(file, code, force) {
   return { action: force ? 'replace' : 'conflict', mode: stat.mode }
 }
 
-export function addComponent(root, asset, args) {
-  const { out, dryRun, force } = addOptions(args)
-  const snippet = readComponentSnippet(root, asset.slug)
-  const code = Buffer.from(snippet.code)
-  const basename = componentBasename(asset.slug)
-  const directory = path.resolve(out)
-  const destination = path.join(directory, basename + '.tsx')
-  const report = {
-    slug: asset.slug, destination, dryRun, componentName: snippet.componentName,
-    importStatement: `import { ${snippet.componentName} } from './${basename}'`,
-    dependencies: snippet.dependencies,
-  }
-  let { action, mode } = inspect(destination, code, force)
-  if (dryRun || action === 'skip' || action === 'conflict') return { ...report, action }
-
+function publish(destination, code, force, { action, mode }) {
+  if (action === 'skip' || action === 'conflict') return action
+  const directory = path.dirname(destination)
   fs.mkdirSync(directory, { recursive: true })
   const temporary = path.join(directory, '.' + randomUUID() + '.tmp')
   const fd = fs.openSync(temporary, 'wx')
@@ -79,8 +69,51 @@ export function addComponent(root, asset, args) {
       fs.chmodSync(temporary, mode & 0o777)
       fs.renameSync(temporary, destination)
     }
-    return { ...report, action }
+    return action
   } finally {
     fs.rmSync(temporary, { force: true })
   }
+}
+
+export function addComponent(root, asset, args) {
+  const { out, dryRun, force, sharedMedia } = addOptions(args)
+  const snippet = readComponentSnippet(root, asset.slug)
+  const basename = componentBasename(asset.slug)
+  const directory = path.resolve(out)
+  const destination = path.join(directory, basename + '.tsx')
+  const { code, media } = sharedMedia ? withSharedMedia(snippet.code, '.') : snippet
+  const source = Buffer.from(code)
+  const component = inspect(destination, source, force)
+  const report = {
+    slug: asset.slug, destination, dryRun, componentName: snippet.componentName,
+    importStatement: `import { ${snippet.componentName} } from './${basename}'`,
+    dependencies: snippet.dependencies, action: component.action,
+  }
+  if (sharedMedia) {
+    if (media.size) {
+      const mediaDir = path.join(directory, 'media')
+      const stat = fs.lstatSync(mediaDir, { throwIfNoEntry: false })
+      if (stat && !stat.isDirectory()) throw new Error(`图片目标不是普通目录: ${mediaDir}`)
+    }
+    const images = Array.from(media, ([file, bytes]) => {
+      const target = path.join(directory, file)
+      return { file, target, bytes, plan: inspect(target, bytes, force) }
+    })
+    report.media = images.map(({ file, plan }) => ({ file, action: plan.action }))
+    if (images.some(({ plan }) => plan.action === 'conflict')) report.action = 'conflict'
+    if (dryRun) return report
+    // Publish complete, content-addressed images before making the TSX visible.
+    // Concurrent installs can reuse them, including after an interrupted install.
+    for (const [index, { target, bytes, plan }] of images.entries()) {
+      if (report.action === 'conflict') {
+        if (['create', 'replace'].includes(plan.action)) report.media[index].action = 'blocked'
+        continue
+      }
+      const action = publish(target, bytes, force, plan)
+      report.media[index].action = action
+      if (action === 'conflict') report.action = 'conflict'
+    }
+  }
+  if (!dryRun && report.action !== 'conflict') report.action = publish(destination, source, force, component)
+  return report
 }

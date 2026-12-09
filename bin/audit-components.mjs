@@ -9,16 +9,21 @@ function compareSource(directory, file, expected) {
   const actual = fs.readFileSync(path.join(directory, file))
   if (actual.equals(Buffer.from(expected))) return { source: 'identical' }
 
-  const shared = withSharedMedia(expected)
-  if (!shared.media.size || !actual.equals(Buffer.from(shared.code))) return { source: 'different' }
-  const mediaIssues = []
-  for (const [asset, bytes] of shared.media) {
-    const target = path.join(directory, '..', asset)
-    const stat = fs.lstatSync(target, { throwIfNoEntry: false })
-    if (!stat) mediaIssues.push({ file: asset, issue: 'missing' })
-    else if (!stat.isFile() || !fs.readFileSync(target).equals(bytes)) mediaIssues.push({ file: asset, issue: 'different' })
+  // Individual installs keep media inside --out. Kits share it beside components/.
+  for (const mediaBase of ['.', '..']) {
+    if (!actual.includes(`new URL("${mediaBase}/media/`)) continue
+    const shared = withSharedMedia(expected, mediaBase)
+    if (!shared.media.size || !actual.equals(Buffer.from(shared.code))) continue
+    const mediaIssues = []
+    for (const [asset, bytes] of shared.media) {
+      const target = path.join(directory, mediaBase, asset)
+      const stat = fs.lstatSync(target, { throwIfNoEntry: false })
+      if (!stat) mediaIssues.push({ file: asset, issue: 'missing' })
+      else if (!stat.isFile() || !fs.readFileSync(target).equals(bytes)) mediaIssues.push({ file: asset, issue: 'different' })
+    }
+    return { source: 'identical', ...(mediaIssues.length && { mediaIssues }) }
   }
-  return { source: 'identical', ...(mediaIssues.length && { mediaIssues }) }
+  return { source: 'different' }
 }
 
 export function auditComponents(root, effects, library, args) {
