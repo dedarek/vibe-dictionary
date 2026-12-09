@@ -55,6 +55,10 @@ const apple = dependencies('src/demos/BigTechAuthenticCasesDemos.tsx', new Set(p
 const icons = Object.keys(manifest).find(key => manifest[key].name === 'icons')
 assert.ok(icons && initial.has(icons) && apple.has(icons), 'Gallery and Apple should reuse the icon chunk')
 const bundle = key => fs.readFileSync(path.join(dist, manifest[key].file), 'utf8')
+const kit = 'src/data/designKit.ts'
+assert.ok(manifest[kit]?.isDynamicEntry && [...dependencies(kit)].some(key => bundle(key).includes('deflate-raw')),
+  'Expected native ZIP compression in the on-demand kit')
+assert.ok(![...initial, ...preview].some(key => bundle(key).includes('deflate-raw')), 'Startup loads kit compression')
 assert.ok(bundle(icons).includes('"Wifi"'), 'Expected the reused Wi-Fi glyph in shared icons')
 assert.ok([...apple].some(key => bundle(key).includes('"BatteryFull"')), 'Missing Apple battery glyph')
 assert.ok(![...initial].some(key => bundle(key).includes('"BatteryFull"')), 'Gallery startup loads the Apple battery glyph')

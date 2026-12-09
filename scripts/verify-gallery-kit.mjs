@@ -7,6 +7,12 @@ import { checkKit } from '../bin/export-kit.mjs'
 export async function checkGalleryKit(vite, root, temp, effects) {
   const { exportDesignKit } = await vite.ssrLoadModule('/src/data/designKit.ts')
   const originalFetch = globalThis.fetch
+  const nativeCompression = globalThis.CompressionStream
+  class UnsupportedCompression {
+    constructor() {
+      throw new TypeError('Unsupported format')
+    }
+  }
   const requested = []
   let damaged = false
   globalThis.fetch = async (address, { signal }) => {
@@ -20,11 +26,16 @@ export async function checkGalleryKit(vite, root, temp, effects) {
   const slugs = assets => new Set(assets.map(a => a.slug))
   try {
     const banned = [effects[0]]
-    for (const [name, preferred, deleted] of [
-      ['mixed', effects.slice(0, 7), banned], ['bans-only', [], banned], ['all', effects, []],
+    const sizes = {}
+    for (const [name, preferred, deleted, compression] of [
+      ['mixed', effects.slice(0, 7), banned, nativeCompression], ['bans-only', [], banned, nativeCompression],
+      ['all', effects, [], nativeCompression], ['stored', effects, [], undefined],
+      ['unsupported-format', effects.slice(0, 7), banned, UnsupportedCompression],
     ]) {
+      globalThis.CompressionStream = compression
       requested.length = 0
       const file = await exportDesignKit(slugs(preferred), slugs(deleted), signal)
+      sizes[name] = file.size
       assert.equal(file.name, 'vibe-design-kit.zip')
       assert.deepEqual(requested, preferred.filter(asset => !deleted.includes(asset)).map(a => a.slug))
       const zip = path.join(temp, name + '.zip')
@@ -39,6 +50,17 @@ export async function checkGalleryKit(vite, root, temp, effects) {
       }
       assert.deepEqual(checkKit(root, effects, library, directory).issues, [])
     }
+    assert.ok(sizes.all < sizes.stored / 2, 'Expected native compression to at least halve the full design kit')
+    console.log(`All ${effects.length} favorites: ${sizes.stored} bytes stored, ${sizes.all} bytes compressed. Both archives matched the CLI export.`)
+    const controller = new AbortController()
+    globalThis.CompressionStream = class extends nativeCompression {
+      constructor(format) {
+        super(format)
+        queueMicrotask(() => controller.abort())
+      }
+    }
+    await assert.rejects(exportDesignKit(slugs(banned), new Set(), controller.signal), { name: 'AbortError' })
+    globalThis.CompressionStream = nativeCompression
     damaged = true
     await assert.rejects(exportDesignKit(slugs(banned), new Set(), signal), /Missing component name/)
     damaged = false
@@ -46,5 +68,6 @@ export async function checkGalleryKit(vite, root, temp, effects) {
     console.log(`Gallery ZIP matched CLI kits for a mixed selection, bans alone and all ${effects.length} favorites. Damaged and cancelled exports rejected.`)
   } finally {
     globalThis.fetch = originalFetch
+    globalThis.CompressionStream = nativeCompression
   }
 }

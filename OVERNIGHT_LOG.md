@@ -148,3 +148,6 @@ All 404 snippets, offline CLI/MCP, TypeScript, production and Pages checks passe
 Iteration 51 — CLI `list --fields` and MCP list/search can return just the requested fields, including design prompts and dependency names from the offline index.
 For all 404 assets, requesting only slugs reduced MCP response text from 104,851 to 11,352 bytes (89.2%). Both tools returned the exact dependency lists with the snippet directory unavailable.
 All 404 snippets, offline CLI/MCP, TypeScript, production and Pages checks passed. Stats: 404 allowed, 0 favorites, 0 banned.
+Iteration 52 — Gallery design kit downloads use native ZIP compression on demand, with stored entries on browsers without raw DEFLATE.
+With all 404 favorites, the ZIP shrank from 5,413,452 to 2,203,017 bytes (59.3%). Extracting either format reproduced the CLI kit byte-for-byte.
+Desktop light and mobile dark downloads, snippet sync, offline CLI/MCP, TypeScript, production and Pages checks passed. Stats: 404 allowed, 0 favorites, 0 banned.

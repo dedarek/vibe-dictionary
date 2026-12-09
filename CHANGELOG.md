@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- The gallery compresses design kit ZIP downloads with native DEFLATE when available. The extracted files match the offline CLI export.
+
 - CLI `list --fields` and MCP `list_assets` and `search_assets` return selected fields. A query can retrieve slugs, design prompts and dependency names together without opening any component source.
 
 - `vibe-dict export-shadcn --check` verifies a local block or static registry against current project favorites and reports stale item files that remain installable by URL.
