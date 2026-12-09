@@ -60,6 +60,7 @@ vibe-dict show bento-grid
 vibe-dict prompt
 vibe-dict prompt --compact
 vibe-dict export-skill ./SKILL.md
+vibe-dict export-kit ./design-kit
 vibe-dict add button --out ./src/components/vibe
 ```
 
@@ -70,6 +71,10 @@ Run `vibe-dict add case-apple-control-center --dry-run --json` to see the destin
 To match the gallery’s theme switch, put `.dark` on the root element in dark mode. In your Tailwind v4 stylesheet, add `@custom-variant dark (&:where(.dark, .dark *));` so your app’s utilities switch with the BoardUI component styles.
 
 Run the same command without `--dry-run` to install. The JSON report’s `action` is `create` for a new file or `skip` for identical source. When the destination has different contents, `add` preserves it, reports `conflict` and exits with status 1. Pass `--force` to replace that file, or combine `--force --dry-run` to preview the replacement. Project bans apply to every mode.
+
+To share your favorites, run `vibe-dict export-kit ./design-kit` with a new directory name. The kit contains one TSX file per favorite under `components/`. Use `manifest.json` to find each file’s named export and the combined list of packages your app needs. For example, a favorited Control Center exports `AppleControlCenter` from `components/CaseAppleControlCenter.tsx`. Use the same Tailwind setup as for `add`.
+
+The kit includes your compact rules in `AGENTS.md`, an importable `vibe-library.json`, and the project and vendored license notices. Banned assets appear in the rules and preferences only. An empty favorites list produces an empty components directory. Use `--json` for the export path, counts, and dependencies.
 
 After updating the dictionary or your project's bans, run `vibe-dict audit` in the directory where you ran `add`. Use `--out <dir>` for a custom component directory. The audit compares top-level TSX files with their installed dictionary version byte for byte and checks current curation. It identifies components by their CLI filenames. Renamed files and other unknown TSX names appear under `unrecognized`.
 

@@ -67,3 +67,6 @@ All 389 snippets matched regeneration. Registry, standalone TSX, offline CLI/MCP
 Iteration 24 — Added read-only `vibe-dict audit` to check installed TSX against packaged source and current project bans, with text and JSON reports.
 All 389 CLI-installed components matched on first audit. After banning all 389 and editing 195 copies in a temporary project, one audit identified every ban and exactly those 195 source differences.
 All 389 snippets matched regeneration. Registry, standalone TSX, offline CLI/MCP, TypeScript, production build and stats passed (389 allowed, 0 favorites, 0 banned).
+Iteration 25 — Added `vibe-dict export-kit <dir>` to share favorite components, named exports, dependencies, design rules, preferences and license notices in one directory.
+An offline consumer exported and audited all 389 components byte-for-byte across 12 dependencies. Eight concurrent exports to one destination produced one complete Apple Control Center kit.
+Fixed five Chat Starter compiler diagnostics. All 389 snippets passed regeneration and strict consumer checks. Registry, offline CLI/MCP, TypeScript, build and stats passed (389 allowed, 0 favorites, 0 banned).

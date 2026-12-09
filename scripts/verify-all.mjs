@@ -250,6 +250,7 @@ function checkExports(temp) {
   if (errors.length) throw new Error(ts.formatDiagnostics(errors, ts.createCompilerHost(options)))
   delete options.paths
   delete options.baseUrl
+  Object.assign(options, { noImplicitAny: true, noUnusedLocals: true, noUnusedParameters: true, verbatimModuleSyntax: true })
   const program = ts.createProgram(files.map(({ file }) => file), options)
   const diagnostics = ts.getPreEmitDiagnostics(program)
   if (diagnostics.length) throw new Error(ts.formatDiagnostics(diagnostics, ts.createCompilerHost(options)))
@@ -428,6 +429,7 @@ function checkTools(temp, galleryRules) {
     return JSON.parse(run('vibe-dict-mcp.mjs', [], JSON.stringify(request) + '\n', nested, override)).result
   }
   const board = JSON.parse(cli('show', '159'))
+  checkExportKit({ project, nested, run, installedSnippets, galleryRules })
   checkInstalledAudit({ checkout, project, nested, run, mcp })
   checkBatchCuration({ project, nested, run, mcp })
   assert.equal(board.sourceFile, null)
@@ -656,6 +658,69 @@ function checkTools(temp, galleryRules) {
   assert.ok(incomplete.issues.some(issue => issue.path === catalogFile))
   assert.ok(incomplete.issues.some(issue => issue.path === projectFile))
   console.log('CLI doctor located the active library and reported damaged files without changing them.')
+}
+
+function checkExportKit({ project, nested, run, installedSnippets, galleryRules }) {
+  const prefs = path.join(project, 'kit-selection.json')
+  const output = path.join(project, 'Design kits')
+  const kit = name => path.join(output, name)
+  const exportTo = name => JSON.parse(run('vibe-dict.mjs', ['export-kit', kit(name), '--json'], undefined, nested, prefs))
+  const setSelection = (favorites, deleted) => fs.writeFileSync(prefs, JSON.stringify({ favorites, deleted, label: 'private' }))
+  const [favorite, banned] = effects
+  setSelection([favorite.slug, banned.slug], [banned.id])
+  const original = read(prefs)
+  const mixed = exportTo('Mixed')
+  assert.equal(read(prefs), original)
+  assert.equal(mixed.components, 1)
+  assert.equal(mixed.banned, 1)
+  assert.equal(read(kit('Mixed/AGENTS.md')), galleryRules)
+  assert.equal(run('vibe-dict.mjs', ['prompt', '--compact'], undefined, kit('Mixed')), galleryRules)
+  assert.deepEqual(readJson(kit('Mixed/vibe-library.json')), { version: 1, favorites: [favorite.id], deleted: [banned.id] })
+  const componentFile = componentBasename(favorite.slug) + '.tsx'
+  assert.deepEqual(fs.readdirSync(kit('Mixed/components')), [componentFile])
+  assert.throws(() => exportTo('Mixed'), error => error.status === 1 && /已存在/.test(JSON.parse(error.stdout).error))
+  assert.equal(read(kit('Mixed/components/' + componentFile)), readJson(path.join(installedSnippets, favorite.slug + '.json')).code)
+
+  setSelection(effects.map(asset => asset.slug).reverse(), [])
+  const all = exportTo('All')
+  const manifest = readJson(kit('All/manifest.json'))
+  assert.equal(all.components, effects.length)
+  assert.equal(fs.readdirSync(kit('All/components')).length, effects.length)
+  assert.deepEqual(manifest.components.map(item => item.slug), effects.map(asset => asset.slug))
+  for (const item of manifest.components) {
+    const snippet = readJson(path.join(installedSnippets, item.slug + '.json'))
+    assert.deepEqual(fs.readFileSync(kit('All/' + item.file)), Buffer.from(snippet.code))
+    assert.equal(item.componentName, snippet.componentName)
+    assert.deepEqual(item.dependencies, snippet.dependencies)
+  }
+  assert.deepEqual(manifest.dependencies, [...new Set(manifest.components.flatMap(item => item.dependencies))].sort())
+  assert.deepEqual(all.dependencies, manifest.dependencies)
+  const audit = JSON.parse(run('vibe-dict.mjs', ['audit', '--out', 'components', '--json'], undefined, kit('All')))
+  assert.equal(audit.components.length, effects.length)
+  assert.ok(audit.ok && audit.components.every(item => item.status === 'favorite'))
+  for (const [target, source] of [
+    ['LICENSE', 'LICENSE'], ['licenses/BoardUI-MIT.txt', 'src/boardui/LICENSE'],
+    ['licenses/token-input-Apache-2.0.txt', 'src/boardui/components/base/token-input/LICENSE'],
+  ]) assert.equal(read(kit('All/' + target)), read(path.join(root, source)))
+
+  setSelection([], effects.map(asset => asset.id))
+  assert.equal(exportTo('Bans only').banned, effects.length)
+  assert.deepEqual(fs.readdirSync(kit('Bans only/components')), [])
+  assert.deepEqual(readJson(kit('Bans only/manifest.json')).dependencies, [])
+
+  setSelection(['future-asset'], [])
+  assert.throws(() => exportTo('Unknown'), error => error.status === 1 && /doctor/.test(JSON.parse(error.stdout).error))
+  setSelection([favorite.id, banned.id], [])
+  const file = path.join(installedSnippets, banned.slug + '.json')
+  const source = read(file)
+  try {
+    fs.writeFileSync(file, '{}')
+    assert.throws(() => exportTo('Interrupted'), error => error.status === 1 && JSON.parse(error.stdout).error.includes(banned.slug))
+    assert.deepEqual(fs.readdirSync(output).sort(), ['All', 'Bans only', 'Mixed'])
+  } finally {
+    fs.writeFileSync(file, source)
+  }
+  console.log(`Offline kit exported all ${all.components} sources byte-for-byte with ${all.dependencies.length} distinct dependencies. Ban precedence, rules, notices and failed exports passed.`)
 }
 
 checkCatalog()

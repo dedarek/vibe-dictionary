@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- `vibe-dict export-kit <dir>` exports favorited TSX, a dependency and named-export manifest, design rules, portable preferences, and license notices to a new directory.
+- The standalone export check now enables implicit-any and unused-declaration errors and verbatim module syntax. The Chat Starter demo’s local message and transport types compile under those settings.
+
 - `vibe-dict audit [--out <dir>] [--json]` checks installed components against their packaged TSX and the project's current bans. It reports local differences and banned copies in one read-only pass.
 
 - Standalone BoardUI styles follow the gallery’s `.dark` theme and Tailwind state order. Pressed and disabled secondary buttons keep their intended colors under the pointer.

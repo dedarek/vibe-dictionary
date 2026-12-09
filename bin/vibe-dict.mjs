@@ -7,6 +7,7 @@ import { createCatalogSearch } from './catalog-search.mjs'
 import { createCurationStore } from './curation.mjs'
 import { compactRules, selectedAssets } from './curation-rules.mjs'
 import { diagnose } from './doctor.mjs'
+import { exportKit } from './export-kit.mjs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -103,6 +104,7 @@ function printHelp() {
   vibe-dict list [--favorites] [--brand <name>] [--tag <tag>] [--category <id>] [--search <q>] [--offset <n>] [--limit <n>] [--json]
   vibe-dict prompt [--favorites | --compact]   输出设计规范，--compact 与画廊导出的规则一致
   vibe-dict export-skill [output-file] 导出可挂载到任意 Agent 的 SKILL.md 约束文件
+  vibe-dict export-kit <dir> [--json]   将收藏组件、偏好、设计规则和许可导出到新目录
   vibe-dict add <id-or-slug> [--out <dir>] [--dry-run] [--force] [--json]
                                        安装组件并列出导入语句和依赖（默认 ./src/components/vibe）
   vibe-dict show <id-or-slug>           查看单个资产详情与 Prompt
@@ -194,6 +196,16 @@ function main(args) {
   }
 
   const library = store.read()
+  if (cmd === 'export-kit') {
+    const [, output, ...flags] = args
+    if (!output || output.startsWith('--') || flags.some(flag => flag !== '--json')) {
+      throw new Error('用法: vibe-dict export-kit <dir> [--json]')
+    }
+    const report = exportKit(ROOT, catalog.effects, library, output)
+    if (hasFlag('--json')) console.log(JSON.stringify(report, null, 2))
+    else console.log(`已导出 ${report.components} 个收藏组件和 ${report.banned} 项禁用规则 → ${report.directory}`)
+    return 0
+  }
   if (cmd === 'audit') {
     const report = auditComponents(ROOT, catalog.effects, library, args.slice(1))
     if (hasFlag('--json')) console.log(JSON.stringify(report, null, 2))
@@ -387,7 +399,7 @@ Before writing any frontend/UI code, you MUST query the user's curated design li
 try {
   process.exitCode = main(process.argv.slice(2))
 } catch (error) {
-  if (['add', 'audit', 'curate'].includes(process.argv[2]) && process.argv.slice(3).includes('--json')) console.log(JSON.stringify({ error: error.message }))
+  if (['add', 'audit', 'curate', 'export-kit'].includes(process.argv[2]) && process.argv.slice(3).includes('--json')) console.log(JSON.stringify({ error: error.message }))
   else console.error(error.message)
   process.exitCode = 1
 }

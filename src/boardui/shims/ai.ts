@@ -1,3 +1,5 @@
+import { DemoTransport } from '../components/application/agent-chat/demo-transport'
+
 export type UIMessage = {
   id: string
   role: 'user' | 'assistant' | 'system'
@@ -6,8 +8,11 @@ export type UIMessage = {
 }
 
 export type UIMessageChunk = any
-export type ChatTransport<T = UIMessage> = any
+export interface ChatTransport<T = UIMessage> {
+  sendMessages(options: { messages: T[]; abortSignal: AbortSignal | undefined; body?: unknown }): Promise<ReadableStream<UIMessageChunk>>
+  reconnectToStream(options: unknown): Promise<ReadableStream<UIMessageChunk> | null>
+}
 
-export class DefaultChatTransport {
-  constructor(_opts?: any) {}
+export class DefaultChatTransport extends DemoTransport {
+  constructor(_opts?: { api: string }) { super() }
 }
