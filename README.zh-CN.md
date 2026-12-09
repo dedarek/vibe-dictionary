@@ -213,6 +213,8 @@ CI 可运行 `vibe-dict audit --json`。每个已识别组件分别报告源码�
 
 只看组件实现时，给 `get_asset_code` 传入 `{"slug":"masonry-layout","mediaMode":"shared"}`，即可单独读取 TSX。需要运行组件时，把源码保存到返回的 `file` 路径，再对 `media` 中每个 URI 调用 `resources/read`，将 `contents[0].blob` 按 Base64 解码并写入该图片的 `file` 路径。目录结构与 CLI 的 `--shared-media` 设计包一致。分页游标会保留所选模式。
 
+通过 MCP 复制组件时，两种图片模式下的 `get_asset_code` 都会返回 `notices`。对每个不同的 `uri` 调用一次 `resources/read`，将 `contents[0].text` 按 UTF-8 原样保存到对应的 `file` 相对路径。多个组件可共用同一份声明。例如，`token-input` 会列出词典 MIT、BoardUI MIT 和 Token Input Apache 2.0 三份许可声明。
+
 画廊、CLI 和 MCP 共用 `src/data/catalog.json`。画廊按需加载注册表指向的演示模块。生成器把组件及其引用的本地素材打包到 `public/snippets/<slug>.json`，画廊 Code 标签、CLI 和 MCP 都从这里读源码。[架构图](README.md#verifying-a-contribution)
 
 修改演示后运行 `node scripts/generate-snippets.mjs`，再运行 `npm run verify` 和 `npm run build`。验证会在临时项目里编译并导入每份独立 TSX，逐项比对 Studio 演示与画廊原版的首屏 HTML，并检查动效所需的关键帧。提交到 `main` 的 PR 还会检查 Pages 子路径下的图片和预览分包。[贡献指南](CONTRIBUTING.md)

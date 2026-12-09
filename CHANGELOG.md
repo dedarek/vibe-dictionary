@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- MCP `get_asset_code` lists each component's license notices. Clients can read each distinct notice once via `resources/read` and save it at the same relative path used by the CLI installer.
 - `vibe-dict audit --require-notices` verifies the license files shipped by `add` and reports which installed components require each missing or changed notice.
 - `vibe-dict add` accepts multiple IDs or slugs in one offline install. The CLI checks the full selection for bans and file conflicts and reports its combined dependencies.
 - Offline `vibe-dict add` installs the same license notices as the shadcn registry. Batch installs share one copy of each applicable notice and check for conflicts before writing components.

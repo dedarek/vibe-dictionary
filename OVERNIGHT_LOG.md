@@ -169,3 +169,6 @@ All 404 snippets, offline CLI/MCP, TypeScript, production and Pages checks passe
 Iteration 58 — `vibe-dict audit --require-notices` verifies license files installed by `add` and lists the component slugs that require each affected file.
 A 404-component install exposed three simultaneous issues: a missing dictionary MIT notice (404 components), an edited BoardUI MIT notice (62), and a symlinked Token Input Apache notice (1). The audit passed after repair.
 All 404 snippets, offline CLI/MCP, TypeScript, production and Pages checks passed. Stats: 404 allowed, 0 favorites, 0 banned.
+Iteration 59 — MCP `get_asset_code` returns license paths and resource URIs for copying components into a project.
+Across all 404 components, embedded and shared mode returned the same notices. Three resource reads reproduced the original license files byte-for-byte, and a Token Input copy passed the CLI notice audit.
+All 404 snippets, offline CLI/MCP, TypeScript, production and Pages checks passed. Stats: 404 allowed, 0 favorites, 0 banned.

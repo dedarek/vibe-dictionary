@@ -7,7 +7,8 @@ import { createCurationStore } from './curation.mjs'
 import { batchInput } from './curation-batch.mjs'
 import { compactRules, selectedAssets } from './curation-rules.mjs'
 import { listPresets, usePreset } from './presets.mjs'
-import { componentMediaUri, createProjectResources, ResourceError } from './mcp-resources.mjs'
+import { componentMediaUri, createProjectResources, noticeReference, ResourceError } from './mcp-resources.mjs'
+import { componentNotices } from './component-notices.mjs'
 import { readComponentSnippet } from './add-component.mjs'
 import { kitComponent } from './kit-format.mjs'
 import { mediaMimeType, withSharedMedia } from './shared-media.mjs'
@@ -100,7 +101,7 @@ function readComponentSource(asset) {
     const cli = path.join(root, 'bin/vibe-dict.mjs')
     const data = execFileSync(process.execPath, [cli, 'show', asset.slug], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] })
     const { sourceFile } = JSON.parse(data)
-    if (sourceFile) return { sourceFile, code: fs.readFileSync(path.join(root, sourceFile), 'utf8') }
+    if (sourceFile) return { sourceFile, sourceType: 'boardui', code: fs.readFileSync(path.join(root, sourceFile), 'utf8') }
   } catch {
     // Returning the metadata and implementation prompt is useful even without a source file.
   }
@@ -155,12 +156,14 @@ function getAssetCode({ slug, pageBytes, cursor, mediaMode }) {
   const shared = mediaMode === undefined ? sharedCursor : mediaMode === 'shared'
   if (cursor !== undefined && sharedCursor !== shared) throw new Error('Source cursor uses a different media mode.')
   const source = shared ? readSharedSource(asset) : readSnippet(asset) ?? readComponentSource(asset)
+  const notices = source.code === null ? [] : componentNotices({ slug: asset.slug, sourceType: source.sourceType }).map(noticeReference)
+  const result = { ...asset, ...source, notices }
   if (pageBytes !== undefined || cursor !== undefined) {
     const part = pageSource(asset.slug, source.code, pageBytes, sharedCursor ? cursor.slice(sharedPrefix.length) : cursor)
     if (shared && part.page.nextCursor) part.page.nextCursor = sharedPrefix + part.page.nextCursor
-    return { ...asset, ...source, ...part }
+    return { ...result, ...part }
   }
-  return { ...asset, ...source }
+  return result
 }
 
 function toggleFavorite({ slug }) {
@@ -249,7 +252,7 @@ const tools = [
   },
   {
     name: 'get_asset_code',
-    description: 'Return metadata and source for a permitted asset. Project bans are checked on each call. Use pageBytes (e.g. 8192) for large components and pass page.nextCursor until null. With slug alone, code is the full source or null when unavailable.',
+    description: 'Return metadata and source for a permitted asset. Save each notices entry by reading its URI with resources/read and writing the returned text to file. Project bans are checked on each call. Use pageBytes (e.g. 8192) for large components and pass page.nextCursor until null. With slug alone, code is the full source or null when unavailable.',
     inputSchema: inputSchema({
       ...slugInput.properties,
       mediaMode: { type: 'string', enum: ['embedded', 'shared'], description: 'Defaults to embedded. Use shared to read TSX without inline image data. Save code at file and read each media URI with resources/read for the image bytes at its file path. The cursor remembers this mode.' },

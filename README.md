@@ -269,6 +269,8 @@ For large components, call `get_asset_code` with `{"slug":"chat-starter","pageBy
 
 To inspect an image-heavy component, call `get_asset_code` with `{"slug":"masonry-layout","mediaMode":"shared"}`. The response includes the TSX, its destination `file`, and a `media` array with each image’s path, byte count, MIME type and URI. To run the component, save the TSX at `file`, call `resources/read` for each image URI, and base64-decode `contents[0].blob` into the corresponding media file. The paths match a CLI `--shared-media` kit. A page cursor remembers the media mode. Omitting the mode on a new read returns the standalone TSX with images embedded.
 
+When copying a component from MCP, save its license notices alongside the source. In either media mode, `get_asset_code` returns a `notices` array. For each distinct `uri`, call `resources/read` and save `contents[0].text` as UTF-8 at the relative `file` path. Components share the same URI for each notice, so a batch needs only one read per distinct notice. For example, `token-input` includes the dictionary MIT, BoardUI MIT and Token Input Apache 2.0 notices.
+
 ## Verifying a contribution
 
 For the complete path from a new catalog entry to its downloadable component, follow the [contribution guide](CONTRIBUTING.md).

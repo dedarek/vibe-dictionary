@@ -20,9 +20,10 @@ export function checkMcpResources({ effects, project, nested, run, installedSnip
   const read = uri => ['resources/read', { uri }]
   const slugs = effects.map(asset => asset.slug)
   select(slugs, [])
-  const [template, imageTemplate] = call('resources/templates/list').result.resourceTemplates
+  const [template, imageTemplate, licenseTemplate] = call('resources/templates/list').result.resourceTemplates
   assert.equal(template.uriTemplate, uriFor('{slug}'))
   assert.equal(imageTemplate.uriTemplate, 'vibe://components/{slug}/media/{filename}')
+  assert.equal(licenseTemplate.uriTemplate, 'vibe://licenses/{filename}')
   const listed = []
   let cursor
   let firstPage
@@ -49,14 +50,31 @@ export function checkMcpResources({ effects, project, nested, run, installedSnip
   let imageComponents = 0
   let embeddedBytes = 0
   let sharedBytes = 0
+  const noticeSources = new Map([
+    ['licenses/vibe-dictionary-MIT.txt', '../LICENSE'],
+    ['licenses/BoardUI-MIT.txt', '../src/boardui/LICENSE'],
+    ['licenses/token-input-Apache-2.0.txt', '../src/boardui/components/base/token-input/LICENSE'],
+  ])
+  const noticeUris = new Map()
   for (let start = 0; start < slugs.length; start += 4) {
     const batch = slugs.slice(start, start + 4)
     const replies = session(batch.map(slug => read(uriFor(slug))))
-    const shared = session(batch.map(slug => sharedCode(slug)))
+    const sources = session(batch.flatMap(slug => [
+      sharedCode(slug), sharedCode(slug, { mediaMode: 'embedded', pageBytes: 4 }),
+    ]))
     for (const [i, slug] of batch.entries()) {
       const snippet = JSON.parse(fs.readFileSync(path.join(installedSnippets, slug + '.json'), 'utf8'))
       assert.deepEqual(replies[i].result.contents, [{ uri: uriFor(slug), mimeType: template.mimeType, text: snippet.code }])
-      const { file, media, code } = JSON.parse(shared[i].result.content[0].text)
+      const { file, media, code, notices } = JSON.parse(sources[i * 2].result.content[0].text)
+      const expectedFiles = ['licenses/vibe-dictionary-MIT.txt']
+      if (snippet.sourceType === 'boardui') expectedFiles.push('licenses/BoardUI-MIT.txt')
+      if (slug === 'token-input') expectedFiles.push('licenses/token-input-Apache-2.0.txt')
+      assert.deepEqual(notices.map(notice => notice.file), expectedFiles, slug)
+      assert.deepEqual(JSON.parse(sources[i * 2 + 1].result.content[0].text).notices, notices, slug)
+      for (const notice of notices) {
+        assert.equal(notice.uri, licenseTemplate.uriTemplate.replace('{filename}', path.basename(notice.file)))
+        noticeUris.set(notice.file, notice.uri)
+      }
       assert.equal(file, 'components/' + componentBasename(slug) + '.tsx')
       if (!media.length) {
         assert.equal(code === snippet.code, true, slug)
@@ -88,6 +106,14 @@ export function checkMcpResources({ effects, project, nested, run, installedSnip
   }
   assert.ok(sharedBytes < embeddedBytes)
   console.log(`Shared MCP source for ${imageComponents} image-bearing components: ${sharedBytes} vs ${embeddedBytes} embedded TSX bytes.`)
+  assert.equal(noticeUris.size, noticeSources.size)
+  for (const [file, uri] of noticeUris) {
+    const [resource] = call(...read(uri)).result.contents
+    assert.equal(resource.uri, uri)
+    assert.equal(resource.mimeType, 'text/plain')
+    assert.deepEqual(Buffer.from(resource.text), fs.readFileSync(new URL(noticeSources.get(file), import.meta.url)))
+  }
+  console.log(`All ${slugs.length} components returned matching notice paths in embedded and shared mode; ${noticeUris.size} distinct MCP reads reproduced the original license bytes.`)
 
   const slug = 'masonry-layout'
   const full = JSON.parse(call(...sharedCode(slug)).result.content[0].text)
@@ -134,6 +160,7 @@ export function checkMcpResources({ effects, project, nested, run, installedSnip
     ['resources/templates/list', { cursor: 'unknown' }, -32602],
     ['resources/read', {}, -32602],
     ['resources/read', { uri: 'file:///package.json' }, -32002],
+    ['resources/read', { uri: 'vibe://licenses/unknown.txt' }, -32002],
   ]) assert.equal(call(method, params).error.code, code)
   fs.writeFileSync(prefs, '{')
   const [invalid, ping] = session([read(rules), ['ping']])
