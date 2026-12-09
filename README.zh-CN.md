@@ -153,6 +153,16 @@ vibe-dict list --brand apple --fields slug | vibe-dict add --from - --dry-run --
 
 要把收藏组件交给另一个项目，运行 `vibe-dict export-kit ./design-kit`，使用新的目录名。每个收藏的 TSX 都在 `components/` 下。`manifest.json` 列出文件、命名导出和合并去重的依赖。接收方按清单安装依赖，沿用上面的 Tailwind 配置即可使用组件。
 
+要把搜索结果直接打包，可保存清单，并在导出和核对时使用同一份文件。
+
+```sh
+vibe-dict list --brand apple --limit 3 --fields slug > shortlist.json
+vibe-dict export-kit ./apple-kit --from shortlist.json --package --shared-media
+vibe-dict export-kit ./apple-kit --from shortlist.json --package --shared-media --check
+```
+
+用 `--from -` 可从标准输入读取。设计包按 slug 首次出现的顺序收录组件，包内收藏与设计规则使用这份清单，并保留项目禁用项。源项目偏好保持原样。空清单会生成含零个组件的设计包。清单命中禁用项时，导出和核对都会报错。
+
 接收方使用支持编译 TSX 的 React 19 项目时，也可以通过本地 npm 包安装。先在保存收藏的项目中导出并打包。
 
 ```sh

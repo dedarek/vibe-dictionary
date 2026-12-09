@@ -11,11 +11,12 @@ import { compactRules, selectedAssets, selectedProjectAssets } from './curation-
 import { diagnose } from './doctor.mjs'
 import { manifestDependencies } from './dependency-filter.mjs'
 import { checkKit, exportKit } from './export-kit.mjs'
-import { exportShadcn, parseShadcnArgs } from './export-shadcn.mjs'
+import { exportShadcn } from './export-shadcn.mjs'
 import { listPresets, usePreset } from './presets.mjs'
 import { syncRules } from './sync-rules.mjs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { parseArgs } from 'node:util'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const ROOT = path.resolve(__dirname, '..')
@@ -114,7 +115,7 @@ function printHelp() {
   vibe-dict prompt [--favorites | --compact]   输出设计规范，--compact 与画廊导出的规则一致
   vibe-dict sync-rules <file> [--check] [--json]  同步 Markdown 或 .cursorrules 中的设计规则段落
   vibe-dict export-skill [output-file] 导出可挂载到任意 Agent 的 SKILL.md 约束文件
-  vibe-dict export-kit <dir> [--package] [--shared-media] [--check] [--json] 导出收藏组件、生成本地 npm 包或核对设计包
+  vibe-dict export-kit <dir> [--from <file|->] [--package] [--shared-media] [--check] [--json] 导出所选组件、生成本地 npm 包或核对设计包
   vibe-dict export-shadcn <file.json> [--from <file|->] [--check] [--json] 导出或核对所选组件的 shadcn 安装文件
   vibe-dict export-shadcn <dir> --registry [--from <file|->] [--check] [--json] 导出或核对可按组件安装的静态 shadcn 注册表
   vibe-dict add <id-or-slug... | --favorites | --from <file|->> [--out <dir>] [--shared-media] [--dry-run] [--force] [--json]
@@ -139,6 +140,24 @@ function printHelp() {
 function printExportIssues(issues) {
   const labels = { missing: '缺失', different: '内容有差异', unexpected: '多余', 'wrong-type': '类型不符' }
   for (const { file, issue } of issues) console.log(`${labels[issue]} · ${file}`)
+}
+
+function parseExportArgs([command, output, ...args]) {
+  const kit = command === 'export-kit'
+  if (!output || output.startsWith('--')) {
+    const target = kit ? '<dir> [--package] [--shared-media]' : '<file.json|dir> [--registry]'
+    throw new Error(`用法: vibe-dict ${command} ${target} [--from <file|->] [--check] [--json]`)
+  }
+  const flag = { type: 'boolean' }
+  const { values } = parseArgs({
+    args,
+    options: {
+      from: { type: 'string', multiple: true }, check: flag, json: flag,
+      ...(kit ? { package: flag, 'shared-media': flag } : { registry: flag }),
+    },
+  })
+  if (values.from && (values.from.length !== 1 || !values.from[0])) throw new Error('--from 需要一份 JSON 清单或 -')
+  return { ...values, output, from: values.from?.[0] }
 }
 
 function main(args) {
@@ -281,19 +300,15 @@ function main(args) {
   // Finish reading a piped shortlist before looking up current project bans.
   const addOptions = cmd === 'add' ? parseAddArgs(args.slice(1)) : undefined
   const auditOptions = cmd === 'audit' ? parseAuditArgs(args.slice(1)) : undefined
-  const shadcnOptions = cmd === 'export-shadcn' ? parseShadcnArgs(args.slice(1)) : undefined
-  const from = addOptions?.from ?? auditOptions?.from ?? shadcnOptions?.from
+  const exportOptions = cmd === 'export-kit' || cmd === 'export-shadcn' ? parseExportArgs(args) : undefined
+  const from = addOptions?.from ?? auditOptions?.from ?? exportOptions?.from
   const shortlist = from && readShortlist(from, bySlug)
   const library = store.read()
   if (cmd === 'export-kit') {
-    const [, output, ...flags] = args
-    if (!output || output.startsWith('--') || flags.some(flag => !['--package', '--shared-media', '--check', '--json'].includes(flag))) {
-      throw new Error('用法: vibe-dict export-kit <dir> [--package] [--shared-media] [--check] [--json]')
-    }
-    const check = hasFlag('--check')
+    const { output, check } = exportOptions
     const operation = check ? checkKit : exportKit
     const report = operation(ROOT, catalog.effects, library, output, {
-      sharedMedia: hasFlag('--shared-media'), npmPackage: hasFlag('--package'),
+      sharedMedia: exportOptions['shared-media'], npmPackage: exportOptions.package, shortlist,
     })
     if (hasFlag('--json')) console.log(JSON.stringify(report, null, 2))
     else if (check) {
@@ -301,13 +316,13 @@ function main(args) {
       console.log(`${report.ok ? '设计包与当前策展一致' : '设计包需要同步'} · ${report.directory}`)
     } else {
       const media = report.mediaFiles === undefined ? '' : `，共享图片 ${report.mediaFiles} 份`
-      console.log(`已导出 ${report.components} 个收藏组件和 ${report.banned} 项禁用规则${media} → ${report.directory}`)
+      console.log(`已导出 ${report.components} 个组件和 ${report.banned} 项禁用规则${media} → ${report.directory}`)
       if (report.packageName) console.log(`npm 包: ${report.packageName}@${report.packageVersion}`)
     }
     return check && !report.ok ? 1 : 0
   }
   if (cmd === 'export-shadcn') {
-    const { output, registry, check } = shadcnOptions
+    const { output, registry, check } = exportOptions
     const report = exportShadcn(ROOT, catalog.effects, library, output, { registry, check, shortlist })
     if (hasFlag('--json')) console.log(JSON.stringify(report, null, 2))
     else if (check) {

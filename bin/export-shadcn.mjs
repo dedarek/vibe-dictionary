@@ -1,25 +1,9 @@
 import { randomUUID } from 'node:crypto'
 import fs from 'node:fs'
 import path from 'node:path'
-import { parseArgs } from 'node:util'
 import { checkExportDirectory } from './check-export.mjs'
 import { selectedProjectAssets } from './curation-rules.mjs'
 import { createRegistryItemReader, registryEntry, registryIndex, registryItemSchema } from './shadcn-item.mjs'
-
-export function parseShadcnArgs([output, ...args]) {
-  if (!output || output.startsWith('--')) throw new Error('用法: vibe-dict export-shadcn <file.json|dir> [--registry] [--from <file|->] [--check] [--json]')
-  const { values } = parseArgs({
-    args,
-    options: {
-      from: { type: 'string', multiple: true },
-      registry: { type: 'boolean' },
-      check: { type: 'boolean' },
-      json: { type: 'boolean' },
-    },
-  })
-  if (values.from && (values.from.length !== 1 || !values.from[0])) throw new Error('--from 需要一份 JSON 清单或 -')
-  return { output, from: values.from?.[0], registry: values.registry, check: values.check }
-}
 
 function emitRegistry(root, assets, name, write) {
   const index = registryIndex(assets, name)

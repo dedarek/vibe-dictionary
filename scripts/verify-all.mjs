@@ -221,6 +221,47 @@ function checkShortlistInstall({ project, nested, run }) {
   console.log(`Offline add planned ${effects.length} list results from stdin and installed a ranked file shortlist with deduplication, current bans and replay checks.`)
 }
 
+function checkShortlistKit({ project, nested, run }) {
+  const prefs = path.join(project, 'shortlist-kit-prefs.json')
+  const original = JSON.stringify({ favorites: ['bento-grid'], deleted: ['button'] })
+  fs.writeFileSync(prefs, original)
+  const destination = path.join(project, 'Ranked kit')
+  const file = 'kit selection.json'
+  const slugs = ['duotone', 'case-apple-control-center']
+  const rows = slugs.map(slug => ({ slug }))
+  fs.writeFileSync(path.join(nested, file), JSON.stringify([...rows, rows[0]]))
+  const kit = (dir, source, input, ...flags) => JSON.parse(run('vibe-dict.mjs',
+    ['export-kit', dir, '--from', source, '--json', ...flags], input, nested, prefs))
+  const readKit = file => readJson(path.join(destination, file))
+  const flags = ['--package', '--shared-media']
+  const result = kit(destination, file, undefined, ...flags)
+  assert.equal(result.components, 2)
+  assert.ok(result.mediaFiles > 0)
+  assert.deepEqual(readKit('manifest.json').components.map(item => item.slug), slugs)
+  assert.deepEqual(Object.keys(readKit('package.json').exports), [...slugs.map(s => './' + s), './tailwind.css'])
+  const id = slug => effects.find(asset => asset.slug === slug).id
+  assert.deepEqual(readKit('vibe-library.json'), { version: 1, favorites: slugs.map(id), deleted: [id('button')] })
+  const rules = read(path.join(destination, 'AGENTS.md'))
+  for (const slug of [...slugs, 'button']) assert.ok(rules.includes('`' + slug + '`'))
+  assert.ok(!rules.includes('`bento-grid`'))
+  assert.ok(kit(destination, '-', JSON.stringify(rows), '--check', ...flags).ok)
+  assert.throws(() => kit(destination, '-', JSON.stringify([...rows].reverse()), '--check', ...flags), error =>
+    error.status === 1 && JSON.parse(error.stdout).issues.some(issue => issue.file === 'manifest.json'))
+
+  const empty = path.join(project, 'Empty ranked kit')
+  assert.equal(kit(empty, '-', '[]').components, 0)
+  assert.deepEqual(readJson(path.join(empty, 'vibe-library.json')), { version: 1, favorites: [], deleted: [id('button')] })
+  assert.ok(kit(empty, '-', '[]', '--check').ok)
+  assert.equal(read(prefs), original)
+  fs.writeFileSync(prefs, JSON.stringify({ favorites: [], deleted: [slugs[1]] }))
+  const absent = path.join(project, 'Rejected ranked kit')
+  for (const action of [() => kit(absent, file), () => kit(destination, file, undefined, '--check', ...flags)]) {
+    assert.throws(action, error => error.status === 1 && JSON.parse(error.stdout).error.includes(slugs[1]))
+  }
+  assert.ok(!fs.existsSync(absent))
+  console.log('Offline shortlist kit preserved ranked npm exports, shared media, portable rules and source preferences. Empty lists, drift and later bans passed.')
+}
+
 function checkFavoriteInstall({ project, nested, run }) {
   const directory = path.join(project, 'favorite components')
   const prefs = path.join(project, 'favorite-install.json')
@@ -1090,6 +1131,7 @@ async function checkTools(temp, { rules: galleryRules, backup }) {
   checkShadcnExport({ project, nested, run, installedSnippets })
   checkSelectedInstall({ checkout, project, nested, run })
   checkShortlistInstall({ project, nested, run })
+  checkShortlistKit({ project, nested, run })
   checkFavoriteInstall({ project, nested, run })
   checkInstalledAudit({ checkout, project, nested, run, mcp })
   checkBatchCuration({ project, nested, run, mcp })

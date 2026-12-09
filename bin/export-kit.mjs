@@ -84,9 +84,17 @@ function emitKit(root, chosen, options, { mkdir, write: writeFile }) {
     ...(sharedMedia && { mediaFiles: writtenMedia.size }), ...(npmPackage && { packageName, packageVersion }) }
 }
 
+function kitSelection(effects, library, shortlist) {
+  const chosen = selectedProjectAssets(effects, library)
+  if (!shortlist) return chosen
+  const banned = shortlist.find(asset => library.deleted.has(asset.id))
+  if (banned) throw new Error(`拒绝导出: ${banned.slug} 已被用户拉黑`)
+  return { preferred: shortlist, banned: chosen.banned }
+}
+
 export function checkKit(root, effects, library, output, options = {}) {
   const directory = path.resolve(output)
-  const chosen = selectedProjectAssets(effects, library)
+  const chosen = kitSelection(effects, library, options.shortlist)
   const report = checkExportDirectory(directory, target => emitKit(root, chosen, options, target))
   return { directory, preferencesFile: library.preferencesFile, ...report }
 }
@@ -95,7 +103,7 @@ export function exportKit(root, effects, library, output, options = {}) {
   const directory = path.resolve(output)
   if (fs.lstatSync(directory, { throwIfNoEntry: false })) throw new Error(`目标路径已存在: ${directory}`)
 
-  const chosen = selectedProjectAssets(effects, library)
+  const chosen = kitSelection(effects, library, options.shortlist)
   const parent = path.dirname(directory)
   fs.mkdirSync(parent, { recursive: true })
   const staged = fs.mkdtempSync(path.join(parent, '.vibe-kit-'))

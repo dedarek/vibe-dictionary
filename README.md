@@ -173,6 +173,16 @@ Run `vibe-dict add --favorites --dry-run --json` to preview installing the curre
 
 To share your favorites, run `vibe-dict export-kit ./design-kit` with a new directory name. The kit contains one TSX file per favorite under `components/`. Use `manifest.json` to find each file’s named export and the combined list of packages your app needs. For example, a favorited Control Center exports `AppleControlCenter` from `components/CaseAppleControlCenter.tsx`. Use the same Tailwind setup as for `add`.
 
+To package search results directly, save the selection and pass it to both export and verification.
+
+```sh
+vibe-dict list --brand apple --limit 3 --fields slug > shortlist.json
+vibe-dict export-kit ./apple-kit --from shortlist.json --package --shared-media
+vibe-dict export-kit ./apple-kit --from shortlist.json --package --shared-media --check
+```
+
+Use `--from -` for stdin. The kit records each slug once in first-seen order. Its portable favorites and design rules reflect that selection and carry over the project's bans. The source preferences stay intact. An empty list creates a kit with zero components. A banned selection stops export or verification.
+
 To install the favorites as a private npm package in a React 19 app that compiles TSX, export and pack them in the curated project.
 
 ```sh

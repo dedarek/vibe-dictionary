@@ -202,3 +202,6 @@ All 404 snippets, offline CLI/MCP, TypeScript, production and Pages checks passe
 Iteration 69 — `vibe-dict export-shadcn --from` exports a ranked JSON shortlist from a file or stdin as a block or registry while preserving project favorites.
 The offline CLI exported and checked a 404-component registry, detected a reordered block and rejected newly banned selections before writing either format.
 All 404 snippets, offline CLI/MCP, TypeScript, production and Pages checks passed. Stats: 404 allowed, 0 favorites, 0 banned.
+Iteration 70 — `vibe-dict export-kit --from` builds a design kit or private npm package from a ranked JSON file or stdin, preserving source project preferences.
+A 404-component npm kit with 21 shared images passed byte-for-byte verification. Regression tests covered duplicate rows, empty lists, reordered selections and bans added after search.
+All 404 snippets, offline CLI/MCP, TypeScript, production and Pages checks passed. Stats: 404 allowed, 0 favorites, 0 banned.

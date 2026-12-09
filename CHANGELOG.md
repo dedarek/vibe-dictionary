@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- `vibe-dict export-kit --from` packages a ranked search result from a file or stdin, including shared-media and private npm kits. The same shortlist works with `--check`.
+
 - `vibe-dict export-shadcn --from` accepts a ranked shortlist from a file or stdin for block and registry exports, including `--check`. Both formats enforce current project bans.
 
 - `vibe-dict audit --require-from shortlist.json` checks that every component in a saved search result is installed. CI can also pipe the list through stdin and read the missing filenames from `missingRequested`.
