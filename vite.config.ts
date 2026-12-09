@@ -1,6 +1,7 @@
 import { shadcnRegistry } from './scripts/shadcn-registry.mjs'
 import { createCurationStore } from './bin/curation.mjs'
 import { applyChange, InvalidChange, CurationConflict } from './src/data/curationChanges'
+import type { EffectItem } from './src/data/effects'
 import fs from 'node:fs'
 import path from 'node:path'
 import { defineConfig, type Plugin } from 'vite'
@@ -10,6 +11,23 @@ import tailwindcss from '@tailwindcss/vite'
 const catalog = JSON.parse(fs.readFileSync(path.resolve(__dirname, 'src/data/catalog.json'), 'utf8'))
 const assets = catalog.effects as { id: number; slug: string }[]
 const knownIds = new Set(assets.map(asset => asset.id))
+
+// Keep route metadata in one cacheable module shared by the gallery and iframe.
+// Both queries refer to the real JSON file, so edits invalidate them together.
+function catalogViewsPlugin(): Plugin {
+  return {
+    name: 'vibe-catalog-views',
+    enforce: 'pre',
+    transform(json, id) {
+      const preview = id.endsWith('/src/data/catalog.json?preview-index')
+      if (!preview && !id.endsWith('/src/data/catalog.json?gallery-details')) return
+      const { categories, effects } = JSON.parse(json) as { categories: unknown; effects: EffectItem[] }
+      if (preview) return JSON.stringify(effects.map(({ id, slug, name, category }) => ({ id, slug, name, category })))
+      const details = effects.map(({ id, slug, name, category, ...detail }) => detail)
+      return JSON.stringify({ categories, details })
+    },
+  }
+}
 
 function preferencesApiPlugin(): Plugin {
   const store = createCurationStore(__dirname, new Map(assets.map(asset => [asset.slug, asset])))
@@ -70,7 +88,7 @@ function preferencesApiPlugin(): Plugin {
 
 export default defineConfig({
   base: process.env.GITHUB_PAGES ? '/vibe-dictionary/' : '/',
-  plugins: [react(), tailwindcss(), preferencesApiPlugin(), shadcnRegistry(__dirname, assets)],
+  plugins: [react(), tailwindcss(), catalogViewsPlugin(), preferencesApiPlugin(), shadcnRegistry(__dirname, assets)],
   build: {
     rollupOptions: {
       input: { gallery: path.resolve(__dirname, 'index.html'), preview: path.resolve(__dirname, 'preview.html') },

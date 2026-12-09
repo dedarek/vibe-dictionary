@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Standalone previews load a compact component index. The gallery shares that index and loads descriptions, search terms and design prompts in its own entry.
+
 - `vibe-dict export-kit <dir> --check` verifies a complete embedded or shared-media kit against current project curation and reports missing, changed, unexpected or wrong-type paths for CI.
 
 - `vibe-dict export-kit <dir> --shared-media` stores each distinct image once across favorites. The installed-component audit also checks those image files.

@@ -80,7 +80,7 @@ export const EffectCard: React.FC<EffectCardProps> = React.memo(
         <div
           className={`relative w-full border-b border-zinc-100 dark:border-white/[0.06] bg-zinc-50/45 dark:bg-white/[0.015] ${stageLayoutClass}`}
         >
-          <EffectDemoStage effectId={effect.id} dynamicHeight={!needsFixedStage} />
+          <EffectDemoStage effect={effect} dynamicHeight={!needsFixedStage} />
 
           {/* Expand button */}
           <a

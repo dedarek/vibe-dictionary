@@ -174,6 +174,10 @@ async function checkStages(temp, renderedExports) {
   try {
     await checkBoardStyleStates(vite, temp)
     const { EFFECTS, searchAssets } = await vite.ssrLoadModule('/src/data/effects.ts')
+    const { default: previewAssets } = await vite.ssrLoadModule('/src/data/catalog.json?preview-index')
+    assert.deepEqual(EFFECTS, effects, 'Gallery must retain every catalog field in source order')
+    assert.deepEqual(previewAssets, effects.map(({ id, slug, name, category }) => ({ id, slug, name, category })),
+      'Standalone preview routes must match the gallery catalog')
     for (const asset of EFFECTS) {
       assert.equal(searchAssets(EFFECTS, asset.slug)[0], asset, `Exact slug must rank first: ${asset.slug}`)
     }
@@ -227,13 +231,14 @@ async function checkStages(temp, renderedExports) {
     assert.equal(backup.version, 1)
     console.log('All four gallery exports passed curation and ban-precedence checks.')
     const { EffectDemoStage, getDemoEntry } = await vite.ssrLoadModule('/src/demos/DemoRegistry.tsx')
-    const render = (effectId) => renderToStaticMarkup(React.createElement(EffectDemoStage, { effectId }))
+    const render = (effect) => renderToStaticMarkup(React.createElement(EffectDemoStage, { effect }))
     const missing = /Demo #-?\d+ not found/
-    assert.match(render(-1), missing, 'Expected the unregistered demo fallback for ID -1')
-    for (const { id, slug } of effects) {
-      const entry = getDemoEntry(id)
+    assert.match(render({ id: -1, slug: 'missing' }), missing, 'Expected the unregistered demo fallback for ID -1')
+    for (const effect of previewAssets) {
+      const { id, slug } = effect
+      const entry = getDemoEntry(effect)
       assert.ok(entry, `Missing gallery demo: #${id} ${slug}`)
-      const html = render(id)
+      const html = render(effect)
       assert.ok(html && !missing.test(html), `Missing gallery demo: #${id} ${slug}`)
       assert.equal(entry.current, undefined, `Loaded before entering the viewport: ${slug}`)
       const pending = entry.load()

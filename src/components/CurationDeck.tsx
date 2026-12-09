@@ -100,7 +100,7 @@ export const CurationDeck: React.FC<CurationDeckProps> = ({
         }`}
       >
         <div className="relative h-[400px] w-full bg-zinc-50 dark:bg-[#0b0b0e] border-b border-zinc-200 dark:border-white/[0.07] overflow-hidden">
-          <EffectDemoStage key={current.id} effectId={current.id} />
+          <EffectDemoStage key={current.id} effect={current} />
 
           <div className="pointer-events-none absolute top-3.5 left-3.5 flex items-center gap-2 z-20">
             <span className="px-2.5 py-1 rounded-lg bg-white/90 dark:bg-black/75 backdrop-blur border border-zinc-200 dark:border-white/10 text-xs font-mono text-zinc-700 dark:text-zinc-300">

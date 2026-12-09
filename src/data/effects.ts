@@ -1,5 +1,6 @@
 import { createCatalogSearch } from '../../bin/catalog-search.mjs'
-import catalog from './catalog.json'
+import previewAssets from './catalog.json?preview-index'
+import catalog from './catalog.json?gallery-details'
 
 export type EffectCategoryId =
   | 'visual-style'
@@ -52,7 +53,8 @@ export interface EffectItem {
   vibePrompt: string
 }
 
-export const CATEGORIES: EffectCategory[] = catalog.categories as EffectCategory[]
-export const EFFECTS: EffectItem[] = catalog.effects as EffectItem[]
+export type PreviewAsset = Pick<EffectItem, 'id' | 'slug' | 'name' | 'category'>
+export const CATEGORIES: EffectCategory[] = catalog.categories
+export const EFFECTS: EffectItem[] = previewAssets.map((asset, index) => ({ ...asset, ...catalog.details[index] }))
 
 export const searchAssets: (assets: EffectItem[], query: string) => EffectItem[] = createCatalogSearch(CATEGORIES)

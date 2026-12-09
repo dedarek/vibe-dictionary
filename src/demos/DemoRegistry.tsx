@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from 'react'
 import { COMMUNITY_DEMO_MAP } from './CommunityDemoRegistry'
 import { BIGTECH_AUTHENTIC_DEMO_MAP } from './BigTechAuthenticRegistry'
 import { boardPreviewPack } from './BoardUiRealBridge'
-import { EFFECTS } from '../data/effects'
+import type { EffectItem } from '../data/effects'
 import { demoPack, type DemoEntry } from './demoPack'
 
 const visual = demoPack(() => import('./VisualStyleDemos'))
@@ -298,14 +298,10 @@ const SLUG_DEMO_MAP: Record<string, DemoEntry> = {
   ...BIGTECH_AUTHENTIC_DEMO_MAP,
 }
 
-for (const item of EFFECTS) {
-  if (!DEMO_MAP[item.id] && SLUG_DEMO_MAP[item.slug]) {
-    DEMO_MAP[item.id] = SLUG_DEMO_MAP[item.slug]
-  }
-}
+type DemoAsset = Pick<EffectItem, 'id' | 'slug'>
 
-export function getDemoEntry(effectId: number): DemoEntry | undefined {
-  return DEMO_MAP[effectId]
+export function getDemoEntry({ id, slug }: DemoAsset): DemoEntry | undefined {
+  return DEMO_MAP[id] ?? SLUG_DEMO_MAP[slug]
 }
 
 function MountedDemo({ entry, placeholder }: { entry: DemoEntry; placeholder: React.ReactElement }) {
@@ -334,7 +330,7 @@ function MountedDemo({ entry, placeholder }: { entry: DemoEntry; placeholder: Re
   return placeholder
 }
 
-export const EffectDemoStage: React.FC<{ effectId: number; dynamicHeight?: boolean }> = React.memo(({ effectId, dynamicHeight = false }) => {
+export const EffectDemoStage: React.FC<{ effect: DemoAsset; dynamicHeight?: boolean }> = React.memo(({ effect, dynamicHeight = false }) => {
   const ref = useRef<HTMLDivElement>(null)
   const [mounted, setMounted] = useState(false)
 
@@ -358,11 +354,11 @@ export const EffectDemoStage: React.FC<{ effectId: number; dynamicHeight?: boole
     return () => obs.disconnect()
   }, [mounted])
 
-  const entry = getDemoEntry(effectId)
+  const entry = getDemoEntry(effect)
   if (!entry) {
     return (
       <div className="h-full w-full flex items-center justify-center text-xs text-zinc-500">
-        Demo #{effectId} not found
+        Demo #{effect.id} not found
       </div>
     )
   }
@@ -376,7 +372,7 @@ export const EffectDemoStage: React.FC<{ effectId: number; dynamicHeight?: boole
   )
   return (
     <div ref={ref} className={dynamicHeight ? 'w-full' : 'h-full w-full'}>
-      {mounted ? <MountedDemo key={effectId} entry={entry} placeholder={placeholder} /> : placeholder}
+      {mounted ? <MountedDemo key={effect.id} entry={entry} placeholder={placeholder} /> : placeholder}
     </div>
   )
 })

@@ -20,6 +20,13 @@ const initial = dependencies('index.html')
 const preview = dependencies('preview.html')
 assert.ok(manifest['preview.html'].isEntry, 'Missing standalone preview page')
 assert.ok(!preview.has('index.html') && !initial.has('preview.html'), 'Preview and gallery must boot independently')
+const { effects } = JSON.parse(fs.readFileSync(new URL('../src/data/catalog.json', import.meta.url), 'utf8'))
+// Use catalog content, independent of minified identifiers and chunk names.
+const prompts = effects.map(effect => effect.vibePrompt).filter(prompt => /^[\w ,.-]{32,}$/.test(prompt))
+assert.ok(prompts.length, 'Expected catalog prompts suitable for bundle checks')
+const previewJs = [...preview].map(key => fs.readFileSync(path.join(dist, manifest[key].file), 'utf8')).join('')
+assert.ok(prompts.every(prompt => !previewJs.includes(prompt)), 'Standalone previews load gallery prompts')
+console.log(`Standalone preview startup: ${Buffer.byteLength(previewJs)} JS bytes, no gallery prompts.`)
 for (const key of packs) {
   assert.ok(manifest[key]?.isDynamicEntry, `Missing independent preview pack: ${key}`)
   assert.ok(!initial.has(key) && !preview.has(key), `Startup loads ${key}`)
