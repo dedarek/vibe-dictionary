@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- `vibe-dict audit [--out <dir>] [--json]` checks installed components against their packaged TSX and the project's current bans. It reports local differences and banned copies in one read-only pass.
+
 - Standalone BoardUI styles follow the gallery’s `.dark` theme and Tailwind state order. Pressed and disabled secondary buttons keep their intended colors under the pointer.
 
 - CLI `curate` and MCP `curate_assets` set multiple favorites, bans or restorations in one transaction. Batches support expected statuses and skip completed changes on retry.

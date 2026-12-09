@@ -71,6 +71,10 @@ To match the gallery’s theme switch, put `.dark` on the root element in dark m
 
 Run the same command without `--dry-run` to install. The JSON report’s `action` is `create` for a new file or `skip` for identical source. When the destination has different contents, `add` preserves it, reports `conflict` and exits with status 1. Pass `--force` to replace that file, or combine `--force --dry-run` to preview the replacement. Project bans apply to every mode.
 
+After updating the dictionary or your project's bans, run `vibe-dict audit` in the directory where you ran `add`. Use `--out <dir>` for a custom component directory. The audit compares top-level TSX files with their installed dictionary version byte for byte and checks current curation. It identifies components by their CLI filenames. Renamed files and other unknown TSX names appear under `unrecognized`.
+
+For CI, use `vibe-dict audit --json`. Each recognized component has a `source` value (`identical`, `different`, or `unavailable`) and its curation `status`. A banned component, a source difference, or a failed read gives exit status 1. Unrecognized names are informational. Review differences for local edits or upstream changes. The command only reads files.
+
 For a full machine-readable list of allowed assets, pipe `vibe-dict list --json` to your reader. To page through it, start with `--offset 0 --limit 20` and increase the offset by 20 until a page has fewer than 20 items. Filters apply before pagination, in catalog order. `--search` uses the same search as the gallery filter, jump palette, and MCP. Each space-separated term must match the asset, in any order. Terms can match different fields, including interaction hints, category titles and translated tags. Try `vibe-dict list --search "苹果 滑块"` or use `"#403"` for the exact catalog ID. The gallery filter stays within the selected section. The jump palette searches all allowed assets.
 
 CLI 与 MCP 都按目录顺序分页。查询同一组可用资产时，CLI 使用 `list`，MCP 使用 `list_assets` 并指定 `status: "allowed"`。两端均可省略 `limit` 读取从当前位置到末尾的全部结果。

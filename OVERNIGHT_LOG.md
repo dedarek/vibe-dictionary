@@ -64,3 +64,6 @@ All 389 snippets matched regeneration. Registry, standalone TSX, offline CLI/MCP
 Iteration 23 — Regenerated 61 BoardUI exports with Tailwind’s state order and the gallery’s class-based dark theme.
 Desktop light and mobile dark browser comparisons of installed Button and Accordion went from 11 color mismatches to zero with the OS theme set opposite the page. Added regression checks for both.
 All 389 snippets matched regeneration. Registry, standalone TSX, offline CLI/MCP, TypeScript, production build and stats passed (389 allowed, 0 favorites, 0 banned).
+Iteration 24 — Added read-only `vibe-dict audit` to check installed TSX against packaged source and current project bans, with text and JSON reports.
+All 389 CLI-installed components matched on first audit. After banning all 389 and editing 195 copies in a temporary project, one audit identified every ban and exactly those 195 source differences.
+All 389 snippets matched regeneration. Registry, standalone TSX, offline CLI/MCP, TypeScript, production build and stats passed (389 allowed, 0 favorites, 0 banned).

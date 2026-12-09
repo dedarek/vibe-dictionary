@@ -3,8 +3,21 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { snippetIssue } from './doctor.mjs'
 
+export const defaultComponentDirectory = 'src/components/vibe'
+
+export function componentBasename(slug) {
+  return slug.split('-').map(word => word.replace(/^\d*[a-z]/, prefix => prefix.toUpperCase())).join('')
+}
+
+export function readComponentSnippet(root, slug) {
+  const snippet = JSON.parse(fs.readFileSync(path.join(root, 'public/snippets', slug + '.json'), 'utf8'))
+  const issue = snippetIssue(snippet, slug)
+  if (issue) throw new Error(`${slug}: ${issue}`)
+  return snippet
+}
+
 function addOptions(args) {
-  const options = { out: 'src/components/vibe', dryRun: false, force: false }
+  const options = { out: defaultComponentDirectory, dryRun: false, force: false }
   for (let i = 0; i < args.length; i++) {
     switch (args[i]) {
       case '--out':
@@ -30,11 +43,9 @@ function inspect(file, code, force) {
 
 export function addComponent(root, asset, args) {
   const { out, dryRun, force } = addOptions(args)
-  const snippet = JSON.parse(fs.readFileSync(path.join(root, 'public/snippets', asset.slug + '.json'), 'utf8'))
-  const issue = snippetIssue(snippet, asset.slug)
-  if (issue) throw new Error(`${asset.slug}: ${issue}`)
+  const snippet = readComponentSnippet(root, asset.slug)
   const code = Buffer.from(snippet.code)
-  const basename = asset.slug.split('-').map(word => word.replace(/^\d*[a-z]/, prefix => prefix.toUpperCase())).join('')
+  const basename = componentBasename(asset.slug)
   const directory = path.resolve(out)
   const destination = path.join(directory, basename + '.tsx')
   const report = {

@@ -10,6 +10,7 @@ import postcss from 'postcss'
 import ts from 'typescript'
 import { createServer } from 'vite'
 import { checkGalleryPreferences } from './verify-gallery-preferences.mjs'
+import { componentBasename } from '../bin/add-component.mjs'
 import { catalogIssues } from '../bin/doctor.mjs'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
@@ -22,8 +23,79 @@ function checkCatalog() {
   const issues = catalogIssues(effects)
   assert.equal(issues.length, 0, issues.join('\n'))
   const files = new Set(fs.readdirSync(snippetsDir).filter((file) => file.endsWith('.json')))
-  for (const { slug } of effects) assert.ok(files.delete(slug + '.json'), `Missing snippet: ${slug}`)
+  const installNames = new Set()
+  for (const { slug } of effects) {
+    assert.ok(files.delete(slug + '.json'), `Missing snippet: ${slug}`)
+    const filename = componentBasename(slug).toLowerCase() + '.tsx'
+    assert.ok(!installNames.has(filename), `Duplicate CLI install filename for ${slug}: ${filename}`)
+    installNames.add(filename)
+  }
   assert.equal(files.size, 0, `Orphan snippets: ${[...files].join(', ')}`)
+}
+
+function checkInstalledAudit({ checkout, project, nested, run, mcp }) {
+  const prefs = path.join(project, 'audit-library.json')
+  const cli = (...args) => run('vibe-dict.mjs', args, undefined, nested, prefs)
+  const output = path.join(nested, 'src/components/vibe')
+  const apple = 'case-apple-control-center'
+  cli('init')
+  for (const slug of [apple, 'bento-grid', 'spring-animation']) cli('add', slug)
+  cli('favorite', apple)
+  const clean = JSON.parse(cli('audit', '--json'))
+  assert.equal(clean.ok, true)
+  assert.equal(clean.directory, output)
+  assert.equal(clean.preferencesFile, prefs)
+  assert.equal(clean.components.length, 3)
+  assert.ok(clean.components.every(item => item.source === 'identical'))
+  assert.equal(clean.components.find(item => item.slug === apple).status, 'favorite')
+
+  const file = path.join(output, 'CaseAppleControlCenter.tsx')
+  const shared = path.join(output, 'Shared.tsx')
+  fs.writeFileSync(shared, 'export const shared = true\n')
+  assert.deepEqual(JSON.parse(cli('audit', '--json')).unrecognized, ['Shared.tsx'])
+  const ban = mcp('ban_asset', { slug: apple }, prefs)
+  assert.ok(!ban.isError)
+  assert.throws(() => cli('audit'), error => error.status === 1 && /源码一致 · 已拉黑/.test(error.stdout))
+  cli('restore', apple)
+  fs.writeFileSync(file, '// consumer copy\n')
+  fs.utimesSync(file, 1, 1)
+  assert.throws(() => cli('audit'), error => error.status === 1 && /源码有差异/.test(error.stdout))
+  cli('delete', apple)
+  const bento = path.join(output, 'BentoGrid.tsx')
+  fs.unlinkSync(bento)
+  fs.symlinkSync(shared, bento)
+  const snippet = path.join(checkout, 'public/snippets/spring-animation.json')
+  const original = read(snippet)
+  const selection = read(prefs)
+  try {
+    fs.writeFileSync(snippet, '{')
+    assert.throws(() => cli('audit', '--out', output, '--json'), error => {
+      assert.equal(error.status, 1)
+      const report = JSON.parse(error.stdout)
+      assert.equal(report.ok, false)
+      const bySlug = new Map(report.components.map(row => [row.slug, row]))
+      assert.equal(bySlug.size, 3)
+      assert.equal(bySlug.get(apple).status, 'deleted')
+      assert.equal(bySlug.get(apple).source, 'different')
+      assert.equal(bySlug.get('bento-grid').source, 'unavailable')
+      assert.match(bySlug.get('bento-grid').error, /普通文件/)
+      assert.equal(bySlug.get('spring-animation').source, 'unavailable')
+      assert.deepEqual(report.unrecognized, ['Shared.tsx'])
+      return true
+    })
+    assert.throws(() => cli('audit'), error => /CaseAppleControlCenter\.tsx: 源码有差异 · 已拉黑/.test(error.stdout))
+    assert.equal(read(snippet), '{')
+    assert.equal(read(prefs), selection)
+    assert.equal(read(file), '// consumer copy\n')
+    assert.equal(fs.statSync(file).mtimeMs, 1000)
+    assert.ok(fs.lstatSync(bento).isSymbolicLink())
+  } finally {
+    fs.writeFileSync(snippet, original)
+  }
+  const missing = path.join(nested, 'absent')
+  assert.throws(() => cli('audit', '--out', missing, '--json'), error =>
+    error.status === 1 && JSON.parse(error.stdout).error.includes(missing))
+  assert.ok(!fs.existsSync(missing))
 }
 
 // Match literal remote image paths, including extensionless image attributes and CSS URLs.
@@ -356,6 +428,7 @@ function checkTools(temp, galleryRules) {
     return JSON.parse(run('vibe-dict-mcp.mjs', [], JSON.stringify(request) + '\n', nested, override)).result
   }
   const board = JSON.parse(cli('show', '159'))
+  checkInstalledAudit({ checkout, project, nested, run, mcp })
   checkBatchCuration({ project, nested, run, mcp })
   assert.equal(board.sourceFile, null)
   assert.equal(readJson(path.join(checkout, board.snippetFile)).slug, board.slug)

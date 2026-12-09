@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import fs from 'node:fs'
 import { addComponent } from './add-component.mjs'
+import { auditComponents, printAudit } from './audit-components.mjs'
 import { queryAssets } from './catalog-query.mjs'
 import { createCatalogSearch } from './catalog-search.mjs'
 import { createCurationStore } from './curation.mjs'
@@ -107,6 +108,7 @@ function printHelp() {
   vibe-dict show <id-or-slug>           查看单个资产详情与 Prompt
   vibe-dict stats [--json]              查看总数 / 允许数 / 收藏数 / 黑名单数
   vibe-dict doctor [--json]             检查资产目录、源码包与当前项目偏好
+  vibe-dict audit [--out <dir>] [--json] 检查已安装组件的源码差异和禁用状态
   vibe-dict curate <file|-> [--json]    从 JSON 文件或标准输入一次设置多个资产的状态
   vibe-dict favorite <id-or-slug>       收藏效果
   vibe-dict unfavorite <id-or-slug>     取消收藏
@@ -192,6 +194,12 @@ function main(args) {
   }
 
   const library = store.read()
+  if (cmd === 'audit') {
+    const report = auditComponents(ROOT, catalog.effects, library, args.slice(1))
+    if (hasFlag('--json')) console.log(JSON.stringify(report, null, 2))
+    else printAudit(report)
+    return report.ok ? 0 : 1
+  }
   const { data, favorites: favSet, deleted: delSet, preferencesFile } = library
   if (cmd === 'prompt' && hasFlag('--compact')) {
     process.stdout.write(compactRules(selectedAssets(catalog.effects, favSet, delSet)))
@@ -379,7 +387,7 @@ Before writing any frontend/UI code, you MUST query the user's curated design li
 try {
   process.exitCode = main(process.argv.slice(2))
 } catch (error) {
-  if (['add', 'curate'].includes(process.argv[2]) && process.argv.slice(3).includes('--json')) console.log(JSON.stringify({ error: error.message }))
+  if (['add', 'audit', 'curate'].includes(process.argv[2]) && process.argv.slice(3).includes('--json')) console.log(JSON.stringify({ error: error.message }))
   else console.error(error.message)
   process.exitCode = 1
 }

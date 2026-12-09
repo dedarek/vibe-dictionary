@@ -54,6 +54,10 @@ vibe-dict stats
 
 去掉 `--dry-run` 即可安装。源码一致时跳过写入。有本地修改时保留文件，JSON 返回 `action: "conflict"`，退出码为 1。用 `--force --dry-run` 可预览替换，用 `--force` 执行替换。各模式均遵循项目黑名单。
 
+更新词典或调整黑名单后，在执行 `add` 的工作目录运行 `vibe-dict audit`，可一次检查已安装的组件。自定义安装目录用 `--out <dir>` 指定。命令按 CLI 文件名识别该目录顶层的 TSX，逐字节比对当前词典源码，同时读取项目收藏和黑名单。改过名字的文件及其他未识别的 TSX 列入 `unrecognized`，供人工核对。
+
+CI 可运行 `vibe-dict audit --json`。每个已识别组件分别报告源码比对结果 `source`（`identical`、`different`、`unavailable`）和策展状态 `status`。发现禁用组件、源码差异或读取失败时退出码为 1。未识别的文件名仅作提示。整个检查只读，源码差异可能来自项目修改或词典升级。
+
 `init` 保留已有偏好。`delete` 拉黑，`restore` 恢复，`unfavorite` 取消收藏。`stats` 会打印实际读取的偏好文件路径。显式设置的 `VIBE_LIBRARY_PATH` 优先，其次是从工作目录向上找到的最近偏好文件，再其次是词典仓库已有的偏好文件。离线包以空偏好开始，首次编辑时写入最近的 `package.json` 所在目录。没有项目清单时写入工作目录。分页读取时，给 `list` 传入 `--offset` 和 `--limit`。
 
 在业务项目中运行 `vibe-dict doctor` 可检查当前偏好文件、资产 ID 与 slug，以及各组件源码包的内容和元数据。命令只读，通过时退出码为 0。失败时退出码为 1，用 `doctor --json` 可在 `issues` 中读取每个问题的文件路径和原因。源码包损坏时，在词典仓库运行 `node scripts/generate-snippets.mjs` 重新生成，再用 `npm run verify` 核对文件并编译导出组件。
