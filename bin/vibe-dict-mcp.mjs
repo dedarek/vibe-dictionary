@@ -1,5 +1,4 @@
 #!/usr/bin/env node
-import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { assetFields, assetStatus, countDimensions, queryAssets } from './catalog-query.mjs'
 import { createCatalogSearch } from './catalog-search.mjs'
@@ -7,9 +6,8 @@ import { createCurationStore } from './curation.mjs'
 import { batchInput } from './curation-batch.mjs'
 import { compactRules, selectedAssets } from './curation-rules.mjs'
 import { listPresets, usePreset } from './presets.mjs'
-import { componentMediaUri, createProjectResources, noticeReference, ResourceError } from './mcp-resources.mjs'
+import { componentMediaUri, createProjectResources, noticeReference, readMcpSnippet, ResourceError } from './mcp-resources.mjs'
 import { componentNotices } from './component-notices.mjs'
-import { readComponentSnippet } from './add-component.mjs'
 import { kitComponent } from './kit-format.mjs'
 import { mediaMimeType, withSharedMedia } from './shared-media.mjs'
 import fs from 'node:fs'
@@ -82,32 +80,6 @@ function getAssetDetails({ slug }) {
   return { ...asset, status: assetStatus(asset, libraryStore.read()) }
 }
 
-function readSnippet({ slug }) {
-  try {
-    const { componentName, sourceType, dependencies, code } = JSON.parse(
-      fs.readFileSync(path.join(root, 'public/snippets', slug + '.json'), 'utf8'),
-    )
-    if (typeof code === 'string') {
-      return { sourceFile: null, componentName, sourceType, dependencies, code }
-    }
-  } catch {
-    // The catalog and CLI source map remain available when the generated file is missing.
-  }
-  return null
-}
-
-function readComponentSource(asset) {
-  try {
-    const cli = path.join(root, 'bin/vibe-dict.mjs')
-    const data = execFileSync(process.execPath, [cli, 'show', asset.slug], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] })
-    const { sourceFile } = JSON.parse(data)
-    if (sourceFile) return { sourceFile, sourceType: 'boardui', code: fs.readFileSync(path.join(root, sourceFile), 'utf8') }
-  } catch {
-    // Returning the metadata and implementation prompt is useful even without a source file.
-  }
-  return { sourceFile: null, code: null }
-}
-
 function pageSource(slug, code, pageBytes, cursor) {
   if (typeof code !== 'string') throw new Error(`No source available to page for ${slug}.`)
   const bytes = Buffer.from(code, 'utf8')
@@ -137,8 +109,7 @@ function pageSource(slug, code, pageBytes, cursor) {
   }
 }
 
-function readSharedSource(asset) {
-  const snippet = readComponentSnippet(root, asset.slug)
+function sharedSource(asset, snippet) {
   const { code, media } = withSharedMedia(snippet.code)
   return {
     ...kitComponent(asset, snippet), code, sourceType: snippet.sourceType, sourceFile: null,
@@ -155,8 +126,10 @@ function getAssetCode({ slug, pageBytes, cursor, mediaMode }) {
   const sharedCursor = cursor?.startsWith(sharedPrefix) ?? false
   const shared = mediaMode === undefined ? sharedCursor : mediaMode === 'shared'
   if (cursor !== undefined && sharedCursor !== shared) throw new Error('Source cursor uses a different media mode.')
-  const source = shared ? readSharedSource(asset) : readSnippet(asset) ?? readComponentSource(asset)
-  const notices = source.code === null ? [] : componentNotices({ slug: asset.slug, sourceType: source.sourceType }).map(noticeReference)
+  const snippet = readMcpSnippet(root, asset.slug)
+  const { componentName, sourceType, dependencies, code } = snippet
+  const source = shared ? sharedSource(asset, snippet) : { sourceFile: null, componentName, sourceType, dependencies, code }
+  const notices = componentNotices(snippet).map(noticeReference)
   const result = { ...asset, ...source, notices }
   if (pageBytes !== undefined || cursor !== undefined) {
     const part = pageSource(asset.slug, source.code, pageBytes, sharedCursor ? cursor.slice(sharedPrefix.length) : cursor)
@@ -252,7 +225,7 @@ const tools = [
   },
   {
     name: 'get_asset_code',
-    description: 'Return metadata and source for a permitted asset. Save each notices entry by reading its URI with resources/read and writing the returned text to file. Project bans are checked on each call. Use pageBytes (e.g. 8192) for large components and pass page.nextCursor until null. With slug alone, code is the full source or null when unavailable.',
+    description: 'Return metadata and source for a permitted asset. Save each notices entry by reading its URI with resources/read and writing the returned text to file. Project bans are checked on each call. Use pageBytes (e.g. 8192) for large components and pass page.nextCursor until null. With slug alone, code is the full source. If the packaged source is missing or fails verification, the tool returns an error.',
     inputSchema: inputSchema({
       ...slugInput.properties,
       mediaMode: { type: 'string', enum: ['embedded', 'shared'], description: 'Defaults to embedded. Use shared to read TSX without inline image data. Save code at file and read each media URI with resources/read for the image bytes at its file path. The cursor remembers this mode.' },

@@ -1,4 +1,4 @@
-import fs from 'node:fs'
+import { integrityFile, readIntegrityManifest, readVerifiedAsset } from './asset-integrity.mjs'
 import path from 'node:path'
 import { readComponentSnippet } from './add-component.mjs'
 import { allComponentNotices } from './component-notices.mjs'
@@ -37,6 +37,10 @@ export class ResourceError extends Error {
   }
 }
 
+export function readMcpSnippet(root, slug) {
+  return readComponentSnippet(root, slug, readIntegrityManifest(path.join(root, integrityFile)))
+}
+
 export function createProjectResources(root, effects, store) {
   const components = effects.map(asset => ({
     uri: source.uriTemplate.replace('{slug}', asset.slug), name: asset.name,
@@ -68,7 +72,7 @@ export function createProjectResources(root, effects, store) {
     if (typeof uri !== 'string' || !uri.trim()) throw new ResourceError(-32602, 'Expected a resource URI.')
     const licenseSource = licenseSources.get(uri)
     if (licenseSource) {
-      const text = fs.readFileSync(path.join(root, licenseSource), 'utf8')
+      const text = readVerifiedAsset(root, licenseSource).toString('utf8')
       return { contents: [{ uri, mimeType: license.mimeType, text }] }
     }
     const library = store.read()
@@ -80,7 +84,7 @@ export function createProjectResources(root, effects, store) {
     const sourceUri = media ? source.uriTemplate.replace('{slug}', media[1]) : uri
     const asset = effects[positions.get(sourceUri)]
     if (!asset || library.deleted.has(asset.id)) throw new ResourceError(-32002, 'Resource unavailable in this project.')
-    const { code } = readComponentSnippet(root, asset.slug)
+    const { code } = readMcpSnippet(root, asset.slug)
     if (media) {
       const file = media[2]
       const bytes = withSharedMedia(code).media.get(file)

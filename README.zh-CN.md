@@ -181,6 +181,8 @@ CI 可运行 `vibe-dict audit --json`。每个已识别组件分别报告源码�
 
 ## 接入 MCP
 
+MCP 每次读取源码、续读分页或提取图片时，都会用离线包的 SHA-256 清单核对所选组件。读取许可声明 URI 时也会核对该文件。文件缺失或摘要不符时，请求返回出错文件的路径。运行 `vibe-dict doctor` 可检查整个安装包。
+
 在客户端的 MCP 资源选择器里，选择 **Project design rules**（`vibe://project/rules.md`）即可附上当前项目的精简 Markdown 规则。收藏组件后，刷新列表即可选择它的 TSX。收藏项按目录顺序分页。
 
 也可以用 `vibe://components/{slug}.tsx` 直接读取项目允许的组件，例如 `vibe://components/case-apple-control-center.tsx`。每次读取都会核对当前黑名单，先前保存的 URI 同样受限。大文件需要分段时用 `get_asset_code`。

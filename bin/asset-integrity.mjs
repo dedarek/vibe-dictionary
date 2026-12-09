@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto'
 import fs from 'node:fs'
+import path from 'node:path'
 import { allComponentNotices } from './component-notices.mjs'
 
 export const integrityFile = 'src/data/asset-integrity.json'
@@ -32,4 +33,10 @@ export function readIntegrityManifest(file, slugs) {
     }
   }
   return index
+}
+
+export function readVerifiedAsset(root, file, digests = readIntegrityManifest(path.join(root, integrityFile))) {
+  const bytes = fs.readFileSync(path.join(root, file))
+  verifyAssetDigest(digests, file, bytes)
+  return bytes
 }

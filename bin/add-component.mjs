@@ -3,21 +3,16 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { componentBasename, snippetIssue } from './component-source.mjs'
 import { componentNotices } from './component-notices.mjs'
-import { integrityFile, readIntegrityManifest, verifyAssetDigest } from './asset-integrity.mjs'
+import { integrityFile, readIntegrityManifest, readVerifiedAsset } from './asset-integrity.mjs'
 import { withSharedMedia } from './shared-media.mjs'
 
 export { componentBasename }
 
 export const defaultComponentDirectory = 'src/components/vibe'
 
-function readAssetBytes(root, file, digests) {
-  const bytes = fs.readFileSync(path.join(root, file))
-  if (digests) verifyAssetDigest(digests, file, bytes)
-  return bytes
-}
-
 export function readComponentSnippet(root, slug, digests) {
-  const bytes = readAssetBytes(root, `public/snippets/${slug}.json`, digests)
+  const file = `public/snippets/${slug}.json`
+  const bytes = digests ? readVerifiedAsset(root, file, digests) : fs.readFileSync(path.join(root, file))
   const snippet = JSON.parse(bytes.toString('utf8'))
   const issue = snippetIssue(snippet, slug)
   if (issue) throw new Error(`${slug}: ${issue}`)
@@ -122,7 +117,7 @@ export function addComponents(root, assets, { out, dryRun, force, sharedMedia })
   })
 
   if (requiredNotices.size) checkDirectory('licenses')
-  const notices = Array.from(requiredNotices, ({ file, source }) => plan(file, readAssetBytes(root, source, digests)))
+  const notices = Array.from(requiredNotices, ({ file, source }) => plan(file, readVerifiedAsset(root, source, digests)))
 
   // Publish shared files first so every published TSX has its notices and images. A retry
   // after interruption reuses complete files via the same single-file installer.

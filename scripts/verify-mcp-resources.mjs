@@ -120,6 +120,39 @@ export function checkMcpResources({ effects, project, nested, run, installedSnip
   const first = JSON.parse(call(...sharedCode(slug, { pageBytes: 128 })).result.content[0].text)
   const { uri, file } = first.media[0]
   const cursorArgs = { cursor: first.page.nextCursor }
+  const snippetFile = path.join(installedSnippets, slug + '.json')
+  const originalSnippet = fs.readFileSync(snippetFile)
+  const checkout = path.resolve(installedSnippets, '../..')
+  const licenseFile = path.join(checkout, 'LICENSE')
+  const originalLicense = fs.readFileSync(licenseFile)
+  const licenseRead = read('vibe://licenses/vibe-dictionary-MIT.txt')
+  try {
+    // An edit to metadata alone leaves the TSX and its media hashes intact.
+    fs.writeFileSync(snippetFile, JSON.stringify({ ...JSON.parse(originalSnippet), componentName: 'Edited' }))
+    fs.appendFileSync(licenseFile, 'edited notice')
+    const [embedded, shared, resumed, source, image, license, details] = session([
+      sharedCode(slug, { mediaMode: 'embedded' }), sharedCode(slug), sharedCode(slug, cursorArgs),
+      read(uriFor(slug)), read(uri), licenseRead,
+      ['tools/call', { name: 'get_asset_details', arguments: { slug } }],
+    ])
+    for (const reply of [embedded, shared, resumed]) {
+      assert.equal(reply.result.isError, true)
+      assert.match(reply.result.content[0].text, /masonry-layout\.json: SHA-256/)
+    }
+    for (const reply of [source, image, license]) {
+      assert.equal(reply.error.code, -32603)
+      assert.match(reply.error.message, reply === license ? /LICENSE: SHA-256/ : /masonry-layout\.json: SHA-256/)
+    }
+    assert.equal(JSON.parse(details.result.content[0].text).slug, slug)
+    fs.unlinkSync(snippetFile)
+    const missing = call(...sharedCode(slug, { mediaMode: 'embedded' }))
+    assert.equal(missing.result.isError, true)
+    assert.match(missing.result.content[0].text, /ENOENT.*masonry-layout\.json/)
+  } finally {
+    fs.writeFileSync(snippetFile, originalSnippet)
+    fs.writeFileSync(licenseFile, originalLicense)
+  }
+  assert.deepEqual(call(...licenseRead).result.contents[0].text, originalLicense.toString('utf8'))
   const [next, mixed, foreign, banned, stale, denied] = session([
     sharedCode(slug, { ...cursorArgs, mediaMode: undefined }), sharedCode(slug, { ...cursorArgs, mediaMode: 'embedded' }),
     read('vibe://components/case-apple-control-center/' + file),

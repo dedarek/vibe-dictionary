@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
+import { createHash } from 'node:crypto'
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
@@ -605,12 +606,24 @@ function checkSourcePages(mcp, installedSnippets) {
   fails({ cursor: 'invalid' }, /Invalid source cursor/)
   fails({ pageBytes: 3 }, /integer of at least 4/)
   const unicode = 'Aé中🦊\r\nZ'
-  fs.writeFileSync(file, JSON.stringify({ ...snippet, code: unicode }))
-  fails({ cursor }, /Source changed/)
-  assert.equal(reconstruct(unicode, 4), 4)
-  assert.deepEqual(get({ pageBytes: 128 }).page, { offset: 0, totalBytes: Buffer.byteLength(unicode), nextCursor: null })
-  assert.equal(get({}).page, undefined)
-  fs.writeFileSync(file, original)
+  const manifest = path.resolve(installedSnippets, '../../src/data/asset-integrity.json')
+  const originalManifest = read(manifest)
+  const changed = JSON.stringify({ ...snippet, code: unicode })
+  try {
+    fs.writeFileSync(file, changed)
+    fails({ cursor }, /SHA-256/)
+    // Model a newly generated package so the old cursor sees verified, changed source.
+    const digests = JSON.parse(originalManifest)
+    digests[`public/snippets/${slug}.json`] = createHash('sha256').update(changed).digest('hex')
+    fs.writeFileSync(manifest, JSON.stringify(digests))
+    fails({ cursor }, /Source changed/)
+    assert.equal(reconstruct(unicode, 4), 4)
+    assert.deepEqual(get({ pageBytes: 128 }).page, { offset: 0, totalBytes: Buffer.byteLength(unicode), nextCursor: null })
+    assert.equal(get({}).page, undefined)
+  } finally {
+    fs.writeFileSync(file, original)
+    fs.writeFileSync(manifest, originalManifest)
+  }
   console.log(`MCP reconstructed ${slug} (${Buffer.byteLength(snippet.code)} bytes in ${count} pages) and preserved UTF-8 boundaries.`)
 }
 

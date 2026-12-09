@@ -184,3 +184,6 @@ Snippet sync, offline CLI/MCP, TypeScript, production and Pages checks passed. S
 Iteration 63 — Offline `vibe-dict add` verifies selected snippets and required license files against the packaged SHA-256 manifest before writing.
 Five regression cases covered edited TSX, incorrect export metadata, an edited license, a missing digest and malformed manifest JSON. Each preserved the existing local component.
 All 404 snippets, offline CLI/MCP, TypeScript, production and Pages checks passed. Stats: 404 allowed, 0 favorites, 0 banned.
+Iteration 64 — MCP verifies packaged snippets before returning TSX, source pages or shared images, and verifies license text when its URI is read.
+An altered component name blocked five source and image reads. An edited license produced a separate error, and a live Control Center cursor resumed after manifest repair.
+All 404 snippets, offline CLI/MCP, TypeScript, production and Pages checks passed. Stats: 404 allowed, 0 favorites, 0 banned.
