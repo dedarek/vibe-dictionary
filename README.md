@@ -1,31 +1,82 @@
 # Vibe Dictionary (`VIBE.DICT`)
 
-An interactive React **UI/UX, Motion & AI Design Asset Library** containing **244 live, interactive components & effects** across 24 categories—built for rapid Vibe Coding, visual curation, and AI agent consumption.
+Vibe Dictionary is a React gallery of interactive UI components, motion effects, UX patterns, and AI interfaces. Browse live demos, save the assets you want to reuse, and give your coding agent the same design rules.
 
-## Highlights
+## Light-First Gallery
 
-- **244 Live Interactive Assets** across 3 domains:
-  - **动效与视觉 (85)**: Visual styles, lighting/textures, motion curves (Hitstop, Impact Frame, FLIP, Shared Element), mouse physics, scroll choreography, kinetic typography, and layouts.
-  - **UI/UX 原理 (64)**: Tactile precision (Touch Slop, Hysteresis, Input Buffering), responsiveness, state continuity, reliability patterns, HCI cognition, perception, ergonomics, optical typography, accessibility, and AI interaction design.
-  - **组件基础设施 (95)**: Base components, AI agentic blocks, app/data blocks, charts, and full-page templates (including MIT-licensed open-source components vendored from [BoardUI](https://github.com/BoardUI/boardui)).
-- **Favorite & Delete Curation**: Star (`★ 已收藏`) or delete unwanted effects directly in the UI—persisted to `vibe-library.json` via Vite's local `/api/preferences` middleware.
-- **`vibe-dict` CLI**: Lets any AI coding agent read your allowed & favorited design preferences from any directory.
-
-## Quick Start
+The gallery opens in a light theme and includes a dark mode switch. Browse the Big Tech style zones for Apple, Google Material, OpenAI, AWS, Tencent, and Linear / Vercel, or filter by asset category and tag. Favorites are preferred assets. Removing an asset adds it to your ban list and marks it **NEVER USE** in the agent prompt.
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
+The local Vite development server saves curation to `vibe-library.json`. The static GitHub Pages gallery saves curation in the current browser.
+
+## Style Presets
+
+Each preset supplies a curated starting set of favorites and banned assets. In the preset picker, selecting a preset replaces both lists. Export `vibe-library.json` to move your curation between the browser and local tools, import it to restore the lists, or reset to clear both lists.
+
+| Preset | Focus |
+| --- | --- |
+| Apple Minimalist Studio | Bento layouts, optical alignment, and spring motion |
+| OpenAI Chat & Agent Workbench | Chat, composers, and visible agent progress |
+| Google Material Expressive | Color tokens, elevation, and responsive touch controls |
+| AWS Cloud & Data Console | Dense tables, faceted navigation, and reliable operations |
+| Linear / Vercel Developer Studio | Keyboard navigation, inline editing, and quick feedback |
+
 ## `vibe-dict` CLI
 
+Run the CLI from the checkout with `node bin/vibe-dict.mjs`, or run `npm link` to make `vibe-dict` available from other directories.
+
 ```bash
-npm link
 vibe-dict stats
-vibe-dict list --favorites --json
+vibe-dict list --brand apple --favorites --json
+vibe-dict show bento-grid
 vibe-dict prompt
+vibe-dict export-skill ./SKILL.md
+vibe-dict add button --out ./src/components/vibe
 ```
+
+Use `favorite`, `unfavorite`, `delete`, and `restore` with a slug to edit the checkout's curation. `add` copies source for components mapped by the CLI.
+
+## `vibe-dict-mcp` MCP server
+
+The server requires Node.js and runs over stdio with no npm dependencies. It reads the catalog and optional snippets from the checkout. It uses `vibe-library.json` in its working directory when that file exists, then falls back to the checkout's file. If neither exists, the first curation write creates the checkout's file.
+
+Use this JSON in `claude_desktop_config.json` for Claude Desktop or `.cursor/mcp.json` for Cursor. Replace the script path with the absolute path to your checkout. If your desktop client cannot resolve `node`, set `command` to the absolute path to the Node binary. [Claude Desktop setup](https://modelcontextprotocol.io/docs/develop/connect-local-servers)
+
+```json
+{
+  "mcpServers": {
+    "vibe-dict": {
+      "command": "node",
+      "args": ["/absolute/path/to/vibe-dictionary/bin/vibe-dict-mcp.mjs"]
+    }
+  }
+}
+```
+
+For Codex, register the same command using `codex mcp add vibe-dict -- node /absolute/path/to/vibe-dictionary/bin/vibe-dict-mcp.mjs`, or add this entry in `~/.codex/config.toml`. [Codex MCP configuration](https://developers.openai.com/codex/mcp)
+
+```toml
+[mcp_servers.vibe-dict]
+command = "node"
+args = ["/absolute/path/to/vibe-dictionary/bin/vibe-dict-mcp.mjs"]
+```
+
+| Tool | Arguments and result |
+| --- | --- |
+| `list_assets` | Optional `category`, `brand`, `tag`, `status`, and `limit`. Status is `all`, `favorite`, `allowed`, or `deleted`. `allowed` includes favorites. |
+| `search_assets` | `query` searches catalog text and returns matches with their curation status. |
+| `get_design_system_prompt` | Returns Markdown rules with Favorites, Allowed, and Banned sections. Each banned asset is marked **NEVER USE**. |
+| `get_asset_code` | `slug` returns metadata, `vibePrompt`, and a packaged snippet or mapped component source when available. |
+| `toggle_favorite` | `slug` adds or removes a favorite. Use `vibe-dict restore` or the gallery to restore a banned asset first. |
+| `ban_asset` | `slug` bans an asset, removes its favorite status, and saves the change. |
+
+## GitHub Pages
+
+Set the Pages source to **GitHub Actions** in repository settings. The Deploy GitHub Pages workflow builds on pushes to `main` and supports manual runs from the Actions tab. After the first successful deployment, open the [online demo](https://dedarek.github.io/vibe-dictionary/). The CLI and MCP server run locally.
 
 ## Attribution
 
