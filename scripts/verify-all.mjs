@@ -766,6 +766,34 @@ async function checkTools(temp, { rules: galleryRules, backup }) {
   // Read the full pipe, including the final record and closing JSON delimiters.
   assert.deepEqual(cliList(), effects.map((asset) => ({ ...asset, favorite: false })))
   const ids = (rows) => rows.map(({ id }) => id)
+  for (const dimension of ['brand', 'category', 'tag']) {
+    const report = cliList('--count-by', dimension)
+    assert.deepEqual(mcpRows('list_assets', { countBy: dimension, status: 'allowed' }), report)
+    const labels = effects.map(asset => dimension === 'category' ? [asset.category] : asset[dimension + 's'] ?? [])
+    const spellings = labels.flat().map(value => value.trim()).filter(Boolean)
+    const keys = [...new Set(spellings.map(value => value.toLowerCase()))].sort()
+    const values = keys.map(key => ({
+      value: spellings.find(value => value.toLowerCase() === key),
+      count: labels.filter(row => row.some(value => value.trim().toLowerCase() === key)).length,
+    }))
+      .sort((a, b) => b.count - a.count)
+    assert.deepEqual(report, { countBy: dimension, totalAssets: effects.length, totalValues: keys.length,
+      withoutValue: labels.filter(row => !row.some(value => value.trim())).length, values })
+    assert.deepEqual(cliList('--count-by', dimension, '--offset', '1', '--limit', '3'), { ...report, values: values.slice(1, 4) })
+    assert.deepEqual(mcpRows('list_assets', { countBy: dimension, offset: keys.length }), { ...report, values: [] })
+  }
+  const brandCounts = mcpRows('list_assets', { countBy: 'brand' })
+  console.log(`MCP brand discovery for ${effects.length} assets: ${Buffer.byteLength(JSON.stringify(brandCounts))} response-text bytes vs ${Buffer.byteLength(JSON.stringify(mcpRows('list_assets', {})))} for full listings.`)
+  const filtered = cliList('--category', 'big-tech-authentic', '--search', '苹果 滑块', '--count-by', 'tag')
+  const search = { category: 'big-tech-authentic', query: '苹果 滑块', status: 'allowed' }
+  assert.ok(filtered.totalAssets > 0 && filtered.values.length > 0)
+  assert.deepEqual(mcpRows('search_assets', { ...search, countBy: 'tag' }), filtered)
+  for (const { value, count } of filtered.values) {
+    assert.equal(mcpRows('search_assets', { ...search, tag: value }).length, count)
+  }
+  assert.equal(cliList('--search', 'no-such-control', '--count-by', 'tag').totalAssets, 0)
+  assert.throws(() => cliList('--count-by'), /brand、category 或 tag/)
+  assert.equal(mcp('list_assets', { countBy: 'slug' }).isError, true)
   const appleIds = ids(effects.filter((asset) => asset.brands?.includes('apple')))
   const page = { offset: 2, limit: 5 }
   assert.deepEqual(ids(cliList('--brand', 'APPLE', '--offset', '2', '--limit', '5')), appleIds.slice(2, 7))
@@ -853,6 +881,8 @@ async function checkTools(temp, { rules: galleryRules, backup }) {
   assert.ok(JSON.parse(source.content[0].text).code === code, `MCP source mismatch: ${slug}`)
   assert.equal(JSON.parse(favorite.content[0].text).favorite, true)
   assert.equal(JSON.parse(cli('show', slug)).favorite, true, 'CLI did not see the MCP favorite')
+  assert.deepEqual(cliList('--count-by', 'brand', '--favorites'), mcpRows('list_assets', { countBy: 'brand', status: 'favorite' }))
+  assert.equal(cliList('--count-by', 'brand', '--favorites').totalAssets, 1)
   const id = effects.find(asset => asset.slug === slug).id
   const imported = JSON.stringify({ version: 1, favorites: [id], deleted: [slug], label: 'Studio' })
   fs.writeFileSync(projectFile, imported)
@@ -861,6 +891,8 @@ async function checkTools(temp, { rules: galleryRules, backup }) {
   assert.equal(JSON.parse(cli('show', slug)).favorite, false)
   assert.equal(JSON.parse(cli('show', slug)).deleted, true)
   assert.deepEqual(cliList('--search', slug), [])
+  assert.equal(cliList('--search', slug, '--count-by', 'brand').totalAssets, 0)
+  assert.deepEqual(mcpRows('search_assets', { query: slug, status: 'deleted', countBy: 'brand' }).values, [{ value: 'apple', count: 1 }])
   assert.deepEqual(cliList('--search', 'apple #403'), [])
   assert.equal(mcpRows('search_assets', { query: 'apple #403' })[0].status, 'deleted')
   assert.equal(mcpRows('search_assets', { query: slug })[0].status, 'deleted')

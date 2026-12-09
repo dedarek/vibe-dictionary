@@ -168,6 +168,8 @@ For CI, use `vibe-dict audit --json`. Each recognized component has a `source` v
 
 For a full machine-readable list of allowed assets, pipe `vibe-dict list --json` to your reader. To page through it, start with `--offset 0 --limit 20` and increase the offset by 20 until a page has fewer than 20 items. Unsearched lists follow catalog order. Text searches rank exact slugs, names and aliases first, then matches in those fields, then tags and category or brand labels. Matches found only in descriptions, interaction hints or prompts follow. Ties retain catalog order. Pagination applies after filtering and ranking. `--search` uses the same search as the gallery filter, jump palette, and MCP. Each space-separated term must match the asset, in any order. Terms can match different fields, including interaction hints, category titles and translated tags. Try `vibe-dict list --search "苹果 滑块"` or use `"#403"` for the exact catalog ID. The gallery filter stays within the selected section. The jump palette searches all allowed assets. Press ↑ or ↓ to choose a result and Enter to jump to its card.
 
+To see which brands have authentic cases, run `vibe-dict list --category big-tech-authentic --count-by brand`. Pass a returned value to `--brand` to list its components. Use `--count-by category` or `--count-by tag` to discover those filters. Counts cover all matching assets after search and curation filters. Each asset counts once per distinct value and can belong to several brands or tags. The JSON includes `totalAssets`, `withoutValue` (assets missing this field), and `totalValues`. Offset and limit page the filter values in descending count order, with alphabetical ties.
+
 CLI 与 MCP 浏览时按目录顺序分页，搜索时按相关性分页。查询同一组可用资产时，CLI 使用 `list`，MCP 使用 `list_assets` 并指定 `status: "allowed"`。两端均可省略 `limit` 读取从当前位置到末尾的全部结果。
 
 Run `vibe-dict init` from a project's root to create an empty `vibe-library.json`. You can also place a gallery export there. Running `init` again preserves the existing file. Use `favorite`, `unfavorite`, `delete`, and `restore` with a slug to edit the active library. `vibe-dict stats` prints its path.
@@ -225,8 +227,8 @@ args = ["/absolute/path/to/vibe-dictionary/bin/vibe-dict-mcp.mjs"]
 
 | Tool | Arguments and result |
 | --- | --- |
-| `list_assets` | Filter by `category`, `brand`, `tag`, or `status`, then page with optional `offset` and `limit`. Status defaults to `all` and accepts `favorite`, `allowed`, or `deleted`. `allowed` includes favorites. |
-| `search_assets` | Search catalog text with `query`. The optional `status` filter works like `list_assets` and applies before `offset` and `limit`. |
+| `list_assets` | Filter by `category`, `brand`, `tag`, or `status`, then page with optional `offset` and `limit`. Status defaults to `all` and accepts `favorite`, `allowed`, or `deleted`. `allowed` includes favorites. Add `countBy` (`brand`, `category` or `tag`) to page through filter values and counts. |
+| `search_assets` | Search catalog text with `query`. Accepts the same filters, counts and pagination as `list_assets`. For example, `{"query":"slider","countBy":"brand","status":"allowed"}` shows which brands have matching permitted assets. |
 | `get_asset_details` | Pass a `slug` to read the catalog entry, interaction hint, implementation prompt and current project status. This reads only the catalog and preferences, including for banned assets. |
 | `get_design_system_prompt` | Pass `{"format":"compact"}` for the gallery’s Markdown rules. Omit `format` or use `"full"` to list all allowed entries as well. |
 | `get_asset_code` | For an allowed or favorite `slug`, read metadata and TSX. Set `mediaMode` to `"shared"` to fetch images separately. Supply `pageBytes` for a source page or `cursor` to resume. A project ban returns a tool error on both full and paged reads. |

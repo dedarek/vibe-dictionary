@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
-import { assetStatus, queryAssets } from './catalog-query.mjs'
+import { assetStatus, countDimensions, queryAssets } from './catalog-query.mjs'
 import { createCatalogSearch } from './catalog-search.mjs'
 import { createCurationStore } from './curation.mjs'
 import { batchInput } from './curation-batch.mjs'
@@ -39,7 +39,8 @@ function assetSummary(asset, library) {
 
 function findAssets(filters) {
   const library = libraryStore.read()
-  return queryAssets(effects, library, filters, searchAssets).map((asset) => assetSummary(asset, library))
+  const result = queryAssets(effects, library, filters, searchAssets)
+  return filters.countBy === undefined ? result.map(asset => assetSummary(asset, library)) : result
 }
 
 function designSystemPrompt({ format = 'full' }) {
@@ -190,6 +191,14 @@ const pagination = {
   limit: { type: 'integer', minimum: 1, description: 'Maximum matches to return. Omit to return all remaining matches.' },
 }
 const statusFilter = { type: 'string', enum: statuses, description: 'Defaults to all. Allowed includes favorites and excludes banned assets.' }
+const catalogFilters = {
+  category: describeString('Exact category ID, such as animation or boardui-ai-blocks.'),
+  brand: describeString('Exact brand tag, such as apple or google.'),
+  tag: describeString('Exact catalog tag, such as 视觉风格 or 表单.'),
+  status: statusFilter,
+  countBy: { type: 'string', enum: countDimensions, description: 'Discover available filter values. Returns totalAssets, withoutValue, totalValues and a page of {value,count} ordered by count. Offset and limit page the values.' },
+  ...pagination,
+}
 const presetId = describeString('Preset ID returned by list_presets, such as apple-minimal.')
 
 const tools = [
@@ -215,19 +224,13 @@ const tools = [
   {
     name: 'list_assets',
     description: 'List catalog assets with their curation status. Combine optional filters to narrow results.',
-    inputSchema: inputSchema({
-      category: describeString('Exact category ID, such as animation or boardui-ai-blocks.'),
-      brand: describeString('Exact brand tag, such as apple, openai, google, aws, tencent, or linear.'),
-      tag: describeString('Exact catalog tag, such as 视觉风格 or 表单.'),
-      status: statusFilter,
-      ...pagination,
-    }),
+    inputSchema: inputSchema(catalogFilters),
     handler: findAssets,
   },
   {
     name: 'search_assets',
     description: 'Search names, slugs, descriptions, aliases, prompts, categories, brands, and tags. Return matches in relevance order with their project status.',
-    inputSchema: inputSchema({ query: describeString('Space-separated terms across catalog fields, e.g. apple slider. Use #403 for an exact ID.'), status: statusFilter, ...pagination }, ['query']),
+    inputSchema: inputSchema({ query: describeString('Space-separated terms across catalog fields, e.g. apple slider. Use #403 for an exact ID.'), ...catalogFilters }, ['query']),
     handler: findAssets,
   },
   {

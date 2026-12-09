@@ -130,3 +130,6 @@ Snippet sync, offline CLI/MCP, TypeScript, production and Pages checks passed. S
 Iteration 45 — The Pages workflow stages the tested offline CLI and MCP installer at downloads/vibe-dictionary.tgz. Both READMEs link to it.
 The 1,947,061-byte archive installed and reinstalled offline with an empty npm cache. Doctor checked all 404 snippets, and MCP returned the exact Apple Control Center source.
 Snippet sync, CLI/MCP, TypeScript, production and Pages checks passed. Stats: 404 allowed, 0 favorites, 0 banned.
+Iteration 46 — CLI list and MCP list_assets/search_assets can count matching assets by brand, category or tag. Counts respect project curation and paginate by filter value.
+Across 404 assets, MCP returned all 12 brand counts in 437 bytes of response text. The full asset listing used 104,851 bytes.
+All 404 snippets, offline CLI/MCP, TypeScript, production and Pages checks passed. Stats: 404 allowed, 0 favorites, 0 banned.

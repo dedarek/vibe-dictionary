@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- CLI `list --count-by` and MCP `list_assets` and `search_assets` can return brand, category or tag counts for a filtered selection. MCP search also accepts exact brand, category and tag filters.
+
 - The Pages artifact includes a downloadable offline CLI and MCP installer with all catalog snippets. CI stages the tarball it installed and tested.
 
 - MCP `get_asset_code` supports `mediaMode: "shared"` for reading TSX separately from its images. Each image is available as a project-checked binary resource.
