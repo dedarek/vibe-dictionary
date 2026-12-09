@@ -8,6 +8,67 @@ const ROOT = path.resolve(__dirname, '..')
 const CATALOG_PATH = path.join(ROOT, 'src', 'data', 'catalog.json')
 const PREFS_PATH = path.join(ROOT, 'vibe-library.json')
 
+const BOARDUI_SOURCE_MAP = {
+  152: 'src/boardui/components/base/accordion/accordion.tsx',
+  153: 'src/boardui/components/base/announcement/announcement.tsx',
+  154: 'src/boardui/components/base/avatar/avatar.tsx',
+  155: 'src/boardui/components/base/breadcrumb/breadcrumb.tsx',
+  156: 'src/boardui/components/base/buttons/button.tsx',
+  157: 'src/boardui/components/base/buttons/button-group.tsx',
+  158: 'src/boardui/components/base/carousel/carousel.tsx',
+  159: 'src/boardui/components/base/checkbox/checkbox.tsx',
+  160: 'src/boardui/components/base/badges/chip.tsx',
+  161: 'src/boardui/components/base/buttons/close-button.tsx',
+  162: 'src/boardui/components/base/token-input/token-input.tsx',
+  163: 'src/boardui/components/base/context-menu/context-menu.tsx',
+  164: 'src/boardui/components/base/color-picker/color-picker.tsx',
+  165: 'src/boardui/components/base/combobox/combobox.tsx',
+  166: 'src/boardui/components/base/date-picker/date-calendar.tsx',
+  167: 'src/boardui/components/base/date-picker/date-picker.tsx',
+  168: 'src/boardui/components/base/divider/divider.tsx',
+  169: 'src/boardui/components/base/dropdown/dropdown.tsx',
+  170: 'src/boardui/components/base/file-upload/file-upload.tsx',
+  171: 'src/boardui/components/base/buttons/icon-button.tsx',
+  172: 'src/boardui/components/base/input/input.tsx',
+  173: 'src/boardui/components/base/input-otp/input-otp.tsx',
+  174: 'src/boardui/components/base/buttons/link-button.tsx',
+  175: 'src/boardui/components/base/meter/meter.tsx',
+  176: 'src/boardui/components/base/modal/modal.tsx',
+  177: 'src/boardui/components/base/notification/notification.tsx',
+  178: 'src/boardui/components/base/number-field/number-field.tsx',
+  179: 'src/boardui/components/base/pagination/pagination.tsx',
+  180: 'src/boardui/components/base/popover/popover.tsx',
+  181: 'src/boardui/components/base/progress/progress.tsx',
+  182: 'src/boardui/components/base/radio/radio.tsx',
+  183: 'src/boardui/components/base/segmented-control/segmented-control.tsx',
+  184: 'src/boardui/components/base/search-field/search-field.tsx',
+  185: 'src/boardui/components/base/select/select.tsx',
+  186: 'src/boardui/components/base/skeleton/skeleton.tsx',
+  187: 'src/boardui/components/base/slider/slider.tsx',
+  188: 'src/boardui/components/base/social-button/social-button.tsx',
+  189: 'src/boardui/components/base/spinner/spinner.tsx',
+  190: 'src/boardui/components/base/switch/switch.tsx',
+  191: 'src/boardui/components/base/table/table.tsx',
+  192: 'src/boardui/components/base/tabs/tabs.tsx',
+  193: 'src/boardui/components/base/tag-group/tag-group.tsx',
+  194: 'src/boardui/components/base/textarea/textarea.tsx',
+  195: 'src/boardui/components/base/time-field/time-field.tsx',
+  196: 'src/boardui/components/base/toast/toast.tsx',
+  197: 'src/boardui/components/base/tree-view/tree-view.tsx',
+  198: 'src/boardui/components/base/tooltip/tooltip.tsx',
+  199: 'src/boardui/components/application/agent-thinking/agent-thinking.tsx',
+  200: 'src/boardui/components/application/composer-loader/composer-loader.tsx',
+  209: 'src/boardui/components/application/auth/auth-card.tsx',
+  211: 'src/boardui/components/application/data-grid/data-grid.tsx',
+  212: 'src/boardui/components/application/data-table/data-table.tsx',
+  213: 'src/boardui/components/application/notification-center/notification-center.tsx',
+  214: 'src/boardui/components/application/settings/settings-modal.tsx',
+  215: 'src/boardui/components/application/dashboard/dashboard-sidebar.tsx',
+  216: 'src/boardui/components/application/dashboard/stat-cards.tsx',
+  217: 'src/boardui/components/application/dashboard/revenue-chart-card.tsx',
+  235: 'src/boardui/components/application/agent-chat/agent-chat.tsx',
+}
+
 function loadCatalog() {
   return JSON.parse(fs.readFileSync(CATALOG_PATH, 'utf8'))
 }
@@ -55,17 +116,19 @@ function resolveEffect(catalog, target) {
 }
 
 function printHelp() {
-  console.log(`vibe-dict — 设计素材库 CLI (共 ${loadCatalog().effects.length} 个效果)
+  console.log(`vibe-dict — 个人设计系统与 AI 素材库 CLI (共 ${loadCatalog().effects.length} 个资产)
 
 用法:
   vibe-dict list [--favorites] [--category <id>] [--search <q>] [--json]
-  vibe-dict prompt [--favorites]        输出给 AI 读取的「喜爱 + 允许」设计规范
-  vibe-dict show <id-or-slug>           查看单个效果详情与 Prompt
-  vibe-dict stats [--json]              查看总数 / 允许数 / 收藏数 / 已删除数
+  vibe-dict prompt [--favorites]        输出给 AI 读取的「★ 喜爱 / ✓ 允许 / ✕ 严禁」规范
+  vibe-dict export-skill [output-file] 导出可挂载到任意 Agent 的 SKILL.md 约束文件
+  vibe-dict add <id-or-slug> [--out <dir>]  复制组件真实源码到目标目录 (默认 ./components/vibe)
+  vibe-dict show <id-or-slug>           查看单个资产详情与 Prompt
+  vibe-dict stats [--json]              查看总数 / 允许数 / 收藏数 / 黑名单数
   vibe-dict favorite <id-or-slug>       收藏效果
   vibe-dict unfavorite <id-or-slug>     取消收藏
-  vibe-dict delete <id-or-slug>         删除效果（不再允许 AI 使用）
-  vibe-dict restore <id-or-slug>        恢复已删除的效果
+  vibe-dict delete <id-or-slug>         删除并拉黑效果（Agent 严禁使用）
+  vibe-dict restore <id-or-slug>        从黑名单恢复
 `)
 }
 
@@ -88,6 +151,7 @@ const prefs = loadPrefs()
 const favSet = new Set(prefs.favorites)
 const delSet = new Set(prefs.deleted)
 const allowedEffects = catalog.effects.filter((e) => !delSet.has(e.id))
+const bannedEffects = catalog.effects.filter((e) => delSet.has(e.id))
 
 if (cmd === 'stats') {
   const favAllowed = allowedEffects.filter((e) => favSet.has(e.id))
@@ -95,7 +159,7 @@ if (cmd === 'stats') {
     total: catalog.effects.length,
     allowed: allowedEffects.length,
     favorites: favAllowed.length,
-    deleted: delSet.size,
+    banned: bannedEffects.length,
     updatedAt: prefs.updatedAt,
     preferencesFile: PREFS_PATH,
   }
@@ -103,7 +167,7 @@ if (cmd === 'stats') {
     console.log(JSON.stringify(out, null, 2))
   } else {
     console.log(
-      `总词条: ${out.total} | 允许使用: ${out.allowed} | ★ 已收藏: ${out.favorites} | 已删除: ${out.deleted}`
+      `总资产: ${out.total} | 允许使用: ${out.allowed} | ★ 已收藏: ${out.favorites} | ✕ 已拉黑: ${out.banned}`
     )
     console.log(`偏好文件: ${PREFS_PATH}`)
   }
@@ -149,25 +213,95 @@ if (cmd === 'prompt') {
   const favItems = allowedEffects.filter((e) => favSet.has(e.id))
   const otherAllowed = allowedEffects.filter((e) => !favSet.has(e.id))
 
-  console.log(`# User Design & UI/UX Asset Library Preferences\n`)
-  console.log(`- Total catalog: ${catalog.effects.length} | Allowed: ${allowedEffects.length} | Favorites (★): ${favItems.length} | Excluded/Deleted: ${delSet.size}\n`)
+  console.log(`# User Personal Design System (via vibe-dict)\n`)
+  console.log(
+    `- Total: ${catalog.effects.length} | Allowed: ${allowedEffects.length} | ★ Favorites: ${favItems.length} | ✕ Banned: ${bannedEffects.length}\n`
+  )
 
-  console.log(`## ★ 喜爱且优先采用的设计效果 (Favorites: ${favItems.length})`)
+  console.log(`## ★ Favorites (优先采用，体现用户核心审美)`)
   if (favItems.length === 0) {
     console.log(`(暂无已收藏效果)\n`)
   } else {
     for (const e of favItems) {
-      console.log(`- **#${e.id} ${e.name}**: ${e.description}\n  - Prompt: ${e.vibePrompt}`)
+      console.log(`- **#${e.id} ${e.name}** (\`${e.slug}\`): ${e.description}\n  - Spec: ${e.vibePrompt}`)
     }
     console.log('')
   }
 
   if (!onlyFavs) {
-    console.log(`## ✓ 允许使用的设计效果 (Allowed: ${otherAllowed.length})`)
+    console.log(`## ✓ Allowed (允许使用的设计资产)`)
     for (const e of otherAllowed) {
-      console.log(`- #${e.id} ${e.name}: ${e.description}`)
+      console.log(`- #${e.id} ${e.name} (\`${e.slug}\`): ${e.description}`)
+    }
+    console.log('')
+  }
+
+  console.log(`## ✕ Banned / Deleted (严禁使用 — NEVER USE)`)
+  if (bannedEffects.length === 0) {
+    console.log(`(暂无拉黑项)`)
+  } else {
+    for (const e of bannedEffects) {
+      console.log(`- NEVER USE #${e.id} ${e.name} (\`${e.slug}\`)`)
     }
   }
+  process.exit(0)
+}
+
+if (cmd === 'export-skill') {
+  const skillMd = `---
+name: vibe-dict-design-system
+description: Enforce the user's curated Personal Design System from vibe-dict when building any UI, component, page, or animation.
+---
+
+# Personal Design System Constraint (\`vibe-dict\`)
+
+Before writing any frontend/UI code, you MUST query the user's curated design library:
+
+1. Run \`vibe-dict prompt\` in your shell to inspect:
+   - **★ Favorites**: Prioritize these visual styles, motion patterns, UX principles, and components first.
+   - **✓ Allowed**: Permitted building blocks.
+   - **✕ Banned / NEVER USE**: Strictly forbidden effects and patterns. Never generate or suggest them.
+2. When you need a curated UI component's real source code (especially BoardUI-backed components), run:
+   \`\`\`bash
+   vibe-dict add <slug> --out ./src/components/vibe
+   \`\`\`
+   and import/compose the copied source rather than inventing unstyled markup from scratch.
+3. Keep typography, spacing, and tactile interactions aligned with the user's favorited items in \`vibe-dict list --favorites --json\`.
+`
+  const outPath = args[1] && !args[1].startsWith('--') ? path.resolve(process.cwd(), args[1]) : null
+  if (outPath) {
+    fs.mkdirSync(path.dirname(outPath), { recursive: true })
+    fs.writeFileSync(outPath, skillMd, 'utf8')
+    console.log(`已导出 SKILL.md 到: ${outPath}`)
+  } else {
+    console.log(skillMd)
+  }
+  process.exit(0)
+}
+
+if (cmd === 'add') {
+  const target = args[1]
+  const eff = resolveEffect(catalog, target)
+  if (!eff) {
+    console.error(`未找到词条: ${target}`)
+    process.exit(1)
+  }
+  if (delSet.has(eff.id)) {
+    console.error(`拒绝安装: #${eff.id} ${eff.name} 已被用户拉黑删除`)
+    process.exit(1)
+  }
+  const srcRel = BOARDUI_SOURCE_MAP[eff.id]
+  if (!srcRel) {
+    console.log(`#${eff.id} ${eff.name} 属于动效/UX 规范类资产，无独立组件文件。请直接遵循其 Spec:`)
+    console.log(eff.vibePrompt)
+    process.exit(0)
+  }
+  const srcAbs = path.join(ROOT, srcRel)
+  const outDir = path.resolve(process.cwd(), getOpt('--out') || 'components/vibe')
+  fs.mkdirSync(outDir, { recursive: true })
+  const destAbs = path.join(outDir, path.basename(srcAbs))
+  fs.copyFileSync(srcAbs, destAbs)
+  console.log(`已复制 #${eff.id} ${eff.name} 源码 → ${destAbs}`)
   process.exit(0)
 }
 
@@ -179,7 +313,12 @@ if (cmd === 'show') {
   }
   console.log(
     JSON.stringify(
-      { ...eff, favorite: favSet.has(eff.id), deleted: delSet.has(eff.id) },
+      {
+        ...eff,
+        favorite: favSet.has(eff.id),
+        deleted: delSet.has(eff.id),
+        sourceFile: BOARDUI_SOURCE_MAP[eff.id] || null,
+      },
       null,
       2
     )
@@ -205,7 +344,7 @@ if (cmd === 'favorite' || cmd === 'unfavorite' || cmd === 'delete' || cmd === 'r
     prefs.deleted = prefs.deleted.filter((x) => x !== eff.id)
   }
   const saved = savePrefs(prefs)
-  console.log(`已更新 #${eff.id} ${eff.name} (${cmd}) → favorites=${saved.favorites.length}, deleted=${saved.deleted.length}`)
+  console.log(`已更新 #${eff.id} ${eff.name} (${cmd}) → favorites=${saved.favorites.length}, banned=${saved.deleted.length}`)
   process.exit(0)
 }
 
