@@ -21,6 +21,18 @@ npm run dev -- --port 5174
 
 在「导出当前策展」选择 `AGENTS.md`、`CLAUDE.md` 或 Cursor 规则。Cursor 下载包解压后得到 `.cursorrules`。将规则合并到项目已有指令，或把 JSON 放到项目根目录供 CLI 和 MCP 共用。本地画廊、CLI 和 MCP 共用项目偏好文件，启动 Vite 前可通过 `VIBE_LIBRARY_PATH` 指定文件。收藏或拉黑单个资产会保留其他资产的修改。同一资产出现冲突，或应用预设时列表已变，画廊会载入最新结果供你重新选择。在线画廊保存在当前浏览器，并同步同源标签页。
 
+## 用 shadcn 安装组件
+
+在已配置 shadcn 的 React 19、Tailwind CSS v4 项目中，可按词条 slug 安装组件。例如，安装 Apple 控制中心并使用它的滑块：
+
+```sh
+npx shadcn@latest add https://dedarek.github.io/vibe-dictionary/r/case-apple-control-center.json
+```
+
+从 `@/components/vibe/CaseAppleControlCenter` 导入 `AppleControlCenter`，路径前缀取决于项目的 components 别名。每个条目随附依赖版本范围、命名导出说明和许可文件。根元素的 `.dark` 类控制主题。
+
+画廊地址下的 `r/registry.json` 列出全部公开词条，本地开发时可访问 `http://localhost:5174/r/<slug>.json`。项目需要按黑名单过滤安装时，使用 `vibe-dict add`。
+
 ## 在业务项目里使用 CLI
 
 在本仓库运行 `npm link`，即可在业务项目中直接使用 `vibe-dict`。离线安装时，在词典仓库运行 `npm pack`，把生成的压缩包复制到业务项目，在项目根目录执行下面的命令。

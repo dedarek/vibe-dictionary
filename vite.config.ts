@@ -1,3 +1,4 @@
+import { shadcnRegistry } from './scripts/shadcn-registry.mjs'
 import { createCurationStore } from './bin/curation.mjs'
 import { applyChange, InvalidChange, CurationConflict } from './src/data/curationChanges'
 import fs from 'node:fs'
@@ -69,7 +70,7 @@ function preferencesApiPlugin(): Plugin {
 
 export default defineConfig({
   base: process.env.GITHUB_PAGES ? '/vibe-dictionary/' : '/',
-  plugins: [react(), tailwindcss(), preferencesApiPlugin()],
+  plugins: [react(), tailwindcss(), preferencesApiPlugin(), shadcnRegistry(__dirname, assets)],
   build: {
     rollupOptions: {
       output: {

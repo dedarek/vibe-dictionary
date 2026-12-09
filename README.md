@@ -37,6 +37,18 @@ Open **预设 → 导出当前策展** and click a filename. `AGENTS.md`, `CLAUD
 | AWS Cloud & Data Console | Dense tables, faceted navigation, and reliable operations |
 | Linear / Vercel Developer Studio | Keyboard navigation, inline editing, and quick feedback |
 
+## Install with shadcn
+
+In a shadcn project using React 19 and Tailwind CSS v4, install any catalog slug by URL. For example, to use the Apple Control Center sliders:
+
+```sh
+npx shadcn@latest add https://dedarek.github.io/vibe-dictionary/r/case-apple-control-center.json
+```
+
+Import `AppleControlCenter` from `@/components/vibe/CaseAppleControlCenter` (adjust the prefix to your configured components alias). The registry item includes its npm dependencies, named export instructions, and license notices. Use the project's root `.dark` class to switch themes.
+
+Browse the slugs at `r/registry.json` under the gallery URL. For local development, use `http://localhost:5174/r/<slug>.json`. The registry serves the public catalog. Use `vibe-dict add` for installs that enforce project bans.
+
 ## `vibe-dict` CLI
 
 Run the CLI from the checkout with `node bin/vibe-dict.mjs`, or run `npm link` to make `vibe-dict` available from other directories.

@@ -70,3 +70,6 @@ All 389 snippets matched regeneration. Registry, standalone TSX, offline CLI/MCP
 Iteration 25 — Added `vibe-dict export-kit <dir>` to share favorite components, named exports, dependencies, design rules, preferences and license notices in one directory.
 An offline consumer exported and audited all 389 components byte-for-byte across 12 dependencies. Eight concurrent exports to one destination produced one complete Apple Control Center kit.
 Fixed five Chat Starter compiler diagnostics. All 389 snippets passed regeneration and strict consumer checks. Registry, offline CLI/MCP, TypeScript, build and stats passed (389 allowed, 0 favorites, 0 banned).
+Iteration 26 — Added a shadcn registry for all 389 components, with per-item TSX, dependency ranges and license notices in Vite and the Pages build.
+The index and 389 items passed the official schemas. Dev and static payloads matched at both deployment paths, and every TSX matched its snippet byte-for-byte. The shadcn client install remained untested offline (ENOTCACHED).
+Snippet regeneration, standalone TSX, offline Vibe CLI/MCP, TypeScript, build, Pages checks and stats passed (389 allowed, 0 favorites, 0 banned).

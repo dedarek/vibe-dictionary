@@ -17,6 +17,7 @@ For an existing case, edit its original module and regenerate. For a non-brand d
 ```sh
 npm run verify
 npm run build -- --manifest --base=/vibe-dictionary/
+node scripts/verify-shadcn-registry.mjs dist /vibe-dictionary/
 node scripts/verify-preview-packs.mjs dist
 node scripts/verify-pages-media.mjs dist /vibe-dictionary/
 node bin/vibe-dict.mjs stats

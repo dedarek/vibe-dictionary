@@ -38,6 +38,7 @@ jobs:
           PAGES_BASE_PATH: ${{ github.event_name == 'pull_request' && '/vibe-dictionary' || steps.pages.outputs.base_path }}
         run: |
           GITHUB_PAGES=true npm run build -- --manifest --base="${PAGES_BASE_PATH}/"
+          node scripts/verify-shadcn-registry.mjs dist "${PAGES_BASE_PATH}/"
           node scripts/verify-preview-packs.mjs dist
           node scripts/verify-pages-media.mjs dist "${PAGES_BASE_PATH}/"
           node bin/vibe-dict.mjs stats
