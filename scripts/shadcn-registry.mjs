@@ -3,11 +3,11 @@ import { createRegistryItemReader, registryIndex } from '../bin/shadcn-item.mjs'
 export function shadcnRegistry(root, effects) {
   const index = registryIndex(effects)
   const entries = new Map(index.items.map(entry => [entry.name, entry]))
-  const item = createRegistryItemReader(root)
 
   return {
     name: 'vibe-shadcn-registry',
     generateBundle() {
+      const item = createRegistryItemReader(root)
       this.emitFile({ type: 'asset', fileName: 'r/registry.json', source: JSON.stringify(index) })
       for (const entry of entries.values()) {
         this.emitFile({ type: 'asset', fileName: 'r/' + entry.name + '.json', source: JSON.stringify(item(entry)) })
@@ -24,7 +24,8 @@ export function shadcnRegistry(root, effects) {
           res.statusCode = 404
           return res.end(JSON.stringify({ error: 'Unknown registry item.' }))
         }
-        const payload = entry ? item(entry) : index
+        // Each dev request sees the latest generated manifest and license files.
+        const payload = entry ? createRegistryItemReader(root)(entry) : index
         res.end(req.method === 'HEAD' ? undefined : JSON.stringify(payload))
       })
     },

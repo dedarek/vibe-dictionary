@@ -7,8 +7,9 @@ import { createRegistryItemReader, registryEntry, registryIndex, registryItemSch
 
 function emitRegistry(root, preferred, write) {
   const index = registryIndex(preferred, 'vibe-favorites')
-  const readItem = createRegistryItemReader(root)
   write('registry.json', JSON.stringify(index))
+  if (!index.items.length) return
+  const readItem = createRegistryItemReader(root)
   for (const entry of index.items) write(entry.name + '.json', JSON.stringify(readItem(entry)))
 }
 

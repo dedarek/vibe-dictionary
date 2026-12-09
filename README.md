@@ -170,6 +170,8 @@ For a client-side Vite app, run `vibe-dict export-kit ./design-kit --shared-medi
 
 From the project that owns the curation, run `vibe-dict export-kit ./design-kit --check` to verify a complete kit before sharing it. Include `--shared-media` when checking a shared-media export. The check compares the entire directory with a fresh export from the installed dictionary and active project preferences, including the manifest, rules and license notices. Keep the kit in a dedicated directory. Exit status 0 means an exact match. On drift, `--json` lists the relative paths and reasons in `issues` and the command exits with status 1. Checking only reads files.
 
+Both `export-kit` and `export-shadcn` verify each selected snippet and each license they include against the packaged SHA-256 manifest. This also applies to `--check`. A damaged input stops the command with exit status 1 before it publishes the export. With `--json`, the `error` field names the affected path.
+
 Run `vibe-dict audit --out ./design-kit/components --json` to verify the exported TSX and image bytes. A missing or changed image appears in the affected component’s `mediaIssues` and makes the command exit with status 1.
 
 The kit includes your compact rules in `AGENTS.md`, an importable `vibe-library.json`, and the project and vendored license notices. Banned assets appear in the rules and preferences only. An empty favorites list produces an empty components directory. Use `--json` for the export path, counts, and dependencies.

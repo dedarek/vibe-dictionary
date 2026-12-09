@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto'
 import fs from 'node:fs'
 import path from 'node:path'
 import { readComponentSnippet } from './add-component.mjs'
+import { integrityFile, readIntegrityManifest, readVerifiedAsset } from './asset-integrity.mjs'
 import { checkExportDirectory } from './check-export.mjs'
 import { hostPackages } from './component-source.mjs'
 import { selectedProjectAssets } from './curation-rules.mjs'
@@ -40,6 +41,7 @@ function packageManifest(root, components, packages) {
 function emitKit(root, chosen, options, { mkdir, write: writeFile }) {
   // Older callers pass the shared-media flag as the fifth argument.
   const { sharedMedia, npmPackage } = typeof options === 'boolean' ? { sharedMedia: options } : options
+  const digests = readIntegrityManifest(path.join(root, integrityFile))
   const digest = npmPackage ? createHash('sha256') : null
   function write(file, bytes) {
     // Frame paths and contents so identical packs receive the same npm version.
@@ -49,7 +51,7 @@ function emitKit(root, chosen, options, { mkdir, write: writeFile }) {
   mkdir('components')
   const writtenMedia = new Set()
   const components = chosen.preferred.map(asset => {
-    const snippet = readComponentSnippet(root, asset.slug)
+    const snippet = readComponentSnippet(root, asset.slug, digests)
     const component = kitComponent(asset, snippet)
     let code = snippet.code
     if (sharedMedia) {
@@ -69,7 +71,7 @@ function emitKit(root, chosen, options, { mkdir, write: writeFile }) {
   const { documents, dependencies } = kitDocuments(chosen, components)
   for (const [file, text] of Object.entries(documents)) write(file, text)
   mkdir('licenses')
-  for (const [source, target] of notices) write(target, fs.readFileSync(path.join(root, source)))
+  for (const [source, target] of notices) write(target, readVerifiedAsset(root, source, digests))
   let packageVersion
   if (npmPackage) {
     write('tailwind.css', components.length ? '@source "./components";\n' : '/* No favorite components. */\n')

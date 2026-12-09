@@ -1284,6 +1284,30 @@ async function checkTools(temp, { rules: galleryRules, backup }) {
   return archiveFile
 }
 
+function checkDamagedExportInputs(installedSnippets, slug, exercise) {
+  const checkout = path.resolve(installedSnippets, '../..')
+  const snippet = `public/snippets/${slug}.json`
+  const changed = { ...readJson(path.join(checkout, snippet)), componentName: 'IncorrectExport' }
+  for (const [file, contents] of [
+    [snippet, JSON.stringify(changed)],
+    ['src/boardui/components/base/token-input/LICENSE', 'Edited Apache notice'],
+  ]) {
+    const target = path.join(checkout, file)
+    const original = fs.readFileSync(target)
+    try {
+      fs.writeFileSync(target, contents)
+      exercise(operation => assert.throws(operation, error => {
+        assert.equal(error.status, 1)
+        const { error: message } = JSON.parse(error.stdout)
+        assert.ok(message.includes(file) && message.includes('SHA-256'), message)
+        return true
+      }))
+    } finally {
+      fs.writeFileSync(target, original)
+    }
+  }
+}
+
 function checkShadcnExport({ project, nested, run, installedSnippets }) {
   const preferences = path.join(project, 'shadcn-selection.json')
   const directory = path.join(project, 'shadcn exports')
@@ -1408,16 +1432,12 @@ function checkShadcnExport({ project, nested, run, installedSnippets }) {
   fails('Unknown', /doctor/)
   assert.throws(() => registry('unknown'), error => error.status === 1 && /doctor/.test(JSON.parse(error.stdout).error))
   select([apple, 'token-input'])
-  const snippetFile = path.join(installedSnippets, 'token-input.json')
-  const saved = read(snippetFile)
-  try {
-    fs.writeFileSync(snippetFile, '{}')
-    fails('Incomplete', /token-input/)
-    assert.throws(() => registry('incomplete'), error => error.status === 1 && /token-input/.test(JSON.parse(error.stdout).error))
-    assert.throws(() => registry('mixed', '--check'), error => error.status === 1 && /token-input/.test(JSON.parse(error.stdout).error))
-  } finally {
-    fs.writeFileSync(snippetFile, saved)
-  }
+  checkDamagedExportInputs(installedSnippets, 'token-input', rejects => {
+    rejects(() => exportTo('Incomplete'))
+    rejects(() => exportTo('All', '--check'))
+    rejects(() => registry('incomplete'))
+    rejects(() => registry('all', '--check'))
+  })
   assert.deepEqual(fs.readdirSync(directory).sort(), ['All.json', 'Apple.json'])
   assert.deepEqual(fs.readdirSync(registryDir).sort(), ['all', 'empty', 'mixed'])
   console.log(`Verified ${effects.length} individual shadcn registry exports, mixed bans, empty selection and failed export cleanup.`)
@@ -1555,15 +1575,11 @@ async function checkExportKit({ project, nested, run, installedSnippets, gallery
   setSelection(['future-asset'], [])
   assert.throws(() => exportTo('Unknown'), error => error.status === 1 && /doctor/.test(JSON.parse(error.stdout).error))
   setSelection([favorite.id, banned.id], [])
-  const file = path.join(installedSnippets, banned.slug + '.json')
-  const source = read(file)
-  try {
-    fs.writeFileSync(file, '{}')
-    assert.throws(() => exportTo('Interrupted'), error => error.status === 1 && JSON.parse(error.stdout).error.includes(banned.slug))
+  checkDamagedExportInputs(installedSnippets, banned.slug, rejects => {
+    rejects(() => exportTo('Interrupted', '--shared-media', '--package'))
+    rejects(() => check('All'))
     assert.deepEqual(fs.readdirSync(output).sort(), ['All', 'Bans only', 'Mixed'])
-  } finally {
-    fs.writeFileSync(file, source)
-  }
+  })
   setSelection(effects.map(asset => asset.id), effects.map(asset => asset.id))
   assert.equal(exportTo('Shared banned', '--shared-media').mediaFiles, 0)
   assert.ok(!fs.existsSync(kit('Shared banned/media')))

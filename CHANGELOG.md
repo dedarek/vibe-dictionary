@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Design kit and shadcn exports verify source snippets and license notices against the packaged SHA-256 manifest, including during `--check`. The gallery also verifies each shadcn item it builds or serves in development.
+
 - MCP verifies packaged source, shared images and license text against the local SHA-256 manifest on read. Missing or changed files produce an error with the affected path.
 
 - `vibe-dict add` verifies selected snippets and required license notices against the packaged SHA-256 manifest before it creates or replaces any files.

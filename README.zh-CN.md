@@ -146,6 +146,8 @@ npm pack ./design-kit
 
 Vite 客户端项目可运行 `vibe-dict export-kit ./design-kit --shared-media`，让多个组件共用同一张图片。复制 `components/` 时一起复制同级的 `media/`；清单中每个组件的 `media` 数组列出它用到的文件。Vite 构建时会按部署路径生成图片地址。默认导出仍将图片嵌入 TSX，适合单文件复用。
 
+`export-kit` 和 `export-shadcn` 会按离线包的 SHA-256 清单核对所选组件和导出所含的许可证，`--check` 也会核对。源文件损坏时命令以状态码 1 退出，目标位置不会出现残缺的导出。使用 `--json` 时，`error` 字段指出出错的路径。
+
 分享前，在保存策展偏好的项目中运行 `vibe-dict export-kit ./design-kit --check`，核对整个设计包。核对共享图片版时也要加上 `--shared-media`。命令按当前安装的词典和项目偏好逐文件比对，包括清单、规则和许可证。设计包目录中的额外文件也会计入差异。完全匹配时退出码为 0，有差异时为 1。加上 `--json` 可在 `issues` 中查看相对路径和原因，检查过程只读。
 
 运行 `vibe-dict audit --out ./design-kit/components --json` 可核对导出的源码和图片字节。若图片缺失或被改动，受影响组件的 `mediaIssues` 会列出文件及原因，命令退出码为 1。

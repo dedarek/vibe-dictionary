@@ -187,3 +187,6 @@ All 404 snippets, offline CLI/MCP, TypeScript, production and Pages checks passe
 Iteration 64 — MCP verifies packaged snippets before returning TSX, source pages or shared images, and verifies license text when its URI is read.
 An altered component name blocked five source and image reads. An edited license produced a separate error, and a live Control Center cursor resumed after manifest repair.
 All 404 snippets, offline CLI/MCP, TypeScript, production and Pages checks passed. Stats: 404 allowed, 0 favorites, 0 banned.
+Iteration 65 — Design kit and shadcn exports verify selected snippets and included licenses against the packaged SHA-256 manifest. The shadcn development route and production build use the same verification.
+An incorrect named export and an edited Apache notice each blocked kit, block and registry creation and their three --check commands. Failed exports left no partial artifacts.
+All 404 snippets, offline CLI/MCP, TypeScript, production and Pages checks passed. Stats: 404 allowed, 0 favorites, 0 banned.

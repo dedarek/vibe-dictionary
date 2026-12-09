@@ -1,6 +1,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { componentBasename, readComponentSnippet } from './add-component.mjs'
+import { integrityFile, readIntegrityManifest, readVerifiedAsset } from './asset-integrity.mjs'
 import { hostPackages } from './component-source.mjs'
 import { componentNotices } from './component-notices.mjs'
 
@@ -27,16 +28,17 @@ export function registryIndex(effects, name = 'vibe-dictionary') {
 
 export function createRegistryItemReader(root) {
   const { devDependencies } = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'))
+  const digests = readIntegrityManifest(path.join(root, integrityFile))
 
   const contents = new Map()
   function notice({ source, file }) {
-    if (!contents.has(source)) contents.set(source, fs.readFileSync(path.join(root, source), 'utf8'))
+    if (!contents.has(source)) contents.set(source, readVerifiedAsset(root, source, digests).toString('utf8'))
     const target = 'vibe/' + file
     return { type: 'registry:file', path: target, target: '@components/' + target, content: contents.get(source) }
   }
 
   return function readItem(entry) {
-    const snippet = readComponentSnippet(root, entry.name)
+    const snippet = readComponentSnippet(root, entry.name, digests)
     const { code, componentName, dependencies } = snippet
     const file = 'vibe/' + componentBasename(entry.name) + '.tsx'
     const files = [{ type: entry.type, path: file, target: '@components/' + file, content: code }, ...componentNotices(snippet).map(notice)]
