@@ -3,14 +3,22 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { componentBasename, snippetIssue } from './component-source.mjs'
 import { componentNotices } from './component-notices.mjs'
+import { integrityFile, readIntegrityManifest, verifyAssetDigest } from './asset-integrity.mjs'
 import { withSharedMedia } from './shared-media.mjs'
 
 export { componentBasename }
 
 export const defaultComponentDirectory = 'src/components/vibe'
 
-export function readComponentSnippet(root, slug) {
-  const snippet = JSON.parse(fs.readFileSync(path.join(root, 'public/snippets', slug + '.json'), 'utf8'))
+function readAssetBytes(root, file, digests) {
+  const bytes = fs.readFileSync(path.join(root, file))
+  if (digests) verifyAssetDigest(digests, file, bytes)
+  return bytes
+}
+
+export function readComponentSnippet(root, slug, digests) {
+  const bytes = readAssetBytes(root, `public/snippets/${slug}.json`, digests)
+  const snippet = JSON.parse(bytes.toString('utf8'))
   const issue = snippetIssue(snippet, slug)
   if (issue) throw new Error(`${slug}: ${issue}`)
   return snippet
@@ -82,6 +90,7 @@ function publish({ destination, bytes, action, mode }, force) {
 
 export function addComponents(root, assets, { out, dryRun, force, sharedMedia }) {
   const directory = path.resolve(out)
+  const digests = assets.length ? readIntegrityManifest(path.join(root, integrityFile)) : null
   const images = new Map()
   const requiredNotices = new Set()
   function checkDirectory(name) {
@@ -96,7 +105,7 @@ export function addComponents(root, assets, { out, dryRun, force, sharedMedia })
 
   // Inspect the entire selection before publishing even its first image.
   const components = assets.map(asset => {
-    const snippet = readComponentSnippet(root, asset.slug)
+    const snippet = readComponentSnippet(root, asset.slug, digests)
     for (const notice of componentNotices(snippet)) requiredNotices.add(notice)
     const basename = componentBasename(asset.slug)
     const { code, media } = sharedMedia ? withSharedMedia(snippet.code, '.') : { code: snippet.code }
@@ -113,7 +122,7 @@ export function addComponents(root, assets, { out, dryRun, force, sharedMedia })
   })
 
   if (requiredNotices.size) checkDirectory('licenses')
-  const notices = Array.from(requiredNotices, ({ file, source }) => plan(file, fs.readFileSync(path.join(root, source))))
+  const notices = Array.from(requiredNotices, ({ file, source }) => plan(file, readAssetBytes(root, source, digests)))
 
   // Publish shared files first so every published TSX has its notices and images. A retry
   // after interruption reuses complete files via the same single-file installer.

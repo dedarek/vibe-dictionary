@@ -41,7 +41,7 @@ function checkCatalog() {
   assert.equal(files.size, 0, `Orphan snippets: ${[...files].join(', ')}`)
 }
 
-function checkSelectedInstall({ project, nested, run }) {
+function checkSelectedInstall({ checkout, project, nested, run }) {
   const directory = path.join(project, 'selected components')
   const prefs = path.join(project, 'selected-install.json')
   const apple = 'case-apple-control-center'
@@ -52,7 +52,7 @@ function checkSelectedInstall({ project, nested, run }) {
   const rejected = (args, message) => assert.throws(() => install(...args), error =>
     error.status === 1 && message.test(JSON.parse(error.stdout).error))
 
-  const preferences = JSON.stringify({ favorites: ['bento-grid'], deleted: ['button'] })
+  const preferences = JSON.stringify({ favorites: ['bento-grid', 'token-input'], deleted: ['button'] })
   fs.writeFileSync(prefs, preferences)
   rejected([...targets, 'button', '--force'], /拉黑/)
   rejected([...targets, 'unknown-slug'], /未找到/)
@@ -68,6 +68,34 @@ function checkSelectedInstall({ project, nested, run }) {
   fs.mkdirSync(directory)
   const last = plan.components.at(-1).destination
   fs.writeFileSync(last, 'local copy')
+  // Package damage must be caught before a forced batch replaces this local copy
+  // or publishes any of the other components' images and notices.
+  const snippetFile = 'public/snippets/token-input.json'
+  const noticeFile = 'src/boardui/components/base/token-input/LICENSE'
+  const manifestFile = 'src/data/asset-integrity.json'
+  const missingDigest = readJson(path.join(checkout, manifestFile))
+  delete missingDigest[snippetFile]
+  const token = readJson(path.join(checkout, snippetFile))
+  for (const [file, contents, flags, diagnostic] of [
+    [snippetFile, JSON.stringify({ ...token, componentName: 'IncorrectExport' }), [...targets, '--force'], snippetFile],
+    [snippetFile, JSON.stringify({ ...token, code: token.code + '// edited' }), ['token-input', '--dry-run'], snippetFile],
+    [noticeFile, 'edited notice', ['--favorites', '--force'], noticeFile],
+    [manifestFile, JSON.stringify(missingDigest), [...targets, '--force'], snippetFile],
+    [manifestFile, '{', [...targets, '--force'], path.join(checkout, manifestFile)],
+  ]) {
+    const target = path.join(checkout, file)
+    const original = fs.readFileSync(target)
+    try {
+      fs.writeFileSync(target, contents)
+      assert.throws(() => install(...flags), error =>
+        error.status === 1 && JSON.parse(error.stdout).error.includes(diagnostic))
+      if (file !== manifestFile) assert.equal(install(apple, '--dry-run').action, 'create')
+      assert.deepEqual(fs.readdirSync(directory), [path.basename(last)])
+      assert.equal(read(last), 'local copy')
+    } finally {
+      fs.writeFileSync(target, original)
+    }
+  }
   assert.throws(() => install(...targets), error => {
     const report = JSON.parse(error.stdout)
     return error.status === 1 && !report.ok && report.components.at(-1).action === 'conflict'
@@ -80,9 +108,10 @@ function checkSelectedInstall({ project, nested, run }) {
   const replay = install(...targets)
   assert.ok(replay.ok && [...replay.components, ...replay.media, ...replay.notices].every(item => item.action === 'skip'))
   const audit = cli('audit')
-  assert.ok(audit.ok && audit.components.length === 3 && audit.components.every(item => item.status === 'allowed'))
+  assert.ok(audit.ok && audit.components.length === 3)
+  assert.ok(audit.components.every(item => item.status === (item.slug === 'token-input' ? 'favorite' : 'allowed')))
   assert.equal(read(prefs), preferences)
-  console.log('Offline multi-component install passed mixed ID/slug selection, deduplication, bans, conflicts, repair and replay.')
+  console.log('Offline multi-component install passed five package integrity checks, mixed ID/slug selection, deduplication, bans, conflicts, repair and replay.')
 }
 
 function checkFavoriteInstall({ project, nested, run }) {
@@ -893,7 +922,7 @@ async function checkTools(temp, { rules: galleryRules, backup }) {
   checkMcpResources({ effects, project, nested, run, installedSnippets })
   await checkExportKit({ project, nested, run, installedSnippets, galleryRules })
   checkShadcnExport({ project, nested, run, installedSnippets })
-  checkSelectedInstall({ project, nested, run })
+  checkSelectedInstall({ checkout, project, nested, run })
   checkFavoriteInstall({ project, nested, run })
   checkInstalledAudit({ checkout, project, nested, run, mcp })
   checkBatchCuration({ project, nested, run, mcp })

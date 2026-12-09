@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- `vibe-dict add` verifies selected snippets and required license notices against the packaged SHA-256 manifest before it creates or replaces any files.
+
 - Offline `vibe-dict doctor` checks every packaged snippet and license notice against the archive's SHA-256 manifest. It can now identify edits that still parse as valid component JSON.
 
 - The gallery and its default Apple previews share a smaller Lucide icon bundle. Opening GitHub Pull Request Checks loads the remaining shared icons on demand.

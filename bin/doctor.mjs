@@ -5,7 +5,7 @@ import { groupSnippetDependencies } from './dependency-filter.mjs'
 import { snippetIssue } from './component-source.mjs'
 import { createCurationStore } from './curation.mjs'
 import { allComponentNotices } from './component-notices.mjs'
-import { integrityFile, readIntegrityManifest, sha256 } from './asset-integrity.mjs'
+import { integrityFile, readIntegrityManifest, verifyAssetDigest } from './asset-integrity.mjs'
 
 export { snippetIssue }
 
@@ -55,13 +55,11 @@ export function diagnose(root) {
     issues.push({ area: 'integrity', path: manifest, message: error.message })
   }
 
-  function checkDigest(file, bytes) {
-    if (digests && digests[file] !== sha256(bytes)) throw new Error('SHA-256 differs from the packaged integrity manifest.')
-  }
   for (const { source } of allComponentNotices) {
     const file = path.join(root, source)
     try {
-      checkDigest(source, fs.readFileSync(file))
+      const bytes = fs.readFileSync(file)
+      if (digests) verifyAssetDigest(digests, source, bytes)
     } catch (error) {
       issues.push({ area: 'notices', path: file, message: error.message })
     }
@@ -84,8 +82,10 @@ export function diagnose(root) {
         if (message) issues.push({ area: 'snippets', path: file, message })
         else {
           requirements.set(slug, { slug, dependencies: snippet.dependencies })
-          checkDigest('public/snippets/' + name, bytes)
-          if (digests) report.validSnippets++
+          if (digests) {
+            verifyAssetDigest(digests, 'public/snippets/' + name, bytes)
+            report.validSnippets++
+          }
         }
       } catch (error) {
         issues.push({ area: 'snippets', path: file, message: error.message })

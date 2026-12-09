@@ -181,3 +181,6 @@ All 404 snippets, offline CLI/MCP, TypeScript, production and Pages checks passe
 Iteration 62 — Offline `vibe-dict doctor` checks all 404 packaged snippets and three license notices against the SHA-256 manifest shipped with the CLI.
 One run identified a replaced Control Center implementation, an incorrect export name in Token Input metadata, an edited MIT notice and a missing Apache notice. Restoring the four files cleared every issue.
 Snippet sync, offline CLI/MCP, TypeScript, production and Pages checks passed. Stats: 404 allowed, 0 favorites, 0 banned.
+Iteration 63 — Offline `vibe-dict add` verifies selected snippets and required license files against the packaged SHA-256 manifest before writing.
+Five regression cases covered edited TSX, incorrect export metadata, an edited license, a missing digest and malformed manifest JSON. Each preserved the existing local component.
+All 404 snippets, offline CLI/MCP, TypeScript, production and Pages checks passed. Stats: 404 allowed, 0 favorites, 0 banned.

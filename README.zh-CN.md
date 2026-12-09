@@ -124,6 +124,8 @@ vibe-dict stats
 
 运行 `vibe-dict add --favorites --dry-run --json` 可预览当前项目的全部收藏，查看每个组件的目标路径、导入语句和整批所需的依赖。加上 `--shared-media` 后，每张共用图片只列一次。去掉 `--dry-run` 即可安装到已有组件目录。CLI 会在写入前检查所有目标文件，发现已有文件冲突时整批停止，退出码为 1。用 `--force` 可替换本次安装中有冲突的文件。重复安装会跳过相同文件，取消收藏会保留已安装的副本。
 
+`add` 写入前会按离线包内的 SHA-256 清单核对所选源码和随附的许可文件，`--dry-run` 和 `--force` 同样执行校验。缺少校验值或内容不符时，命令会指出文件路径，整批以状态码 1 退出。运行 `vibe-dict doctor` 可检查整个离线包。
+
 `vibe-dict add` 会在输出目录的 `licenses/` 下写入词典的 MIT 声明。BoardUI 组件另附 BoardUI 的 MIT 声明，`token-input` 还附 Apache 2.0 声明。分发组件时请带上这些文件。对旧版 CLI 装过的组件再次运行安装命令，即可补齐缺失声明。加上 `--dry-run --json` 可在 `notices` 中预览每个文件的路径和写入动作。
 
 在 Vite 项目中运行 `vibe-dict add masonry-layout --shared-media`，即可把 TSX 和本地图片分开安装。图片保存在组件输出目录下的 `media/`，多个组件用到的同一张图只写一份。移动组件时请一起复制该目录。加上 `--dry-run --json` 可预览每张图的路径和写入动作。再次安装会补回缺图，运行 `vibe-dict audit` 可核对源码和图片内容。
