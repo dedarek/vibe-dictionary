@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Gallery curation preserves concurrent CLI, MCP and browser edits to different assets. Conflicting edits reload the latest selection, and failed writes are visible in the gallery.
+
 - `npm pack` creates an offline CLI/MCP distribution with the catalog, standalone snippets and license notices. The tools install with zero runtime dependencies and keep curation in the consumer project.
 - `vibe-dict doctor [--json]` checks the installed catalog, packaged snippets and active project preferences, and reports file-level diagnostics for local tools and CI.
 - Pull requests to `main` now run the catalog, standalone TSX, CLI/MCP and production Pages checks. Verification identifies any authentic case whose typed pack entry differs from the public catalog.

@@ -15,7 +15,7 @@ npm ci
 npm run dev -- --port 5174
 ```
 
-Open the local URL printed by Vite. The development server saves curation to `vibe-library.json`. The static GitHub Pages gallery saves curation in the current browser.
+Open the local URL printed by Vite. The development gallery uses the same project preferences and file lock as the CLI and MCP. Set `VIBE_LIBRARY_PATH` before starting Vite to work with a specific project. Favoriting or banning one asset preserves edits to other assets. A conflicting change to the same asset, or a preset applied over a changed list, loads the latest selection so you can choose again. The static GitHub Pages gallery saves curation in the current browser and syncs open tabs on the same origin.
 
 Three studies to try from the brand sidebar:
 

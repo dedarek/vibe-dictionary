@@ -19,7 +19,7 @@ npm run dev -- --port 5174
 
 在「预设」中选择 Apple、OpenAI、Google、AWS 或 Linear / Vercel 作为起点。应用预设会替换当前收藏和黑名单。需要保留原有选择时，先导出 `vibe-library.json`。
 
-在「导出当前策展」选择 `AGENTS.md`、`CLAUDE.md` 或 Cursor 规则。Cursor 下载包解压后得到 `.cursorrules`。将规则合并到项目已有指令，或把 JSON 放到项目根目录供 CLI 和 MCP 共用。本地开发画廊的偏好存入仓库根目录，在线画廊的偏好存入当前浏览器。
+在「导出当前策展」选择 `AGENTS.md`、`CLAUDE.md` 或 Cursor 规则。Cursor 下载包解压后得到 `.cursorrules`。将规则合并到项目已有指令，或把 JSON 放到项目根目录供 CLI 和 MCP 共用。本地画廊、CLI 和 MCP 共用项目偏好文件，启动 Vite 前可通过 `VIBE_LIBRARY_PATH` 指定文件。收藏或拉黑单个资产会保留其他资产的修改。同一资产出现冲突，或应用预设时列表已变，画廊会载入最新结果供你重新选择。在线画廊保存在当前浏览器，并同步同源标签页。
 
 ## 在业务项目里使用 CLI
 

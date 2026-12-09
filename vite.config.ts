@@ -1,68 +1,67 @@
+import { createCurationStore } from './bin/curation.mjs'
+import { applyChange, InvalidChange, CurationConflict } from './src/data/curationChanges'
 import fs from 'node:fs'
 import path from 'node:path'
 import { defineConfig, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 
-const PREFS_FILE = path.resolve(__dirname, 'vibe-library.json')
-
-function readPrefs() {
-  try {
-    if (fs.existsSync(PREFS_FILE)) {
-      const data = JSON.parse(fs.readFileSync(PREFS_FILE, 'utf8'))
-      return {
-        version: 1,
-        updatedAt: data.updatedAt || new Date().toISOString(),
-        favorites: Array.isArray(data.favorites) ? data.favorites.filter(Number.isInteger) : [],
-        deleted: Array.isArray(data.deleted) ? data.deleted.filter(Number.isInteger) : [],
-      }
-    }
-  } catch {
-    // fallback
-  }
-  return { version: 1, updatedAt: new Date().toISOString(), favorites: [], deleted: [] }
-}
+const catalog = JSON.parse(fs.readFileSync(path.resolve(__dirname, 'src/data/catalog.json'), 'utf8'))
+const assets = catalog.effects as { id: number; slug: string }[]
+const knownIds = new Set(assets.map(asset => asset.id))
 
 function preferencesApiPlugin(): Plugin {
+  const store = createCurationStore(__dirname, new Map(assets.map(asset => [asset.slug, asset])))
+  function selection({ favorites, deleted }: { favorites: Set<number>; deleted: Set<number> }) {
+    return { favorites: [...favorites].filter(id => knownIds.has(id)), deleted: [...deleted].filter(id => knownIds.has(id)) }
+  }
+
   return {
     name: 'vibe-library-preferences-api',
     configureServer(server) {
-      server.middlewares.use('/api/preferences', (req, res) => {
-        if (req.method === 'GET') {
-          res.setHeader('Content-Type', 'application/json')
-          res.end(JSON.stringify(readPrefs()))
-          return
-        }
-        if (req.method === 'POST') {
-          let body = ''
-          req.on('data', (chunk) => {
-            body += chunk
-          })
-          req.on('end', () => {
-            try {
-              const parsed = JSON.parse(body || '{}')
-              const next = {
-                version: 1,
-                updatedAt: new Date().toISOString(),
-                favorites: Array.isArray(parsed.favorites)
-                  ? Array.from(new Set(parsed.favorites.filter(Number.isInteger)))
-                  : [],
-                deleted: Array.isArray(parsed.deleted)
-                  ? Array.from(new Set(parsed.deleted.filter(Number.isInteger)))
-                  : [],
-              }
-              fs.writeFileSync(PREFS_FILE, JSON.stringify(next, null, 2) + '\n', 'utf8')
-              res.setHeader('Content-Type', 'application/json')
-              res.end(JSON.stringify(next))
-            } catch {
-              res.statusCode = 400
-              res.end(JSON.stringify({ error: 'Invalid JSON payload' }))
+      server.middlewares.use('/api/preferences', async (req, res) => {
+        res.setHeader('Content-Type', 'application/json')
+        res.setHeader('Cache-Control', 'no-store')
+        try {
+          if (req.method === 'GET') {
+            const library = store.read()
+            res.end(JSON.stringify({ version: library.data.version ?? 1, updatedAt: library.data.updatedAt, ...selection(library) }))
+            return
+          }
+          if (req.method !== 'POST') {
+            res.statusCode = 405
+            res.setHeader('Allow', 'GET, POST')
+            res.end()
+            return
+          }
+          if (req.headers['content-type']?.split(';')[0] !== 'application/json') {
+            res.statusCode = 415
+            res.end(JSON.stringify({ error: '请使用 JSON 提交策展更改。' }))
+            return
+          }
+          const chunks: Buffer[] = []
+          for await (const chunk of req) chunks.push(Buffer.from(chunk))
+          const change = JSON.parse(Buffer.concat(chunks).toString('utf8'))
+          const { saved } = store.update(library => {
+            const current = selection(library)
+            const saved = applyChange(current, change, knownIds)
+            // Entries from newer catalog versions stay in the project file.
+            for (const field of ['favorites', 'deleted'] as const) {
+              for (const id of current[field]) library[field].delete(id)
+              for (const id of saved[field]) library[field].add(id)
             }
+            return { saved }
           })
-          return
+          res.end(JSON.stringify(saved))
+        } catch (error) {
+          if (error instanceof CurationConflict) {
+            res.statusCode = 409
+            res.end(JSON.stringify({ error: error.message, current: error.current }))
+            return
+          }
+          res.statusCode = error instanceof SyntaxError || error instanceof InvalidChange ? 400 : 500
+          res.end(JSON.stringify({ error: error instanceof Error ? error.message : '无法读取或保存策展文件。' }))
         }
-        res.statusCode = 405
-        res.end()
       })
     },
   }

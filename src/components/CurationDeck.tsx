@@ -6,6 +6,7 @@ import { EffectDemoStage } from '../demos/DemoRegistry'
 interface CurationDeckProps {
   items: EffectItem[]
   favoriteIds: Set<number>
+  curationReady: boolean
   onToggleFavorite: (id: number) => void
   onDelete: (effect: EffectItem) => void
   onCopy: (text: string, label: string) => void
@@ -14,6 +15,7 @@ interface CurationDeckProps {
 export const CurationDeck: React.FC<CurationDeckProps> = ({
   items,
   favoriteIds,
+  curationReady,
   onToggleFavorite,
   onDelete,
   onCopy,
@@ -40,17 +42,17 @@ export const CurationDeck: React.FC<CurationDeckProps> = ({
       } else if (e.key === 'ArrowLeft') {
         e.preventDefault()
         setIndex((i) => (i - 1 + items.length) % items.length)
-      } else if (e.key.toLowerCase() === 'f') {
+      } else if (curationReady && e.key.toLowerCase() === 'f') {
         e.preventDefault()
         onToggleFavorite(current.id)
-      } else if (e.key.toLowerCase() === 'd') {
+      } else if (curationReady && e.key.toLowerCase() === 'd') {
         e.preventDefault()
         onDelete(current)
       }
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [current, items.length, onDelete, onToggleFavorite])
+  }, [current, curationReady, items.length, onDelete, onToggleFavorite])
 
   if (!current) {
     return (
@@ -141,12 +143,14 @@ export const CurationDeck: React.FC<CurationDeckProps> = ({
 
             <div className="flex items-center gap-2.5">
               <button
+                disabled={!curationReady}
                 onClick={() => onDelete(current)}
                 className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 dark:bg-rose-500/15 dark:hover:bg-rose-500/25 border border-rose-200 dark:border-rose-400/35 text-xs font-semibold text-rose-700 dark:text-rose-200 cursor-pointer"
               >
                 <Trash2 className="w-4 h-4" /> 删除并拉黑 (D)
               </button>
               <button
+                disabled={!curationReady}
                 onClick={() => onToggleFavorite(current.id)}
                 className={`flex items-center gap-1.5 px-4 py-2 rounded-xl border text-xs font-semibold cursor-pointer transition-colors ${
                   isFav

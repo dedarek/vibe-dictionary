@@ -10,8 +10,7 @@ import { CurationDeck } from './components/CurationDeck'
 import { GlobalCommandPalette } from './components/GlobalCommandPalette'
 import { PresetSwitcherModal } from './components/PresetSwitcherModal'
 import { EffectDemoStage } from './demos/DemoRegistry'
-
-const LS_KEY = 'vibe-dict-preferences-v1'
+import { useCuration } from './data/useCuration'
 
 type FilterKey =
   | 'all'
@@ -176,57 +175,12 @@ export function App() {
   const [expandedEffect, setExpandedEffect] = useState<EffectItem | null>(null)
   const [toast, setToast] = useState<{ text: string; undoId?: number } | null>(null)
 
-  const [favorites, setFavorites] = useState<number[]>([])
-  const [deleted, setDeleted] = useState<number[]>([])
-  const [preferencesReady, setPreferencesReady] = useState(false)
+  const { library, ready: preferencesReady, save, error: curationError, retryLoad, dismissError } = useCuration()
+  const { favorites, deleted } = library
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', darkMode)
   }, [darkMode])
-
-  useEffect(() => {
-    let active = true
-    function readCachedPreferences() {
-      if (!active) return
-      try {
-        const cached = JSON.parse(localStorage.getItem(LS_KEY) || '{}')
-        if (Array.isArray(cached.favorites)) setFavorites(cached.favorites)
-        if (Array.isArray(cached.deleted)) setDeleted(cached.deleted)
-      } catch {
-        // A missing or unreadable browser library starts empty.
-      }
-    }
-    if (import.meta.env.PROD) {
-      readCachedPreferences()
-      setPreferencesReady(true)
-      return
-    }
-    fetch('/api/preferences')
-      .then((r) => (r.ok ? r.json() : Promise.reject()))
-      .then((data) => {
-        if (!active) return
-        const favs = Array.isArray(data.favorites) ? data.favorites : []
-        const dels = Array.isArray(data.deleted) ? data.deleted : []
-        setFavorites(favs)
-        setDeleted(dels)
-        localStorage.setItem(LS_KEY, JSON.stringify({ favorites: favs, deleted: dels }))
-      })
-      .catch(readCachedPreferences)
-      .finally(() => { if (active) setPreferencesReady(true) })
-    return () => {
-      active = false
-    }
-  }, [])
-
-  const persistPreferences = useCallback((nextFavs: number[], nextDels: number[]) => {
-    localStorage.setItem(LS_KEY, JSON.stringify({ favorites: nextFavs, deleted: nextDels }))
-    if (import.meta.env.PROD) return
-    fetch('/api/preferences', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ favorites: nextFavs, deleted: nextDels }),
-    }).catch(() => {})
-  }, [])
 
   const favoriteIds = useMemo(() => new Set(favorites), [favorites])
   const deletedIds = useMemo(() => new Set(deleted), [deleted])
@@ -244,61 +198,45 @@ export function App() {
   )
 
   const handleApplyPreset = useCallback(
-    (favSlugs: string[], delSlugs: string[]) => {
+    async (favSlugs: string[], delSlugs: string[]) => {
       const nextFavs = favSlugs.map((s) => idBySlug.get(s)).filter((id): id is number => id !== undefined)
       const nextDels = delSlugs.map((s) => idBySlug.get(s)).filter((id): id is number => id !== undefined)
-      setFavorites(nextFavs)
-      setDeleted(nextDels)
-      persistPreferences(nextFavs, nextDels)
-      setPresetModalOpen(false)
+      if (!await save({ type: 'replace', before: library, after: { favorites: nextFavs, deleted: nextDels } })) return
       setToast({ text: `已应用风格预设（收藏 ${nextFavs.length} 项，屏蔽 ${nextDels.length} 项）` })
       setTimeout(() => setToast(null), 3000)
     },
-    [idBySlug, persistPreferences]
+    [idBySlug, library, save]
   )
 
-  const handleResetCuration = useCallback(() => {
-    setFavorites([])
-    setDeleted([])
-    persistPreferences([], [])
-    setPresetModalOpen(false)
+  const handleResetCuration = useCallback(async () => {
+    if (!await save({ type: 'replace', before: library, after: { favorites: [], deleted: [] } })) return
     setToast({ text: '已重置全部收藏与黑名单' })
     setTimeout(() => setToast(null), 2500)
-  }, [persistPreferences])
+  }, [library, save])
 
   const handleToggleFavorite = useCallback(
     (id: number) => {
-      setFavorites((prev) => {
-        const next = prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]
-        persistPreferences(next, deleted)
-        return next
-      })
+      const favorite = favoriteIds.has(id)
+      void save({ type: 'asset', id, from: favorite ? 'favorite' : 'allowed', to: favorite ? 'allowed' : 'favorite' })
     },
-    [deleted, persistPreferences]
+    [favoriteIds, save]
   )
 
   const handleDelete = useCallback(
-    (effect: EffectItem) => {
-      const nextFavs = favorites.filter((x) => x !== effect.id)
-      const nextDels = deleted.includes(effect.id) ? deleted : [...deleted, effect.id]
-      setFavorites(nextFavs)
-      setDeleted(nextDels)
-      persistPreferences(nextFavs, nextDels)
+    async (effect: EffectItem) => {
+      if (!await save({ type: 'asset', id: effect.id, from: favoriteIds.has(effect.id) ? 'favorite' : 'allowed', to: 'deleted' })) return
       if (expandedEffect?.id === effect.id) setExpandedEffect(null)
       setToast({ text: `已移除并拉黑「${effect.name}」`, undoId: effect.id })
       setTimeout(() => setToast(null), 4000)
     },
-    [deleted, expandedEffect, favorites, persistPreferences]
+    [expandedEffect, favoriteIds, save]
   )
 
   const handleUndoDelete = useCallback(
-    (id: number) => {
-      const nextDels = deleted.filter((x) => x !== id)
-      setDeleted(nextDels)
-      persistPreferences(favorites, nextDels)
-      setToast(null)
+    async (id: number) => {
+      if (await save({ type: 'asset', id, from: 'deleted', to: 'allowed' })) setToast(null)
     },
-    [deleted, favorites, persistPreferences]
+    [save]
   )
 
   useEffect(() => {
@@ -795,6 +733,7 @@ export function App() {
                         <div className="text-xs text-zinc-500 dark:text-zinc-400 truncate mt-0.5">{e.description}</div>
                       </div>
                       <button
+                        disabled={!preferencesReady}
                         onClick={() => handleUndoDelete(e.id)}
                         className="shrink-0 flex items-center gap-1 px-3 py-1.5 rounded-lg bg-zinc-100 hover:bg-zinc-200 dark:bg-white/[0.06] dark:hover:bg-white/[0.12] text-xs font-medium text-zinc-800 dark:text-zinc-200 cursor-pointer"
                       >
@@ -809,6 +748,7 @@ export function App() {
             <CurationDeck
               items={filteredEffects}
               favoriteIds={favoriteIds}
+              curationReady={preferencesReady}
               onToggleFavorite={handleToggleFavorite}
               onDelete={handleDelete}
               onCopy={handleCopy}
@@ -857,6 +797,7 @@ export function App() {
                           const norm = normalizeTag(t)
                           setActiveTag((prev) => (prev === norm ? null : norm))
                         }}
+                        curationReady={preferencesReady}
                         onToggleFavorite={handleToggleFavorite}
                         onDelete={handleDelete}
                         onCopy={handleCopy}
@@ -949,9 +890,18 @@ export function App() {
         )}
       </AnimatePresence>
 
+      {curationError && (
+        <div role="alert" className="fixed inset-x-4 bottom-5 z-50 mx-auto flex max-w-lg items-center gap-3 rounded-xl border border-red-200 bg-white px-4 py-3 text-sm text-red-800 shadow-lg dark:border-red-900 dark:bg-zinc-900 dark:text-red-200">
+          <span className="min-w-0 grow break-words">{curationError}</span>
+          {retryLoad
+            ? <button className="shrink-0 underline" onClick={retryLoad}>重新读取</button>
+            : <button aria-label="关闭保存提示" onClick={dismissError} className="shrink-0 p-1"><X size={16} /></button>}
+        </div>
+      )}
+
       {/* Toast */}
       <AnimatePresence>
-        {toast && (
+        {toast && !curationError && (
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
@@ -964,6 +914,7 @@ export function App() {
             </span>
             {toast.undoId !== undefined && (
               <button
+                disabled={!preferencesReady}
                 onClick={() => handleUndoDelete(toast.undoId!)}
                 className="flex items-center gap-1 text-amber-300 hover:text-amber-200 font-bold cursor-pointer"
               >

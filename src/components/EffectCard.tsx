@@ -19,6 +19,7 @@ interface EffectCardProps {
   isFavorite?: boolean
   activeTag?: string | null
   onSelectTag?: (tag: string) => void
+  curationReady: boolean
   onToggleFavorite: (id: number) => void
   onDelete: (effect: EffectItem) => void
   onCopy: (text: string, label: string) => void
@@ -32,6 +33,7 @@ export const EffectCard: React.FC<EffectCardProps> = React.memo(
     isFavorite,
     activeTag,
     onSelectTag,
+    curationReady,
     onToggleFavorite,
     onDelete,
     onCopy,
@@ -236,6 +238,7 @@ export const EffectCard: React.FC<EffectCardProps> = React.memo(
             </span>
             <div className="shrink-0 flex items-center gap-1">
               <button
+                disabled={!curationReady}
                 onClick={() => onToggleFavorite(effect.id)}
                 title={isFavorite ? '取消收藏' : '收藏效果'}
                 aria-label={isFavorite ? `取消收藏 ${effect.name}` : `收藏 ${effect.name}`}
@@ -248,6 +251,7 @@ export const EffectCard: React.FC<EffectCardProps> = React.memo(
                 <Star className={`w-3.5 h-3.5 ${isFavorite ? 'fill-amber-500 [.dark_&]:fill-amber-300' : ''}`} />
               </button>
               <button
+                disabled={!curationReady}
                 onClick={() => onDelete(effect)}
                 title="删除（不再显示且 AI 严禁使用）"
                 aria-label={`删除 ${effect.name}`}

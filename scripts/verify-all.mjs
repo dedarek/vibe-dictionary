@@ -8,6 +8,7 @@ import React from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import ts from 'typescript'
 import { createServer } from 'vite'
+import { checkGalleryPreferences } from './verify-gallery-preferences.mjs'
 import { catalogIssues } from '../bin/doctor.mjs'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
@@ -369,6 +370,7 @@ checkSourceImages(path.join(root, 'src'))
 checkSourceImages(path.join(root, 'public'))
 const temp = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'vibe-verify-')))
 try {
+  await checkGalleryPreferences(root, temp, effects)
   await checkStages(temp)
   console.log(`Gallery registry covers all ${effects.length} catalog assets.`)
   const exportsDir = path.join(temp, 'exports')
