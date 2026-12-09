@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { cx } from "@/utils/cx";
 
 /**
- * The "Current plan" artwork (settings-plan-art.png) rendered through a WebGL
+ * The "Current plan" artwork (settings-plan-art.webp) rendered through a WebGL
  * fragment shader as a burning, wind-torn flag:
  *
  *   wave   the image UVs ripple with two crossed sine waves plus low-freq
@@ -18,8 +18,8 @@ import { cx } from "@/utils/cx";
  *          flickering out.
  *
  * Same raw-WebGL recipe as the effort slider's FlameOverlay (ai-chat-menus):
- * fullscreen quad, rAF loop, and a plain <img> fallback when a context can't
- * be created. The radial fade into the card bg stays as a DOM overlay above.
+ * fullscreen quad and a rAF loop. The radial fade into the card bg stays
+ * as a DOM overlay above.
  */
 
 const VERT = /* glsl */ `
@@ -215,10 +215,13 @@ export function PlanArtFlame({ src, className }: { src?: string; className?: str
       return shader;
     };
     const program = gl.createProgram()!;
-    gl.attachShader(program, compile(gl.VERTEX_SHADER, VERT));
-    gl.attachShader(program, compile(gl.FRAGMENT_SHADER, FRAG));
+    for (const shader of [compile(gl.VERTEX_SHADER, VERT), compile(gl.FRAGMENT_SHADER, FRAG)]) {
+      gl.attachShader(program, shader);
+      gl.deleteShader(shader);
+    }
     gl.linkProgram(program);
     if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+      gl.deleteProgram(program);
       setFailed(true);
       return;
     }
@@ -251,8 +254,6 @@ export function PlanArtFlame({ src, className }: { src?: string; className?: str
       }
       target.str = inside ? 1 : 0;
     };
-    window.addEventListener("pointermove", onPointerMove);
-
     // NPOT-safe texture params (no mipmaps, clamp, linear).
     const texture = gl.createTexture();
     gl.activeTexture(gl.TEXTURE0);
@@ -266,53 +267,74 @@ export function PlanArtFlame({ src, className }: { src?: string; className?: str
     gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
 
     let raf = 0;
-    let disposed = false;
+    let ready = false;
+    let visible = false;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const start = performance.now();
     const draw = (now: number) => {
-      gl.uniform1f(uTime, (now - start) / 1000);
+      raf = 0;
+      gl.uniform1f(uTime, reducedMotion.matches ? 0 : (now - start) / 1000);
       // Ease the pointer hotspot so the heat trails the cursor smoothly.
       eased.x += (target.x - eased.x) * 0.12;
       eased.y += (target.y - eased.y) * 0.12;
       eased.str += (target.str - eased.str) * 0.07;
       gl.uniform2f(uMouse, eased.x, eased.y);
-      gl.uniform1f(uMouseStr, eased.str);
+      gl.uniform1f(uMouseStr, reducedMotion.matches ? 0 : eased.str);
       gl.clearColor(0, 0, 0, 0);
       gl.clear(gl.COLOR_BUFFER_BIT);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      if (!reducedMotion.matches) raf = requestAnimationFrame(draw);
+    };
+
+    const sync = () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("pointermove", onPointerMove);
+      if (!ready || !visible || document.hidden) return;
+      if (!reducedMotion.matches) window.addEventListener("pointermove", onPointerMove);
       raf = requestAnimationFrame(draw);
     };
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      sync();
+    });
+    observer.observe(canvas);
+    document.addEventListener("visibilitychange", sync);
+    reducedMotion.addEventListener("change", sync);
 
     const upload = (source: TexImageSource) => {
       gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, source);
-      raf = requestAnimationFrame(draw);
+      ready = true;
+      sync();
     };
 
-    if (src) {
-      const image = new Image();
-      image.onload = () => {
-        if (disposed) return;
-        upload(image);
-      };
+    const image = src ? new Image() : null;
+    if (src && image) {
+      image.onload = () => upload(image);
       image.onerror = () => setFailed(true);
       image.src = src;
     } else {
       // No artwork supplied: burn the built-in blobs instead of falling back
       // to a static gradient.
       const art = paintFallbackArt(512);
-      if (!art) {
-        setFailed(true);
-        return;
-      }
-      upload(art);
+      if (art) upload(art);
+      else setFailed(true);
     }
 
     return () => {
-      disposed = true;
+      ready = false;
+      if (image) image.onload = image.onerror = null;
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", sync);
+      reducedMotion.removeEventListener("change", sync);
       cancelAnimationFrame(raf);
       window.removeEventListener("pointermove", onPointerMove);
+      gl.deleteTexture(texture);
+      gl.deleteBuffer(buffer);
+      gl.useProgram(null);
+      gl.deleteProgram(program);
     };
-  }, [src]);
+  }, [src, failed]);
 
   // Only when WebGL itself is unavailable: with no `src` the shader now runs
   // on generated artwork, so this is the no-context / broken-image path.

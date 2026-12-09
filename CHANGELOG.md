@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- The settings plan card uses a 1280 px WebP, reducing the artwork download from 7.3 MiB to 430 KiB. Its WebGL flame pauses offscreen and shows a still frame when reduced motion is enabled.
+
 - MCP `get_asset_code` lists each component's license notices. Clients can read each distinct notice once via `resources/read` and save it at the same relative path used by the CLI installer.
 - `vibe-dict audit --require-notices` verifies the license files shipped by `add` and reports which installed components require each missing or changed notice.
 - `vibe-dict add` accepts multiple IDs or slugs in one offline install. The CLI checks the full selection for bans and file conflicts and reports its combined dependencies.

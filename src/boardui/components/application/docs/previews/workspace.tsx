@@ -53,7 +53,7 @@ export default {
   "/components/sidebar": SidebarPreview,
   "/components/settings-modal": () => (
     <InlineScaled width={560} factor={0.9}>
-      <SettingsGeneral planArtSrc={`${import.meta.env.BASE_URL}templates/settings-plan-art.png`} />
+      <SettingsGeneral planArtSrc={`${import.meta.env.BASE_URL}templates/settings-plan-art.webp`} />
     </InlineScaled>
   ),
   "/components/notification-center": () => (

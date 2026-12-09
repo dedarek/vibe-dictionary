@@ -172,3 +172,6 @@ All 404 snippets, offline CLI/MCP, TypeScript, production and Pages checks passe
 Iteration 59 — MCP `get_asset_code` returns license paths and resource URIs for copying components into a project.
 Across all 404 components, embedded and shared mode returned the same notices. Three resource reads reproduced the original license files byte-for-byte, and a Token Input copy passed the CLI notice audit.
 All 404 snippets, offline CLI/MCP, TypeScript, production and Pages checks passed. Stats: 404 allowed, 0 favorites, 0 banned.
+Iteration 60 — The settings plan card loads a local 1280 px WebP and pauses its WebGL flame when the artwork leaves the viewport.
+The artwork request fell from 7,690,772 to 440,640 bytes (94.3%). Desktop light resumed after scrolling back, and mobile dark drew one frame with reduced motion enabled.
+All 404 snippets, offline CLI/MCP, TypeScript, production and Pages checks passed. Stats: 404 allowed, 0 favorites, 0 banned.
