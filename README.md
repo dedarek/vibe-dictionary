@@ -117,6 +117,8 @@ To share your favorites, run `vibe-dict export-kit ./design-kit` with a new dire
 
 For a client-side Vite app, run `vibe-dict export-kit ./design-kit --shared-media` to store each distinct image once. Copy `components/` and its sibling `media/` together. Each component’s `media` array in the manifest lists the files it uses. Vite resolves the module-relative image URLs against your deployment base. The default export keeps images embedded for single-file reuse.
 
+From the project that owns the curation, run `vibe-dict export-kit ./design-kit --check` to verify a complete kit before sharing it. Include `--shared-media` when checking a shared-media export. The check compares the entire directory with a fresh export from the installed dictionary and active project preferences, including the manifest, rules and license notices. Keep the kit in a dedicated directory. Exit status 0 means an exact match. On drift, `--json` lists the relative paths and reasons in `issues` and the command exits with status 1. Checking only reads files.
+
 Run `vibe-dict audit --out ./design-kit/components --json` to verify the exported TSX and image bytes. A missing or changed image appears in the affected component’s `mediaIssues` and makes the command exit with status 1.
 
 The kit includes your compact rules in `AGENTS.md`, an importable `vibe-library.json`, and the project and vendored license notices. Banned assets appear in the rules and preferences only. An empty favorites list produces an empty components directory. Use `--json` for the export path, counts, and dependencies.

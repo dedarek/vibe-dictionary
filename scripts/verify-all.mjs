@@ -958,6 +958,18 @@ async function checkExportKit({ project, nested, run, installedSnippets, gallery
   const output = path.join(project, 'Design kits')
   const kit = name => path.join(output, name)
   const exportTo = (name, ...flags) => JSON.parse(run('vibe-dict.mjs', ['export-kit', kit(name), ...flags, '--json'], undefined, nested, prefs))
+  const check = (name, ...flags) => exportTo(name, '--check', ...flags)
+  function drift(name, flags = []) {
+    let issues
+    assert.throws(() => check(name, ...flags), error => {
+      assert.equal(error.status, 1)
+      const report = JSON.parse(error.stdout)
+      assert.equal(report.ok, false)
+      issues = report.issues
+      return true
+    })
+    return issues
+  }
   const setSelection = (favorites, deleted) => fs.writeFileSync(prefs, JSON.stringify({ favorites, deleted, label: 'private' }))
   const [favorite, banned] = effects
   setSelection([favorite.slug, banned.slug], [banned.id])
@@ -974,8 +986,48 @@ async function checkExportKit({ project, nested, run, installedSnippets, gallery
   assert.throws(() => exportTo('Mixed'), error => error.status === 1 && /已存在/.test(JSON.parse(error.stdout).error))
   assert.equal(read(kit('Mixed/components/' + componentFile)), readJson(path.join(installedSnippets, favorite.slug + '.json')).code)
 
+  assert.deepEqual(check('Mixed'), { ...mixed, preferencesFile: prefs, ok: true, issues: [] })
+  assert.deepEqual(drift('Absent/kit'), [{ file: '.', issue: 'missing' }])
+  assert.ok(!fs.existsSync(kit('Absent')))
+  const rootLink = kit('Linked')
+  fs.symlinkSync(kit('Mixed'), rootLink, 'junction')
+  assert.deepEqual(drift('Linked'), [{ file: '.', issue: 'wrong-type' }])
+  fs.unlinkSync(rootLink)
+
+  // A missing favorite, modified manifest, stale notice and linked directory
+  // must be visible together, even when the remaining TSX files are pristine.
+  const damaged = kit('Damaged')
+  fs.cpSync(kit('Mixed'), damaged, { recursive: true })
+  fs.unlinkSync(path.join(damaged, 'components', componentFile))
+  fs.writeFileSync(path.join(damaged, 'manifest.json'), '{}')
+  fs.writeFileSync(path.join(damaged, 'components/Other.tsx'), '')
+  fs.rmSync(path.join(damaged, 'licenses'), { recursive: true })
+  fs.symlinkSync(kit('Mixed/licenses'), path.join(damaged, 'licenses'), 'junction')
+  fs.unlinkSync(path.join(damaged, 'LICENSE'))
+  fs.symlinkSync(kit('Mixed/LICENSE'), path.join(damaged, 'LICENSE'))
+  fs.utimesSync(path.join(damaged, 'manifest.json'), 1, 1)
+  assert.deepEqual(drift('Damaged'), [
+    { file: 'LICENSE', issue: 'wrong-type' },
+    { file: 'components/' + componentFile, issue: 'missing' },
+    { file: 'components/Other.tsx', issue: 'unexpected' },
+    { file: 'licenses', issue: 'wrong-type' },
+    { file: 'manifest.json', issue: 'different' },
+  ].sort((a, b) => a.file < b.file ? -1 : 1))
+  assert.equal(read(path.join(damaged, 'manifest.json')), '{}')
+  assert.equal(fs.statSync(path.join(damaged, 'manifest.json')).mtimeMs, 1000)
+  assert.equal(read(prefs), original)
+  fs.rmSync(damaged, { recursive: true })
+
+  setSelection([], [favorite.slug])
+  assert.deepEqual(drift('Mixed'), [
+    { file: 'AGENTS.md', issue: 'different' },
+    { file: 'components/' + componentFile, issue: 'unexpected' },
+    { file: 'manifest.json', issue: 'different' },
+    { file: 'vibe-library.json', issue: 'different' },
+  ])
   setSelection(effects.map(asset => asset.slug).reverse(), [])
   const all = exportTo('All')
+  assert.deepEqual(check('All'), { ...all, preferencesFile: prefs, ok: true, issues: [] })
   const manifest = readJson(kit('All/manifest.json'))
   assert.equal(all.components, effects.length)
   assert.equal(fs.readdirSync(kit('All/components')).length, effects.length)
@@ -998,6 +1050,7 @@ async function checkExportKit({ project, nested, run, installedSnippets, gallery
 
   setSelection([], effects.map(asset => asset.id))
   assert.equal(exportTo('Bans only').banned, effects.length)
+  assert.ok(check('Bans only').ok)
   assert.deepEqual(fs.readdirSync(kit('Bans only/components')), [])
   assert.deepEqual(readJson(kit('Bans only/manifest.json')).dependencies, [])
 
@@ -1018,10 +1071,16 @@ async function checkExportKit({ project, nested, run, installedSnippets, gallery
   assert.ok(!fs.existsSync(kit('Shared banned/media')))
   assert.deepEqual(fs.readdirSync(kit('Shared banned/components')), [])
   setSelection(effects.map(asset => asset.id), [])
+  const shared = exportTo('Shared', '--shared-media')
+  assert.deepEqual(check('Shared', '--shared-media'), { ...shared, preferencesFile: prefs, ok: true, issues: [] })
+  assert.ok(drift('Shared').some(issue => issue.file === 'manifest.json' && issue.issue === 'different'))
   await checkSharedMedia({
-    root, directory: kit('Shared'), report: exportTo('Shared', '--shared-media'), snippets: installedSnippets,
+    root, directory: kit('Shared'), report: shared, snippets: installedSnippets,
     audit: () => run('vibe-dict.mjs', ['audit', '--out', 'components', '--json'], undefined, kit('Shared')),
   })
+  const mediaIssues = drift('Shared', ['--shared-media']).filter(issue => issue.file.startsWith('media/'))
+  assert.deepEqual(mediaIssues.map(item => item.issue).sort(), ['different', 'missing'])
+  console.log(`Kit check matched all ${effects.length} embedded and shared-media components and detected selection, file, directory and image drift.`)
   console.log(`Offline kit exported all ${all.components} sources byte-for-byte with ${all.dependencies.length} distinct dependencies. Ban precedence, rules, notices and failed exports passed.`)
 }
 

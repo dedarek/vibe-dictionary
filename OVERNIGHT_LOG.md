@@ -106,3 +106,6 @@ CLI/MCP, TypeScript, production and Pages checks passed (404 allowed, 0 favorite
 Iteration 37 — Added optional shared images to offline design kits with `vibe-dict export-kit <dir> --shared-media`. The component audit identifies missing or changed images.
 Across 404 components, 87 image references share 21 files. TSX plus media fell from 5,164,230 to 4,034,962 bytes (21.9%). All sources round-tripped byte-for-byte and the Vite consumer build resolved every image under /consumer/.
 All 404 snippets, offline CLI/MCP, TypeScript, production and Pages checks passed. Stats: 404 allowed, 0 favorites, 0 banned.
+Iteration 38 — Added `vibe-dict export-kit <dir> --check` to verify a complete design kit against current project favorites and bans before sharing.
+Both 404-component export formats matched byte-for-byte. Removing Apple Control Center returned exit 1 with its missing path. Tests also caught changed manifests, stale selections, extra files, symlinks and damaged media.
+All 404 snippets, offline CLI/MCP, TypeScript, production and Pages checks passed. Stats: 404 allowed, 0 favorites, 0 banned.

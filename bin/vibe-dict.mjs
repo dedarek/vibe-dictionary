@@ -7,7 +7,7 @@ import { createCatalogSearch } from './catalog-search.mjs'
 import { createCurationStore } from './curation.mjs'
 import { compactRules, selectedAssets } from './curation-rules.mjs'
 import { diagnose } from './doctor.mjs'
-import { exportKit } from './export-kit.mjs'
+import { checkKit, exportKit } from './export-kit.mjs'
 import { exportShadcn } from './export-shadcn.mjs'
 import { listPresets, usePreset } from './presets.mjs'
 import { syncRules } from './sync-rules.mjs'
@@ -108,7 +108,7 @@ function printHelp() {
   vibe-dict prompt [--favorites | --compact]   输出设计规范，--compact 与画廊导出的规则一致
   vibe-dict sync-rules <file> [--check] [--json]  同步 Markdown 或 .cursorrules 中的设计规则段落
   vibe-dict export-skill [output-file] 导出可挂载到任意 Agent 的 SKILL.md 约束文件
-  vibe-dict export-kit <dir> [--shared-media] [--json] 导出收藏组件，可将重复图片合并到 media/
+  vibe-dict export-kit <dir> [--shared-media] [--check] [--json] 导出收藏组件，或核对现有设计包
   vibe-dict export-shadcn <file.json> [--json] 将收藏组件导出为一个可安装的 shadcn 条目
   vibe-dict add <id-or-slug> [--out <dir>] [--dry-run] [--force] [--json]
                                        安装组件并列出导入语句和依赖（默认 ./src/components/vibe）
@@ -242,16 +242,22 @@ function main(args) {
   const library = store.read()
   if (cmd === 'export-kit') {
     const [, output, ...flags] = args
-    if (!output || output.startsWith('--') || flags.some(flag => !['--shared-media', '--json'].includes(flag))) {
-      throw new Error('用法: vibe-dict export-kit <dir> [--shared-media] [--json]')
+    if (!output || output.startsWith('--') || flags.some(flag => !['--shared-media', '--check', '--json'].includes(flag))) {
+      throw new Error('用法: vibe-dict export-kit <dir> [--shared-media] [--check] [--json]')
     }
-    const report = exportKit(ROOT, catalog.effects, library, output, hasFlag('--shared-media'))
+    const check = hasFlag('--check')
+    const operation = check ? checkKit : exportKit
+    const report = operation(ROOT, catalog.effects, library, output, hasFlag('--shared-media'))
     if (hasFlag('--json')) console.log(JSON.stringify(report, null, 2))
-    else {
+    else if (check) {
+      const labels = { missing: '缺失', different: '内容有差异', unexpected: '多余', 'wrong-type': '类型不符' }
+      for (const { file, issue } of report.issues) console.log(`${labels[issue]} · ${file}`)
+      console.log(`${report.ok ? '设计包与当前策展一致' : '设计包需要同步'} · ${report.directory}`)
+    } else {
       const media = report.mediaFiles === undefined ? '' : `，共享图片 ${report.mediaFiles} 份`
       console.log(`已导出 ${report.components} 个收藏组件和 ${report.banned} 项禁用规则${media} → ${report.directory}`)
     }
-    return 0
+    return check && !report.ok ? 1 : 0
   }
   if (cmd === 'export-shadcn') {
     const [, output, ...flags] = args

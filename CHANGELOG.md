@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- `vibe-dict export-kit <dir> --check` verifies a complete embedded or shared-media kit against current project curation and reports missing, changed, unexpected or wrong-type paths for CI.
+
 - `vibe-dict export-kit <dir> --shared-media` stores each distinct image once across favorites. The installed-component audit also checks those image files.
 
 - Fixed missing animations in standalone Shimmer Button, Marquee Cards, Aurora, Flowing Menu and Scroll Velocity exports. CI now imports every compiled TSX file and compares each studio demo’s initial React markup with its gallery component.
