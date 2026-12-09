@@ -171,6 +171,14 @@ async function checkStages(temp) {
   })
   try {
     await checkBoardStyleStates(vite, temp)
+    const { EFFECTS, searchAssets } = await vite.ssrLoadModule('/src/data/effects.ts')
+    for (const asset of EFFECTS) {
+      assert.equal(searchAssets(EFFECTS, asset.slug)[0], asset, `Exact slug must rank first: ${asset.slug}`)
+    }
+    assert.deepEqual(searchAssets(EFFECTS, '  '), EFFECTS)
+    const buttonHits = searchAssets(EFFECTS, 'ＢＵＴＴＯＮ')
+    assert.equal(buttonHits[0].slug, 'button')
+    assert.ok(buttonHits.findIndex(a => a.slug === 'magnetic-button') < buttonHits.findIndex(a => a.slug === 'horizontal-scroll'))
     const { assetHref, parseAssetRoute } = await vite.ssrLoadModule('/src/data/useAssetRoute.ts')
     const { EffectCard } = await vite.ssrLoadModule('/src/components/EffectCard.tsx')
     for (const effect of effects) {
@@ -677,6 +685,10 @@ function checkTools(temp, galleryRules) {
   assert.deepEqual(ids(mcpRows('list_assets', { brand: 'APPLE', ...page })), appleIds.slice(2, 7))
   assert.deepEqual(cliList('--offset', String(effects.length)), [])
   assert.deepEqual(ids(cliList('--offset', '3')), ids(effects.slice(3)))
+  const buttons = cliList('--search', 'button')
+  assert.equal(buttons[0].slug, 'button')
+  assert.deepEqual(ids(mcpRows('search_assets', { query: 'ＢＵＴＴＯＮ', ...page })), ids(buttons.slice(2, 7)))
+  assert.equal(cliList('--search', 'button', '--brand', 'linear', '--limit', '1')[0].slug, 'magnetic-button')
   const searchIds = ids(cliList('--search', 'case-apple-'))
   assert.ok(searchIds.length > page.offset)
   assert.deepEqual(ids(mcpRows('search_assets', { query: 'CASE-APPLE-', ...page })), searchIds.slice(2, 7))

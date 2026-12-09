@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Gallery, CLI and MCP searches share relevance ranking. The jump palette supports arrow-key selection and Enter focuses the chosen card.
+
 - MCP resource pickers can attach current project rules and favorited TSX. A resource template exposes every allowed component by slug and respects bans on each read.
 
 - `vibe-dict sync-rules AGENTS.md` keeps a marked section of project instructions in sync with favorites and bans. CI can check for drift with `--check`.

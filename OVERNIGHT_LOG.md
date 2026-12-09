@@ -94,3 +94,6 @@ All 389 snippets matched regeneration and passed standalone checks. CLI/MCP, sha
 Iteration 33 — MCP resource pickers now list compact project rules and favorited TSX. A URI template serves every allowed component by slug.
 All 389 resource reads matched packaged TSX byte-for-byte. The official MCP JS client read Apple Control Center and rejected the same URI after an external ban.
 Snippet freshness, standalone TSX, offline CLI/MCP, shadcn registry, TypeScript, production build and stats passed (389 allowed, 0 favorites, 0 banned).
+Iteration 34 — Gallery, CLI and MCP searches share relevance ranking. Every exact slug now ranks first (389/389, up from 373/389), with identical match sets across 1,702 queries.
+The jump palette supports arrow keys and Enter. Desktop light and mobile dark checks passed for selection, repeated jumps, focus return and empty results.
+All 389 snippets, standalone TSX, offline CLI/MCP, shadcn registry, TypeScript and production build passed. Stats: 389 allowed, 0 favorites, 0 banned.

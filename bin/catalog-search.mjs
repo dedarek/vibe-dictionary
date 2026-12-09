@@ -60,31 +60,53 @@ const brandAliases = new Map([
   ['apple', '苹果'], ['google', '谷歌'], ['tencent', '腾讯'], ['aws', '亚马逊云'],
 ])
 
-// The gallery, CLI and MCP all search the same catalog fields and display tags.
+const normalize = value => value.normalize('NFKC').toLowerCase().trim().replace(/\s+/gu, ' ')
+
 export function createCatalogSearch(categories) {
   const categoryLabels = new Map(categories.map(c => [c.id, [c.title, c.subtitle].join(' ')]))
   const documents = new WeakMap()
+
   function documentFor(asset) {
     if (!documents.has(asset)) {
       const tags = asset.tags ?? []
       const brands = asset.brands ?? []
-      const fields = [
-        asset.slug, asset.name, asset.description, asset.interactionHint, asset.vibePrompt,
-        asset.category, categoryLabels.get(asset.category), ...(asset.aliases ?? []),
-        ...brands, ...brands.map(brand => brandAliases.get(brand)), ...tags, ...tags.map(normalizeTag),
-      ]
-      documents.set(asset, fields.join('\n').normalize('NFKC').toLowerCase())
+      const names = [asset.slug, asset.name, ...(asset.aliases ?? [])].map(normalize)
+      const labels = [asset.category, categoryLabels.get(asset.category), ...brands,
+        ...brands.map(brand => brandAliases.get(brand)), ...tags, ...tags.map(normalizeTag)]
+      documents.set(asset, {
+        names, identity: names.join('\n'),
+        labels: normalize(labels.join('\n')),
+        text: normalize([asset.description, asset.interactionHint, asset.vibePrompt].join('\n')),
+      })
     }
     return documents.get(asset)
   }
 
-  return function matchQuery(query = '') {
-    const text = query.normalize('NFKC').trim().toLowerCase()
-    if (!text) return () => true
-    const terms = text.split(/\s+/u)
-    return asset => terms.every(term => {
-      if (/^#\d+$/.test(term)) return Number(term.slice(1)) === asset.id
-      return term === String(asset.id) || documentFor(asset).includes(term)
-    })
+  return function searchAssets(assets, query = '') {
+    const phrase = normalize(query)
+    if (!phrase) return assets
+    const terms = [...new Set(phrase.split(' '))]
+    const ranked = []
+    for (const asset of assets) {
+      const doc = documentFor(asset)
+      let identityHits = 0
+      let labelHits = 0
+      const matches = terms.every(term => {
+        if (/^#\d+$/.test(term)) return Number(term.slice(1)) === asset.id
+        if (term === String(asset.id) || doc.identity.includes(term)) identityHits++
+        else if (doc.labels.includes(term)) labelHits++
+        else return doc.text.includes(term)
+        return true
+      })
+      if (!matches) continue
+      let exact = 0
+      if (phrase === doc.names[0] || phrase === String(asset.id)) exact = 3
+      else if (doc.names.includes(phrase)) exact = 2
+      else if (doc.identity.includes(phrase)) exact = 1
+      ranked.push({ asset, exact, identityHits, labelHits })
+    }
+    // Stable sort keeps catalog order for equally relevant results.
+    ranked.sort((a, b) => b.exact - a.exact || b.identityHits - a.identityHits || b.labelHits - a.labelHits)
+    return ranked.map(row => row.asset)
   }
 }

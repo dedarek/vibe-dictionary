@@ -4,7 +4,7 @@ import {
   Search, Sparkles, Command, X, Check, Star, RotateCcw,
   Menu, ChevronDown, LayoutGrid, Layers, Ban, Sun, Moon, SlidersHorizontal
 } from 'lucide-react'
-import { CATEGORIES, EFFECTS, matchQuery, type EffectItem } from './data/effects'
+import { CATEGORIES, EFFECTS, searchAssets, type EffectItem } from './data/effects'
 import { normalizeTag } from '../bin/catalog-search.mjs'
 import { EffectCard } from './components/EffectCard'
 import { CurationDeck } from './components/CurationDeck'
@@ -118,7 +118,7 @@ export function App() {
   const [paletteOpen, setPaletteOpen] = useState(false)
   const [presetModalOpen, setPresetModalOpen] = useState(false)
   const [mobileNavOpen, setMobileNavOpen] = useState(false)
-  const [highlightedId, setHighlightedId] = useState<number | null>(null)
+  const [jumpTarget, setJumpTarget] = useState<{ id: number } | null>(null)
   const [toast, setToast] = useState<{ text: string; undoId?: number } | null>(null)
 
   const { library, ready: preferencesReady, loaded: preferencesLoaded, save, error: curationError, retryLoad, dismissError } = useCuration()
@@ -210,16 +210,16 @@ export function App() {
     setActiveTag(null)
     setViewMode('grid')
     setSearchQuery(`#${effect.id}`)
-    setHighlightedId(effect.id)
+    setJumpTarget({ id: effect.id })
     window.scrollTo({ top: 0, behavior: 'instant' })
   }, [])
 
   useEffect(() => {
-    if (highlightedId === null) return
-    document.querySelector<HTMLElement>(`article[data-effect-id="${highlightedId}"]`)?.focus({ preventScroll: true })
-    const timer = window.setTimeout(() => setHighlightedId(null), 2200)
+    if (!jumpTarget) return
+    document.querySelector<HTMLElement>(`article[data-effect-id="${jumpTarget.id}"]`)?.focus({ preventScroll: true })
+    const timer = window.setTimeout(() => setJumpTarget(null), 2200)
     return () => window.clearTimeout(timer)
-  }, [highlightedId])
+  }, [jumpTarget])
 
   const selectFilter = useCallback((key: FilterKey) => {
     setSelectedFilter(key)
@@ -266,10 +266,10 @@ export function App() {
   const selectedMoreTag = moreTags.some(({ tag }) => tag === activeTag) ? activeTag : null
 
   const filteredEffects = useMemo(() => {
-    const matches = matchQuery(searchQuery)
-    return sectionBaseEffects.filter(e => matches(e) && (
-      !activeTag || e.tags?.some(t => normalizeTag(t) === activeTag)
-    ))
+    const tagged = activeTag
+      ? sectionBaseEffects.filter(e => e.tags?.some(t => normalizeTag(t) === activeTag))
+      : sectionBaseEffects
+    return searchAssets(tagged, searchQuery)
   }, [sectionBaseEffects, activeTag, searchQuery])
 
   const activeHeader = useMemo(() => {
@@ -285,6 +285,9 @@ export function App() {
   }, [selectedFilter])
 
   const groupedSections = useMemo(() => {
+    if (searchQuery.trim()) {
+      return filteredEffects.length ? [{ category: { id: 'search', title: '搜索结果', subtitle: '' }, items: filteredEffects }] : []
+    }
     if (selectedFilter !== 'all' && selectedFilter !== 'favorites') {
       const authentic = filteredEffects.filter((e) => e.category === 'big-tech-authentic')
       const others = filteredEffects.filter((e) => e.category !== 'big-tech-authentic')
@@ -316,7 +319,7 @@ export function App() {
       if (b.category.id === 'big-tech-authentic') return 1
       return 0
     })
-  }, [filteredEffects, selectedFilter, activeHeader])
+  }, [filteredEffects, selectedFilter, activeHeader, searchQuery])
 
   const counts = useMemo(() => {
     const map: Record<string, number> = {
@@ -537,6 +540,7 @@ export function App() {
             <button
               onClick={() => setPaletteOpen(true)}
               aria-label="跳转到素材"
+              aria-haspopup="dialog"
               className="shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-900 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-white/[0.08] text-xs text-zinc-700 dark:text-zinc-300 cursor-pointer"
             >
               <Command className="w-3.5 h-3.5 text-zinc-500 dark:text-zinc-400" />
@@ -732,7 +736,7 @@ export function App() {
                       <EffectCard
                         key={effect.id}
                         effect={effect}
-                        highlighted={highlightedId === effect.id}
+                        highlighted={jumpTarget?.id === effect.id}
                         isFavorite={favoriteIds.has(effect.id)}
                         activeTag={activeTag}
                         onSelectTag={(t) => {
@@ -755,13 +759,12 @@ export function App() {
       </div>
 
       {/* Global Command Palette */}
-      <GlobalCommandPalette
-        open={paletteOpen}
+      {paletteOpen && <GlobalCommandPalette
         favoriteIds={favoriteIds}
         deletedIds={deletedIds}
         onClose={() => setPaletteOpen(false)}
         onSelect={handleJumpToEffect}
-      />
+      />}
 
       {/* Preset Switcher & Import/Export Modal */}
       <PresetSwitcherModal

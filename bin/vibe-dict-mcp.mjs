@@ -15,7 +15,7 @@ import { fileURLToPath } from 'node:url'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
 const { effects, categories } = JSON.parse(fs.readFileSync(path.join(root, 'src/data/catalog.json'), 'utf8'))
-const matchQuery = createCatalogSearch(categories)
+const searchAssets = createCatalogSearch(categories)
 const bySlug = new Map(effects.map((asset) => [asset.slug, asset]))
 const libraryStore = createCurationStore(root, bySlug)
 const resourceMethods = createProjectResources(root, effects, libraryStore)
@@ -36,7 +36,7 @@ function assetSummary(asset, library) {
 
 function findAssets(filters) {
   const library = libraryStore.read()
-  return queryAssets(effects, library, filters, matchQuery).map((asset) => assetSummary(asset, library))
+  return queryAssets(effects, library, filters, searchAssets).map((asset) => assetSummary(asset, library))
 }
 
 function designSystemPrompt({ format = 'full' }) {
@@ -166,7 +166,7 @@ function banAsset({ slug }) {
 }
 
 const pagination = {
-  offset: { type: 'integer', minimum: 0, description: 'Number of filtered matches to skip in catalog order. Defaults to zero.' },
+  offset: { type: 'integer', minimum: 0, description: 'Number of filtered matches to skip. Defaults to zero.' },
   limit: { type: 'integer', minimum: 1, description: 'Maximum matches to return. Omit to return all remaining matches.' },
 }
 const statusFilter = { type: 'string', enum: statuses, description: 'Defaults to all. Allowed includes favorites and excludes banned assets.' }
@@ -206,7 +206,7 @@ const tools = [
   },
   {
     name: 'search_assets',
-    description: 'Search names, slugs, descriptions, aliases, prompts, categories, brands, and tags. Results identify banned assets.',
+    description: 'Search names, slugs, descriptions, aliases, prompts, categories, brands, and tags. Return matches in relevance order with their project status.',
     inputSchema: inputSchema({ query: describeString('Space-separated terms across catalog fields, e.g. apple slider. Use #403 for an exact ID.'), status: statusFilter, ...pagination }, ['query']),
     handler: findAssets,
   },
