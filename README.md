@@ -97,6 +97,8 @@ vibe-dict export-shadcn ./team-registry --registry
 
 `registry.json` lists the available slugs. Each `<slug>.json` contains that component’s TSX, dependencies and licenses. An empty selection produces an empty index. Share the directory for local installs, or serve it as static files. When replacing a hosted registry, switch to the new directory as a whole so removed components disappear from their old URLs.
 
+Before publishing, run `vibe-dict export-shadcn ./team-registry --registry --check` from the curated project. It compares every file in that dedicated directory with the current export, including old items that are still reachable by URL after removal from the index. For a single block, run `vibe-dict export-shadcn ./vibe-favorites.json --check`. A project with no favorites should have no block file and an empty registry index. Both checks read local files and exit 0 for an exact byte match or 1 on drift or error. Add `--json` to get the affected paths and reasons in `issues`.
+
 For a hosted registry, add the URL template to the existing `registries` object in the recipient’s `components.json`. For example, set `"@team": "https://design.example.com/r/{name}.json"` using your host and path. If Apple Control Center is in the export, install it with `npx shadcn@latest add @team/case-apple-control-center`. [shadcn registry namespaces](https://ui.shadcn.com/docs/registry/namespace)
 
 ## `vibe-dict` CLI

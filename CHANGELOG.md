@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- `vibe-dict export-shadcn --check` verifies a local block or static registry against current project favorites and reports stale item files that remain installable by URL.
+
 - `vibe-dict audit --package-json <file>` checks the dependencies of installed catalog components. Its CI report groups missing package declarations by name and lists the affected slugs and dictionary version ranges.
 
 - CLI `list --package-json <file>` and MCP `availableDependencies` on list and search find components by the package names a project already declares. The offline index is generated from the standalone snippets and checked by `doctor`.

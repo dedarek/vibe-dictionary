@@ -1,35 +1,49 @@
 import { randomUUID } from 'node:crypto'
 import fs from 'node:fs'
 import path from 'node:path'
+import { checkExportDirectory } from './check-export.mjs'
 import { selectedProjectAssets } from './curation-rules.mjs'
 import { createRegistryItemReader, registryEntry, registryIndex, registryItemSchema } from './shadcn-item.mjs'
 
-function writeRegistry(root, preferred, destination) {
+function emitRegistry(root, preferred, write) {
   const index = registryIndex(preferred, 'vibe-favorites')
   const readItem = createRegistryItemReader(root)
+  write('registry.json', JSON.stringify(index))
+  for (const entry of index.items) write(entry.name + '.json', JSON.stringify(readItem(entry)))
+}
+
+function exportRegistry(root, preferred, destination, check) {
+  const report = { destination, components: preferred.length, indexFile: path.join(destination, 'registry.json') }
+  if (check) {
+    const result = checkExportDirectory(destination, ({ write }) => emitRegistry(root, preferred, write))
+    return { ...report, ...result }
+  }
   const parent = path.dirname(destination)
   fs.mkdirSync(parent, { recursive: true })
   const staged = fs.mkdtempSync(path.join(parent, '.vibe-registry-'))
   try {
-    const write = (name, value) => fs.writeFileSync(path.join(staged, name + '.json'), JSON.stringify(value), { flag: 'wx' })
-    write('registry', index)
-    for (const entry of index.items) write(entry.name, readItem(entry))
+    emitRegistry(root, preferred, (file, bytes) => fs.writeFileSync(path.join(staged, file), bytes, { flag: 'wx' }))
     // Give the published directory normal read/traverse permissions for a static server.
     fs.chmodSync(staged, 0o777 & ~process.umask())
     fs.renameSync(staged, destination)
   } finally {
     fs.rmSync(staged, { recursive: true, force: true })
   }
-  return { destination, components: preferred.length, indexFile: path.join(destination, 'registry.json') }
+  return report
 }
 
-export function exportShadcn(root, effects, library, output, { registry = false } = {}) {
+export function exportShadcn(root, effects, library, output, { registry = false, check = false } = {}) {
   const destination = path.resolve(output)
   if (!registry && path.extname(destination) !== '.json') throw new Error('导出文件名需要以 .json 结尾')
-  if (fs.lstatSync(destination, { throwIfNoEntry: false })) throw new Error(`目标路径已存在: ${destination}`)
+  const entry = fs.lstatSync(destination, { throwIfNoEntry: false })
+  if (entry && !check) throw new Error(`目标路径已存在: ${destination}`)
   const { preferred } = selectedProjectAssets(effects, library)
-  if (registry) return writeRegistry(root, preferred, destination)
-  if (!preferred.length) throw new Error('请先使用 vibe-dict favorite <slug> 收藏要导出的组件。')
+  if (registry) return exportRegistry(root, preferred, destination, check)
+  if (!preferred.length) {
+    if (!check) throw new Error('请先使用 vibe-dict favorite <slug> 收藏要导出的组件。')
+    const issues = entry ? [{ file: path.basename(destination), issue: 'unexpected' }] : []
+    return { destination, components: 0, dependencies: [], ok: !issues.length, issues }
+  }
 
   const readItem = createRegistryItemReader(root)
   const files = []
@@ -51,15 +65,26 @@ export function exportShadcn(root, effects, library, output, { registry = false 
     files: [...files, ...notices.values()], docs: docs.join('\n'),
   }
 
+  const bytes = Buffer.from(JSON.stringify(block, null, 2) + '\n')
+  const report = { destination, components: preferred.length, dependencies: block.dependencies }
+  if (check) {
+    const issues = []
+    const file = path.basename(destination)
+    if (!entry) issues.push({ file, issue: 'missing' })
+    else if (!entry.isFile()) issues.push({ file, issue: 'wrong-type' })
+    else if (!fs.readFileSync(destination).equals(bytes)) issues.push({ file, issue: 'different' })
+    return { ...report, ok: !issues.length, issues }
+  }
+
   const directory = path.dirname(destination)
   fs.mkdirSync(directory, { recursive: true })
   const temporary = path.join(directory, '.' + randomUUID() + '.tmp')
   try {
-    fs.writeFileSync(temporary, JSON.stringify(block, null, 2) + '\n', { flag: 'wx' })
+    fs.writeFileSync(temporary, bytes, { flag: 'wx' })
     // Publish complete JSON only if another exporter has not claimed this name.
     fs.linkSync(temporary, destination)
   } finally {
     fs.rmSync(temporary, { force: true })
   }
-  return { destination, components: preferred.length, dependencies: block.dependencies }
+  return report
 }

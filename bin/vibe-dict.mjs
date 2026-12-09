@@ -113,8 +113,8 @@ function printHelp() {
   vibe-dict sync-rules <file> [--check] [--json]  同步 Markdown 或 .cursorrules 中的设计规则段落
   vibe-dict export-skill [output-file] 导出可挂载到任意 Agent 的 SKILL.md 约束文件
   vibe-dict export-kit <dir> [--package] [--shared-media] [--check] [--json] 导出收藏组件、生成本地 npm 包或核对设计包
-  vibe-dict export-shadcn <file.json> [--json] 将收藏组件导出为一个可安装的 shadcn 条目
-  vibe-dict export-shadcn <dir> --registry [--json] 导出可按组件安装的静态 shadcn 注册表
+  vibe-dict export-shadcn <file.json> [--check] [--json] 导出或核对收藏组件的 shadcn 安装文件
+  vibe-dict export-shadcn <dir> --registry [--check] [--json] 导出或核对可按组件安装的静态 shadcn 注册表
   vibe-dict add <id-or-slug> [--out <dir>] [--dry-run] [--force] [--json]
                                        安装组件并列出导入语句和依赖（默认 ./src/components/vibe）
   vibe-dict show <id-or-slug>           查看单个资产详情与 Prompt
@@ -131,6 +131,11 @@ function printHelp() {
   vibe-dict delete <id-or-slug>         删除并拉黑效果（Agent 严禁使用）
   vibe-dict restore <id-or-slug>        从黑名单恢复
 `)
+}
+
+function printExportIssues(issues) {
+  const labels = { missing: '缺失', different: '内容有差异', unexpected: '多余', 'wrong-type': '类型不符' }
+  for (const { file, issue } of issues) console.log(`${labels[issue]} · ${file}`)
 }
 
 function main(args) {
@@ -283,8 +288,7 @@ function main(args) {
     })
     if (hasFlag('--json')) console.log(JSON.stringify(report, null, 2))
     else if (check) {
-      const labels = { missing: '缺失', different: '内容有差异', unexpected: '多余', 'wrong-type': '类型不符' }
-      for (const { file, issue } of report.issues) console.log(`${labels[issue]} · ${file}`)
+      printExportIssues(report.issues)
       console.log(`${report.ok ? '设计包与当前策展一致' : '设计包需要同步'} · ${report.directory}`)
     } else {
       const media = report.mediaFiles === undefined ? '' : `，共享图片 ${report.mediaFiles} 份`
@@ -295,14 +299,18 @@ function main(args) {
   }
   if (cmd === 'export-shadcn') {
     const [, output, ...flags] = args
-    if (!output || output.startsWith('--') || flags.some(flag => !['--registry', '--json'].includes(flag))) {
-      throw new Error('用法: vibe-dict export-shadcn <file.json> [--json] 或 export-shadcn <dir> --registry [--json]')
+    if (!output || output.startsWith('--') || flags.some(flag => !['--registry', '--check', '--json'].includes(flag))) {
+      throw new Error('用法: vibe-dict export-shadcn <file.json> [--check] [--json] 或 export-shadcn <dir> --registry [--check] [--json]')
     }
-    const report = exportShadcn(ROOT, catalog.effects, library, output, { registry: hasFlag('--registry') })
+    const check = hasFlag('--check')
+    const report = exportShadcn(ROOT, catalog.effects, library, output, { registry: hasFlag('--registry'), check })
     if (hasFlag('--json')) console.log(JSON.stringify(report, null, 2))
-    else if (report.indexFile) console.log(`已导出 ${report.components} 个独立组件条目 · 索引: ${report.indexFile}`)
+    else if (check) {
+      printExportIssues(report.issues)
+      console.log(`${report.ok ? 'shadcn 导出与当前策展一致' : 'shadcn 导出需要同步'} · ${report.destination}`)
+    } else if (report.indexFile) console.log(`已导出 ${report.components} 个独立组件条目 · 索引: ${report.indexFile}`)
     else console.log(`已导出 ${report.components} 个收藏组件 → ${report.destination}`)
-    return 0
+    return check && !report.ok ? 1 : 0
   }
   if (cmd === 'audit') {
     const report = auditComponents(ROOT, catalog.effects, library, args.slice(1))

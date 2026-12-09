@@ -1014,11 +1014,20 @@ function checkShadcnExport({ project, nested, run, installedSnippets }) {
   const directory = path.join(project, 'shadcn exports')
   const file = name => path.join(directory, name + '.json')
   const select = (favorites, deleted = []) => fs.writeFileSync(preferences, JSON.stringify({ favorites, deleted }))
-  const exportTo = name => JSON.parse(run('vibe-dict.mjs', ['export-shadcn', file(name), '--json'], undefined, nested, preferences))
+  const exportTo = (name, ...flags) => JSON.parse(run('vibe-dict.mjs', ['export-shadcn', file(name), ...flags, '--json'], undefined, nested, preferences))
   const registryDir = path.join(project, 'team registries')
-  const registry = name => JSON.parse(run('vibe-dict.mjs', [
-    'export-shadcn', path.join(registryDir, name), '--registry', '--json',
+  const registry = (name, ...flags) => JSON.parse(run('vibe-dict.mjs', [
+    'export-shadcn', path.join(registryDir, name), '--registry', ...flags, '--json',
   ], undefined, nested, preferences))
+  function expectDrift(check, issues) {
+    assert.throws(check, error => {
+      assert.equal(error.status, 1)
+      const report = JSON.parse(error.stdout)
+      assert.equal(report.ok, false)
+      assert.deepEqual(report.issues, issues)
+      return true
+    })
+  }
   const fails = (name, message) => assert.throws(() => exportTo(name), error =>
     error.status === 1 && message.test(JSON.parse(error.stdout).error))
 
@@ -1048,6 +1057,8 @@ function checkShadcnExport({ project, nested, run, installedSnippets }) {
   assert.deepEqual(index.items.map(item => item.name), effects.map(asset => asset.slug))
   assert.deepEqual(fs.readdirSync(full.destination).sort(), ['registry.json', ...effects.map(a => a.slug + '.json')].sort())
   const report = exportTo('All')
+  assert.deepEqual(registry('all', '--check'), { ...full, ok: true, issues: [] })
+  assert.deepEqual(exportTo('All', '--check'), { ...report, ok: true, issues: [] })
   const block = readJson(file('All'))
   assert.equal(block.$schema, 'https://ui.shadcn.com/schema/registry-item.json')
   assert.equal(block.type, 'registry:block')
@@ -1089,9 +1100,35 @@ function checkShadcnExport({ project, nested, run, installedSnippets }) {
 
   select([apple], [apple])
   fails('Empty', /favorite/)
+  expectDrift(() => exportTo('Apple', '--check'), [{ file: 'Apple.json', issue: 'unexpected' }])
+  assert.equal(exportTo('Empty', '--check').ok, true)
   const empty = registry('empty')
   assert.deepEqual(readJson(empty.indexFile).items, [])
   assert.deepEqual(fs.readdirSync(empty.destination), ['registry.json'])
+  assert.equal(registry('empty', '--check').ok, true)
+  // The index is current, but yesterday's now-banned item is still directly installable.
+  fs.copyFileSync(empty.indexFile, curated.indexFile)
+  fs.utimesSync(appleFile, 1, 1)
+  expectDrift(() => registry('mixed', '--check'), [{ file: apple + '.json', issue: 'unexpected' }])
+  assert.equal(read(appleFile), curatedApple)
+  assert.equal(fs.statSync(appleFile).mtimeMs, 1000)
+
+  select([apple, 'token-input'])
+  fs.unlinkSync(appleFile)
+  fs.symlinkSync(file('Apple'), appleFile)
+  expectDrift(() => registry('mixed', '--check'), [
+    { file: apple + '.json', issue: 'wrong-type' }, { file: 'registry.json', issue: 'different' },
+    { file: 'token-input.json', issue: 'missing' },
+  ])
+  expectDrift(() => registry('absent/tree', '--check'), [{ file: '.', issue: 'missing' }])
+  assert.equal(fs.existsSync(path.join(registryDir, 'absent')), false)
+  fs.symlinkSync(full.destination, path.join(registryDir, 'linked'))
+  expectDrift(() => registry('linked', '--check'), [{ file: '.', issue: 'wrong-type' }])
+  fs.unlinkSync(path.join(registryDir, 'linked'))
+  expectDrift(() => exportTo('Apple', '--check'), [{ file: 'Apple.json', issue: 'different' }])
+  expectDrift(() => exportTo('absent/Block', '--check'), [{ file: 'Block.json', issue: 'missing' }])
+  assert.equal(read(file('Apple')), original)
+  assert.ok(fs.lstatSync(appleFile).isSymbolicLink())
   select(['unknown-future-slug'])
   fails('Unknown', /doctor/)
   assert.throws(() => registry('unknown'), error => error.status === 1 && /doctor/.test(JSON.parse(error.stdout).error))
@@ -1102,12 +1139,14 @@ function checkShadcnExport({ project, nested, run, installedSnippets }) {
     fs.writeFileSync(snippetFile, '{}')
     fails('Incomplete', /token-input/)
     assert.throws(() => registry('incomplete'), error => error.status === 1 && /token-input/.test(JSON.parse(error.stdout).error))
+    assert.throws(() => registry('mixed', '--check'), error => error.status === 1 && /token-input/.test(JSON.parse(error.stdout).error))
   } finally {
     fs.writeFileSync(snippetFile, saved)
   }
   assert.deepEqual(fs.readdirSync(directory).sort(), ['All.json', 'Apple.json'])
   assert.deepEqual(fs.readdirSync(registryDir).sort(), ['all', 'empty', 'mixed'])
   console.log(`Verified ${effects.length} individual shadcn registry exports, mixed bans, empty selection and failed export cleanup.`)
+  console.log('Offline shadcn checks verified full block and registry bytes and detected a banned item behind an up-to-date index.')
   console.log(`Offline shadcn block matched ${effects.length} TSX files, ${dependencies.size} dependency ranges and ${notices.length} distinct notices.`)
 }
 

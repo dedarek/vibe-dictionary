@@ -142,3 +142,6 @@ All 404 snippets, offline CLI/MCP, TypeScript, production and Pages checks passe
 Iteration 49 — `vibe-dict audit --package-json <file>` reports missing package declarations with their catalog version ranges and the installed components that require them.
 A project containing all 404 components and declaring React and Tailwind CSS was missing 10 packages across 277 components. Declaring all 12 packages made the audit exit 0.
 All 404 snippets, offline CLI/MCP, TypeScript, production and Pages checks passed. Stats: 404 allowed, 0 favorites, 0 banned.
+Iteration 50 — `vibe-dict export-shadcn --check` verifies a local block or static registry against current project favorites before publication.
+Both formats matched byte-for-byte with all 404 favorites. After a ban, the check identified the leftover Apple Control Center item even with an up-to-date index.
+All 404 snippets, offline CLI/MCP, TypeScript, production and Pages checks passed. Stats: 404 allowed, 0 favorites, 0 banned.
