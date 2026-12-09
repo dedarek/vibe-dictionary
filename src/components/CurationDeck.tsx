@@ -34,6 +34,7 @@ export const CurationDeck: React.FC<CurationDeckProps> = ({
   useEffect(() => {
     if (!current) return
     const onKey = (e: KeyboardEvent) => {
+      if ((e.target as Element)?.closest?.('dialog[open]')) return
       const tag = (e.target as HTMLElement)?.tagName
       if (tag === 'INPUT' || tag === 'TEXTAREA') return
       if (e.key === 'ArrowRight') {

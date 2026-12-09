@@ -88,7 +88,7 @@ export function useCuration() {
   }, [library])
 
   return {
-    library: library ?? empty, ready: library !== null && !saving, save, error,
+    library: library ?? empty, loaded: library !== null, ready: library !== null && !saving, save, error,
     dismissError: () => setError(''),
     retryLoad: library === null ? () => setAttempt(value => value + 1) : undefined,
   }

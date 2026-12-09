@@ -170,6 +170,20 @@ async function checkStages(temp) {
   })
   try {
     await checkBoardStyleStates(vite, temp)
+    const { assetHref, parseAssetRoute } = await vite.ssrLoadModule('/src/data/useAssetRoute.ts')
+    const { EffectCard } = await vite.ssrLoadModule('/src/components/EffectCard.tsx')
+    for (const effect of effects) {
+      const { slug } = effect
+      const card = renderToStaticMarkup(React.createElement(EffectCard, { effect }))
+      assert.ok(card.includes('href="' + assetHref(slug) + '"'), `Missing preview link on ${slug}`)
+      for (const view of ['Preview', 'Code']) {
+        const link = new URL(assetHref(slug, view), 'https://example.test/vibe-dictionary/?ref=gallery')
+        assert.equal(link.pathname + link.search, '/vibe-dictionary/?ref=gallery')
+        assert.deepEqual(parseAssetRoute(link.hash), { slug, view })
+      }
+    }
+    assert.equal(parseAssetRoute('#section'), null)
+    assert.equal(parseAssetRoute('#/asset/invalid/extra').slug, '')
     const { BIGTECH_AUTHENTIC_EFFECTS } = await vite.ssrLoadModule('/src/data/bigTechAuthenticPack.ts')
     const cases = new Map(effects.filter(asset => asset.category === 'big-tech-authentic').map(asset => [asset.slug, asset]))
     for (const asset of BIGTECH_AUTHENTIC_EFFECTS) {

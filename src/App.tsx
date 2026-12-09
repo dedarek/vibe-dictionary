@@ -1,7 +1,7 @@
 import { useState, useMemo, useEffect, useCallback } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import {
-  Search, Sparkles, Command, X, Copy, Check, Star, RotateCcw,
+  Search, Sparkles, Command, X, Check, Star, RotateCcw,
   Menu, ChevronDown, LayoutGrid, Layers, Ban, Sun, Moon, SlidersHorizontal
 } from 'lucide-react'
 import { CATEGORIES, EFFECTS, matchQuery, type EffectItem } from './data/effects'
@@ -10,7 +10,8 @@ import { EffectCard } from './components/EffectCard'
 import { CurationDeck } from './components/CurationDeck'
 import { GlobalCommandPalette } from './components/GlobalCommandPalette'
 import { PresetSwitcherModal } from './components/PresetSwitcherModal'
-import { PreviewViewport } from './components/PreviewViewport'
+import { AssetDialog } from './components/AssetDialog'
+import { useAssetRoute } from './data/useAssetRoute'
 import { useCuration } from './data/useCuration'
 
 type FilterKey =
@@ -100,7 +101,10 @@ function matchesFilter(e: EffectItem, key: FilterKey): boolean {
 }
 
 export function App() {
-  const [selectedFilter, setSelectedFilter] = useState<FilterKey>('brand:apple')
+  const { route, open, selectView, close } = useAssetRoute()
+  const hasAssetRoute = route !== null
+  const linkedEffect = route && EFFECTS.find(effect => effect.slug === route.slug)
+  const [selectedFilter, setSelectedFilter] = useState<FilterKey>(linkedEffect ? 'all' : 'brand:apple')
   const [activeTag, setActiveTag] = useState<string | null>(null)
   const [viewMode, setViewMode] = useState<'grid' | 'deck'>('grid')
   const [darkMode, setDarkMode] = useState(false)
@@ -110,15 +114,14 @@ export function App() {
     packs: true,
     ux: false,
   })
-  const [searchQuery, setSearchQuery] = useState('')
+  const [searchQuery, setSearchQuery] = useState(linkedEffect ? '#' + linkedEffect.id : '')
   const [paletteOpen, setPaletteOpen] = useState(false)
   const [presetModalOpen, setPresetModalOpen] = useState(false)
   const [mobileNavOpen, setMobileNavOpen] = useState(false)
   const [highlightedId, setHighlightedId] = useState<number | null>(null)
-  const [expandedEffect, setExpandedEffect] = useState<EffectItem | null>(null)
   const [toast, setToast] = useState<{ text: string; undoId?: number } | null>(null)
 
-  const { library, ready: preferencesReady, save, error: curationError, retryLoad, dismissError } = useCuration()
+  const { library, ready: preferencesReady, loaded: preferencesLoaded, save, error: curationError, retryLoad, dismissError } = useCuration()
   const { favorites, deleted } = library
 
   useEffect(() => {
@@ -168,11 +171,10 @@ export function App() {
   const handleDelete = useCallback(
     async (effect: EffectItem) => {
       if (!await save({ type: 'asset', id: effect.id, from: favoriteIds.has(effect.id) ? 'favorite' : 'allowed', to: 'deleted' })) return
-      if (expandedEffect?.id === effect.id) setExpandedEffect(null)
       setToast({ text: `已移除并拉黑「${effect.name}」`, undoId: effect.id })
       setTimeout(() => setToast(null), 4000)
     },
-    [expandedEffect, favoriteIds, save]
+    [favoriteIds, save]
   )
 
   const handleUndoDelete = useCallback(
@@ -184,18 +186,18 @@ export function App() {
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
+      if (hasAssetRoute) return
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault()
         setPaletteOpen((prev) => !prev)
       }
       if (e.key === 'Escape') {
-        if (expandedEffect) setExpandedEffect(null)
         if (mobileNavOpen) setMobileNavOpen(false)
       }
     }
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
-  }, [expandedEffect, mobileNavOpen])
+  }, [hasAssetRoute, mobileNavOpen])
 
   const handleCopy = useCallback((text: string, label: string) => {
     navigator.clipboard?.writeText(text).catch(() => {})
@@ -237,10 +239,11 @@ export function App() {
   )
 
   const sectionBaseEffects = useMemo(() => {
+    if (hasAssetRoute && !preferencesLoaded) return []
     if (selectedFilter === 'banned') return bannedEffects
     if (selectedFilter === 'favorites') return allowedEffects.filter((e) => favoriteIds.has(e.id))
     return allowedEffects.filter((e) => matchesFilter(e, selectedFilter))
-  }, [allowedEffects, bannedEffects, favoriteIds, selectedFilter])
+  }, [allowedEffects, bannedEffects, favoriteIds, selectedFilter, hasAssetRoute, preferencesLoaded])
 
   const availableTags = useMemo(() => {
     const counts = new Map<string, number>()
@@ -740,7 +743,7 @@ export function App() {
                         onToggleFavorite={handleToggleFavorite}
                         onDelete={handleDelete}
                         onCopy={handleCopy}
-                        onExpand={setExpandedEffect}
+                        onExpand={open}
                       />
                     ))}
                   </div>
@@ -770,62 +773,12 @@ export function App() {
         onResetCuration={handleResetCuration}
       />
 
-      {/* Expanded Focus Modal */}
-      <AnimatePresence>
-        {expandedEffect && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setExpandedEffect(null)}
-            className="fixed inset-0 z-50 bg-black/50 dark:bg-black/80 backdrop-blur-sm flex items-center justify-center p-4"
-          >
-            <motion.div
-              initial={{ scale: 0.94, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.94, opacity: 0 }}
-              onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-[1026px] max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-2xl bg-white dark:bg-[#111114] border border-zinc-200 dark:border-white/15 shadow-2xl"
-            >
-              <div className="px-4 py-3 border-b border-zinc-200 dark:border-white/10 flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                  <span className="text-xs font-mono text-zinc-400">
-                    #{String(expandedEffect.id).padStart(3, '0')}
-                  </span>
-                  <h3 className="text-base font-bold text-zinc-900 dark:text-white">{expandedEffect.name}</h3>
-                </div>
-                <button
-                  onClick={() => setExpandedEffect(null)}
-                  className="p-1 rounded-lg hover:bg-zinc-100 dark:hover:bg-white/10 text-zinc-500 hover:text-zinc-900 dark:hover:text-white cursor-pointer"
-                >
-                  <X className="w-4 h-4" />
-                </button>
-              </div>
-              <PreviewViewport key={expandedEffect.slug} effect={expandedEffect} onClose={() => setExpandedEffect(null)} />
-              <div className="p-4 space-y-3">
-                <p className="text-sm text-zinc-600 dark:text-zinc-300">{expandedEffect.description}</p>
-                <div className="p-3 rounded-xl bg-zinc-50 dark:bg-black/40 border border-zinc-200 dark:border-white/10 flex items-start justify-between gap-3">
-                  <code className="text-xs text-zinc-700 dark:text-zinc-200 leading-relaxed">
-                    {expandedEffect.vibePrompt}
-                  </code>
-                  <button
-                    onClick={() =>
-                      handleCopy(
-                        `${expandedEffect.name} (${expandedEffect.description}): ${expandedEffect.vibePrompt}`,
-                        expandedEffect.name
-                      )
-                    }
-                    className="shrink-0 flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 dark:bg-zinc-100 dark:hover:bg-white text-white dark:text-zinc-950 text-xs font-semibold cursor-pointer"
-                  >
-                    <Copy className="w-3.5 h-3.5" />
-                    复制
-                  </button>
-                </div>
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {route && preferencesLoaded && (
+        <AssetDialog key={route.slug}
+          effect={linkedEffect && !deletedIds.has(linkedEffect.id) ? linkedEffect : undefined}
+          unavailable={linkedEffect ? '此组件已在当前项目中拉黑。' : '未找到该组件。'}
+          view={route.view} onSelectView={selectView} onClose={close} />
+      )}
 
       {curationError && (
         <div role="alert" className="fixed inset-x-4 bottom-5 z-50 mx-auto flex max-w-lg items-center gap-3 rounded-xl border border-red-200 bg-white px-4 py-3 text-sm text-red-800 shadow-lg dark:border-red-900 dark:bg-zinc-900 dark:text-red-200">

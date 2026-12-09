@@ -15,6 +15,8 @@ npm run dev -- --port 5174
 
 从侧栏进入 Apple，放大 macOS Control Center 并拖动滑块。选择「桌面」可预览 1024 px 宽的布局，窄屏上可横向滚动。「手机」随可用空间缩小，最宽 390 px。切换宽度或从 Code 返回时会保留滑块的位置。在同一张卡片的 Code 标签页可以复制独立 TSX、CLI 安装命令或设计提示词。Code 面板会列出组件依赖。
 
+复制地址栏即可分享当前组件的预览或 Code 标签。卡片的放大入口支持右键复制链接和在新标签页打开。从画廊进入后，按浏览器后退会回到原来的筛选结果。接收方的项目黑名单仍然生效。[本地控制中心预览](http://localhost:5174/#/asset/case-apple-control-center) · [直接查看源码](http://localhost:5174/#/asset/case-apple-control-center/code)
+
 ## 为项目设定偏好
 
 在「预设」中选择 Apple、OpenAI、Google、AWS 或 Linear / Vercel 作为起点。应用预设会替换当前收藏和黑名单。需要保留原有选择时，先导出 `vibe-library.json`。

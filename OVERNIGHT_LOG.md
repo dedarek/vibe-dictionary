@@ -76,3 +76,6 @@ Snippet regeneration, standalone TSX, offline Vibe CLI/MCP, TypeScript, build, P
 Iteration 27 — Added desktop (1024 px) and mobile (up to 390 px) viewports to expanded previews. Each demo runs in its own browser document with the gallery theme.
 Apple Control Center retained its Focus setting across resizing and a Code round trip. Desktop light, mobile dark, nested Select dismissal and keyboard focus return passed in Chromium.
 All 389 snippets matched regeneration. Registry, standalone TSX, offline CLI/MCP, TypeScript, production and Pages builds passed. Stats: 389 allowed, 0 favorites, 0 banned.
+Iteration 28 — All 389 gallery cards now have shareable Preview and Code links. Back restores the previous filters and keyboard focus.
+Apple Control Center passed desktop light and mobile dark checks. On the Pages build, its Code link fetched one snippet, and a project ban prevented both the source fetch and the preview.
+All 778 routes, snippet regeneration, standalone TSX, offline CLI/MCP, TypeScript, production and Pages builds passed. Stats: 389 allowed, 0 favorites, 0 banned.

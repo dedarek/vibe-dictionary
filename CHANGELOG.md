@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Gallery cards link to shareable Preview and Code tabs. Direct links respect local bans, and browser Back returns to the filtered gallery.
+
 - Expanded gallery previews support desktop and mobile browser widths and retain interaction state across width and Code tab changes.
 
 - Vite and the Pages build serve a shadcn registry at `r/registry.json`. Each item installs the standalone TSX under the project’s components alias with its dependencies and license notices.

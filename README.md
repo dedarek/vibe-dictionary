@@ -19,6 +19,8 @@ Open the local URL printed by Vite. The development gallery uses the same projec
 
 Expand a card and use **桌面** or **手机** to test its responsive layout. Desktop uses a 1024 px viewport and scrolls horizontally on smaller screens. Mobile fits up to 390 px. Switching widths or visiting Code preserves the live demo state.
 
+Copy the address bar to share the current Preview or Code tab. You can also right-click a card’s expand link to copy it or open it in another tab. Back returns to your filters. Shared links use the recipient’s project bans. [Try the local Control Center preview](http://localhost:5174/#/asset/case-apple-control-center) · [Open its source](http://localhost:5174/#/asset/case-apple-control-center/code)
+
 Three studies to try from the brand sidebar:
 
 - **Figma Auto Layout Inspector** — switch the frame to vertical flow and change the gap between its children. [Figma auto layout guide](https://help.figma.com/hc/en-us/articles/360040451373-Guide-to-auto-layout-in-Figma)

@@ -1,17 +1,14 @@
-import React, { useId, useLayoutEffect, useRef, useState } from 'react'
-import { createPortal } from 'react-dom'
-import { PreviewViewport } from './PreviewViewport'
-import { Copy, Check, Maximize2, Star, Trash2, X } from 'lucide-react'
+import React, { useState } from 'react'
+import { Copy, Check, Maximize2, Star, Trash2 } from 'lucide-react'
 import type { EffectItem } from '../data/effects'
+import { assetHref } from '../data/useAssetRoute'
 import { EffectDemoStage } from '../demos/DemoRegistry'
-import { CodePreviewPanel } from './CodePreviewPanel'
 
 const REAL_SOURCE_IDS = new Set([
   71, 73,
   ...Array.from({ length: 49 }, (_, i) => 150 + i),
   199, 200, 209, 211, 212, 213, 214, 215, 216, 217, 235,
 ])
-const VIEWS = ['Preview', 'Code'] as const
 
 interface EffectCardProps {
   effect: EffectItem
@@ -23,7 +20,7 @@ interface EffectCardProps {
   onToggleFavorite: (id: number) => void
   onDelete: (effect: EffectItem) => void
   onCopy: (text: string, label: string) => void
-  onExpand: (effect: EffectItem) => void
+  onExpand: (slug: string) => void
 }
 
 export const EffectCard: React.FC<EffectCardProps> = React.memo(
@@ -40,24 +37,6 @@ export const EffectCard: React.FC<EffectCardProps> = React.memo(
     onExpand,
   }) => {
     const [copied, setCopied] = useState(false)
-    const [isExpanded, setIsExpanded] = useState(false)
-    const [view, setView] = useState<(typeof VIEWS)[number]>('Preview')
-    const dialog = useRef<HTMLDialogElement>(null)
-    const titleId = useId()
-
-    useLayoutEffect(() => {
-      if (isExpanded && dialog.current && !dialog.current.open) dialog.current.showModal()
-    }, [isExpanded])
-
-    const handleExpand = () => {
-      if (typeof HTMLDialogElement === 'undefined' || !HTMLDialogElement.prototype.showModal) {
-        onExpand(effect)
-        return
-      }
-      setView('Preview')
-      setIsExpanded(true)
-    }
-
     const [primaryTitle, chineseTitle] = effect.name.includes(' · ')
       ? effect.name.split(' · ')
       : [effect.name, null]
@@ -104,71 +83,21 @@ export const EffectCard: React.FC<EffectCardProps> = React.memo(
           <EffectDemoStage effectId={effect.id} dynamicHeight={!needsFixedStage} />
 
           {/* Expand button */}
-          <button
-            onClick={handleExpand}
+          <a
+            href={assetHref(effect.slug)}
+            aria-haspopup="dialog"
+            onClick={event => {
+              if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey || event.button !== 0) return
+              event.preventDefault()
+              onExpand(effect.slug)
+            }}
             title="放大专注体验"
             aria-label={`放大查看 ${effect.name}`}
             className="absolute top-2.5 right-2.5 z-20 p-1.5 rounded-lg bg-white/85 dark:bg-black/65 hover:bg-white dark:hover:bg-black/90 backdrop-blur-md border border-zinc-200 dark:border-white/10 text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white pointer-fine:opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition-opacity cursor-pointer shadow-2xs"
           >
             <Maximize2 className="w-3.5 h-3.5" />
-          </button>
+          </a>
         </div>
-        {isExpanded && createPortal(
-          <dialog
-            ref={dialog}
-            aria-labelledby={titleId}
-            onClose={() => setIsExpanded(false)}
-            onClick={(event) => { if (event.target === event.currentTarget) event.currentTarget.close() }}
-            className="m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-[1026px] overflow-visible rounded-2xl border border-zinc-200 bg-white text-zinc-900 shadow-2xl backdrop:bg-black/50 backdrop:backdrop-blur-sm [.dark_&]:border-white/15 [.dark_&]:bg-[#111114] [.dark_&]:text-zinc-100 [.dark_&]:backdrop:bg-black/80"
-          >
-            <div className="max-h-[calc(100dvh-2rem)] overflow-auto rounded-[inherit]">
-              <header className="sticky top-0 z-30 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 border-b border-zinc-200 bg-white px-4 py-2 sm:grid-cols-[minmax(0,1fr)_auto_auto] [.dark_&]:border-white/10 [.dark_&]:bg-[#111114]">
-                <h3 id={titleId} className="text-sm font-semibold">{effect.name}</h3>
-                <div aria-label="Effect view" role="group" className="col-span-2 row-start-2 flex w-fit gap-0.5 rounded-lg bg-zinc-100 p-0.5 sm:col-span-1 sm:col-start-2 sm:row-start-1 [.dark_&]:bg-white/10">
-                  {VIEWS.map((item) => (
-                    <button
-                      key={item}
-                      type="button"
-                      aria-pressed={view === item}
-                      onClick={() => setView(item)}
-                      className="min-h-10 rounded-md px-3 text-xs font-semibold text-zinc-600 hover:text-zinc-900 aria-pressed:bg-white aria-pressed:text-zinc-950 aria-pressed:shadow-xs cursor-pointer focus-visible:outline-2 focus-visible:outline-zinc-500 [.dark_&]:text-zinc-400 [.dark_&]:hover:text-white [.dark_&]:aria-pressed:bg-zinc-700 [.dark_&]:aria-pressed:text-white"
-                    >
-                      {item}
-                    </button>
-                  ))}
-                </div>
-                <button
-                  type="button"
-                  aria-label="Close effect"
-                  onClick={() => dialog.current?.close()}
-                  className="col-start-2 row-start-1 inline-flex size-11 items-center justify-center rounded-lg text-zinc-500 hover:bg-zinc-100 hover:text-zinc-900 cursor-pointer focus-visible:outline-2 focus-visible:outline-zinc-500 sm:col-start-3 [.dark_&]:hover:bg-white/10 [.dark_&]:hover:text-white"
-                >
-                  <X aria-hidden className="size-4" />
-                </button>
-              </header>
-              <div hidden={view !== 'Preview'}>
-                <PreviewViewport effect={effect} onClose={() => dialog.current?.close()} />
-                <div className="space-y-3 p-4">
-                  <p className="text-sm text-zinc-600 [.dark_&]:text-zinc-300">{effect.description}</p>
-                  <div className="flex items-start justify-between gap-3 rounded-xl border border-zinc-200 bg-zinc-50 p-3 [.dark_&]:border-white/10 [.dark_&]:bg-black/40">
-                    <code className="min-w-0 text-xs leading-relaxed text-zinc-700 [.dark_&]:text-zinc-200">{effect.vibePrompt}</code>
-                    <button
-                      type="button"
-                      onClick={handleCopy}
-                      className="flex shrink-0 items-center gap-1 rounded-lg bg-zinc-900 px-2.5 py-1.5 text-xs font-semibold text-white hover:bg-zinc-800 cursor-pointer [.dark_&]:bg-zinc-100 [.dark_&]:text-zinc-950 [.dark_&]:hover:bg-white"
-                    >
-                      {copied ? <Check aria-hidden className="size-3.5" /> : <Copy aria-hidden className="size-3.5" />}
-                      {copied ? '已复制' : '复制'}
-                    </button>
-                  </div>
-                </div>
-              </div>
-              {view === 'Code' && <CodePreviewPanel key={effect.slug} effect={effect} />}
-            </div>
-          </dialog>,
-          document.body,
-        )}
-
         {/* Metadata, Clickable Tags & Curation Footer */}
         <div className="p-4 flex-1 flex flex-col justify-between gap-3">
           <div>
