@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- CLI `prompt --compact`, MCP `get_design_system_prompt` with `{"format":"compact"}`, and gallery rule exports share the same Markdown. Generated agent skills now request this shorter prompt.
+
 - Search across catalog fields with multiple terms or jump to an exact ID such as `#403` in the gallery, command palette, CLI and MCP.
 
 - MCP `get_asset_code` supports UTF-8 source pages for large snippets. Pass `pageBytes` to start and `cursor` to resume. Cursors detect source changes between reads.

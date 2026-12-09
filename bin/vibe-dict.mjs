@@ -4,6 +4,7 @@ import { addComponent } from './add-component.mjs'
 import { queryAssets } from './catalog-query.mjs'
 import { createCatalogSearch } from './catalog-search.mjs'
 import { createCurationStore } from './curation.mjs'
+import { compactRules, selectedAssets } from './curation-rules.mjs'
 import { diagnose } from './doctor.mjs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -99,7 +100,7 @@ function printHelp() {
 用法:
   vibe-dict init                       在当前项目创建 vibe-library.json（保留已有偏好）
   vibe-dict list [--favorites] [--brand <name>] [--tag <tag>] [--category <id>] [--search <q>] [--offset <n>] [--limit <n>] [--json]
-  vibe-dict prompt [--favorites]        输出给 AI 读取的「★ 喜爱 / ✓ 允许 / ✕ 严禁」规范
+  vibe-dict prompt [--favorites | --compact]   输出设计规范，--compact 与画廊导出的规则一致
   vibe-dict export-skill [output-file] 导出可挂载到任意 Agent 的 SKILL.md 约束文件
   vibe-dict add <id-or-slug> [--out <dir>] [--dry-run] [--force] [--json]
                                        安装组件并列出导入语句和依赖（默认 ./src/components/vibe）
@@ -179,6 +180,10 @@ function main(args) {
 
   const library = store.read()
   const { data, favorites: favSet, deleted: delSet, preferencesFile } = library
+  if (cmd === 'prompt' && hasFlag('--compact')) {
+    process.stdout.write(compactRules(selectedAssets(catalog.effects, favSet, delSet)))
+    return 0
+  }
   const allowedEffects = catalog.effects.filter((e) => !delSet.has(e.id))
   const bannedEffects = catalog.effects.filter((e) => delSet.has(e.id))
 
@@ -290,9 +295,9 @@ description: Enforce the user's curated Personal Design System from vibe-dict wh
 
 Before writing any frontend/UI code, you MUST query the user's curated design library:
 
-1. Run \`vibe-dict prompt\` in your shell to inspect:
+1. Run \`vibe-dict prompt --compact\` in your shell to inspect:
    - **★ Favorites**: Prioritize these visual styles, motion patterns, UX principles, and components first.
-   - **✓ Allowed**: Permitted building blocks.
+   - **✓ Allowed**: Other catalog assets are permitted by default. Search them with \`vibe-dict list --search "<terms>"\`.
    - **✕ Banned / NEVER USE**: Strictly forbidden effects and patterns. Never generate or suggest them.
 2. When you need a curated UI component's real source code (especially BoardUI-backed components), run:
    \`\`\`bash

@@ -4,6 +4,7 @@ import { createHash } from 'node:crypto'
 import { assetStatus, queryAssets } from './catalog-query.mjs'
 import { createCatalogSearch } from './catalog-search.mjs'
 import { createCurationStore } from './curation.mjs'
+import { compactRules, selectedAssets } from './curation-rules.mjs'
 import fs from 'node:fs'
 import path from 'node:path'
 import { createInterface } from 'node:readline'
@@ -34,8 +35,11 @@ function findAssets(filters) {
   return queryAssets(effects, library, filters, matchQuery).map((asset) => assetSummary(asset, library))
 }
 
-function designSystemPrompt() {
+function designSystemPrompt({ format = 'full' }) {
   const library = libraryStore.read()
+  if (format === 'compact') {
+    return compactRules(selectedAssets(effects, library.favorites, library.deleted))
+  }
   const favorites = []
   const allowed = []
   const banned = []
@@ -178,8 +182,10 @@ const tools = [
   },
   {
     name: 'get_design_system_prompt',
-    description: 'Return Markdown design rules from current curation: Favorites to prefer, other Allowed assets, and Banned assets marked NEVER USE.',
-    inputSchema: inputSchema(),
+    description: 'Return Markdown design rules from current curation. Use compact for favorite specs, bans and a default allowance. Full also lists every remaining asset.',
+    inputSchema: inputSchema({
+      format: { type: 'string', enum: ['full', 'compact'], description: 'Defaults to full. Compact matches the gallery rule exports.' },
+    }),
     handler: designSystemPrompt,
   },
   {

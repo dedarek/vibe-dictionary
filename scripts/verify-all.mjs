@@ -109,6 +109,7 @@ async function checkStages(temp) {
         `Invalid demo export: #${id} ${slug}`)
       assert.equal(entry.current, component, `Missing cached demo: ${slug}`)
     }
+    return rules
   } finally {
     await vite.close()
   }
@@ -231,7 +232,7 @@ function checkSourcePages(mcp, installedSnippets) {
   console.log(`MCP reconstructed ${slug} (${Buffer.byteLength(snippet.code)} bytes in ${count} pages) and preserved UTF-8 boundaries.`)
 }
 
-function checkTools(temp) {
+function checkTools(temp, galleryRules) {
   const project = path.join(temp, 'consumer project')
   const nested = path.join(project, 'src', 'nested')
   fs.mkdirSync(nested, { recursive: true })
@@ -271,6 +272,28 @@ function checkTools(temp) {
   assert.equal(stats.allowed, effects.length)
   assert.equal(stats.favorites, 0)
   assert.equal(stats.preferencesFile, projectFile)
+
+  const full = cli('prompt')
+  const compact = cli('prompt', '--compact')
+  const prompt = args => {
+    const response = mcp('get_design_system_prompt', args)
+    assert.ok(!response.isError, response.content[0].text)
+    return response.content[0].text
+  }
+  assert.equal(prompt({ format: 'compact' }), compact)
+  assert.equal(prompt({ format: 'full' }), prompt({}))
+  assert.ok(full.includes(effects.at(-1).slug) && prompt({}).includes(effects.at(-1).slug))
+  assert.equal(mcp('get_design_system_prompt', { format: 'typo' }).isError, true)
+  assert.match(cli('export-skill'), /vibe-dict prompt --compact/)
+  const [preferred, banned] = effects
+  const projectRules = JSON.stringify({ favorites: [banned.slug, preferred.id], deleted: [banned.id] })
+  const emptyLibrary = read(projectFile)
+  fs.writeFileSync(projectFile, projectRules)
+  assert.equal(cli('prompt', '--compact'), galleryRules)
+  assert.equal(prompt({ format: 'compact' }), galleryRules)
+  assert.equal(read(projectFile), projectRules)
+  fs.writeFileSync(projectFile, emptyLibrary)
+  console.log(`Gallery, installed CLI and MCP compact rules match. Empty curation: ${Buffer.byteLength(compact)} compact vs ${Buffer.byteLength(full)} full CLI bytes.`)
 
   const cliList = (...args) => JSON.parse(cli('list', '--json', ...args))
   const mcpRows = (name, args) => {
@@ -465,13 +488,13 @@ checkSourceImages(path.join(root, 'public'))
 const temp = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'vibe-verify-')))
 try {
   await checkGalleryPreferences(root, temp, effects)
-  await checkStages(temp)
+  const galleryRules = await checkStages(temp)
   console.log(`Gallery registry covers all ${effects.length} catalog assets.`)
   const exportsDir = path.join(temp, 'exports')
   fs.mkdirSync(exportsDir)
   checkExports(exportsDir)
   console.log(`All ${effects.length} standalone TSX exports passed type and image checks.`)
-  checkTools(temp)
+  checkTools(temp, galleryRules)
   console.log('CLI and MCP passed source parity, project isolation, and curation write checks.')
 } finally {
   fs.rmSync(temp, { recursive: true, force: true })

@@ -39,9 +39,12 @@ vibe-dict list --brand apple --limit 5 --json
 vibe-dict show case-apple-control-center
 vibe-dict favorite case-apple-control-center
 vibe-dict prompt --favorites
+vibe-dict prompt --compact
 vibe-dict add case-apple-control-center --out ./src/components/vibe
 vibe-dict stats
 ```
+
+`vibe-dict prompt --compact` 输出与画廊导出的 `AGENTS.md`、`CLAUDE.md` 和解压后的 `.cursorrules` 相同的正文。每个收藏项附带完整实现提示词，黑名单逐项列出，其余资产由一条规则统一允许。MCP 的 `get_design_system_prompt` 传入 `{"format":"compact"}` 可读取同一份规则。`export-skill` 生成的技能会在使用时读取当前精简规则。需要查看完整清单时，运行 `vibe-dict prompt`。
 
 用 `vibe-dict list --search "苹果 滑块"` 可组合品牌和标签，输入 `"#403"` 可按编号精确查找。多个词可以分别出现在名称、描述、交互提示或其他目录字段中。画廊搜索限定在当前分组，「跳转」搜索全部可用资产，MCP 的 `search_assets` 也使用同一套匹配规则。
 
