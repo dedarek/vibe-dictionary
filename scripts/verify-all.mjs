@@ -243,10 +243,39 @@ function checkTools(temp) {
   }
   assert.equal(mcp('list_assets', { offset: -1 }).isError, true)
   assert.equal(mcp('search_assets', { query: slug, limit: 0 }).isError, true)
-  cli('add', slug, '--out', 'export')
-  const [exportFile] = fs.readdirSync(path.join(nested, 'export'))
-  const code = readJson(path.join(snippetsDir, fixture)).code
-  assert.ok(read(path.join(nested, 'export', exportFile)) === code, `CLI source mismatch: ${slug}`)
+  const snippet = readJson(path.join(snippetsDir, fixture))
+  const code = snippet.code
+  const outputDir = path.join(nested, 'export')
+  const dest = path.join(outputDir, 'CaseAppleControlCenter.tsx')
+  const add = (...args) => JSON.parse(cli('add', slug, '--out', outputDir, '--json', ...args))
+  const plan = add('--dry-run')
+  assert.deepEqual(plan, {
+    slug, dryRun: true, destination: dest, action: 'create', componentName: snippet.componentName,
+    importStatement: "import { AppleControlCenter } from './CaseAppleControlCenter'", dependencies: snippet.dependencies,
+  })
+  assert.ok(!fs.existsSync(outputDir), 'Preview created a directory')
+  assert.deepEqual(add(), { ...plan, dryRun: false })
+  assert.equal(read(dest), code)
+  fs.utimesSync(dest, 1, 1)
+  assert.equal(add('--force').action, 'skip')
+  assert.equal(fs.statSync(dest).mtimeMs, 1000, 'Identical source was rewritten')
+  fs.writeFileSync(dest, '// local edits')
+  for (const flags of [[], ['--dry-run']]) {
+    assert.throws(() => add(...flags), error => error.status === 1 && JSON.parse(error.stdout).action === 'conflict')
+    assert.equal(read(dest), '// local edits')
+  }
+  assert.equal(add('--force', '--dry-run').action, 'replace')
+  assert.equal(read(dest), '// local edits')
+  assert.equal(add('--force').action, 'replace')
+  assert.equal(read(dest), code)
+  assert.deepEqual(fs.readdirSync(outputDir), [path.basename(dest)])
+  fs.unlinkSync(dest)
+  fs.symlinkSync(projectFile, dest)
+  const beforeLink = read(projectFile)
+  assert.throws(() => add('--force'), error => error.status === 1 && /普通文件/.test(JSON.parse(error.stdout).error))
+  assert.equal(read(projectFile), beforeLink)
+  assert.ok(fs.lstatSync(dest).isSymbolicLink())
+  console.log('Installed CLI passed component preview, import, repeat install, conflict and explicit replacement checks.')
 
   const messages = [
     { id: 1, method: 'initialize', params: { protocolVersion: '2025-03-26', capabilities: {}, clientInfo: { name: 'verify', version: '1' } } },
@@ -277,7 +306,7 @@ function checkTools(temp) {
   assert.deepEqual(cliList('--search', slug), [])
   assert.equal(mcpRows('search_assets', { query: slug })[0].status, 'deleted')
   assert.deepEqual(ids(mcpRows('list_assets', { status: 'allowed' })), ids(effects.filter((asset) => asset.id !== id)))
-  assert.throws(() => cli('add', slug, '--out', 'blocked'), /已被用户拉黑/)
+  assert.throws(() => cli('add', slug, '--out', 'blocked', '--force'), /已被用户拉黑/)
   assert.ok(!fs.existsSync(path.join(nested, 'blocked')))
   cli('restore', slug)
   assert.equal(JSON.parse(mcp('get_asset_code', { slug }).content[0].text).status, 'allowed')

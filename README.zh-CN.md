@@ -31,7 +31,7 @@ npx vibe-dict init
 npx vibe-dict doctor
 ```
 
-压缩包内含 CLI、MCP、资产目录、独立 TSX 源码包和许可文件。两个工具仅依赖 Node.js。将 TSX 接入应用时，在画廊的 Code 标签或 MCP 返回值中查看该组件的依赖。离线安装后，以 `npx vibe-dict` 运行下面的命令。
+压缩包内含 CLI、MCP、资产目录、独立 TSX 源码包和许可文件。两个工具仅依赖 Node.js。CLI 安装结果、画廊 Code 标签和 MCP 返回值都会列出组件依赖。离线安装后，以 `npx vibe-dict` 运行下面的命令。
 
 ```sh
 vibe-dict init
@@ -42,6 +42,10 @@ vibe-dict prompt --favorites
 vibe-dict add case-apple-control-center --out ./src/components/vibe
 vibe-dict stats
 ```
+
+运行 `vibe-dict add case-apple-control-center --dry-run --json` 可预览目标路径、导入语句和依赖。这个案例安装到 `CaseAppleControlCenter.tsx`，命名导出为 `AppleControlCenter`。输出的导入语句以组件所在目录为起点。请在应用中安装列出的依赖，并配置 Tailwind CSS 扫描组件源码。
+
+去掉 `--dry-run` 即可安装。源码一致时跳过写入。有本地修改时保留文件，JSON 返回 `action: "conflict"`，退出码为 1。用 `--force --dry-run` 可预览替换，用 `--force` 执行替换。各模式均遵循项目黑名单。
 
 `init` 保留已有偏好。`delete` 拉黑，`restore` 恢复，`unfavorite` 取消收藏。`stats` 会打印实际读取的偏好文件路径。显式设置的 `VIBE_LIBRARY_PATH` 优先，其次是从工作目录向上找到的最近偏好文件，再其次是词典仓库已有的偏好文件。离线包以空偏好开始，首次编辑时写入最近的 `package.json` 所在目录。没有项目清单时写入工作目录。分页读取时，给 `list` 传入 `--offset` 和 `--limit`。
 

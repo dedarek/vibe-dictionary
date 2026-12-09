@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import fs from 'node:fs'
+import { addComponent } from './add-component.mjs'
 import { queryAssets } from './catalog-query.mjs'
 import { createCurationStore } from './curation.mjs'
 import { diagnose } from './doctor.mjs'
@@ -99,7 +100,8 @@ function printHelp() {
   vibe-dict list [--favorites] [--brand <name>] [--tag <tag>] [--category <id>] [--search <q>] [--offset <n>] [--limit <n>] [--json]
   vibe-dict prompt [--favorites]        输出给 AI 读取的「★ 喜爱 / ✓ 允许 / ✕ 严禁」规范
   vibe-dict export-skill [output-file] 导出可挂载到任意 Agent 的 SKILL.md 约束文件
-  vibe-dict add <id-or-slug> [--out <dir>]  复制组件真实源码到目标目录 (默认 ./src/components/vibe)
+  vibe-dict add <id-or-slug> [--out <dir>] [--dry-run] [--force] [--json]
+                                       安装组件并列出导入语句和依赖（默认 ./src/components/vibe）
   vibe-dict show <id-or-slug>           查看单个资产详情与 Prompt
   vibe-dict stats [--json]              查看总数 / 允许数 / 收藏数 / 黑名单数
   vibe-dict doctor [--json]             检查资产目录、源码包与当前项目偏好
@@ -310,33 +312,20 @@ Before writing any frontend/UI code, you MUST query the user's curated design li
   }
 
   if (cmd === 'add') {
-    const target = args[1]
-    const eff = resolveEffect(catalog, target)
-    if (!eff) {
-      console.error(`未找到词条: ${target}`)
-      return 1
+    const eff = resolveEffect(catalog, args[1])
+    if (!eff) throw new Error(`未找到词条: ${args[1]}`)
+    if (delSet.has(eff.id)) throw new Error(`拒绝安装: #${eff.id} ${eff.name} 已被用户拉黑删除`)
+    const report = addComponent(ROOT, eff, args.slice(2))
+    const conflict = report.action === 'conflict'
+    if (hasFlag('--json')) {
+      console.log(JSON.stringify(report, null, 2))
+    } else {
+      const labels = { create: '新建', replace: '替换', skip: '源码一致，跳过', conflict: '保留已有文件' }
+      console.log(`${report.dryRun ? '预览' : '安装'} · ${labels[report.action]}: ${report.destination}`)
+      if (conflict) console.error('目标文件内容不同。指定 --force 可替换文件。')
+      else console.log(`${report.importStatement}\n依赖: ${report.dependencies.join(', ')}`)
     }
-    if (delSet.has(eff.id)) {
-      console.error(`拒绝安装: #${eff.id} ${eff.name} 已被用户拉黑删除`)
-      return 1
-    }
-    try {
-      const snippet = JSON.parse(fs.readFileSync(path.join(ROOT, 'public/snippets', eff.slug + '.json'), 'utf8'))
-      if (!snippet?.code) throw new Error(`源码缺失，请运行 node scripts/generate-snippets.mjs`)
-
-      const output = getOpt('--out')
-      if (hasFlag('--out') && (!output || output.startsWith('--'))) throw new Error('--out 需要指定目录')
-      const outDir = path.resolve(process.cwd(), output || 'src/components/vibe')
-      const componentFile = eff.slug.split('-').map((word) => word.replace(/^\d*[a-z]/, (prefix) => prefix.toUpperCase())).join('')
-      const destAbs = path.join(outDir, `${componentFile}.tsx`)
-      fs.mkdirSync(outDir, { recursive: true })
-      fs.writeFileSync(destAbs, snippet.code, 'utf8')
-      console.log(`已复制 #${eff.id} ${eff.name} 源码 → ${destAbs}`)
-    } catch (error) {
-      console.error(`安装 #${eff.id} ${eff.name} 失败: ${error.message}`)
-      return 1
-    }
-    return 0
+    return conflict ? 1 : 0
   }
 
   if (cmd === 'show') {
@@ -371,6 +360,7 @@ Before writing any frontend/UI code, you MUST query the user's curated design li
 try {
   process.exitCode = main(process.argv.slice(2))
 } catch (error) {
-  console.error(error.message)
+  if (process.argv[2] === 'add' && process.argv.slice(3).includes('--json')) console.log(JSON.stringify({ error: error.message }))
+  else console.error(error.message)
   process.exitCode = 1
 }

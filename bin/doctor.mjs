@@ -21,8 +21,7 @@ export function catalogIssues(effects) {
   return issues
 }
 
-function snippetIssue(file, slug) {
-  const snippet = JSON.parse(fs.readFileSync(file, 'utf8'))
+export function snippetIssue(snippet, slug) {
   if (snippet?.slug !== slug) return 'Snippet slug must match its filename.'
   if (typeof snippet.code !== 'string' || !snippet.code.trim()) return 'Missing TSX source.'
   if (typeof snippet.componentName !== 'string' || !snippet.componentName.trim()) return 'Missing component name.'
@@ -62,7 +61,7 @@ export function diagnose(root) {
         continue
       }
       try {
-        const message = snippetIssue(file, slug)
+        const message = snippetIssue(JSON.parse(fs.readFileSync(file, 'utf8')), slug)
         if (message) issues.push({ area: 'snippets', path: file, message })
         else report.validSnippets++
       } catch (error) {

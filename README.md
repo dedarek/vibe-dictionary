@@ -49,7 +49,7 @@ npx vibe-dict init
 npx vibe-dict doctor
 ```
 
-The archive contains the CLI, MCP server, catalog, standalone snippets, and license notices. The tools use Node.js alone. When integrating a TSX file, use the component dependencies listed in the gallery’s Code tab or the MCP response. For a desktop MCP client, point `command` at Node and `args` at the absolute path to `node_modules/vibe-dictionary/bin/vibe-dict-mcp.mjs` in your project.
+The archive contains the CLI, MCP server, catalog, standalone snippets, and license notices. The tools use Node.js alone. The CLI installer, gallery Code tab and MCP response list the dependencies for each TSX file. For a desktop MCP client, point `command` at Node and `args` at the absolute path to `node_modules/vibe-dictionary/bin/vibe-dict-mcp.mjs` in your project.
 
 ```bash
 vibe-dict stats
@@ -61,6 +61,10 @@ vibe-dict prompt
 vibe-dict export-skill ./SKILL.md
 vibe-dict add button --out ./src/components/vibe
 ```
+
+Run `vibe-dict add case-apple-control-center --dry-run --json` to see the destination, named import and required packages before writing a file. For example, the installed `CaseAppleControlCenter.tsx` exports `AppleControlCenter`. The printed import path is relative to the component’s directory. Add the listed dependencies to your app and configure Tailwind CSS for its source files.
+
+Run the same command without `--dry-run` to install. The JSON report’s `action` is `create` for a new file or `skip` for identical source. When the destination has different contents, `add` preserves it, reports `conflict` and exits with status 1. Pass `--force` to replace that file, or combine `--force --dry-run` to preview the replacement. Project bans apply to every mode.
 
 For a full machine-readable list of allowed assets, pipe `vibe-dict list --json` to your reader. To page through it, start with `--offset 0 --limit 20` and increase the offset by 20 until a page has fewer than 20 items. Filters apply before pagination, in catalog order. `--search` matches slugs, names, descriptions, aliases, prompts, categories, brands, and tags.
 

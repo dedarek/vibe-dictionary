@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- CLI `add` preserves edited components, skips identical files, and prints the named import and dependencies. Use `--dry-run --json` to preview installation or `--force` to replace an edited file.
+
 - Gallery curation preserves concurrent CLI, MCP and browser edits to different assets. Conflicting edits reload the latest selection, and failed writes are visible in the gallery.
 
 - `npm pack` creates an offline CLI/MCP distribution with the catalog, standalone snippets and license notices. The tools install with zero runtime dependencies and keep curation in the consumer project.
