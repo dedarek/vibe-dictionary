@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import fs from 'node:fs'
+import { queryAssets } from './catalog-query.mjs'
 import { createCurationStore } from './curation.mjs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -94,7 +95,7 @@ function printHelp() {
 
 用法:
   vibe-dict init                       在当前项目创建 vibe-library.json（保留已有偏好）
-  vibe-dict list [--favorites] [--brand <name>] [--tag <tag>] [--category <id>] [--search <q>] [--json]
+  vibe-dict list [--favorites] [--brand <name>] [--tag <tag>] [--category <id>] [--search <q>] [--offset <n>] [--limit <n>] [--json]
   vibe-dict prompt [--favorites]        输出给 AI 读取的「★ 喜爱 / ✓ 允许 / ✕ 严禁」规范
   vibe-dict export-skill [output-file] 导出可挂载到任意 Agent 的 SKILL.md 约束文件
   vibe-dict add <id-or-slug> [--out <dir>]  复制组件真实源码到目标目录 (默认 ./src/components/vibe)
@@ -107,166 +108,158 @@ function printHelp() {
 `)
 }
 
-const args = process.argv.slice(2)
-const cmd = args[0]
+function main(args) {
+  const cmd = args[0]
 
-if (!cmd || cmd === '--help' || cmd === '-h') {
-  printHelp()
-  process.exit(0)
-}
-
-const hasFlag = (flag) => args.includes(flag)
-const getOpt = (opt) => {
-  const idx = args.indexOf(opt)
-  return idx !== -1 && args[idx + 1] ? args[idx + 1] : null
-}
-
-const catalog = loadCatalog()
-const store = createCurationStore(ROOT, new Map(catalog.effects.map(effect => [effect.slug, effect])))
-
-function curationAction(action) {
-  try {
-    return action()
-  } catch (error) {
-    console.error(error.message)
-    process.exit(1)
+  if (!cmd || cmd === '--help' || cmd === '-h') {
+    printHelp()
+    return 0
   }
-}
 
-if (cmd === 'init') {
-  const { created, preferencesFile } = curationAction(() => store.init())
-  console.log(`${created ? '已创建' : '已存在'}: ${preferencesFile}`)
-  process.exit(0)
-}
-
-if (cmd === 'favorite' || cmd === 'unfavorite' || cmd === 'delete' || cmd === 'restore') {
-  const eff = resolveEffect(catalog, args[1])
-  if (!eff) {
-    console.error(`未找到词条: ${args[1]}`)
-    process.exit(1)
+  const hasFlag = (flag) => args.includes(flag)
+  const getOpt = (opt) => {
+    const idx = args.indexOf(opt)
+    return idx !== -1 && args[idx + 1] ? args[idx + 1] : null
   }
-  const saved = curationAction(() => store.update(({ favorites, deleted }) => {
-    if (cmd === 'favorite') {
-      favorites.add(eff.id)
-      deleted.delete(eff.id)
-    } else if (cmd === 'unfavorite') {
-      favorites.delete(eff.id)
-    } else if (cmd === 'delete') {
-      deleted.add(eff.id)
-      favorites.delete(eff.id)
+
+  const catalog = loadCatalog()
+  const store = createCurationStore(ROOT, new Map(catalog.effects.map(effect => [effect.slug, effect])))
+
+  if (cmd === 'init') {
+    const { created, preferencesFile } = store.init()
+    console.log(`${created ? '已创建' : '已存在'}: ${preferencesFile}`)
+    return 0
+  }
+
+  if (cmd === 'favorite' || cmd === 'unfavorite' || cmd === 'delete' || cmd === 'restore') {
+    const eff = resolveEffect(catalog, args[1])
+    if (!eff) {
+      console.error(`未找到词条: ${args[1]}`)
+      return 1
+    }
+    const saved = store.update(({ favorites, deleted }) => {
+      if (cmd === 'favorite') {
+        favorites.add(eff.id)
+        deleted.delete(eff.id)
+      } else if (cmd === 'unfavorite') {
+        favorites.delete(eff.id)
+      } else if (cmd === 'delete') {
+        deleted.add(eff.id)
+        favorites.delete(eff.id)
+      } else {
+        deleted.delete(eff.id)
+      }
+      return { favorites: favorites.size, banned: deleted.size }
+    })
+    console.log(`已更新 #${eff.id} ${eff.name} (${cmd}) → favorites=${saved.favorites}, banned=${saved.banned}`)
+    return 0
+  }
+
+  const library = store.read()
+  const { data, favorites: favSet, deleted: delSet, preferencesFile } = library
+  const allowedEffects = catalog.effects.filter((e) => !delSet.has(e.id))
+  const bannedEffects = catalog.effects.filter((e) => delSet.has(e.id))
+
+  if (cmd === 'stats') {
+    const favAllowed = allowedEffects.filter((e) => favSet.has(e.id))
+    const out = {
+      total: catalog.effects.length,
+      allowed: allowedEffects.length,
+      favorites: favAllowed.length,
+      banned: bannedEffects.length,
+      updatedAt: data.updatedAt || new Date().toISOString(),
+      preferencesFile,
+    }
+    if (hasFlag('--json')) {
+      console.log(JSON.stringify(out, null, 2))
     } else {
-      deleted.delete(eff.id)
-    }
-    return { favorites: favorites.size, banned: deleted.size }
-  }))
-  console.log(`已更新 #${eff.id} ${eff.name} (${cmd}) → favorites=${saved.favorites}, banned=${saved.banned}`)
-  process.exit(0)
-}
-
-const { data, favorites: favSet, deleted: delSet, preferencesFile } = curationAction(() => store.read())
-const allowedEffects = catalog.effects.filter((e) => !delSet.has(e.id))
-const bannedEffects = catalog.effects.filter((e) => delSet.has(e.id))
-
-if (cmd === 'stats') {
-  const favAllowed = allowedEffects.filter((e) => favSet.has(e.id))
-  const out = {
-    total: catalog.effects.length,
-    allowed: allowedEffects.length,
-    favorites: favAllowed.length,
-    banned: bannedEffects.length,
-    updatedAt: data.updatedAt || new Date().toISOString(),
-    preferencesFile,
-  }
-  if (hasFlag('--json')) {
-    console.log(JSON.stringify(out, null, 2))
-  } else {
-    console.log(
-      `总资产: ${out.total} | 允许使用: ${out.allowed} | ★ 已收藏: ${out.favorites} | ✕ 已拉黑: ${out.banned}`
-    )
-    console.log(`偏好文件: ${preferencesFile}`)
-  }
-  process.exit(0)
-}
-
-if (cmd === 'list') {
-  let items = allowedEffects
-  if (hasFlag('--favorites')) items = items.filter((e) => favSet.has(e.id))
-  const brand = getOpt('--brand')
-  if (brand) items = items.filter((e) => (e.brands || []).includes(brand.toLowerCase()))
-  const tag = getOpt('--tag')
-  if (tag) items = items.filter((e) => (e.tags || []).includes(tag))
-  const cat = getOpt('--category')
-  if (cat) items = items.filter((e) => e.category === cat)
-  const search = getOpt('--search')
-  if (search) {
-    const q = search.toLowerCase()
-    items = items.filter(
-      (e) =>
-        e.name.toLowerCase().includes(q) ||
-        e.description.toLowerCase().includes(q) ||
-        (e.aliases && e.aliases.some((a) => a.toLowerCase().includes(q)))
-    )
-  }
-
-  if (hasFlag('--json')) {
-    console.log(
-      JSON.stringify(
-        items.map((e) => ({ ...e, favorite: favSet.has(e.id) })),
-        null,
-        2
+      console.log(
+        `总资产: ${out.total} | 允许使用: ${out.allowed} | ★ 已收藏: ${out.favorites} | ✕ 已拉黑: ${out.banned}`
       )
+      console.log(`偏好文件: ${preferencesFile}`)
+    }
+    return 0
+  }
+
+  if (cmd === 'list') {
+    function pageOption(flag, minimum) {
+      if (!hasFlag(flag)) return undefined
+      const raw = getOpt(flag)
+      const value = Number(raw)
+      if (!raw || !/^\d+$/.test(raw) || !Number.isSafeInteger(value) || value < minimum) {
+        throw new Error(`${flag} 需要大于或等于 ${minimum} 的整数`)
+      }
+      return value
+    }
+    const items = queryAssets(catalog.effects, library, {
+      status: hasFlag('--favorites') ? 'favorite' : 'allowed',
+      brand: getOpt('--brand'),
+      tag: getOpt('--tag'),
+      category: getOpt('--category'),
+      query: getOpt('--search'),
+      offset: pageOption('--offset', 0),
+      limit: pageOption('--limit', 1),
+    })
+
+    if (hasFlag('--json')) {
+      console.log(
+        JSON.stringify(
+          items.map((e) => ({ ...e, favorite: favSet.has(e.id) })),
+          null,
+          2
+        )
+      )
+    } else {
+      for (const e of items) {
+        const star = favSet.has(e.id) ? '★ ' : '  '
+        console.log(`${star}#${String(e.id).padStart(3, '0')} [${e.category}] ${e.name} — ${e.description}`)
+      }
+      console.log(`\n共 ${items.length} 项`)
+    }
+    return 0
+  }
+
+  if (cmd === 'prompt') {
+    const onlyFavs = hasFlag('--favorites')
+    const favItems = allowedEffects.filter((e) => favSet.has(e.id))
+    const otherAllowed = allowedEffects.filter((e) => !favSet.has(e.id))
+
+    console.log(`# User Personal Design System (via vibe-dict)\n`)
+    console.log(
+      `- Total: ${catalog.effects.length} | Allowed: ${allowedEffects.length} | ★ Favorites: ${favItems.length} | ✕ Banned: ${bannedEffects.length}\n`
     )
-  } else {
-    for (const e of items) {
-      const star = favSet.has(e.id) ? '★ ' : '  '
-      console.log(`${star}#${String(e.id).padStart(3, '0')} [${e.category}] ${e.name} — ${e.description}`)
+
+    console.log(`## ★ Favorites (优先采用，体现用户核心审美)`)
+    if (favItems.length === 0) {
+      console.log(`(暂无已收藏效果)\n`)
+    } else {
+      for (const e of favItems) {
+        console.log(`- **#${e.id} ${e.name}** (\`${e.slug}\`): ${e.description}\n  - Spec: ${e.vibePrompt}`)
+      }
+      console.log('')
     }
-    console.log(`\n共 ${items.length} 项`)
-  }
-  process.exit(0)
-}
 
-if (cmd === 'prompt') {
-  const onlyFavs = hasFlag('--favorites')
-  const favItems = allowedEffects.filter((e) => favSet.has(e.id))
-  const otherAllowed = allowedEffects.filter((e) => !favSet.has(e.id))
-
-  console.log(`# User Personal Design System (via vibe-dict)\n`)
-  console.log(
-    `- Total: ${catalog.effects.length} | Allowed: ${allowedEffects.length} | ★ Favorites: ${favItems.length} | ✕ Banned: ${bannedEffects.length}\n`
-  )
-
-  console.log(`## ★ Favorites (优先采用，体现用户核心审美)`)
-  if (favItems.length === 0) {
-    console.log(`(暂无已收藏效果)\n`)
-  } else {
-    for (const e of favItems) {
-      console.log(`- **#${e.id} ${e.name}** (\`${e.slug}\`): ${e.description}\n  - Spec: ${e.vibePrompt}`)
+    if (!onlyFavs) {
+      console.log(`## ✓ Allowed (允许使用的设计资产)`)
+      for (const e of otherAllowed) {
+        console.log(`- #${e.id} ${e.name} (\`${e.slug}\`): ${e.description}`)
+      }
+      console.log('')
     }
-    console.log('')
-  }
 
-  if (!onlyFavs) {
-    console.log(`## ✓ Allowed (允许使用的设计资产)`)
-    for (const e of otherAllowed) {
-      console.log(`- #${e.id} ${e.name} (\`${e.slug}\`): ${e.description}`)
+    console.log(`## ✕ Banned / Deleted (严禁使用 — NEVER USE)`)
+    if (bannedEffects.length === 0) {
+      console.log(`(暂无拉黑项)`)
+    } else {
+      for (const e of bannedEffects) {
+        console.log(`- NEVER USE #${e.id} ${e.name} (\`${e.slug}\`)`)
+      }
     }
-    console.log('')
+    return 0
   }
 
-  console.log(`## ✕ Banned / Deleted (严禁使用 — NEVER USE)`)
-  if (bannedEffects.length === 0) {
-    console.log(`(暂无拉黑项)`)
-  } else {
-    for (const e of bannedEffects) {
-      console.log(`- NEVER USE #${e.id} ${e.name} (\`${e.slug}\`)`)
-    }
-  }
-  process.exit(0)
-}
-
-if (cmd === 'export-skill') {
-  const skillMd = `---
+  if (cmd === 'export-skill') {
+    const skillMd = `---
 name: vibe-dict-design-system
 description: Enforce the user's curated Personal Design System from vibe-dict when building any UI, component, page, or animation.
 ---
@@ -286,68 +279,77 @@ Before writing any frontend/UI code, you MUST query the user's curated design li
    and import/compose the copied source rather than inventing unstyled markup from scratch.
 3. Keep typography, spacing, and tactile interactions aligned with the user's favorited items in \`vibe-dict list --favorites --json\`.
 `
-  const outPath = args[1] && !args[1].startsWith('--') ? path.resolve(process.cwd(), args[1]) : null
-  if (outPath) {
-    fs.mkdirSync(path.dirname(outPath), { recursive: true })
-    fs.writeFileSync(outPath, skillMd, 'utf8')
-    console.log(`已导出 SKILL.md 到: ${outPath}`)
-  } else {
-    console.log(skillMd)
+    const outPath = args[1] && !args[1].startsWith('--') ? path.resolve(process.cwd(), args[1]) : null
+    if (outPath) {
+      fs.mkdirSync(path.dirname(outPath), { recursive: true })
+      fs.writeFileSync(outPath, skillMd, 'utf8')
+      console.log(`已导出 SKILL.md 到: ${outPath}`)
+    } else {
+      console.log(skillMd)
+    }
+    return 0
   }
-  process.exit(0)
-}
 
-if (cmd === 'add') {
-  const target = args[1]
-  const eff = resolveEffect(catalog, target)
-  if (!eff) {
-    console.error(`未找到词条: ${target}`)
-    process.exit(1)
-  }
-  if (delSet.has(eff.id)) {
-    console.error(`拒绝安装: #${eff.id} ${eff.name} 已被用户拉黑删除`)
-    process.exit(1)
-  }
-  try {
-    const snippet = JSON.parse(fs.readFileSync(path.join(ROOT, 'public/snippets', eff.slug + '.json'), 'utf8'))
-    if (!snippet?.code) throw new Error(`源码缺失，请运行 node scripts/generate-snippets.mjs`)
+  if (cmd === 'add') {
+    const target = args[1]
+    const eff = resolveEffect(catalog, target)
+    if (!eff) {
+      console.error(`未找到词条: ${target}`)
+      return 1
+    }
+    if (delSet.has(eff.id)) {
+      console.error(`拒绝安装: #${eff.id} ${eff.name} 已被用户拉黑删除`)
+      return 1
+    }
+    try {
+      const snippet = JSON.parse(fs.readFileSync(path.join(ROOT, 'public/snippets', eff.slug + '.json'), 'utf8'))
+      if (!snippet?.code) throw new Error(`源码缺失，请运行 node scripts/generate-snippets.mjs`)
 
-    const output = getOpt('--out')
-    if (hasFlag('--out') && (!output || output.startsWith('--'))) throw new Error('--out 需要指定目录')
-    const outDir = path.resolve(process.cwd(), output || 'src/components/vibe')
-    const componentFile = eff.slug.split('-').map((word) => word.replace(/^\d*[a-z]/, (prefix) => prefix.toUpperCase())).join('')
-    const destAbs = path.join(outDir, `${componentFile}.tsx`)
-    fs.mkdirSync(outDir, { recursive: true })
-    fs.writeFileSync(destAbs, snippet.code, 'utf8')
-    console.log(`已复制 #${eff.id} ${eff.name} 源码 → ${destAbs}`)
-  } catch (error) {
-    console.error(`安装 #${eff.id} ${eff.name} 失败: ${error.message}`)
-    process.exit(1)
+      const output = getOpt('--out')
+      if (hasFlag('--out') && (!output || output.startsWith('--'))) throw new Error('--out 需要指定目录')
+      const outDir = path.resolve(process.cwd(), output || 'src/components/vibe')
+      const componentFile = eff.slug.split('-').map((word) => word.replace(/^\d*[a-z]/, (prefix) => prefix.toUpperCase())).join('')
+      const destAbs = path.join(outDir, `${componentFile}.tsx`)
+      fs.mkdirSync(outDir, { recursive: true })
+      fs.writeFileSync(destAbs, snippet.code, 'utf8')
+      console.log(`已复制 #${eff.id} ${eff.name} 源码 → ${destAbs}`)
+    } catch (error) {
+      console.error(`安装 #${eff.id} ${eff.name} 失败: ${error.message}`)
+      return 1
+    }
+    return 0
   }
-  process.exit(0)
-}
 
-if (cmd === 'show') {
-  const eff = resolveEffect(catalog, args[1])
-  if (!eff) {
-    console.error(`未找到词条: ${args[1]}`)
-    process.exit(1)
-  }
-  console.log(
-    JSON.stringify(
-      {
-        ...eff,
-        favorite: favSet.has(eff.id),
-        deleted: delSet.has(eff.id),
-        sourceFile: BOARDUI_SOURCE_MAP[eff.id] || null,
-      },
-      null,
-      2
+  if (cmd === 'show') {
+    const eff = resolveEffect(catalog, args[1])
+    if (!eff) {
+      console.error(`未找到词条: ${args[1]}`)
+      return 1
+    }
+    console.log(
+      JSON.stringify(
+        {
+          ...eff,
+          favorite: favSet.has(eff.id),
+          deleted: delSet.has(eff.id),
+          sourceFile: BOARDUI_SOURCE_MAP[eff.id] || null,
+        },
+        null,
+        2
+      )
     )
-  )
-  process.exit(0)
+    return 0
+  }
+
+  console.error(`未知命令: ${cmd}`)
+  printHelp()
+  return 1
 }
 
-console.error(`未知命令: ${cmd}`)
-printHelp()
-process.exit(1)
+// Let Node drain stdout when a pipe reads a large catalog or prompt.
+try {
+  process.exitCode = main(process.argv.slice(2))
+} catch (error) {
+  console.error(error.message)
+  process.exitCode = 1
+}

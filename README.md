@@ -34,11 +34,16 @@ Run the CLI from the checkout with `node bin/vibe-dict.mjs`, or run `npm link` t
 ```bash
 vibe-dict stats
 vibe-dict list --brand apple --favorites --json
+vibe-dict list --brand apple --offset 20 --limit 20 --json
 vibe-dict show bento-grid
 vibe-dict prompt
 vibe-dict export-skill ./SKILL.md
 vibe-dict add button --out ./src/components/vibe
 ```
+
+For a full machine-readable list of allowed assets, pipe `vibe-dict list --json` to your reader. To page through it, start with `--offset 0 --limit 20` and increase the offset by 20 until a page has fewer than 20 items. Filters apply before pagination, in catalog order. `--search` matches slugs, names, descriptions, aliases, prompts, categories, brands, and tags.
+
+CLI 与 MCP 都按目录顺序分页。查询同一组可用资产时，CLI 使用 `list`，MCP 使用 `list_assets` 并指定 `status: "allowed"`。两端均可省略 `limit` 读取从当前位置到末尾的全部结果。
 
 Run `vibe-dict init` from a project's root to create an empty `vibe-library.json`. You can also place a gallery export there. Running `init` again preserves the existing file. Use `favorite`, `unfavorite`, `delete`, and `restore` with a slug to edit the active library. `vibe-dict stats` prints its path.
 
@@ -76,8 +81,8 @@ args = ["/absolute/path/to/vibe-dictionary/bin/vibe-dict-mcp.mjs"]
 
 | Tool | Arguments and result |
 | --- | --- |
-| `list_assets` | Optional `category`, `brand`, `tag`, `status`, and `limit`. Status is `all`, `favorite`, `allowed`, or `deleted`. `allowed` includes favorites. |
-| `search_assets` | `query` searches catalog text and returns matches with their curation status. |
+| `list_assets` | Filter by `category`, `brand`, `tag`, or `status`, then page with optional `offset` and `limit`. Status defaults to `all` and accepts `favorite`, `allowed`, or `deleted`. `allowed` includes favorites. |
+| `search_assets` | `query` searches catalog text and returns matches with their curation status, including bans. Use optional `offset` and `limit` to page through matches. |
 | `get_design_system_prompt` | Returns Markdown rules with Favorites, Allowed, and Banned sections. Each banned asset is marked **NEVER USE**. |
 | `get_asset_code` | `slug` returns metadata, `vibePrompt`, and a packaged snippet or mapped component source when available. |
 | `toggle_favorite` | `slug` adds or removes a favorite. Use `vibe-dict restore` or the gallery to restore a banned asset first. |

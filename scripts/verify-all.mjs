@@ -170,6 +170,7 @@ function checkTools(temp) {
   delete env.VIBE_LIBRARY_PATH
   const run = (script, args, input, cwd = nested, override) => execFileSync(process.execPath, [path.join(checkout, 'bin', script), ...args], {
     cwd, encoding: 'utf8', input, timeout: 15_000, stdio: 'pipe',
+    maxBuffer: 1024 * 1024 + Buffer.byteLength(JSON.stringify(effects, null, 2)) * 2,
     env: override ? { ...env, VIBE_LIBRARY_PATH: override } : env,
   })
   const cli = (...args) => run('vibe-dict.mjs', args)
@@ -186,6 +187,31 @@ function checkTools(temp) {
   assert.equal(stats.allowed, effects.length)
   assert.equal(stats.favorites, 0)
   assert.equal(stats.preferencesFile, projectFile)
+
+  const cliList = (...args) => JSON.parse(cli('list', '--json', ...args))
+  const mcpRows = (name, args) => {
+    const reply = mcp(name, args)
+    assert.ok(!reply.isError, reply.content[0].text)
+    return JSON.parse(reply.content[0].text)
+  }
+  // Read the full pipe, including the final record and closing JSON delimiters.
+  assert.deepEqual(cliList(), effects.map((asset) => ({ ...asset, favorite: false })))
+  const ids = (rows) => rows.map(({ id }) => id)
+  const appleIds = ids(effects.filter((asset) => asset.brands?.includes('apple')))
+  const page = { offset: 2, limit: 5 }
+  assert.deepEqual(ids(cliList('--brand', 'APPLE', '--offset', '2', '--limit', '5')), appleIds.slice(2, 7))
+  assert.deepEqual(ids(mcpRows('list_assets', { brand: 'APPLE', ...page })), appleIds.slice(2, 7))
+  assert.deepEqual(cliList('--offset', String(effects.length)), [])
+  assert.deepEqual(ids(cliList('--offset', '3')), ids(effects.slice(3)))
+  const searchIds = ids(cliList('--search', 'case-apple-'))
+  assert.ok(searchIds.length > page.offset)
+  assert.deepEqual(ids(mcpRows('search_assets', { query: 'CASE-APPLE-', ...page })), searchIds.slice(2, 7))
+  assert.deepEqual(cliList('--search', slug).map((asset) => asset.slug), [slug])
+  for (const args of [['--limit', '0'], ['--offset', '-1'], ['--limit', '1.5'], ['--offset']]) {
+    assert.throws(() => cliList(...args), /需要大于或等于/)
+  }
+  assert.equal(mcp('list_assets', { offset: -1 }).isError, true)
+  assert.equal(mcp('search_assets', { query: slug, limit: 0 }).isError, true)
   cli('add', slug, '--out', 'export')
   const [exportFile] = fs.readdirSync(path.join(nested, 'export'))
   const code = readJson(path.join(snippetsDir, fixture)).code
@@ -217,6 +243,9 @@ function checkTools(temp) {
   assert.equal(read(projectFile), imported, 'init changed an existing library')
   assert.equal(JSON.parse(cli('show', slug)).favorite, false)
   assert.equal(JSON.parse(cli('show', slug)).deleted, true)
+  assert.deepEqual(cliList('--search', slug), [])
+  assert.equal(mcpRows('search_assets', { query: slug })[0].status, 'deleted')
+  assert.deepEqual(ids(mcpRows('list_assets', { status: 'allowed' })), ids(effects.filter((asset) => asset.id !== id)))
   assert.throws(() => cli('add', slug, '--out', 'blocked'), /已被用户拉黑/)
   assert.ok(!fs.existsSync(path.join(nested, 'blocked')))
   cli('restore', slug)

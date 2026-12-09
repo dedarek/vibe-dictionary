@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import { execFileSync } from 'node:child_process'
+import { assetStatus, queryAssets } from './catalog-query.mjs'
 import { createCurationStore } from './curation.mjs'
 import fs from 'node:fs'
 import path from 'node:path'
@@ -20,35 +21,14 @@ const inputSchema = (properties = {}, required = []) => ({
 const slugInput = inputSchema({ slug: describeString('Exact catalog slug, such as bento-grid.') }, ['slug'])
 const isObject = (value) => value !== null && typeof value === 'object' && !Array.isArray(value)
 
-function assetStatus(asset, library) {
-  if (library.deleted.has(asset.id)) return 'deleted'
-  return library.favorites.has(asset.id) ? 'favorite' : 'allowed'
-}
-
 function assetSummary(asset, library) {
   const { id, slug, name, description, category, brands = [], tags = [] } = asset
   return { id, slug, name, description, category, brands, tags, status: assetStatus(asset, library) }
 }
 
-function listAssets({ category, brand, tag, status = 'all', limit }) {
+function findAssets(filters) {
   const library = libraryStore.read()
-  const matches = (value, filter) => filter === undefined || value.toLowerCase() === filter.trim().toLowerCase()
-  const results = effects.map((asset) => assetSummary(asset, library)).filter((asset) => (
-    matches(asset.category, category) &&
-    (brand === undefined || asset.brands.some((value) => matches(value, brand))) &&
-    (tag === undefined || asset.tags.some((value) => matches(value, tag))) &&
-    (status === 'all' || status === asset.status || (status === 'allowed' && asset.status === 'favorite'))
-  ))
-  return results.slice(0, limit)
-}
-
-function searchAssets({ query }) {
-  const library = libraryStore.read()
-  const needle = query.trim().toLowerCase()
-  return effects.filter((asset) => [
-    asset.slug, asset.name, asset.description, asset.vibePrompt, asset.category,
-    ...(asset.aliases ?? []), ...(asset.brands ?? []), ...(asset.tags ?? []),
-  ].some((field) => field?.toLowerCase().includes(needle))).map((asset) => assetSummary(asset, library))
+  return queryAssets(effects, library, filters).map((asset) => assetSummary(asset, library))
 }
 
 function designSystemPrompt() {
@@ -135,6 +115,11 @@ function banAsset({ slug }) {
   })
 }
 
+const pagination = {
+  offset: { type: 'integer', minimum: 0, description: 'Number of filtered matches to skip in catalog order. Defaults to zero.' },
+  limit: { type: 'integer', minimum: 1, description: 'Maximum matches to return. Omit to return all remaining matches.' },
+}
+
 const tools = [
   {
     name: 'list_assets',
@@ -144,15 +129,15 @@ const tools = [
       brand: describeString('Exact brand tag, such as apple, openai, google, aws, tencent, or linear.'),
       tag: describeString('Exact catalog tag, such as 视觉风格 or 表单.'),
       status: { type: 'string', enum: statuses, description: 'Defaults to all. Allowed includes favorites and excludes banned assets.' },
-      limit: { type: 'integer', minimum: 1, description: 'Maximum number of matches to return. Omit to return all matches.' },
+      ...pagination,
     }),
-    handler: listAssets,
+    handler: findAssets,
   },
   {
     name: 'search_assets',
     description: 'Search names, slugs, descriptions, aliases, prompts, categories, brands, and tags. Results identify banned assets.',
-    inputSchema: inputSchema({ query: describeString('Case-insensitive text to find in the catalog.') }, ['query']),
-    handler: searchAssets,
+    inputSchema: inputSchema({ query: describeString('Case-insensitive text to find in the catalog.'), ...pagination }, ['query']),
+    handler: findAssets,
   },
   {
     name: 'get_design_system_prompt',
