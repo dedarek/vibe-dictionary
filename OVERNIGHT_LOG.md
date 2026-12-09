@@ -73,3 +73,6 @@ Fixed five Chat Starter compiler diagnostics. All 389 snippets passed regenerati
 Iteration 26 — Added a shadcn registry for all 389 components, with per-item TSX, dependency ranges and license notices in Vite and the Pages build.
 The index and 389 items passed the official schemas. Dev and static payloads matched at both deployment paths, and every TSX matched its snippet byte-for-byte. The shadcn client install remained untested offline (ENOTCACHED).
 Snippet regeneration, standalone TSX, offline Vibe CLI/MCP, TypeScript, build, Pages checks and stats passed (389 allowed, 0 favorites, 0 banned).
+Iteration 27 — Added desktop (1024 px) and mobile (up to 390 px) viewports to expanded previews. Each demo runs in its own browser document with the gallery theme.
+Apple Control Center retained its Focus setting across resizing and a Code round trip. Desktop light, mobile dark, nested Select dismissal and keyboard focus return passed in Chromium.
+All 389 snippets matched regeneration. Registry, standalone TSX, offline CLI/MCP, TypeScript, production and Pages builds passed. Stats: 389 allowed, 0 favorites, 0 banned.

@@ -13,7 +13,7 @@ npm ci
 npm run dev -- --port 5174
 ```
 
-从侧栏进入 Apple，打开 macOS Control Center，拖动滑块。在同一张卡片的 Code 标签页可以复制独立 TSX、CLI 安装命令或设计提示词。Code 面板会列出组件依赖。
+从侧栏进入 Apple，放大 macOS Control Center 并拖动滑块。选择「桌面」可预览 1024 px 宽的布局，窄屏上可横向滚动。「手机」随可用空间缩小，最宽 390 px。切换宽度或从 Code 返回时会保留滑块的位置。在同一张卡片的 Code 标签页可以复制独立 TSX、CLI 安装命令或设计提示词。Code 面板会列出组件依赖。
 
 ## 为项目设定偏好
 

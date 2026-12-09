@@ -17,9 +17,12 @@ function dependencies(key, seen = new Set()) {
 }
 
 const initial = dependencies('index.html')
+const preview = dependencies('preview.html')
+assert.ok(manifest['preview.html'].isEntry, 'Missing standalone preview page')
+assert.ok(!preview.has('index.html') && !initial.has('preview.html'), 'Preview and gallery must boot independently')
 for (const key of packs) {
   assert.ok(manifest[key]?.isDynamicEntry, `Missing independent preview pack: ${key}`)
-  assert.ok(!initial.has(key), `Gallery startup loads ${key}`)
+  assert.ok(!initial.has(key) && !preview.has(key), `Startup loads ${key}`)
   for (const dependency of dependencies(key)) {
     assert.ok(dependency === key || !packs.has(dependency), `${key} also loads ${dependency}`)
   }
@@ -30,6 +33,7 @@ console.log(`Verified independent production loading for ${packs.size} BoardUI p
 // Inspect the whole static import closure, including the initial gallery.
 const studyFamilies = {
   'index.html': [],
+  'preview.html': [],
   'src/demos/BigTechAuthenticCasesDemos.tsx': ['apple'],
   'src/demos/authentic/Google.tsx': ['google'],
   'src/demos/authentic/OpenAI.tsx': ['openai'],

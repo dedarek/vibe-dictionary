@@ -5,6 +5,10 @@ import path from 'node:path'
 const [dist = 'dist', base = '/vibe-dictionary/'] = process.argv.slice(2)
 assert.ok(base.startsWith('/') && base.endsWith('/'), 'Expected the build base, including its trailing slash')
 const assets = path.join(dist, 'assets')
+const previewHtml = fs.readFileSync(path.join(dist, 'preview.html'), 'utf8')
+const previewScript = previewHtml.match(/<script\b[^>]*\bsrc="([^"]+)"/)?.[1]
+assert.ok(previewScript?.startsWith(base + 'assets/'), `Preview entry outside deployment base: ${previewScript}`)
+assert.ok(fs.statSync(path.join(dist, previewScript.slice(base.length))).isFile())
 const images = new Set()
 // Check the emitted URLs so this also covers tree-shaken vendor code, JSX props,
 // image lists and CSS backgrounds after Vite has substituted the deployment base.

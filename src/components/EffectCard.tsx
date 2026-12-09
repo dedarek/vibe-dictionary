@@ -1,6 +1,6 @@
 import React, { useId, useLayoutEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { UNSAFE_PortalProvider } from 'react-aria'
+import { PreviewViewport } from './PreviewViewport'
 import { Copy, Check, Maximize2, Star, Trash2, X } from 'lucide-react'
 import type { EffectItem } from '../data/effects'
 import { EffectDemoStage } from '../demos/DemoRegistry'
@@ -119,7 +119,7 @@ export const EffectCard: React.FC<EffectCardProps> = React.memo(
             aria-labelledby={titleId}
             onClose={() => setIsExpanded(false)}
             onClick={(event) => { if (event.target === event.currentTarget) event.currentTarget.close() }}
-            className="m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-2xl overflow-visible rounded-2xl border border-zinc-200 bg-white text-zinc-900 shadow-2xl backdrop:bg-black/50 backdrop:backdrop-blur-sm [.dark_&]:border-white/15 [.dark_&]:bg-[#111114] [.dark_&]:text-zinc-100 [.dark_&]:backdrop:bg-black/80"
+            className="m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-[1026px] overflow-visible rounded-2xl border border-zinc-200 bg-white text-zinc-900 shadow-2xl backdrop:bg-black/50 backdrop:backdrop-blur-sm [.dark_&]:border-white/15 [.dark_&]:bg-[#111114] [.dark_&]:text-zinc-100 [.dark_&]:backdrop:bg-black/80"
           >
             <div className="max-h-[calc(100dvh-2rem)] overflow-auto rounded-[inherit]">
               <header className="sticky top-0 z-30 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 border-b border-zinc-200 bg-white px-4 py-2 sm:grid-cols-[minmax(0,1fr)_auto_auto] [.dark_&]:border-white/10 [.dark_&]:bg-[#111114]">
@@ -147,11 +147,7 @@ export const EffectCard: React.FC<EffectCardProps> = React.memo(
                 </button>
               </header>
               <div hidden={view !== 'Preview'}>
-                <UNSAFE_PortalProvider getContainer={() => dialog.current!}>
-                  <div className={`w-full border-b border-zinc-200 bg-zinc-50 [.dark_&]:border-white/10 [.dark_&]:bg-[#0b0b0e] ${isAuthentic ? 'p-4' : 'h-80'}`}>
-                    <EffectDemoStage effectId={effect.id} dynamicHeight={isAuthentic} />
-                  </div>
-                </UNSAFE_PortalProvider>
+                <PreviewViewport effect={effect} onClose={() => dialog.current?.close()} />
                 <div className="space-y-3 p-4">
                   <p className="text-sm text-zinc-600 [.dark_&]:text-zinc-300">{effect.description}</p>
                   <div className="flex items-start justify-between gap-3 rounded-xl border border-zinc-200 bg-zinc-50 p-3 [.dark_&]:border-white/10 [.dark_&]:bg-black/40">

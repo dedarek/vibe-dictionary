@@ -73,6 +73,7 @@ export default defineConfig({
   plugins: [react(), tailwindcss(), preferencesApiPlugin(), shadcnRegistry(__dirname, assets)],
   build: {
     rollupOptions: {
+      input: { gallery: path.resolve(__dirname, 'index.html'), preview: path.resolve(__dirname, 'preview.html') },
       output: {
         // Share icons across demo packs without a separate HTTP request per glyph.
         onlyExplicitManualChunks: true,

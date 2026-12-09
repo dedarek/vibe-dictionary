@@ -17,6 +17,8 @@ npm run dev -- --port 5174
 
 Open the local URL printed by Vite. The development gallery uses the same project preferences and file lock as the CLI and MCP. Set `VIBE_LIBRARY_PATH` before starting Vite to work with a specific project. Favoriting or banning one asset preserves edits to other assets. A conflicting change to the same asset, or a preset applied over a changed list, loads the latest selection so you can choose again. The static GitHub Pages gallery saves curation in the current browser and syncs open tabs on the same origin.
 
+Expand a card and use **桌面** or **手机** to test its responsive layout. Desktop uses a 1024 px viewport and scrolls horizontally on smaller screens. Mobile fits up to 390 px. Switching widths or visiting Code preserves the live demo state.
+
 Three studies to try from the brand sidebar:
 
 - **Figma Auto Layout Inspector** — switch the frame to vertical flow and change the gap between its children. [Figma auto layout guide](https://help.figma.com/hc/en-us/articles/360040451373-Guide-to-auto-layout-in-Figma)

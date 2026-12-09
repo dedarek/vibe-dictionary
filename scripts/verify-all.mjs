@@ -724,7 +724,7 @@ function checkExportKit({ project, nested, run, installedSnippets, galleryRules 
 }
 
 checkCatalog()
-checkImageUrls('index.html', read(path.join(root, 'index.html')))
+for (const page of ['index.html', 'preview.html']) checkImageUrls(page, read(path.join(root, page)))
 checkSourceImages(path.join(root, 'src'))
 checkSourceImages(path.join(root, 'public'))
 const temp = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'vibe-verify-')))

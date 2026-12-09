@@ -10,7 +10,7 @@ import { EffectCard } from './components/EffectCard'
 import { CurationDeck } from './components/CurationDeck'
 import { GlobalCommandPalette } from './components/GlobalCommandPalette'
 import { PresetSwitcherModal } from './components/PresetSwitcherModal'
-import { EffectDemoStage } from './demos/DemoRegistry'
+import { PreviewViewport } from './components/PreviewViewport'
 import { useCuration } from './data/useCuration'
 
 type FilterKey =
@@ -785,7 +785,7 @@ export function App() {
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.94, opacity: 0 }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-xl rounded-2xl bg-white dark:bg-[#111114] border border-zinc-200 dark:border-white/15 overflow-hidden shadow-2xl"
+              className="w-full max-w-[1026px] max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-2xl bg-white dark:bg-[#111114] border border-zinc-200 dark:border-white/15 shadow-2xl"
             >
               <div className="px-4 py-3 border-b border-zinc-200 dark:border-white/10 flex items-center justify-between">
                 <div className="flex items-center gap-2">
@@ -801,9 +801,7 @@ export function App() {
                   <X className="w-4 h-4" />
                 </button>
               </div>
-              <div className={`w-full bg-zinc-50 dark:bg-[#0b0b0e] border-b border-zinc-200 dark:border-white/10 ${expandedEffect.category === 'big-tech-authentic' ? 'p-4' : 'h-80'}`}>
-                <EffectDemoStage effectId={expandedEffect.id} dynamicHeight={expandedEffect.category === 'big-tech-authentic'} />
-              </div>
+              <PreviewViewport key={expandedEffect.slug} effect={expandedEffect} onClose={() => setExpandedEffect(null)} />
               <div className="p-4 space-y-3">
                 <p className="text-sm text-zinc-600 dark:text-zinc-300">{expandedEffect.description}</p>
                 <div className="p-3 rounded-xl bg-zinc-50 dark:bg-black/40 border border-zinc-200 dark:border-white/10 flex items-start justify-between gap-3">
