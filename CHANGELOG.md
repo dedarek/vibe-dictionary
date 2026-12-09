@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Standalone BoardUI styles follow the gallery’s `.dark` theme and Tailwind state order. Pressed and disabled secondary buttons keep their intended colors under the pointer.
+
 - CLI `curate` and MCP `curate_assets` set multiple favorites, bans or restorations in one transaction. Batches support expected statuses and skip completed changes on retry.
 
 - CLI `prompt --compact`, MCP `get_design_system_prompt` with `{"format":"compact"}`, and gallery rule exports share the same Markdown. Generated agent skills now request this shorter prompt.

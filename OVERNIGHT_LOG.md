@@ -61,3 +61,6 @@ All 389 snippets matched regeneration. Registry, standalone TSX, offline CLI/MCP
 Iteration 22 — Split eight design families’ styles across six lazy preview packs. The 30 affected snippet files shrank 57.0%, from 1,256,661 to 539,787 bytes.
 All 30 exports matched their original computed styles in desktop light and mobile dark. Apple Control Center fell from 38,090 to 17,352 bytes and passed toggle and keyboard slider checks.
 All 389 snippets matched regeneration. Registry, standalone TSX, offline CLI/MCP, TypeScript, production build, Pages and stats passed (389 allowed, 0 favorites, 0 banned).
+Iteration 23 — Regenerated 61 BoardUI exports with Tailwind’s state order and the gallery’s class-based dark theme.
+Desktop light and mobile dark browser comparisons of installed Button and Accordion went from 11 color mismatches to zero with the OS theme set opposite the page. Added regression checks for both.
+All 389 snippets matched regeneration. Registry, standalone TSX, offline CLI/MCP, TypeScript, production build and stats passed (389 allowed, 0 favorites, 0 banned).

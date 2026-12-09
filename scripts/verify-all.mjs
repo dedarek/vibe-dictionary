@@ -6,6 +6,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import React from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
+import postcss from 'postcss'
 import ts from 'typescript'
 import { createServer } from 'vite'
 import { checkGalleryPreferences } from './verify-gallery-preferences.mjs'
@@ -53,6 +54,41 @@ function checkSourceImages(dir) {
   }
 }
 
+async function checkBoardStyleStates(vite, temp) {
+  const dir = path.join(temp, 'board-states')
+  fs.mkdirSync(dir)
+  fs.symlinkSync(path.join(root, 'node_modules'), path.join(dir, 'node_modules'), 'junction')
+  async function renderedStyles(slug, props) {
+    const snippet = readJson(path.join(snippetsDir, slug + '.json'))
+    const file = path.join(dir, slug + '.tsx')
+    fs.writeFileSync(file, snippet.code)
+    const mod = await vite.ssrLoadModule('/@fs/' + file.replaceAll(path.sep, '/'))
+    const html = renderToStaticMarkup(React.createElement(mod[snippet.componentName], props))
+    const css = html.match(/<style\b[^>]*>([\s\S]*?)<\/style>/)?.[1]
+    assert.ok(css, `Missing rendered stylesheet for ${slug}`)
+    return postcss.parse(css)
+  }
+
+  const button = await renderedStyles('button', { variant: 'secondary', children: 'Save' })
+  const states = []
+  button.walkRules(rule => {
+    if (rule.selector.startsWith('.aria-disabled')) return
+    rule.walkDecls('background-color', decl => {
+      const match = /^var\(--color-background-primary-(default|hover|active|disabled)\)$/.exec(decl.value)
+      if (match) states.push(match[1])
+    })
+  })
+  assert.deepEqual(states, ['default', 'hover', 'active', 'disabled'], 'Incorrect secondary button state precedence')
+
+  const accordion = await renderedStyles('accordion', { variant: 'contained', children: null })
+  for (const surface of ['primary', 'secondary']) {
+    const selector = `.dark\\:bg-background-${surface}-default:where(.dark, .dark *)`
+    const rule = accordion.nodes.find(node => node.type === 'rule' && node.selector === selector)
+    assert.ok(rule, `Missing class-based dark surface for the accordion: ${surface}`)
+  }
+  console.log('Standalone Button state precedence and Accordion theme selectors passed.')
+}
+
 async function checkStages(temp) {
   // Load with the gallery's aliases and transforms, without opening a listening port.
   const vite = await createServer({
@@ -61,6 +97,7 @@ async function checkStages(temp) {
     optimizeDeps: { noDiscovery: true, include: [] },
   })
   try {
+    await checkBoardStyleStates(vite, temp)
     const { BIGTECH_AUTHENTIC_EFFECTS } = await vite.ssrLoadModule('/src/data/bigTechAuthenticPack.ts')
     const cases = new Map(effects.filter(asset => asset.category === 'big-tech-authentic').map(asset => [asset.slug, asset]))
     for (const asset of BIGTECH_AUTHENTIC_EFFECTS) {

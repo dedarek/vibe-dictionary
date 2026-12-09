@@ -305,9 +305,11 @@ const studioCss = postcss.parse(read('src/index.css'))
 const boardCssText = read('src/boardui/styles/theme.css') + '\n' + read('src/boardui/styles/typography.css')
 const boardCss = postcss.parse(boardCssText)
 const defaultTheme = fs.readFileSync(fileURLToPath(import.meta.resolve('tailwindcss/theme.css')), 'utf8')
+const variants = studioCss.nodes.filter(node => node.type === 'atrule' && node.name === 'custom-variant')
+const galleryTheme = [defaultTheme, ...variants.map(node => node.toString() + ';')].join('\n')
 const [defaultDesign, boardDesign] = await Promise.all([
-  loadDesignSystem(defaultTheme),
-  loadDesignSystem(defaultTheme + '\n' + boardCssText),
+  loadDesignSystem(galleryTheme),
+  loadDesignSystem(galleryTheme + '\n' + boardCssText),
 ])
 const scanner = new Scanner({})
 const styleVariables = new Map()
@@ -339,8 +341,14 @@ function snippetCss(code, sourceType) {
   const css = [...animationRules, ...studioRules].map((node) => node.toString())
 
   if (sourceType === 'boardui') {
-    const defaults = defaultDesign.candidatesToCss(candidates)
-    const utilities = boardDesign.candidatesToCss(candidates).filter((rule, index) => rule && rule !== defaults[index])
+    // Tailwind resolves equal-specificity variants by emission order. For example,
+    // a hovered secondary button must keep its active or disabled surface.
+    const ordered = boardDesign.getClassOrder(candidates)
+      .filter(([, order]) => order !== null)
+      .sort((a, b) => Number(a[1] - b[1]))
+      .map(([candidate]) => candidate)
+    const defaults = defaultDesign.candidatesToCss(ordered)
+    const utilities = boardDesign.candidatesToCss(ordered).filter((rule, index) => rule && rule !== defaults[index])
     const needed = new Set()
     function includeVariables(text) {
       for (const name of text.match(/--[\w-]+/g) ?? []) {

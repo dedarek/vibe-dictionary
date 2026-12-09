@@ -50,6 +50,8 @@ vibe-dict stats
 
 运行 `vibe-dict add case-apple-control-center --dry-run --json` 可预览目标路径、导入语句和依赖。这个案例安装到 `CaseAppleControlCenter.tsx`，命名导出为 `AppleControlCenter`。输出的导入语句以组件所在目录为起点。请在应用中安装列出的依赖，并配置 Tailwind CSS 扫描组件源码。
 
+要沿用画廊的主题切换方式，在暗色模式下为根元素添加 `.dark`，并在 Tailwind v4 样式表中加入 `@custom-variant dark (&:where(.dark, .dark *));`。这样应用自身的工具类会与 BoardUI 组件一起切换。
+
 去掉 `--dry-run` 即可安装。源码一致时跳过写入。有本地修改时保留文件，JSON 返回 `action: "conflict"`，退出码为 1。用 `--force --dry-run` 可预览替换，用 `--force` 执行替换。各模式均遵循项目黑名单。
 
 `init` 保留已有偏好。`delete` 拉黑，`restore` 恢复，`unfavorite` 取消收藏。`stats` 会打印实际读取的偏好文件路径。显式设置的 `VIBE_LIBRARY_PATH` 优先，其次是从工作目录向上找到的最近偏好文件，再其次是词典仓库已有的偏好文件。离线包以空偏好开始，首次编辑时写入最近的 `package.json` 所在目录。没有项目清单时写入工作目录。分页读取时，给 `list` 传入 `--offset` 和 `--limit`。
