@@ -274,3 +274,6 @@ All 404 snippets, TypeScript, production build and Pages checks passed. Restorin
 Iteration 93 — Archived eight unused images outside public/, shrinking the production build from 25,861,949 to 16,884,077 bytes (34.7%).
 All 24 gallery images matched their previous bytes. The Pages check detected the restored settings artwork master at its former public path.
 All 404 snippets, TypeScript, production build and Pages checks passed. Stats: 404 allowed, 0 favorites, 0 banned.
+Iteration 94 — Fixed a CLI shortlist bug where a misspelled or incomplete filter could select all 404 assets for installation or export.
+Seven malformed queries exited 1 with empty stdout and created no install directory. Valid filters installed and audited two components and exported a verified Apple Control Center ZIP.
+All 404 snippets, offline CLI/MCP regressions, TypeScript, production build and Pages checks passed. Stats: 404 allowed, 0 favorites, 0 banned.

@@ -126,6 +126,24 @@ function checkShortlistInstall({ project, nested, run }) {
   const piped = (rows, ...args) => add(['--from', '-', ...args], JSON.stringify(rows))
   const fails = (call, message) => assert.throws(call, err => err.status === 1 && message.test(JSON.parse(err.stdout).error))
 
+  for (const [args, diagnostic] of [
+    [['--brnad', 'apple'], '--brnad'], [['--brand'], '--brand'],
+    [['--tag', '--json'], '--tag'], [['--category='], '--category'],
+    [['--search', '  '], '--search'], [['--brand', 'apple', '--brand=google'], '--brand'],
+    [['apple'], 'apple'],
+  ]) {
+    assert.throws(() => cli(['list', '--fields', 'slug', ...args]), error => {
+      assert.equal(error.status, 1)
+      assert.equal(error.stdout, '')
+      assert.ok(error.stderr.includes(diagnostic), error.stderr)
+      return true
+    })
+  }
+  fails(() => add(['--from', '-'], ''), /JSON/i)
+  assert.ok(!fs.existsSync(directory))
+  const applePair = cli(['list', '--brand=apple', '--limit=2', '--fields=slug'])
+  assert.deepEqual(add(['--from', '-', '--dry-run'], applePair).components.map(row => row.slug),
+    effects.filter(asset => asset.brands?.includes('apple')).slice(0, 2).map(asset => asset.slug))
   const catalogList = cli(['list', '--fields', 'slug'])
   const wholePlan = add(['--from', '-', '--dry-run'], catalogList)
   assert.deepEqual(wholePlan.components.map(c => c.slug), effects.map(e => e.slug))
@@ -1339,7 +1357,8 @@ async function checkTools(temp, { rules: galleryRules, backup }) {
     assert.equal(mcpRows('search_assets', { ...search, tag: value }).length, count)
   }
   assert.equal(cliList('--search', 'no-such-control', '--count-by', 'tag').totalAssets, 0)
-  assert.throws(() => cliList('--count-by'), /brand、category 或 tag/)
+  assert.throws(() => cliList('--count-by'), /--count-by/)
+  assert.throws(() => cliList('--count-by', 'slug'), /brand、category 或 tag/)
   assert.equal(mcp('list_assets', { countBy: 'slug' }).isError, true)
   const appleIds = ids(effects.filter((asset) => asset.brands?.includes('apple')))
   const page = { offset: 2, limit: 5 }
@@ -1377,9 +1396,11 @@ async function checkTools(temp, { rules: galleryRules, backup }) {
   assert.deepEqual(cliList('--search', '#0403').map(a => a.slug), [slug])
   assert.deepEqual(cliList('--search', 'apple no-such-control'), [])
   assert.deepEqual(cliList('--search', '苹果 滑块', '--brand', 'figma'), [])
-  for (const args of [['--limit', '0'], ['--offset', '-1'], ['--limit', '1.5'], ['--offset']]) {
+  for (const args of [['--limit', '0'], ['--offset=-1'], ['--limit', '1.5']]) {
     assert.throws(() => cliList(...args), /需要大于或等于/)
   }
+  assert.throws(() => cliList('--offset'), /--offset/)
+  assert.throws(() => cliList('--offset', '-1'), /--offset/)
   assert.equal(mcp('list_assets', { offset: -1 }).isError, true)
   assert.equal(mcp('search_assets', { query: slug, limit: 0 }).isError, true)
   checkSourcePages(mcp, installedSnippets)

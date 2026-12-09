@@ -161,6 +161,39 @@ function shortlistArgument(values) {
   return values?.[0]
 }
 
+function parseListArgs(args) {
+  const string = { type: 'string' }
+  const flag = { type: 'boolean' }
+  const { values, tokens } = parseArgs({ args, tokens: true, options: {
+    brand: string, tag: string, category: string, search: string, fields: string,
+    'count-by': string, 'package-json': string, offset: string, limit: string,
+    favorites: flag, json: flag,
+  } })
+  const seen = new Set()
+  for (const token of tokens) {
+    if (token.kind !== 'option' || token.value === undefined) continue
+    if (!token.value.trim()) throw new Error(`--${token.name} 需要非空参数`)
+    if (seen.has(token.name)) throw new Error(`--${token.name} 只接受一个值`)
+    seen.add(token.name)
+  }
+  function pageOption(name, minimum) {
+    const raw = values[name]
+    if (raw === undefined) return undefined
+    const value = Number(raw)
+    if (!/^\d+$/.test(raw) || !Number.isSafeInteger(value) || value < minimum) {
+      throw new Error(`--${name} 需要大于或等于 ${minimum} 的整数`)
+    }
+    return value
+  }
+  return {
+    status: values.favorites ? 'favorite' : 'allowed',
+    brand: values.brand, tag: values.tag, category: values.category, query: values.search,
+    fields: values.fields?.split(',').map(field => field.trim()),
+    countBy: values['count-by'], offset: pageOption('offset', 0), limit: pageOption('limit', 1),
+    availableDependencies: values['package-json'] && manifestDependencies(values['package-json']),
+  }
+}
+
 function parseExportArgs([command, output, ...args]) {
   const kit = command === 'export-kit'
   if (!output || output.startsWith('--')) {
@@ -190,10 +223,6 @@ function main(args) {
   }
 
   const hasFlag = (flag) => args.includes(flag)
-  const getOpt = (opt) => {
-    const idx = args.indexOf(opt)
-    return idx !== -1 && args[idx + 1] ? args[idx + 1] : null
-  }
 
   if (cmd === 'doctor') {
     const report = diagnose(ROOT)
@@ -411,48 +440,16 @@ function main(args) {
   }
 
   if (cmd === 'list') {
-    function pageOption(flag, minimum) {
-      if (!hasFlag(flag)) return undefined
-      const raw = getOpt(flag)
-      const value = Number(raw)
-      if (!raw || !/^\d+$/.test(raw) || !Number.isSafeInteger(value) || value < minimum) {
-        throw new Error(`${flag} 需要大于或等于 ${minimum} 的整数`)
-      }
-      return value
-    }
-    const countBy = hasFlag('--count-by') ? getOpt('--count-by') : undefined
-    let fields
-    if (hasFlag('--fields')) {
-      const value = getOpt('--fields')
-      if (!value || value.startsWith('--')) throw new Error('--fields 需要逗号分隔的字段名')
-      fields = value.split(',').map(field => field.trim())
-    }
-    let availableDependencies
-    if (hasFlag('--package-json')) {
-      const file = getOpt('--package-json')
-      if (!file || file.startsWith('--')) throw new Error('--package-json 需要指定清单路径')
-      availableDependencies = manifestDependencies(file)
-    }
-    const items = queryAssets(catalog.effects, library, {
-      status: hasFlag('--favorites') ? 'favorite' : 'allowed',
-      brand: getOpt('--brand'),
-      tag: getOpt('--tag'),
-      category: getOpt('--category'),
-      query: getOpt('--search') ?? '',
-      availableDependencies,
-      countBy,
-      fields,
-      offset: pageOption('--offset', 0),
-      limit: pageOption('--limit', 1),
-    }, createCatalogSearch(catalog.categories))
+    const filters = parseListArgs(args.slice(1))
+    const items = queryAssets(catalog.effects, library, filters, createCatalogSearch(catalog.categories))
 
-    if (countBy !== undefined) {
+    if (filters.countBy !== undefined) {
       if (hasFlag('--json')) console.log(JSON.stringify(items, null, 2))
       else {
         for (const { value, count } of items.values) console.log(`${value}\t${count}`)
         console.log(`共 ${items.totalAssets} 项资产 · ${items.totalValues} 个筛选值 · ${items.withoutValue} 项未标注`)
       }
-    } else if (fields) {
+    } else if (filters.fields) {
       console.log(JSON.stringify(items, null, 2))
     } else if (hasFlag('--json')) {
       console.log(

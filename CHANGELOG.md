@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- `vibe-dict list` now rejects malformed filters before emitting a shortlist. Previously, a misspelled option or a trailing `--brand` could send the entire allowed catalog to a piped install or export.
+
 - The Pages artifact ships 8,977,872 fewer bytes of image files. Eight retired images remain available in the source checkout under `scripts/media-archive/`.
 
 - The gallery's portrait, abstract artwork and watch photos now use full-resolution progressive JPEGs. Loading all three transfers 836 KB, down from 2.44 MB.

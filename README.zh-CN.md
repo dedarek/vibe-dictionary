@@ -139,6 +139,8 @@ vibe-dict stats
 vibe-dict list --brand apple --fields slug | vibe-dict add --from - --dry-run --json
 ```
 
+每个筛选项只接受一个非空值，可写成 `--brand apple` 或 `--brand=apple`。选项拼错、多传位置参数、漏填或重复指定筛选值时，`list` 以状态码 1 退出，错误写入标准错误，标准输出为空。筛选条件有效且没有匹配项时，`--fields slug` 输出 `[]`。
+
 安装器按 JSON 数组里各项的 `slug` 顺序读取，重复项取首次出现的位置，也接受完整的 `list --json` 输出。安装时重新核对当前项目的黑名单。单条结果也返回批量报告，空数组不会创建文件。
 
 在 CI 中运行 `vibe-dict audit --require-from shortlist.json --json` 核对同一份安装清单，`--out` 与安装时保持一致。漏装时退出码为 1，`missingRequested` 按清单顺序列出缺失组件的 slug 和预期 TSX 文件名，重复项只列一次。用 `--require-from -` 可从标准输入读取。目录里其他已安装的词典组件也会接受常规检查。

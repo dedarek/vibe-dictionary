@@ -159,6 +159,8 @@ vibe-dict add --from shortlist.json
 vibe-dict list --brand apple --fields slug | vibe-dict add --from - --dry-run --json
 ```
 
+Each filter takes one nonblank value. Both `--brand apple` and `--brand=apple` work. An unknown option, stray argument, or missing or repeated filter value makes `list` exit 1 with a diagnostic on stderr and empty stdout. A valid query with zero matches produces an empty JSON array when using `--fields slug`.
+
 `--from` reads a JSON array of objects and uses only each row’s `slug`. Full `list --json` results also work. The installer checks current project bans, keeps the first occurrence of each slug, and returns a batch report even for one result. An empty list creates no files.
 
 Use the same list in CI with `vibe-dict audit --require-from shortlist.json --json`, passing the same `--out` used for installation. A missing component gives exit status 1. The `missingRequested` array lists its slug and expected TSX filename, once per component in shortlist order. Use `--require-from -` to read from stdin. The audit also checks every other installed catalog component.
