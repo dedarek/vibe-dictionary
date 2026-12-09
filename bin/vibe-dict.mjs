@@ -109,7 +109,7 @@ function printHelp() {
   vibe-dict prompt [--favorites | --compact]   输出设计规范，--compact 与画廊导出的规则一致
   vibe-dict sync-rules <file> [--check] [--json]  同步 Markdown 或 .cursorrules 中的设计规则段落
   vibe-dict export-skill [output-file] 导出可挂载到任意 Agent 的 SKILL.md 约束文件
-  vibe-dict export-kit <dir> [--shared-media] [--check] [--json] 导出收藏组件，或核对现有设计包
+  vibe-dict export-kit <dir> [--package] [--shared-media] [--check] [--json] 导出收藏组件、生成本地 npm 包或核对设计包
   vibe-dict export-shadcn <file.json> [--json] 将收藏组件导出为一个可安装的 shadcn 条目
   vibe-dict add <id-or-slug> [--out <dir>] [--dry-run] [--force] [--json]
                                        安装组件并列出导入语句和依赖（默认 ./src/components/vibe）
@@ -269,12 +269,14 @@ function main(args) {
   const library = store.read()
   if (cmd === 'export-kit') {
     const [, output, ...flags] = args
-    if (!output || output.startsWith('--') || flags.some(flag => !['--shared-media', '--check', '--json'].includes(flag))) {
-      throw new Error('用法: vibe-dict export-kit <dir> [--shared-media] [--check] [--json]')
+    if (!output || output.startsWith('--') || flags.some(flag => !['--package', '--shared-media', '--check', '--json'].includes(flag))) {
+      throw new Error('用法: vibe-dict export-kit <dir> [--package] [--shared-media] [--check] [--json]')
     }
     const check = hasFlag('--check')
     const operation = check ? checkKit : exportKit
-    const report = operation(ROOT, catalog.effects, library, output, hasFlag('--shared-media'))
+    const report = operation(ROOT, catalog.effects, library, output, {
+      sharedMedia: hasFlag('--shared-media'), npmPackage: hasFlag('--package'),
+    })
     if (hasFlag('--json')) console.log(JSON.stringify(report, null, 2))
     else if (check) {
       const labels = { missing: '缺失', different: '内容有差异', unexpected: '多余', 'wrong-type': '类型不符' }
@@ -283,6 +285,7 @@ function main(args) {
     } else {
       const media = report.mediaFiles === undefined ? '' : `，共享图片 ${report.mediaFiles} 份`
       console.log(`已导出 ${report.components} 个收藏组件和 ${report.banned} 项禁用规则${media} → ${report.directory}`)
+      if (report.packageName) console.log(`npm 包: ${report.packageName}@${report.packageVersion}`)
     }
     return check && !report.ok ? 1 : 0
   }

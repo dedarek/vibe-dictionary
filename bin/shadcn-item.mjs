@@ -1,9 +1,9 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { componentBasename, readComponentSnippet } from './add-component.mjs'
+import { hostPackages } from './component-source.mjs'
 
 export const registryItemSchema = 'https://ui.shadcn.com/schema/registry-item.json'
-const hostPackages = new Set(['react', 'react-dom', 'tailwindcss'])
 
 export function registryEntry({ slug, name, description, category, brands = [] }) {
   return { name: slug, type: 'registry:component', title: name, description, categories: [category, ...brands] }

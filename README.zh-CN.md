@@ -106,6 +106,18 @@ vibe-dict stats
 
 要把收藏组件交给另一个项目，运行 `vibe-dict export-kit ./design-kit`，使用新的目录名。每个收藏的 TSX 都在 `components/` 下。`manifest.json` 列出文件、命名导出和合并去重的依赖。接收方按清单安装依赖，沿用上面的 Tailwind 配置即可使用组件。
 
+接收方使用支持编译 TSX 的 React 19 项目时，也可以通过本地 npm 包安装。先在保存收藏的项目中导出并打包。
+
+```sh
+vibe-dict export-kit ./design-kit --package
+vibe-dict export-kit ./design-kit --package --check
+npm pack ./design-kit
+```
+
+将生成的压缩包复制到接收项目，用 `npm install ./文件名.tgz` 安装。取 `npm pack` 输出的实际文件名，其中的版本号由设计包内容生成。包内声明了所选组件的依赖版本范围，可按 slug 导入。例如，收藏 Apple 控制中心后，使用 `import { AppleControlCenter } from '@vibe-dictionary/kit/case-apple-control-center'`。
+
+在应用的 Tailwind v4 样式表中，紧跟 Tailwind 的导入添加 `@import "@vibe-dictionary/kit/tailwind.css";`，让 Tailwind 扫描包内的 TSX，并沿用上文的 `.dark` 配置。Vite 项目同时使用 `--package` 和 `--shared-media` 时，在 Vite 配置中加入 `optimizeDeps: { exclude: ['@vibe-dictionary/kit'] }`，开发服务器即可按组件位置解析图片。
+
 Vite 客户端项目可运行 `vibe-dict export-kit ./design-kit --shared-media`，让多个组件共用同一张图片。复制 `components/` 时一起复制同级的 `media/`；清单中每个组件的 `media` 数组列出它用到的文件。Vite 构建时会按部署路径生成图片地址。默认导出仍将图片嵌入 TSX，适合单文件复用。
 
 分享前，在保存策展偏好的项目中运行 `vibe-dict export-kit ./design-kit --check`，核对整个设计包。核对共享图片版时也要加上 `--shared-media`。命令按当前安装的词典和项目偏好逐文件比对，包括清单、规则和许可证。设计包目录中的额外文件也会计入差异。完全匹配时退出码为 0，有差异时为 1。加上 `--json` 可在 `issues` 中查看相对路径和原因，检查过程只读。

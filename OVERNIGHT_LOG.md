@@ -118,3 +118,6 @@ All 404 snippets, offline CLI/MCP, TypeScript, production and Pages checks passe
 Iteration 41 — The gallery now downloads a design-kit ZIP with favorited TSX, the dependency manifest, rules, preferences and license notices.
 Extracted ZIPs matched CLI exports byte-for-byte for all 404 favorites, mixed curation and bans alone. Desktop light and mobile dark downloads, retry and cancellation passed.
 All 404 snippets, offline CLI/MCP, TypeScript, production and Pages checks passed. Stats: 404 allowed, 0 favorites, 0 banned.
+Iteration 42 — Added `vibe-dict export-kit <dir> --package` to export favorites as a private npm package with slug imports, dependency ranges and a content-derived version.
+Verified all 404 package export paths. An offline Vite consumer installed Apple Control Center and Duotone, compiled their Tailwind styles, resolved shared media and rejected a banned import.
+All 404 snippets, CLI/MCP, TypeScript, production and Pages checks passed. Stats: 404 allowed, 0 favorites, 0 banned.

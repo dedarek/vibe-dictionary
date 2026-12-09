@@ -126,6 +126,22 @@ Run the same command without `--dry-run` to install. The JSON report’s `action
 
 To share your favorites, run `vibe-dict export-kit ./design-kit` with a new directory name. The kit contains one TSX file per favorite under `components/`. Use `manifest.json` to find each file’s named export and the combined list of packages your app needs. For example, a favorited Control Center exports `AppleControlCenter` from `components/CaseAppleControlCenter.tsx`. Use the same Tailwind setup as for `add`.
 
+To install the favorites as a private npm package in a React 19 app that compiles TSX, export and pack them in the curated project.
+
+```sh
+vibe-dict export-kit ./design-kit --package
+vibe-dict export-kit ./design-kit --package --check
+npm pack ./design-kit
+```
+
+Copy the resulting `.tgz` to the receiving app and pass its local path to `npm install`. The filename includes a version derived from the kit contents. The package declares version ranges for the selected components’ dependencies. A kit containing Apple Control Center provides this import path.
+
+```tsx
+import { AppleControlCenter } from '@vibe-dictionary/kit/case-apple-control-center'
+```
+
+Add `@import "@vibe-dictionary/kit/tailwind.css";` just after the Tailwind import in the app’s v4 stylesheet. This registers the installed components for utility generation. Keep the root `.dark` variant described above. When combining `--package` and `--shared-media` in Vite, add `optimizeDeps: { exclude: ['@vibe-dictionary/kit'] }` to the app’s Vite config so the dev server resolves images beside the installed TSX.
+
 For a client-side Vite app, run `vibe-dict export-kit ./design-kit --shared-media` to store each distinct image once. Copy `components/` and its sibling `media/` together. Each component’s `media` array in the manifest lists the files it uses. Vite resolves the module-relative image URLs against your deployment base. The default export keeps images embedded for single-file reuse.
 
 From the project that owns the curation, run `vibe-dict export-kit ./design-kit --check` to verify a complete kit before sharing it. Include `--shared-media` when checking a shared-media export. The check compares the entire directory with a fresh export from the installed dictionary and active project preferences, including the manifest, rules and license notices. Keep the kit in a dedicated directory. Exit status 0 means an exact match. On drift, `--json` lists the relative paths and reasons in `issues` and the command exits with status 1. Checking only reads files.

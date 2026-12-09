@@ -1,3 +1,5 @@
+export const hostPackages = new Set(['react', 'react-dom', 'tailwindcss'])
+
 export function componentBasename(slug) {
   return slug.split('-').map(word => word.replace(/^\d*[a-z]/, prefix => prefix.toUpperCase())).join('')
 }

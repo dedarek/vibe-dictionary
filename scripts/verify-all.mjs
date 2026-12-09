@@ -14,6 +14,7 @@ import { checkGalleryPreferences } from './verify-gallery-preferences.mjs'
 import { checkMcpResources } from './verify-mcp-resources.mjs'
 import { checkRenderParity, renderExport } from './verify-rendered-exports.mjs'
 import { checkSharedMedia } from './verify-shared-media.mjs'
+import { checkPackageInstall } from './verify-package-kit.mjs'
 import { componentBasename } from '../bin/add-component.mjs'
 import { catalogIssues } from '../bin/doctor.mjs'
 
@@ -1140,6 +1141,33 @@ async function checkExportKit({ project, nested, run, installedSnippets, gallery
   })
   const mediaIssues = drift('Shared', ['--shared-media']).filter(issue => issue.file.startsWith('media/'))
   assert.deepEqual(mediaIssues.map(item => item.issue).sort(), ['different', 'missing'])
+  const complete = exportTo('Package', '--package')
+  assert.deepEqual(check('Package', '--package'), { ...complete, preferencesFile: prefs, ok: true, issues: [] })
+  const pkg = readJson(kit('Package/package.json'))
+  assert.equal(pkg.private, true)
+  assert.equal(complete.packageVersion, pkg.version)
+  assert.match(pkg.version, /^0\.0\.0-kit-[a-f0-9]{16}$/)
+  assert.deepEqual(pkg.exports, {
+    ...Object.fromEntries(manifest.components.map(c => ['./' + c.slug, './' + c.file])),
+    './tailwind.css': './tailwind.css',
+  })
+  const ranges = readJson(path.join(root, 'package.json')).devDependencies
+  for (const dep of ['react', 'react-dom', 'tailwindcss']) assert.equal(pkg.peerDependencies[dep], ranges[dep])
+  assert.deepEqual(Object.keys(pkg.dependencies).sort(), all.dependencies.filter(dep => !(dep in pkg.peerDependencies)))
+  for (const [dep, range] of Object.entries(pkg.dependencies)) assert.equal(range, ranges[dep])
+  fs.writeFileSync(kit('Package/package.json'), '{}')
+  assert.deepEqual(drift('Package', ['--package']), [{ file: 'package.json', issue: 'different' }])
+  setSelection(['case-apple-control-center', 'duotone', 'bento-grid'], ['bento-grid'])
+  const sample = exportTo('Installable', '--package', '--shared-media')
+  assert.ok(check('Installable', '--package', '--shared-media').ok)
+  assert.notEqual(complete.packageVersion, sample.packageVersion)
+  await checkPackageInstall(root, kit('Installable'), path.join(project, 'package-consumer'))
+  setSelection([], ['bento-grid'])
+  exportTo('Empty package', '--package')
+  const empty = readJson(kit('Empty package/package.json'))
+  assert.deepEqual(empty.exports, { './tailwind.css': './tailwind.css' })
+  assert.deepEqual(empty.dependencies, {})
+  assert.deepEqual(empty.peerDependencies, {})
   console.log(`Kit check matched all ${effects.length} embedded and shared-media components and detected selection, file, directory and image drift.`)
   console.log(`Offline kit exported all ${all.components} sources byte-for-byte with ${all.dependencies.length} distinct dependencies. Ban precedence, rules, notices and failed exports passed.`)
 }
