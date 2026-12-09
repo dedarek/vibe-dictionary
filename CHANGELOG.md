@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- `export-kit --lazy` adds a typed `react/lazy` entry to npm kits. Apps can look up a selected slug and load its component on demand.
+
 - `export-kit --package-name @studio/layout` gives a curated npm kit its own import path so multiple kits can be installed in one app. Directory, ZIP and tarball exports support named packages and byte-for-byte checks.
 
 - Shared-media npm kits use static image imports so Vite can pre-bundle components re-exported by another package and resolve their local images.

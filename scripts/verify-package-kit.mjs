@@ -20,6 +20,7 @@ export async function checkPackageInstall(root, directory, app, tarball, layoutT
   const files = kit.files.map(file => file.path)
   assert.ok(files.includes('components/CaseAppleControlCenter.tsx'))
   assert.ok(files.includes('components/Duotone.tsx'))
+  assert.ok(files.includes('lazy.ts'))
   assert.ok(files.some(file => file.startsWith('media/')))
   assert.ok(files.includes('licenses/BoardUI-MIT.txt') && files.includes('AGENTS.md'))
   assert.ok(!files.includes('components/BentoGrid.tsx'))
@@ -44,11 +45,20 @@ export async function checkPackageInstall(root, directory, app, tarball, layoutT
     '@import "@studio/layout/tailwind.css";',
     '@custom-variant dark (&:where(.dark, .dark *));',
   ].join('\n'))
+  fs.writeFileSync(path.join(app, 'lazy.ts'), [
+    'import { lazy } from "react"',
+    'import { componentLoaders } from "@vibe-dictionary/kit/react/lazy"',
+    'export const ControlCenter = lazy(componentLoaders["case-apple-control-center"])',
+    'export const Duotone = lazy(componentLoaders.duotone)',
+    '// @ts-expect-error Bento Grid belongs to the other kit.',
+    'type Missing = typeof componentLoaders["bento-grid"]',
+    'export { componentLoaders }',
+  ].join('\n'))
   // Type-check a consumer that imports TSX without global Vite image declarations.
   fs.symlinkSync(path.join(root, 'node_modules/@types'), path.join(app, 'node_modules/@types'), 'junction')
   execFileSync(process.execPath, [path.join(root, 'node_modules/typescript/bin/tsc'), '--noEmit', '--strict',
     '--skipLibCheck', '--target', 'ES2022', '--module', 'ESNext', '--moduleResolution', 'bundler',
-    '--jsx', 'react-jsx', '--types', 'react', 'main.ts'], { cwd: app, stdio: 'pipe' })
+    '--jsx', 'react-jsx', '--types', 'react', 'main.ts', 'lazy.ts'], { cwd: app, stdio: 'pipe' })
   const { output } = await build({
     root: app, configFile: false, envFile: false, logLevel: 'silent', base: '/consumer/',
     plugins: [tailwindcss()], esbuild: { jsx: 'automatic' },
@@ -68,6 +78,24 @@ export async function checkPackageInstall(root, directory, app, tarball, layoutT
   const media = files.find(file => file.endsWith('.webp'))
   assert.deepEqual(Buffer.from(image.source), fs.readFileSync(path.join(installed, media)))
 
+  // Build a route that knows both slugs but imports only the loader table.
+  const lazyBuild = await build({
+    root: app, configFile: false, envFile: false, logLevel: 'silent', esbuild: { jsx: 'automatic' },
+    build: { write: false, assetsInlineLimit: 0,
+      rollupOptions: { input: path.join(app, 'lazy.ts'), preserveEntrySignatures: 'strict' } },
+  })
+  const chunks = lazyBuild.output.filter(item => item.type === 'chunk')
+  const byFile = new Map(chunks.map(chunk => [chunk.fileName, chunk]))
+  const startup = new Set([chunks.find(chunk => chunk.isEntry)])
+  for (const chunk of startup) {
+    for (const file of chunk.imports) startup.add(byFile.get(file))
+  }
+  assert.ok([...startup].every(chunk => chunk.moduleIds.every(id => !id.endsWith('.tsx'))))
+  const targets = new Set([...startup].flatMap(chunk => chunk.dynamicImports))
+  const deferredModules = [...targets].map(file => byFile.get(file).moduleIds
+    .filter(id => id.endsWith('.tsx')).map(id => path.basename(id)))
+  assert.deepEqual(deferredModules.sort(), [['CaseAppleControlCenter.tsx'], ['Duotone.tsx']])
+
   // A team's JS package can re-export the TSX. Vite relocates the component
   // into its dependency cache when pre-bundling that JavaScript entry.
   const facade = path.join(app, 'node_modules/team-ui')
@@ -78,8 +106,15 @@ export async function checkPackageInstall(root, directory, app, tarball, layoutT
   const server = await createServer({
     root: app, configFile: false, envFile: false, logLevel: 'silent', esbuild: { jsx: 'automatic' },
     server: { middlewareMode: true, hmr: false, ws: false, watch: null },
+    ssr: { noExternal: ['@vibe-dictionary/kit'] },
   })
   try {
+    const lazy = await server.ssrLoadModule('/lazy.ts')
+    const eager = await server.ssrLoadModule('/node_modules/@vibe-dictionary/kit/components/CaseAppleControlCenter.tsx')
+    assert.equal((await lazy.componentLoaders['case-apple-control-center']()).default, eager.AppleControlCenter)
+    const duotone = await server.ssrLoadModule('/node_modules/@vibe-dictionary/kit/components/Duotone.tsx')
+    assert.equal((await lazy.componentLoaders.duotone()).default, duotone.DuotoneDemo)
+    console.log('Installed lazy loaders resolved both named components. The production route deferred each TSX in a separate dynamic chunk.')
     const main = await server.transformRequest('/dev.ts')
     const optimized = main.code.match(/from "([^"]*\/\.vite\/deps\/team-ui\.js[^"]*)"/)
     assert.ok(optimized, 'Expected Vite to pre-bundle the consuming package')

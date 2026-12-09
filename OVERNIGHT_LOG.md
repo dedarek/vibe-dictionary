@@ -235,3 +235,6 @@ All 404 snippets, offline CLI/MCP, strict TypeScript consumer, production and Pa
 Iteration 80 — `export-kit --package-name` gives directory, ZIP and tarball exports distinct npm names so one app can install multiple design kits.
 An offline app installed @studio/layout beside @vibe-dictionary/kit and built Bento Grid, Apple Control Center and Duotone with both Tailwind sources. A default three-component tarball from iteration 79 passed the new byte check.
 All 404 snippets, CLI/MCP regressions, TypeScript, production and Pages checks passed. Stats: 404 allowed, 0 favorites, 0 banned.
+Iteration 81 — `export-kit --lazy` generates typed React.lazy loaders for the selected slugs in directory, ZIP and tarball npm kits.
+In a 404-component Vite consumer, lazy loading cut gzipped startup JS from 935,473 to 23,354 bytes (97.5%). All 404 loaders passed strict TypeScript checks.
+Snippet sync, offline CLI/MCP, production build and Pages checks passed. Stats: 404 allowed, 0 favorites, 0 banned.

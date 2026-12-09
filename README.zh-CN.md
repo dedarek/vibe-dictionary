@@ -194,6 +194,17 @@ npm install ./layout.tgz
 
 从 `@studio/layout/bento-grid` 导入 `BentoGridDemo`，并在 Tailwind 导入后添加 `@import "@studio/layout/tailwind.css";`。包名参与版本号计算。目录和 ZIP 导出也可直接使用 `--package-name` 生成 npm 包，包名也支持 `studio-layout` 这样的无作用域写法。
 
+组件选择器可以按 slug 加载设计包里的组件。例如，先收藏 Apple Control Center，运行 `vibe-dict export-kit controls.tgz --tarball --lazy`，再安装生成的包。`react/lazy` 入口按清单顺序导出每个入选组件的加载函数。
+
+```tsx
+import { lazy } from "react"
+import { componentLoaders } from "@vibe-dictionary/kit/react/lazy"
+
+export const ControlCenter = lazy(componentLoaders["case-apple-control-center"])
+```
+
+在 React 的 `Suspense` 内渲染 `<ControlCenter />`，对应的组件模块会在首次使用时加载。选择器的 slug 类型可写成 `keyof typeof componentLoaders`。自定义包名时，从该包的 `react/lazy` 入口导入。目录和 ZIP 导出也支持用 `--lazy` 生成 npm 包，核对时带上相同参数。
+
 Vite 客户端项目可运行 `vibe-dict export-kit ./design-kit --shared-media`，让多个组件共用同一张图片。复制 `components/` 时一起复制同级的 `media/`；清单中每个组件的 `media` 数组列出它用到的文件。Vite 构建时会按部署路径生成图片地址。默认导出仍将图片嵌入 TSX，适合单文件复用。
 
 `export-kit` 和 `export-shadcn` 会按离线包的 SHA-256 清单核对所选组件和导出所含的许可证，`--check` 也会核对。源文件损坏时命令以状态码 1 退出，目标位置不会出现残缺的导出。使用 `--json` 时，`error` 字段指出出错的路径。

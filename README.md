@@ -218,6 +218,17 @@ npm install ./layout.tgz
 
 Import `BentoGridDemo` from `@studio/layout/bento-grid` and add `@import "@studio/layout/tailwind.css";` after the Tailwind import. The package name is part of the content-derived version. `--package-name` also enables npm packaging for directory and ZIP exports and accepts an unscoped name such as `studio-layout`.
 
+For a runtime component picker, add `--lazy` to an npm kit export. For example, with Apple Control Center in your favorites, run `vibe-dict export-kit controls.tgz --tarball --lazy` and install the tarball. The package’s `react/lazy` entry exports one typed loader per selected slug in manifest order.
+
+```tsx
+import { lazy } from "react"
+import { componentLoaders } from "@vibe-dictionary/kit/react/lazy"
+
+export const ControlCenter = lazy(componentLoaders["case-apple-control-center"])
+```
+
+Render `<ControlCenter />` inside a React `Suspense` boundary. Importing the loader table defers the component modules until their loaders run. Use `keyof typeof componentLoaders` for the picker’s slug type. For a named kit, import from its own package path (e.g. `@studio/layout/react/lazy`). Directory and ZIP exports also accept `--lazy` to enable npm packaging. Pass the same flag to `--check`.
+
 For a client-side Vite app, run `vibe-dict export-kit ./design-kit --shared-media` to store each distinct image once. Copy `components/` and its sibling `media/` together. Each component’s `media` array in the manifest lists the files it uses. Vite resolves the module-relative image URLs against your deployment base. The default export keeps images embedded for single-file reuse.
 
 From the project that owns the curation, run `vibe-dict export-kit ./design-kit --check` to verify a complete kit before sharing it. Include `--shared-media` when checking a shared-media export. The check compares the entire directory with a fresh export from the installed dictionary and active project preferences, including the manifest, rules and license notices. Keep the kit in a dedicated directory. Exit status 0 means an exact match. On drift, `--json` lists the relative paths and reasons in `issues` and the command exits with status 1. Checking only reads files.

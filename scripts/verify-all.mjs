@@ -1855,19 +1855,20 @@ async function checkExportKit({ project, nested, run, installedSnippets, gallery
   fs.writeFileSync(kit('Package/package.json'), '{}')
   assert.deepEqual(drift('Package', ['--package']), [{ file: 'package.json', issue: 'different' }])
   setSelection(['case-apple-control-center', 'duotone', 'bento-grid'], ['bento-grid'])
-  const sample = exportTo('Installable', '--package', '--shared-media')
-  assert.ok(check('Installable', '--package', '--shared-media').ok)
+  const lazyFlags = ['--lazy', '--shared-media']
+  const sample = exportTo('Installable', ...lazyFlags)
+  assert.ok(check('Installable', ...lazyFlags).ok)
   assert.notEqual(complete.packageVersion, sample.packageVersion)
-  const tarball = exportTo('Installable.tgz', '--tarball', '--shared-media')
+  const tarball = exportTo('Installable.tgz', '--tarball', ...lazyFlags)
   assert.equal(tarball.packageVersion, sample.packageVersion)
-  assert.ok(check('Installable.tgz', '--tarball', '--shared-media').ok)
-  assert.ok(check('Installable.tgz', '--tarball', '--shared-media', '--package-name', '@vibe-dictionary/kit').ok)
-  assert.deepEqual(drift('Installable', ['--shared-media', '--package-name', 'studio-controls']),
-    [{ file: 'package.json', issue: 'different' }])
-  const renamed = exportTo('Controls.zip', '--zip', '--package-name', 'studio-controls', '--shared-media')
+  assert.ok(check('Installable.tgz', '--tarball', ...lazyFlags).ok)
+  assert.ok(check('Installable.tgz', '--tarball', ...lazyFlags, '--package-name', '@vibe-dictionary/kit').ok)
+  assert.deepEqual(drift('Installable', [...lazyFlags, '--package-name', 'studio-controls']),
+    [{ file: 'lazy.ts', issue: 'different' }, { file: 'package.json', issue: 'different' }])
+  const renamed = exportTo('Controls.zip', '--zip', '--package-name', 'studio-controls', ...lazyFlags)
   assert.equal(renamed.packageName, 'studio-controls')
   assert.notEqual(renamed.packageVersion, sample.packageVersion)
-  assert.ok(check('Controls.zip', '--zip', '--package-name', 'studio-controls', '--shared-media').ok)
+  assert.ok(check('Controls.zip', '--zip', '--package-name', 'studio-controls', ...lazyFlags).ok)
 
   setSelection(['bento-grid'], [])
   const layoutName = ['--package-name', '@studio/layout']
@@ -1889,12 +1890,14 @@ async function checkExportKit({ project, nested, run, installedSnippets, gallery
   assert.deepEqual(empty.exports, { './tailwind.css': './tailwind.css' })
   assert.deepEqual(empty.dependencies, {})
   assert.deepEqual(empty.peerDependencies, {})
+  exportTo('Empty lazy package', '--lazy')
+  assert.equal(read(kit('Empty lazy package/lazy.ts')), 'export const componentLoaders = {\n} as const\n')
   // A recipient can unpack the archive with a standard ZIP reader and run the
   // ordinary directory check, including binary media and npm package metadata.
   const shortlist = path.join(project, 'zip-shortlist.json')
   const ordered = effects.toReversed().map(({ slug }) => ({ slug }))
   fs.writeFileSync(shortlist, JSON.stringify([...ordered, ordered[0]]))
-  const flags = ['--from', shortlist, '--shared-media', '--package']
+  const flags = ['--from', shortlist, '--shared-media', '--lazy']
   assert.throws(() => exportTo('Banned.zip', '--zip', ...flags),
     error => error.status === 1 && JSON.parse(error.stdout).error.includes('bento-grid'))
   assert.ok(!fs.existsSync(kit('Banned.zip')))
@@ -1915,6 +1918,9 @@ async function checkExportKit({ project, nested, run, installedSnippets, gallery
     path.join(untarred, 'package/components'), '--require-from', shortlist, '--json'], undefined, nested, prefs))
   assert.ok(packageAudit().ok)
   const packedComponents = readJson(path.join(untarred, 'package/manifest.json')).components
+  const loaders = read(path.join(untarred, 'package/lazy.ts'))
+  const keys = [...loaders.matchAll(/^  "([^"]+)":/gm)].map(match => match[1])
+  assert.deepEqual(keys, ordered.map(row => row.slug))
   const [image] = packedComponents.find(component => component.media.length).media
   fs.unlinkSync(path.join(untarred, 'package', image))
   assert.throws(packageAudit, error => {
