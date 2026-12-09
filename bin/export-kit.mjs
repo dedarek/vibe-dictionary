@@ -11,6 +11,7 @@ import { createNpmTarball } from './npm-tarball.mjs'
 import { storedEntry, zipFileParts } from './zip-format.mjs'
 import { hostPackages } from './component-source.mjs'
 import { selectedProjectAssets } from './curation-rules.mjs'
+import { normalizeSelection } from './curation.mjs'
 import { kitComponent, kitDocuments } from './kit-format.mjs'
 import { withSharedMedia } from './shared-media.mjs'
 
@@ -157,6 +158,47 @@ export function checkKit(root, effects, library, output, options = {}) {
   const chosen = kitSelection(effects, library, options.shortlist)
   const report = checkExportDirectory(directory, target => emitKit(root, chosen, options, target))
   return { directory, preferencesFile: library.preferencesFile, ...report }
+}
+
+// Received kits carry the producer's ordered selection and export format. Use
+// only catalog assets to derive paths and bytes during the directory comparison.
+export function verifyKit(root, effects, library, output) {
+  const directory = path.resolve(output)
+  if (!fs.lstatSync(directory, { throwIfNoEntry: false })?.isDirectory()) {
+    throw new Error(`请指定已解压的设计包目录: ${directory}`)
+  }
+  function metadata(name, optional = false) {
+    const file = path.join(directory, name)
+    const stat = fs.lstatSync(file, { throwIfNoEntry: false })
+    if (!stat && optional) return
+    if (!stat?.isFile()) throw new Error(`缺少设计包元数据或文件类型不符: ${file}`)
+    try {
+      const data = JSON.parse(fs.readFileSync(file, 'utf8'))
+      if (!data || typeof data !== 'object' || Array.isArray(data)) throw new Error('需要 JSON 对象')
+      return data
+    } catch (error) {
+      throw new Error(`${file}: ${error.message}`, { cause: error })
+    }
+  }
+  const bySlug = new Map(effects.map(asset => [asset.slug, asset]))
+  const selection = normalizeSelection(metadata('vibe-library.json'), bySlug, path.join(directory, 'vibe-library.json'))
+  const chosen = selectedProjectAssets(effects, selection)
+  // A ranked shortlist can use a different order from the catalog.
+  const byId = new Map(chosen.preferred.map(asset => [asset.id, asset]))
+  chosen.preferred = Array.from(selection.favorites, id => byId.get(id))
+  const manifest = metadata('manifest.json')
+  if (!Array.isArray(manifest.components)) throw new Error('manifest.json: 缺少组件列表')
+  const pkg = metadata('package.json', true)
+  if (pkg && typeof pkg.name !== 'string') throw new Error('package.json: 缺少 npm 包名')
+  const options = {
+    sharedMedia: manifest.components.some(component => Array.isArray(component?.media)),
+    npmPackage: !!pkg, packageName: pkg?.name,
+    lazy: Object.hasOwn(pkg?.exports ?? {}, './react/lazy'),
+    componentStyles: Object.hasOwn(pkg?.exports ?? {}, './styles/*.css'),
+  }
+  const report = checkExportDirectory(directory, target => emitKit(root, chosen, options, target))
+  const bannedSlugs = chosen.preferred.filter(asset => library.deleted.has(asset.id)).map(asset => asset.slug)
+  return { directory, preferencesFile: library.preferencesFile, ...report, bannedSlugs, ok: report.ok && !bannedSlugs.length }
 }
 
 export function exportKit(root, effects, library, output, options = {}) {

@@ -243,6 +243,14 @@ For a client-side Vite app, run `vibe-dict export-kit ./design-kit --shared-medi
 
 From the project that owns the curation, run `vibe-dict export-kit ./design-kit --check` to verify a complete kit before sharing it. Include `--shared-media` when checking a shared-media export. The check compares the entire directory with a fresh export from the installed dictionary and active project preferences, including the manifest, rules and license notices. Keep the kit in a dedicated directory. Exit status 0 means an exact match. On drift, `--json` lists the relative paths and reasons in `issues` and the command exits with status 1. Checking only reads files.
 
+To verify a kit you received, run this command **from the receiving project** with the same dictionary revision as the producer. Point it at the exported directory, the extracted ZIP contents, or the `package/` directory of an extracted tarball.
+
+```sh
+vibe-dict verify-kit ./design-kit --json
+```
+
+The command takes the ordered selection and format from the kit, regenerates the expected files locally, and compares every file byte for byte. Exit status 0 means the kit matches its enclosed selection and every included component is allowed in the receiving project. On failure, `issues` lists file differences, `bannedSlugs` lists project bans found in the selection, and unreadable metadata produces an `error`. To check that the selection itself matches a separately reviewed shortlist, run `export-kit --from shortlist.json --check` in the producing project with its original export options.
+
 Both `export-kit` and `export-shadcn` verify each selected snippet and each license they include against the packaged SHA-256 manifest. This also applies to `--check`. A damaged input stops the command with exit status 1 before it publishes the export. With `--json`, the `error` field names the affected path.
 
 Run `vibe-dict audit --out ./design-kit/components --json` to verify the exported TSX and image bytes. A missing or changed image appears in the affected component’s `mediaIssues` and makes the command exit with status 1.

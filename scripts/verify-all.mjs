@@ -1689,6 +1689,7 @@ async function checkExportKit({ project, nested, run, installedSnippets, gallery
   const kit = name => path.join(output, name)
   const exportTo = (name, ...flags) => JSON.parse(run('vibe-dict.mjs', ['export-kit', kit(name), ...flags, '--json'], undefined, nested, prefs))
   const check = (name, ...flags) => exportTo(name, '--check', ...flags)
+  const verifyReceived = name => JSON.parse(run('vibe-dict.mjs', ['verify-kit', kit(name), '--json'], undefined, nested, prefs))
   function drift(name, flags = []) {
     let issues
     assert.throws(() => check(name, ...flags), error => {
@@ -1722,6 +1723,7 @@ async function checkExportKit({ project, nested, run, installedSnippets, gallery
   const rootLink = kit('Linked')
   fs.symlinkSync(kit('Mixed'), rootLink, 'junction')
   assert.deepEqual(drift('Linked'), [{ file: '.', issue: 'wrong-type' }])
+  assert.throws(() => verifyReceived('Linked'), error => error.status === 1 && JSON.parse(error.stdout).error.includes('Linked'))
   fs.unlinkSync(rootLink)
 
   // A missing favorite, modified manifest, stale notice and linked directory
@@ -1745,6 +1747,18 @@ async function checkExportKit({ project, nested, run, installedSnippets, gallery
   ].sort((a, b) => a.file < b.file ? -1 : 1))
   assert.equal(read(path.join(damaged, 'manifest.json')), '{}')
   assert.equal(fs.statSync(path.join(damaged, 'manifest.json')).mtimeMs, 1000)
+  assert.throws(() => verifyReceived('Damaged'), error => error.status === 1 && JSON.parse(error.stdout).error.includes('manifest.json'))
+  const damagedManifest = readJson(kit('Mixed/manifest.json'))
+  damagedManifest.components[0].file = '../unrelated.tsx'
+  fs.writeFileSync(path.join(damaged, 'manifest.json'), JSON.stringify(damagedManifest))
+  assert.throws(() => verifyReceived('Damaged'), error => {
+    assert.equal(error.status, 1)
+    assert.deepEqual(JSON.parse(error.stdout).issues, drift('Damaged'))
+    return true
+  })
+  fs.unlinkSync(path.join(damaged, 'vibe-library.json'))
+  fs.symlinkSync(kit('Mixed/vibe-library.json'), path.join(damaged, 'vibe-library.json'))
+  assert.throws(() => verifyReceived('Damaged'), error => error.status === 1 && JSON.parse(error.stdout).error.includes('vibe-library.json'))
   assert.equal(read(prefs), original)
   fs.rmSync(damaged, { recursive: true })
 
@@ -1874,6 +1888,9 @@ async function checkExportKit({ project, nested, run, installedSnippets, gallery
   const layoutName = ['--package-name', '@studio/layout', '--component-styles']
   const layoutDir = exportTo('Layout', ...layoutName)
   const layoutTar = exportTo('Layout.tgz', '--tarball', ...layoutName)
+  assert.equal(verifyReceived('Layout').packageName, '@studio/layout')
+  assert.equal(verifyReceived('Mixed').ok, true)
+  assert.equal(verifyReceived('Installable').packageVersion, sample.packageVersion)
   assert.ok(check('Layout.tgz', '--tarball', ...layoutName).ok)
   assert.equal(layoutDir.packageVersion, layoutTar.packageVersion)
   assert.equal(readJson(kit('Layout/package.json')).name, '@studio/layout')
@@ -1891,6 +1908,7 @@ async function checkExportKit({ project, nested, run, installedSnippets, gallery
   assert.deepEqual(empty.dependencies, {})
   assert.deepEqual(empty.peerDependencies, {})
   exportTo('Empty lazy package', '--lazy')
+  assert.equal(verifyReceived('Empty lazy package').ok, true)
   assert.equal(read(kit('Empty lazy package/lazy.ts')), 'export const componentLoaders = {\n} as const\n')
   // A recipient can unpack the archive with a standard ZIP reader and run the
   // ordinary directory check, including binary media and npm package metadata.
@@ -1914,6 +1932,23 @@ async function checkExportKit({ project, nested, run, installedSnippets, gallery
   execFileSync('tar', ['-xzf', fullTar.archive, '-C', untarred])
   assert.deepEqual(fs.readdirSync(untarred), ['package'])
   assert.ok(check('Extracted tarball/package', ...flags).ok)
+  const received = verifyReceived('Extracted tarball/package')
+  assert.equal(received.ok, true)
+  assert.equal(received.components, effects.length)
+  assert.equal(received.packageVersion, fullTar.packageVersion)
+  assert.equal(received.mediaFiles, fullTar.mediaFiles)
+  setSelection([], ['case-apple-control-center'])
+  const beforeVerify = read(prefs)
+  assert.throws(() => verifyReceived('Extracted tarball/package'), error => {
+    const result = JSON.parse(error.stdout)
+    assert.equal(error.status, 1)
+    assert.equal(result.ok, false)
+    assert.deepEqual(result.issues, [])
+    assert.deepEqual(result.bannedSlugs, ['case-apple-control-center'])
+    return true
+  })
+  assert.equal(read(prefs), beforeVerify)
+  setSelection([], [])
   await checkComponentStyles(root, path.join(untarred, 'package'), path.join(project, 'tailwind consumer'))
   const packageAudit = () => JSON.parse(run('vibe-dict.mjs', ['audit', '--out',
     path.join(untarred, 'package/components'), '--require-from', shortlist, '--json'], undefined, nested, prefs))
@@ -1924,6 +1959,11 @@ async function checkExportKit({ project, nested, run, installedSnippets, gallery
   assert.deepEqual(keys, ordered.map(row => row.slug))
   const [image] = packedComponents.find(component => component.media.length).media
   fs.unlinkSync(path.join(untarred, 'package', image))
+  assert.throws(() => verifyReceived('Extracted tarball/package'), error => {
+    assert.equal(error.status, 1)
+    assert.deepEqual(JSON.parse(error.stdout).issues, [{ file: image, issue: 'missing' }])
+    return true
+  })
   assert.throws(packageAudit, error => {
     assert.equal(error.status, 1)
     const affected = JSON.parse(error.stdout).components.filter(component => component.mediaIssues)
@@ -1960,6 +2000,8 @@ async function checkExportKit({ project, nested, run, installedSnippets, gallery
   if (process.platform === 'win32') execFileSync('tar', ['-xf', zip.archive, '-C', extracted])
   else execFileSync('unzip', ['-q', zip.archive, '-d', extracted])
   assert.ok(check('Unpacked', ...flags).ok)
+  assert.equal(verifyReceived('Unpacked').ok, true)
+  console.log(`Recipient verification matched ${received.components} components and ${received.mediaFiles} shared images in extracted ZIP and npm kits. It identified a receiving-project ban and a missing image.`)
   assert.deepEqual(readJson(path.join(extracted, 'manifest.json')).components.map(c => c.slug), ordered.map(c => c.slug))
   fs.truncateSync(zip.archive, zip.bytes - 1)
   assert.deepEqual(drift('Catalog.zip', ['--zip', ...flags]), [{ file: 'Catalog.zip', issue: 'different' }])
