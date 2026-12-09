@@ -3,7 +3,7 @@ import { execFileSync } from 'node:child_process'
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
-import { fileURLToPath } from 'node:url'
+import { fileURLToPath, pathToFileURL } from 'node:url'
 import React from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import postcss from 'postcss'
@@ -11,6 +11,7 @@ import ts from 'typescript'
 import { createServer } from 'vite'
 import { checkGalleryPreferences } from './verify-gallery-preferences.mjs'
 import { checkMcpResources } from './verify-mcp-resources.mjs'
+import { checkRenderParity, renderExport } from './verify-rendered-exports.mjs'
 import { componentBasename } from '../bin/add-component.mjs'
 import { catalogIssues } from '../bin/doctor.mjs'
 
@@ -162,7 +163,7 @@ async function checkBoardStyleStates(vite, temp) {
   console.log('Standalone Button state precedence and Accordion theme selectors passed.')
 }
 
-async function checkStages(temp) {
+async function checkStages(temp, renderedExports) {
   // Load with the gallery's aliases and transforms, without opening a listening port.
   const vite = await createServer({
     root, appType: 'custom', cacheDir: path.join(temp, 'vite-cache'),
@@ -240,16 +241,19 @@ async function checkStages(temp) {
       assert.ok(typeof component === 'function' || component?.$$typeof === Symbol.for('react.memo'),
         `Invalid demo export: #${id} ${slug}`)
       assert.equal(entry.current, component, `Missing cached demo: ${slug}`)
+      if (renderedExports.has(slug)) checkRenderParity(slug, component, renderedExports.get(slug))
     }
+    console.log(`Initial markup matched the gallery for all ${renderedExports.size} standalone studio demos.`)
     return rules
   } finally {
     await vite.close()
   }
 }
 
-function checkExports(temp) {
+async function checkExports(temp) {
   // Resolve imports as a consumer would, without the gallery's aliases or source tree.
   fs.symlinkSync(path.join(root, 'node_modules'), path.join(temp, 'node_modules'), 'junction')
+  fs.writeFileSync(path.join(temp, 'package.json'), '{"type":"module"}')
   const files = effects.map(({ slug }) => {
     const snippet = readJson(path.join(snippetsDir, slug + '.json'))
     assert.equal(snippet.slug, slug, `Mislabeled snippet: ${slug}`)
@@ -265,7 +269,7 @@ function checkExports(temp) {
     }
     const file = path.join(temp, slug + '.tsx')
     fs.writeFileSync(file, snippet.code)
-    return { file, componentName: snippet.componentName }
+    return { file, slug, componentName: snippet.componentName, sourceType: snippet.sourceType }
   })
   const config = ts.readConfigFile(path.join(root, 'tsconfig.app.json'), ts.sys.readFile)
   if (config.error) throw new Error(ts.flattenDiagnosticMessageText(config.error.messageText, '\n'))
@@ -273,17 +277,31 @@ function checkExports(temp) {
   if (errors.length) throw new Error(ts.formatDiagnostics(errors, ts.createCompilerHost(options)))
   delete options.paths
   delete options.baseUrl
-  Object.assign(options, { noImplicitAny: true, noUnusedLocals: true, noUnusedParameters: true, verbatimModuleSyntax: true })
+  Object.assign(options, {
+    noImplicitAny: true, noUnusedLocals: true, noUnusedParameters: true, verbatimModuleSyntax: true,
+    noEmit: false, allowImportingTsExtensions: false,
+  })
   const program = ts.createProgram(files.map(({ file }) => file), options)
   const diagnostics = ts.getPreEmitDiagnostics(program)
   if (diagnostics.length) throw new Error(ts.formatDiagnostics(diagnostics, ts.createCompilerHost(options)))
+  const emitted = program.emit()
+  assert.ok(!emitted.emitSkipped && !emitted.diagnostics.length, ts.formatDiagnostics(emitted.diagnostics, ts.createCompilerHost(options)))
   const checker = program.getTypeChecker()
-  for (const { file, componentName } of files) {
+  const rendered = new Map()
+  for (const { file, slug, componentName, sourceType } of files) {
     const module = checker.getSymbolAtLocation(program.getSourceFile(file))
     const symbol = module && checker.getExportsOfModule(module).find((item) => item.name === componentName)
     const target = symbol?.flags & ts.SymbolFlags.Alias ? checker.getAliasedSymbol(symbol) : symbol
     assert.ok(target?.flags & ts.SymbolFlags.Value, `${path.basename(file)}: missing export ${componentName}`)
+    try {
+      const esm = await import(pathToFileURL(path.join(temp, slug + '.js')).href)
+      assert.ok(esm[componentName], `Missing runtime export ${componentName}`)
+      if (sourceType === 'demo') rendered.set(slug, renderExport(slug, esm[componentName]))
+    } catch (cause) {
+      throw new Error(`Failed to load or render standalone ${slug} (${componentName}).`, { cause })
+    }
   }
+  return rendered
 }
 
 function installTools(temp, project, env) {
@@ -1004,12 +1022,12 @@ checkSourceImages(path.join(root, 'public'))
 const temp = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'vibe-verify-')))
 try {
   await checkGalleryPreferences(root, temp, effects)
-  const galleryRules = await checkStages(temp)
-  console.log(`Gallery registry covers all ${effects.length} catalog assets.`)
   const exportsDir = path.join(temp, 'exports')
   fs.mkdirSync(exportsDir)
-  checkExports(exportsDir)
-  console.log(`All ${effects.length} standalone TSX exports passed type and image checks.`)
+  const rendered = await checkExports(exportsDir)
+  console.log(`All ${effects.length} standalone TSX exports passed type, image and runtime import checks.`)
+  const galleryRules = await checkStages(temp, rendered)
+  console.log(`Gallery registry covers all ${effects.length} catalog assets.`)
   checkTools(temp, galleryRules)
   console.log('CLI and MCP passed source parity, project isolation, and curation write checks.')
 } finally {

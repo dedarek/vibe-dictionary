@@ -100,3 +100,6 @@ All 389 snippets, standalone TSX, offline CLI/MCP, shadcn registry, TypeScript a
 Iteration 35 — Added 15 interactive VS Code, Ant Design and GitHub Primer studies (#446–460) in three lazy brand packs, bringing the authentic collection to 60.
 All 15 passed desktop light and mobile dark interaction checks. Each gallery Code view matched its standalone TSX byte-for-byte.
 All 404 snippets, offline CLI/MCP, TypeScript, production and Pages builds, shadcn registry and stats passed (404 allowed, 0 favorites, 0 banned).
+Iteration 36 — Restored missing shimmer, aurora and marquee keyframes in five standalone Magic UI and React Bits exports.
+All 404 standalone modules imported offline. Initial React markup matched the gallery for all 342 studio demos, including 60 authentic cases.
+CLI/MCP, TypeScript, production and Pages checks passed (404 allowed, 0 favorites, 0 banned). Browser playback remains unverified after Ego Lite and Chromium failed to launch.

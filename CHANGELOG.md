@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Fixed missing animations in standalone Shimmer Button, Marquee Cards, Aurora, Flowing Menu and Scroll Velocity exports. CI now imports every compiled TSX file and compares each studio demo’s initial React markup with its gallery component.
+
 - Added 15 interactive VS Code, Ant Design and GitHub Primer studies with standalone TSX and three brand filters.
 
 - Gallery, CLI and MCP searches share relevance ranking. The jump palette supports arrow-key selection and Enter focuses the chosen card.

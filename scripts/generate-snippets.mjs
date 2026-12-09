@@ -1,6 +1,6 @@
 import fs from 'node:fs'
 import path from 'node:path'
-import { createHash } from 'node:crypto'
+import { embeddedAsset } from './embedded-asset.mjs'
 import { fileURLToPath } from 'node:url'
 import ts from 'typescript'
 import postcss from 'postcss'
@@ -335,8 +335,11 @@ function snippetCss(code, sourceType) {
     .map(({ candidate }) => candidate))].sort()
   const studioRules = studioCss.nodes.filter((node) => node.type === 'rule' && node.selector.startsWith('.')
     && candidates.some((candidate) => node.selector.split(/[:\s]/)[0] === '.' + candidate))
+  // An arbitrary Tailwind animation can refer directly to a gallery keyframe.
+  const animations = candidates.filter(name => name.includes('animate-[') || name.includes('[animation'))
+  const animationReferences = [...defaultDesign.candidatesToCss(animations), ...studioRules].join('\n')
   const animationRules = studioCss.nodes.filter((node) => node.type === 'atrule'
-    && ((node.name === 'keyframes' && studioRules.some((rule) => rule.toString().includes(node.params)))
+    && ((node.name === 'keyframes' && animationReferences.includes(node.params))
       || (node.name === 'property' && code.includes(node.params))))
   const css = [...animationRules, ...studioRules].map((node) => node.toString())
 
@@ -367,27 +370,6 @@ function snippetCss(code, sourceType) {
     css.push(...variables, ...utilities)
   }
   return css.join('\n\n')
-}
-
-const mimeTypes = { '.jpg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.svg': 'image/svg+xml' }
-const assets = new Map()
-function readAsset(url) {
-  if (!assets.has(url)) {
-    const file = path.join(root, 'public', url)
-    let mime = mimeTypes[path.extname(url)]
-    let bytes = fs.readFileSync(file)
-    if (bytes.length > 16_384 && mime !== 'image/svg+xml') {
-      // Reuse the reviewed preview only while it matches this exact source image.
-      const digest = createHash('sha256').update(bytes).digest('hex')
-      const preview = path.join(root, 'scripts/snippet-media', `${path.basename(file)}.${digest}.webp`)
-      if (fs.existsSync(preview)) {
-        bytes = fs.readFileSync(preview)
-        mime = 'image/webp'
-      }
-    }
-    assets.set(url, `data:${mime};base64,${bytes.toString('base64')}`)
-  }
-  return assets.get(url)
 }
 
 function render(entry, slug) {
@@ -517,7 +499,7 @@ function render(entry, slug) {
     chunks.push(`function ${stylesName}() {\n  return <style href="vibe-dict-${slug}" precedence="low">{\`${template}\`}</style>;\n}`)
   }
   for (const [url, name] of assetNames) {
-    chunks.push(`// Embedded ${path.basename(url)}\nfunction ${name}() {\n  return "${readAsset(url)}";\n}`)
+    chunks.push(`// Embedded ${path.basename(url)}\nfunction ${name}() {\n  return "${embeddedAsset(url)}";\n}`)
   }
   return { slug, componentName: entry.componentName, sourceType: entry.sourceType, dependencies, code: chunks.filter(Boolean).join('\n\n') + '\n' }
 }

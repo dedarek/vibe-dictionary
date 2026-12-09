@@ -148,6 +148,6 @@ CI 可运行 `vibe-dict audit --json`。每个已识别组件分别报告源码�
 
 画廊、CLI 和 MCP 共用 `src/data/catalog.json`。画廊按需加载注册表指向的演示模块。生成器把组件及其引用的本地素材打包到 `public/snippets/<slug>.json`，画廊 Code 标签、CLI 和 MCP 都从这里读源码。[架构图](README.md#verifying-a-contribution)
 
-修改演示后运行 `node scripts/generate-snippets.mjs`，再运行 `npm run verify` 和 `npm run build`。提交到 `main` 的 PR 还会检查 Pages 子路径下的图片和预览分包。[贡献指南](CONTRIBUTING.md)
+修改演示后运行 `node scripts/generate-snippets.mjs`，再运行 `npm run verify` 和 `npm run build`。验证会在临时项目里编译并导入每份独立 TSX，逐项比对 Studio 演示与画廊原版的首屏 HTML，并检查动效所需的关键帧。提交到 `main` 的 PR 还会检查 Pages 子路径下的图片和预览分包。[贡献指南](CONTRIBUTING.md)
 
 项目代码采用 MIT 许可证。分发 TSX 时一并保留适用的项目和第三方许可声明。[项目许可证及第三方署名](README.md#license-and-attribution)
