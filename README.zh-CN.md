@@ -118,6 +118,10 @@ CI 可运行 `vibe-dict audit --json`。每个已识别组件分别报告源码�
 
 ## 接入 MCP
 
+在客户端的 MCP 资源选择器里，选择 **Project design rules**（`vibe://project/rules.md`）即可附上当前项目的精简 Markdown 规则。收藏组件后，刷新列表即可选择它的 TSX。收藏项按目录顺序分页。
+
+也可以用 `vibe://components/{slug}.tsx` 直接读取项目允许的组件，例如 `vibe://components/case-apple-control-center.tsx`。每次读取都会核对当前黑名单，先前保存的 URI 同样受限。大文件需要分段时用 `get_asset_code`。
+
 服务通过标准输入输出通信。Claude Desktop、Cursor 等客户端可在 MCP 配置中添加以下服务，把两个示例路径替换为本机绝对路径。使用离线包时，脚本位于业务项目的 `node_modules/vibe-dictionary/bin/vibe-dict-mcp.mjs`。偏好文件可先用 `vibe-dict init` 创建。
 
 ```json

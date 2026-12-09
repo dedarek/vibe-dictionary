@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- MCP resource pickers can attach current project rules and favorited TSX. A resource template exposes every allowed component by slug and respects bans on each read.
+
 - `vibe-dict sync-rules AGENTS.md` keeps a marked section of project instructions in sync with favorites and bans. CI can check for drift with `--check`.
 
 - The offline CLI and MCP can list, preview and apply all five gallery presets. A reviewed change list can be applied atomically with its revision.

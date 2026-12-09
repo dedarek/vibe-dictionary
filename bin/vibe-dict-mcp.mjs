@@ -7,6 +7,7 @@ import { createCurationStore } from './curation.mjs'
 import { batchInput } from './curation-batch.mjs'
 import { compactRules, selectedAssets } from './curation-rules.mjs'
 import { listPresets, usePreset } from './presets.mjs'
+import { createProjectResources, ResourceError } from './mcp-resources.mjs'
 import fs from 'node:fs'
 import path from 'node:path'
 import { createInterface } from 'node:readline'
@@ -17,6 +18,7 @@ const { effects, categories } = JSON.parse(fs.readFileSync(path.join(root, 'src/
 const matchQuery = createCatalogSearch(categories)
 const bySlug = new Map(effects.map((asset) => [asset.slug, asset]))
 const libraryStore = createCurationStore(root, bySlug)
+const resourceMethods = createProjectResources(root, effects, libraryStore)
 const versions = ['2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05']
 const statuses = ['all', 'favorite', 'allowed', 'deleted']
 
@@ -321,12 +323,21 @@ for await (const line of lines) {
     case 'initialize':
       send({ id, result: {
         protocolVersion: versions.includes(params?.protocolVersion) ? params.protocolVersion : versions[0],
-        capabilities: { tools: {} },
+        capabilities: { tools: {}, resources: {} },
         serverInfo: { name: 'vibe-dict-mcp', version: '1.0.0' },
       } })
       break
     case 'ping':
       send({ id, result: {} })
+      break
+    case 'resources/list':
+    case 'resources/templates/list':
+    case 'resources/read':
+      try {
+        send({ id, result: resourceMethods[method](params ?? {}) })
+      } catch (error) {
+        rpcError(id, error instanceof ResourceError ? error.code : -32603, error.message)
+      }
       break
     case 'tools/list':
       send({ id, result: { tools: tools.map(({ handler, ...definition }) => ({

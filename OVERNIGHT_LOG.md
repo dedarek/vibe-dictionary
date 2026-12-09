@@ -91,3 +91,6 @@ All 389 snippets passed freshness and standalone checks. TypeScript, production 
 Iteration 32 — Added `vibe-dict sync-rules` to update a marked section of Markdown or .cursorrules files. CI can detect missing or stale rules with --check.
 The offline CLI matched compact exports with all 389 assets favorited and again with all banned. Sync preserved surrounding instructions, fenced examples, CRLF, symlinks and timestamps on replay.
 All 389 snippets matched regeneration and passed standalone checks. CLI/MCP, shadcn registry, TypeScript, production build and stats passed (389 allowed, 0 favorites, 0 banned).
+Iteration 33 — MCP resource pickers now list compact project rules and favorited TSX. A URI template serves every allowed component by slug.
+All 389 resource reads matched packaged TSX byte-for-byte. The official MCP JS client read Apple Control Center and rejected the same URI after an external ban.
+Snippet freshness, standalone TSX, offline CLI/MCP, shadcn registry, TypeScript, production build and stats passed (389 allowed, 0 favorites, 0 banned).

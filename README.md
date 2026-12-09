@@ -149,6 +149,10 @@ The gallery’s Code tab, CLI `add`, and MCP `get_asset_code` share the generate
 
 The server requires Node.js and runs over stdio with no npm dependencies. It reads the catalog and optional snippets from the checkout. Its curation follows the CLI lookup order above.
 
+In a client's MCP resource picker, attach **Project design rules** (`vibe://project/rules.md`) to use the current compact Markdown rules. Favorite a component to put its TSX in the same picker. Refresh the list after changing your selection.
+
+To read another allowed component by slug, use the resource template `vibe://components/{slug}.tsx`. For example, `vibe://components/case-apple-control-center.tsx` returns the standalone source. Each read checks current project bans, including reads through a previously saved URI. Resource lists paginate in catalog order. For byte-limited source reads, use the `get_asset_code` tool. [MCP resource protocol](https://modelcontextprotocol.io/specification/2025-11-25/server/resources)
+
 Use this JSON in `claude_desktop_config.json` for Claude Desktop or `.cursor/mcp.json` for Cursor. Replace the example paths with the server script and the library created by `vibe-dict init`. Omit `env` to use directory lookup. If your desktop client cannot resolve `node`, set `command` to the absolute path to the Node binary. [Claude Desktop setup](https://modelcontextprotocol.io/docs/develop/connect-local-servers)
 
 ```json

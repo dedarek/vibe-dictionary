@@ -10,6 +10,7 @@ import postcss from 'postcss'
 import ts from 'typescript'
 import { createServer } from 'vite'
 import { checkGalleryPreferences } from './verify-gallery-preferences.mjs'
+import { checkMcpResources } from './verify-mcp-resources.mjs'
 import { componentBasename } from '../bin/add-component.mjs'
 import { catalogIssues } from '../bin/doctor.mjs'
 
@@ -615,6 +616,7 @@ function checkTools(temp, galleryRules) {
   }
   const board = JSON.parse(cli('show', '159'))
   checkMcpAssetAccess({ project, nested, run })
+  checkMcpResources({ effects, project, nested, run, installedSnippets })
   checkExportKit({ project, nested, run, installedSnippets, galleryRules })
   checkShadcnExport({ project, nested, run, installedSnippets })
   checkInstalledAudit({ checkout, project, nested, run, mcp })
@@ -743,6 +745,7 @@ function checkTools(temp, galleryRules) {
   }
   const [hello, list, source, favorite] = replies.map((msg) => msg.result)
   assert.equal(hello.protocolVersion, '2025-03-26')
+  assert.deepEqual(hello.capabilities.resources, {})
   assert.ok(list.tools.some((tool) => tool.name === 'get_asset_code'))
   assert.equal(list.tools.find(tool => tool.name === 'get_asset_details').annotations.readOnlyHint, true)
   const batch = list.tools.find(tool => tool.name === 'curate_assets')
