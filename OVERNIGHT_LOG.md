@@ -196,3 +196,6 @@ All 404 snippets, offline CLI/MCP, TypeScript, production and Pages checks passe
 Iteration 67 — `vibe-dict add --from` installs ranked JSON search results from a file or stdin, keeping the first occurrence of each slug.
 A full-catalog pipe planned 404 components, 21 shared images and three notices. A ban added after the search blocked the saved shortlist before any files were written.
 All 404 snippets, offline CLI/MCP, TypeScript, production and Pages checks passed. Stats: 404 allowed, 0 favorites, 0 banned.
+Iteration 68 — `vibe-dict audit --require-from` checks a saved or piped install shortlist and reports missing TSX filenames in search order.
+An empty install reported all 404 requested components. A partial install reported a missing selection alongside a banned component outside the list and passed after repair.
+All 404 snippets, offline CLI/MCP, TypeScript, production and Pages checks passed. Stats: 404 allowed, 0 favorites, 0 banned.

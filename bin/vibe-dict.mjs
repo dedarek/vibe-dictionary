@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 import fs from 'node:fs'
 import { addComponent, addComponents, parseAddArgs } from './add-component.mjs'
-import { auditComponents, printAudit } from './audit-components.mjs'
+import { auditComponents, parseAuditArgs, printAudit } from './audit-components.mjs'
+import { readShortlist } from './shortlist.mjs'
 import { assetFields, assetStatus, queryAssets } from './catalog-query.mjs'
 import { createCatalogSearch } from './catalog-search.mjs'
 import { createCurationStore, normalizeSelection } from './curation.mjs'
@@ -124,8 +125,8 @@ function printHelp() {
   vibe-dict preset preview <id> [--json] 查看当前项目将发生的状态变化
   vibe-dict preset apply <id> [--expect <revision>] [--json] 用预设替换当前词典的收藏和黑名单
   vibe-dict doctor [--json]             检查资产目录、源码包、许可文件与当前项目偏好
-  vibe-dict audit [--out <dir>] [--require-favorites] [--require-notices] [--package-json <file>] [--json]
-                                       检查已安装组件，可核对收藏、安装时附带的许可声明和包依赖
+  vibe-dict audit [--out <dir>] [--require-from <file|->] [--require-favorites] [--require-notices] [--package-json <file>] [--json]
+                                       检查已安装组件，可核对搜索清单、收藏、许可声明和包依赖
   vibe-dict diff <library.json|-> [--json]  对比项目与目标策展，生成可应用的变更清单
   vibe-dict curate <file|-> [--json]    从 JSON 文件或标准输入一次设置多个资产的状态
   vibe-dict favorite <id-or-slug>       收藏效果
@@ -279,6 +280,9 @@ function main(args) {
 
   // Finish reading a piped shortlist before looking up current project bans.
   const addOptions = cmd === 'add' ? parseAddArgs(args.slice(1)) : undefined
+  const auditOptions = cmd === 'audit' ? parseAuditArgs(args.slice(1)) : undefined
+  const from = addOptions?.from ?? auditOptions?.from
+  const shortlist = from && readShortlist(from, bySlug)
   const library = store.read()
   if (cmd === 'export-kit') {
     const [, output, ...flags] = args
@@ -317,7 +321,7 @@ function main(args) {
     return check && !report.ok ? 1 : 0
   }
   if (cmd === 'audit') {
-    const report = auditComponents(ROOT, catalog.effects, library, args.slice(1))
+    const report = auditComponents(ROOT, catalog.effects, library, auditOptions, shortlist)
     if (hasFlag('--json')) console.log(JSON.stringify(report, null, 2))
     else printAudit(report)
     return report.ok ? 0 : 1
@@ -486,12 +490,14 @@ Before writing any frontend/UI code, you MUST query the user's curated design li
 
   if (cmd === 'add') {
     const options = addOptions
-    const assets = options.favorites ? selectedProjectAssets(catalog.effects, library).preferred : options.targets.map(target => {
-      const eff = options.from ? bySlug.get(target) : resolveEffect(catalog, target)
+    const assets = options.favorites ? selectedProjectAssets(catalog.effects, library).preferred : shortlist ?? options.targets.map(target => {
+      const eff = resolveEffect(catalog, target)
       if (!eff) throw new Error(`未找到词条: ${target}`)
-      if (delSet.has(eff.id)) throw new Error(`拒绝安装: #${eff.id} ${eff.name} 已被用户拉黑删除`)
       return eff
     })
+    for (const eff of assets) {
+      if (delSet.has(eff.id)) throw new Error(`拒绝安装: #${eff.id} ${eff.name} 已被用户拉黑删除`)
+    }
     const batch = options.favorites || Boolean(options.from) || options.targets.length > 1
     const report = batch ? addComponents(ROOT, [...new Set(assets)], options) : addComponent(ROOT, assets[0], options)
     const ok = batch ? report.ok : report.action !== 'conflict'

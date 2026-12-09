@@ -43,12 +43,6 @@ export function parseAddArgs(args) {
   }
   if (options.from) {
     if (options.favorites || options.targets.length) throw new Error('--from 与 --favorites 或位置参数不能同时使用')
-    const rows = JSON.parse(fs.readFileSync(options.from === '-' ? 0 : options.from, 'utf8'))
-    if (!Array.isArray(rows)) throw new Error('--from 需要 list --fields slug 输出的 JSON 数组')
-    options.targets = rows.map((row, index) => {
-      if (typeof row?.slug !== 'string' || !row.slug.trim()) throw new Error(`--from: 第 ${index + 1} 项缺少有效 slug`)
-      return row.slug
-    })
   } else {
     if (options.favorites && options.targets.length) throw new Error('--favorites 与指定组件不能同时使用')
     if (!options.favorites && !options.targets.length) throw new Error('请指定要安装的组件 ID、slug、--from 或 --favorites')

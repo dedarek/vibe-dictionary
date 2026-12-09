@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- `vibe-dict audit --require-from shortlist.json` checks that every component in a saved search result is installed. CI can also pipe the list through stdin and read the missing filenames from `missingRequested`.
+
 - `vibe-dict add --from shortlist.json` installs a saved JSON search result in rank order. Use `--from -` to pipe `list --fields slug` directly into the installer.
 
 - `vibe-dict audit` now checks packaged snippets and required notice references against the SHA-256 manifest, catching matching edits in the package and project.

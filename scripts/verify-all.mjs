@@ -133,6 +133,24 @@ function checkShortlistInstall({ project, nested, run }) {
   const expected = ranked.map(row => row.slug)
   const file = 'ranked picks.json'
   fs.writeFileSync(path.join(nested, file), JSON.stringify([...ranked, ranked[0]]))
+  const audit = (source, input, ...flags) => JSON.parse(cli(
+    ['audit', '--out', directory, '--require-from', source, '--json', ...flags], input))
+  const missingRows = slugs => slugs.map(slug => ({ slug, file: componentBasename(slug) + '.tsx' }))
+  const auditFailure = (call, inspect) => assert.throws(call, error => {
+    assert.equal(error.status, 1)
+    const report = JSON.parse(error.stdout)
+    assert.equal(report.ok, false)
+    inspect(report)
+    return true
+  })
+  assert.deepEqual(audit('-', '[]').missingRequested, [])
+  auditFailure(() => audit('-', catalogList), report => {
+    assert.deepEqual(report.missingRequested, missingRows(effects.map(asset => asset.slug)))
+  })
+  auditFailure(() => audit(file), report => assert.deepEqual(report.missingRequested, missingRows(expected)))
+  fails(() => audit('-', '[{}]'), /slug/)
+  fails(() => audit('-', '[{"slug":"unknown-slug"}]'), /未找到/)
+  fails(() => audit(file, undefined, '--require-from', file), /--require-from/)
   cli(['delete', expected[1]])
   fails(() => add(['--from', file, '--force']), /拉黑/)
   cli(['restore', expected[1]])
@@ -151,6 +169,22 @@ function checkShortlistInstall({ project, nested, run }) {
   assert.deepEqual(piped([ranked[0]]).components.map(c => c.action), ['skip'])
   assert.ok(JSON.parse(cli(['audit', '--out', directory, '--require-notices', '--json'])).ok)
   assert.equal(read(prefs), preferences)
+  assert.deepEqual(audit(file, undefined, '--require-notices').missingRequested, [])
+  fs.unlinkSync(report.components[0].destination)
+  assert.ok(JSON.parse(cli(['audit', '--out', directory, '--json'])).ok)
+  add(['token-input'])
+  cli(['delete', 'token-input'])
+  cli(['favorite', expected[0]])
+  auditFailure(() => audit(file, undefined, '--require-favorites', '--require-notices'), partial => {
+    assert.deepEqual(partial.missingRequested, missingRows([expected[0]]))
+    assert.deepEqual(partial.missingFavorites, partial.missingRequested)
+    assert.equal(partial.components.find(item => item.slug === 'token-input').status, 'deleted')
+    assert.deepEqual(partial.noticeIssues, [])
+  })
+  cli(['restore', 'token-input'])
+  assert.equal(add(['--from', file]).components[0].action, 'create')
+  assert.ok(audit(file, undefined, '--require-favorites', '--require-notices').ok)
+  console.log(`Shortlist audit reported ${effects.length} missing components from stdin, caught a partial install alongside a separate ban and passed after repair.`)
   console.log(`Offline add planned ${effects.length} list results from stdin and installed a ranked file shortlist with deduplication, current bans and replay checks.`)
 }
 

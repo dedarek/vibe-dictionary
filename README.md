@@ -150,6 +150,8 @@ vibe-dict list --brand apple --fields slug | vibe-dict add --from - --dry-run --
 
 `--from` reads a JSON array of objects and uses only each row’s `slug`. Full `list --json` results also work. The installer checks current project bans, keeps the first occurrence of each slug, and returns a batch report even for one result. An empty list creates no files.
 
+Use the same list in CI with `vibe-dict audit --require-from shortlist.json --json`, passing the same `--out` used for installation. A missing component gives exit status 1. The `missingRequested` array lists its slug and expected TSX filename, once per component in shortlist order. Use `--require-from -` to read from stdin. The audit also checks every other installed catalog component.
+
 Before writing, `add` checks the selected snippets and required license files against the offline package’s SHA-256 manifest. This also applies to `--dry-run` and `--force`. A missing or mismatched digest stops the batch with exit status 1 and identifies the affected path. Run `vibe-dict doctor` to check the entire installation.
 
 `vibe-dict add` includes the dictionary MIT notice in the output directory’s `licenses/` folder. BoardUI components also include the BoardUI MIT notice, and `token-input` includes its Apache 2.0 notice. Keep these files with the components you redistribute. Repeating an install restores missing notices, including for components installed with an older CLI. Use `--dry-run --json` to see the paths and actions in `notices`.
