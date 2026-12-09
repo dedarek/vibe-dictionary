@@ -217,3 +217,6 @@ All 404 snippets, TypeScript, production build and Pages checks passed. Stats: 4
 Iteration 74 — MCP read_resource lets tool-only clients download TSX, shared images and license notices in resumable pages of 8192 bytes by default.
 A tool-only install of three components reproduced all 12 CLI files byte for byte and passed audit. Resuming after a ban, a package edit or a rules change returned an error.
 All 404 snippets, TypeScript, production build and Pages checks passed. Stats: 404 allowed, 0 favorites, 0 banned.
+Iteration 75 — Gallery demos share one viewport observer per document and load within 500 px of the viewport.
+With all 404 cards displayed, 396 pending cards used one active observer, down from 396. Scrolling preserved Control Center state, and filtering to one visible card released all pending targets.
+Desktop light and mobile dark checks, all 404 snippets, offline CLI/MCP, TypeScript, production and Pages checks passed. Stats: 404 allowed, 0 favorites, 0 banned.

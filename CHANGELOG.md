@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Gallery cards share one viewport observer. Each demo loads within 500 px of the viewport, and filtering releases pending cards from observation.
+
 - Tool-only MCP clients can install components, shared images and license notices through `read_resource`. Its byte-limited pages resume with a cursor and recheck the resource on each read.
 
 - MCP install manifests accept `includeIntegrity: true` to report the byte count and SHA-256 of each installable file. Clients can skip matching files and verify individual repairs in either media mode.

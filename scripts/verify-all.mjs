@@ -572,6 +572,47 @@ async function checkBoardStyleStates(vite, temp) {
   console.log('Standalone Button state precedence and Accordion theme selectors passed.')
 }
 
+async function checkDemoVisibility(vite) {
+  const { observeDemo } = await vite.ssrLoadModule('/src/demos/observeDemo.ts')
+  const observers = []
+  const original = Object.getOwnPropertyDescriptor(globalThis, 'IntersectionObserver')
+  try {
+    delete globalThis.IntersectionObserver
+    let mounts = 0
+    const mount = () => { mounts++ }
+    observeDemo({}, mount)
+    assert.equal(mounts, 1, 'Mount immediately when viewport observation is unavailable')
+
+    globalThis.IntersectionObserver = class {
+      targets = new Set()
+      constructor(report, options) {
+        assert.equal(options.rootMargin, '500px')
+        this.report = entries => report(entries, this)
+        observers.push(this)
+      }
+      observe(target) { this.targets.add(target) }
+      unobserve(target) { this.targets.delete(target) }
+    }
+    const targets = effects.map(() => ({}))
+    const cancel = targets.map(target => observeDemo(target, mount))
+    assert.equal(observers.length, 1)
+    const [viewport] = observers
+    assert.equal(viewport.targets.size, effects.length)
+    viewport.report(targets.map(target => ({ target, isIntersecting: false })))
+    assert.equal(mounts, 1, 'Distant cards stay deferred')
+    cancel[0]()
+    const visible = targets.slice(0, 4).map(target => ({ target, isIntersecting: true }))
+    viewport.report(visible)
+    viewport.report(visible)
+    assert.equal(mounts, 4, 'Only the three still-subscribed cards mount, once each')
+    cancel.forEach(stop => stop())
+    assert.equal(viewport.targets.size, 0)
+  } finally {
+    if (original) Object.defineProperty(globalThis, 'IntersectionObserver', original)
+    else delete globalThis.IntersectionObserver
+  }
+}
+
 async function checkStages(temp, renderedExports) {
   // Load with the gallery's aliases and transforms, without opening a listening port.
   const vite = await createServer({
@@ -580,6 +621,7 @@ async function checkStages(temp, renderedExports) {
     optimizeDeps: { noDiscovery: true, include: [] },
   })
   try {
+    await checkDemoVisibility(vite)
     await checkGalleryKit(vite, root, temp, effects)
     await checkBoardStyleStates(vite, temp)
     const { EFFECTS, searchAssets } = await vite.ssrLoadModule('/src/data/effects.ts')

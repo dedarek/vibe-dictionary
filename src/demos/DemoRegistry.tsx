@@ -4,6 +4,7 @@ import { BIGTECH_AUTHENTIC_DEMO_MAP } from './BigTechAuthenticRegistry'
 import { boardPreviewPack } from './BoardUiRealBridge'
 import type { EffectItem } from '../data/effects'
 import { demoPack, type DemoEntry } from './demoPack'
+import { observeDemo } from './observeDemo'
 
 const visual = demoPack(() => import('./VisualStyleDemos'))
 const lighting = demoPack(() => import('./LightingTextureDemos'))
@@ -335,24 +336,9 @@ export const EffectDemoStage: React.FC<{ effect: DemoAsset; dynamicHeight?: bool
   const [mounted, setMounted] = useState(false)
 
   useEffect(() => {
-    if (mounted) return
     const el = ref.current
-    if (!el || typeof IntersectionObserver === 'undefined') {
-      setMounted(true)
-      return
-    }
-    const obs = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((e) => e.isIntersecting)) {
-          setMounted(true)
-          obs.disconnect()
-        }
-      },
-      { rootMargin: '500px' }
-    )
-    obs.observe(el)
-    return () => obs.disconnect()
-  }, [mounted])
+    if (!mounted && el) return observeDemo(el, () => setMounted(true))
+  }, [mounted, effect.id])
 
   const entry = getDemoEntry(effect)
   if (!entry) {
