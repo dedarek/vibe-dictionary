@@ -53,11 +53,12 @@ export function parseAuditArgs(args) {
   let kit
   const requireFavorites = args.includes('--require-favorites')
   const requireNotices = args.includes('--require-notices')
+  const exact = args.includes('--exact')
   for (let i = 0; i < args.length; i++) {
-    if (['--json', '--require-favorites', '--require-notices'].includes(args[i])) continue
+    if (['--json', '--require-favorites', '--require-notices', '--exact'].includes(args[i])) continue
     const option = args[i]
     if (!['--out', '--package-json', '--require-from', '--require-kit'].includes(option) || !args[i + 1] || args[i + 1].startsWith('--')) {
-      throw new Error('用法: vibe-dict audit [--require-kit <dir|file.zip|file.tgz>] [--require-from <file|->] [--require-favorites] [--require-notices] [--out <dir>] [--package-json <file>] [--json]')
+      throw new Error('用法: vibe-dict audit [--require-kit <dir|file.zip|file.tgz>] [--require-from <file|->] [--require-favorites] [--exact] [--require-notices] [--out <dir>] [--package-json <file>] [--json]')
     }
     const target = args[++i]
     if (option === '--out') directory = path.resolve(target)
@@ -70,10 +71,13 @@ export function parseAuditArgs(args) {
       from = target
     }
   }
-  return { directory, packageJson, requireFavorites, requireNotices: requireNotices || !!kit, from, kit }
+  if (exact && !kit && !from && !requireFavorites) {
+    throw new Error('--exact 需要用 --require-kit、--require-from 或 --require-favorites 指定预期组件')
+  }
+  return { directory, packageJson, requireFavorites, requireNotices: requireNotices || !!kit, from, kit, exact }
 }
 
-export function auditComponents(root, effects, library, { directory, packageJson, requireFavorites, requireNotices }, shortlist) {
+export function auditComponents(root, effects, library, { directory, packageJson, requireFavorites, requireNotices, exact }, shortlist) {
   const declared = packageJson && new Set(manifestDependencies(packageJson))
   const requiredBy = new Map()
   const noticeUsers = new Map()
@@ -119,6 +123,11 @@ export function auditComponents(root, effects, library, { directory, packageJson
   }
   const ok = !missingRequested?.length && !missingFavorites?.length && requiredBy.size === 0 && components.every(item => item.source === 'identical' && !item.mediaIssues && item.status !== 'deleted')
   const report = { ok, directory, preferencesFile: library.preferencesFile, components, unrecognized: [...entries.keys()].sort() }
+  if (exact) {
+    const expected = new Set([...(preferred ?? []), ...(shortlist ?? [])].map(asset => asset.slug))
+    report.unexpectedComponents = components.filter(item => !expected.has(item.slug)).map(({ slug, file }) => ({ slug, file }))
+    if (report.unexpectedComponents.length || report.unrecognized.length) report.ok = false
+  }
   if (requireNotices) {
     report.noticeIssues = []
     for (const [notice, requiredBy] of noticeUsers) {
@@ -144,6 +153,7 @@ export function printAudit(report) {
   const sourceLabels = { identical: '源码一致', different: '源码有差异', unavailable: '无法比对' }
   for (const item of report.missingFavorites ?? []) console.log(`缺少收藏组件: ${item.file} · ${item.slug}`)
   for (const item of report.missingRequested ?? []) console.log(`缺少清单组件: ${item.file} · ${item.slug}`)
+  for (const item of report.unexpectedComponents ?? []) console.log(`多余的组件: ${item.file} · ${item.slug}`)
   for (const item of report.components) {
     if (item.source === 'identical' && !item.mediaIssues && item.status !== 'deleted') continue
     console.log(`${item.file}: ${sourceLabels[item.source]}${item.status === 'deleted' ? ' · 已拉黑' : ''}${item.error ? ' · ' + item.error : ''}`)

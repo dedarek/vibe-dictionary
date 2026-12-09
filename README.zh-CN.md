@@ -240,6 +240,10 @@ vibe-dict audit --require-kit ./vibe-design-kit.zip --json
 
 命令先按本地词典和项目当前的禁用项核对设计包（目录、ZIP 或 tarball），再逐个检查包内组件是否已安装。漏装项按包内顺序列在 `missingRequested` 中。安装目录里所有可识别组件的源码、引用的图片和所需许可也会逐字节核对。出现差异时退出码为 1。可加 `--require-from shortlist.json` 核对设计包是否与另行审阅的清单顺序一致。
 
+如果该目录专门存放设计包组件，在 CI 中运行 `vibe-dict audit --require-kit ./vibe-design-kit.zip --exact --json`。新版包已移除、目录里仍保留的组件会按 slug 和文件名列入 `unexpectedComponents`，词典无法识别的顶层 `.tsx` 文件名列入 `unrecognized`。任一列表有内容时退出码为 1，文件保留供复核。
+
+`--exact` 也支持 `--require-from shortlist.json` 或 `--require-favorites`。与设计包或清单同时指定 `--require-favorites` 时，预期集合取两者的并集。文件集合只核对安装目录顶层的 `.tsx`，空清单要求该目录顶层没有 TSX。
+
 要核对收到的组件及其顺序，在接收项目中运行 `vibe-dict verify-kit ./vibe-design-kit.zip --from shortlist.json --json`。目录和 tarball 同样支持 `--from`。清单为含 `slug` 字段的 JSON 数组，可用 `--from -` 从标准输入读取。重复 slug 以首次出现的位置为准，空清单要求包内组件数为零。匹配时 `selectionMismatch` 为 `null`。有差异时退出码为 1，该字段给出首个差异的位置（从 1 开始）、预期 slug 和实际 slug。某一侧为 `null` 表示该清单已结束。
 
 运行 `vibe-dict audit --out ./design-kit/components --json` 可核对导出的源码和图片字节。若图片缺失或被改动，受影响组件的 `mediaIssues` 会列出文件及原因，命令退出码为 1。

@@ -262,3 +262,6 @@ All 404 snippets, offline CLI/MCP, TypeScript, production build and Pages checks
 Iteration 89 — `vibe-dict audit --require-kit` checks an installed app against a received directory, ZIP or tarball, including required license notices.
 A CLI ZIP audit passed for 404 components, 21 shared images and 3 notices, identified a removed Apple Control Center TSX by filename, and passed again after reinstall.
 All 404 snippets, offline CLI/MCP, TypeScript, production build and Pages checks passed. Stats: 404 allowed, 0 favorites, 0 banned.
+Iteration 90 — `vibe-dict audit --exact` detects extra top-level TSX files against a verified kit, reviewed shortlist or project favorites.
+Auditing a 404-component install against a 403-component ZIP identified the stale Apple Control Center and an unrecognized LocalWidget.tsx. After removing both, all 403 passed.
+All 404 snippets, offline CLI/MCP regressions, TypeScript, production build and Pages checks passed. Stats: 404 allowed, 0 favorites, 0 banned.

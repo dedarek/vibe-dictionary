@@ -271,6 +271,10 @@ vibe-dict audit --require-kit ./vibe-design-kit.zip --json
 
 The command verifies the directory, ZIP or tarball against the dictionary and current project bans, then checks that every selected TSX is present. Missing components appear in `missingRequested` in kit order. It also audits all recognized components in the install directory, including their referenced images and required license notices. Any difference gives exit status 1. Add `--require-from shortlist.json` to check the kit against a separately reviewed selection and order.
 
+For a directory dedicated to the kit, run `vibe-dict audit --require-kit ./vibe-design-kit.zip --exact --json`. This also exits 1 if a component removed from the kit is still installed, or if a top-level `.tsx` filename is unknown. Review `unexpectedComponents` for extra catalog slugs and filenames and `unrecognized` for other TSX names. The audit leaves the files in place.
+
+You can also use `--exact` with `--require-from shortlist.json` or `--require-favorites`. Adding `--require-favorites` to a kit or shortlist includes the receiving project's favorites in the expected set. An empty selection expects zero top-level TSX files. The membership check covers top-level `.tsx` files only.
+
 To require the exact components you reviewed, run `vibe-dict verify-kit ./vibe-design-kit.zip --from shortlist.json --json` in the receiving project. Directories and tarballs accept the same option. Supply ranked JSON rows with a `slug` field, or use `--from -` for stdin. As in `export-kit`, repeated slugs count once, in first-seen order. An empty list requires an empty kit. With `--from`, `selectionMismatch` is `null` on a match. Otherwise the command exits with status 1 and reports the first differing position (starting at 1), the expected slug and the actual slug. A `null` slug marks the end of that list.
 
 Both `export-kit` and `export-shadcn` verify each selected snippet and each license they include against the packaged SHA-256 manifest. This also applies to `--check`. A damaged input stops the command with exit status 1 before it publishes the export. With `--json`, the `error` field names the affected path.

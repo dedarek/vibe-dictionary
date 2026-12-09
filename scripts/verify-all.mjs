@@ -146,6 +146,8 @@ function checkShortlistInstall({ project, nested, run }) {
     return true
   })
   assert.deepEqual(audit('-', '[]').missingRequested, [])
+  assert.deepEqual(audit('-', '[]', '--exact').unexpectedComponents, [])
+  fails(() => cli(['audit', '--exact', '--out', directory, '--json']), /--exact.*--require/)
   reportFailure(() => audit('-', catalogList), report => {
     assert.deepEqual(report.missingRequested, missingRows(effects.map(asset => asset.slug)))
   })
@@ -186,6 +188,22 @@ function checkShortlistInstall({ project, nested, run }) {
   cli(['restore', 'token-input'])
   assert.equal(add(['--from', file]).components[0].action, 'create')
   assert.ok(audit(file, undefined, '--require-favorites', '--require-notices').ok)
+  // A stale but byte-identical install passes the ordinary audit. In a dedicated
+  // directory both the stale component and a locally named TSX need attention.
+  const local = path.join(directory, 'LocalWidget.tsx')
+  fs.writeFileSync(local, 'export const LocalWidget = () => null')
+  assert.ok(audit(file).ok)
+  reportFailure(() => audit(file, undefined, '--exact'), result => {
+    assert.deepEqual(result.unexpectedComponents, missingRows(['token-input']))
+    assert.deepEqual(result.unrecognized, ['LocalWidget.tsx'])
+  })
+  cli(['favorite', 'token-input'])
+  reportFailure(() => audit(file, undefined, '--exact', '--require-favorites'), result => {
+    assert.deepEqual(result.unexpectedComponents, [])
+    assert.deepEqual(result.unrecognized, ['LocalWidget.tsx'])
+  })
+  fs.unlinkSync(local)
+  assert.ok(audit(file, undefined, '--exact', '--require-favorites').ok)
   const block = path.join(project, 'shortlist-block.json')
   const registry = path.join(project, 'shortlist-registry')
   const exportList = (output, source, input, ...flags) => JSON.parse(cli(
@@ -284,6 +302,13 @@ function checkShortlistKit({ project, nested, run }) {
   assert.deepEqual(cleanAudit.missingRequested, [])
   assert.deepEqual(cleanAudit.noticeIssues, [])
   assert.deepEqual(auditKit(zip), cleanAudit)
+  for (const source of [destination, zip, tarball]) {
+    assert.deepEqual(auditKit(source, '--exact'), { ...cleanAudit, unexpectedComponents: [] })
+  }
+  rejectsAudit(empty, ['--exact'], report => {
+    assert.deepEqual(report.unexpectedComponents, cleanAudit.components.map(({ slug, file }) => ({ slug, file })))
+    return !report.ok && !report.missingRequested.length
+  })
   const missing = plan.components[1]
   fs.unlinkSync(missing.destination)
   fs.unlinkSync(path.join(out, plan.notices[0].file))
@@ -396,6 +421,7 @@ function checkFavoriteInstall({ project, nested, run }) {
   const audit = cli('audit')
   assert.ok(audit.ok && audit.components.length === effects.length)
   assert.deepEqual(auditFavorites(), { ...audit, missingFavorites: [] })
+  assert.deepEqual(auditFavorites('--exact'), { ...audit, missingFavorites: [], unexpectedComponents: [] })
   const auditNotices = () => auditFavorites('--require-notices')
   assert.deepEqual(auditNotices(), { ...audit, missingFavorites: [], noticeIssues: [] })
   const dictionary = path.join(directory, licenses[0][0])
