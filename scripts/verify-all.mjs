@@ -6,6 +6,7 @@ import os from 'node:os'
 import path from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { parseArgs } from 'node:util'
+import { gzipSync, gunzipSync } from 'node:zlib'
 import React from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import postcss from 'postcss'
@@ -1937,16 +1938,24 @@ async function checkExportKit({ project, nested, run, installedSnippets, gallery
   assert.equal(received.components, effects.length)
   assert.equal(received.packageVersion, fullTar.packageVersion)
   assert.equal(received.mediaFiles, fullTar.mediaFiles)
+  const { directory: extractedDirectory, ...directoryReport } = received
+  assert.equal(extractedDirectory, path.join(untarred, 'package'))
+  const beforeArchiveCheck = fs.readdirSync(output)
+  assert.deepEqual(verifyReceived('Catalog.tgz'), { archive: fullTar.archive, ...directoryReport })
+  assert.deepEqual(fs.readdirSync(output), beforeArchiveCheck)
+  assert.equal(verifyReceived('Layout.tgz').packageName, '@studio/layout')
   setSelection([], ['case-apple-control-center'])
   const beforeVerify = read(prefs)
-  assert.throws(() => verifyReceived('Extracted tarball/package'), error => {
-    const result = JSON.parse(error.stdout)
-    assert.equal(error.status, 1)
-    assert.equal(result.ok, false)
-    assert.deepEqual(result.issues, [])
-    assert.deepEqual(result.bannedSlugs, ['case-apple-control-center'])
-    return true
-  })
+  for (const target of ['Extracted tarball/package', 'Catalog.tgz']) {
+    assert.throws(() => verifyReceived(target), error => {
+      const result = JSON.parse(error.stdout)
+      assert.equal(error.status, 1)
+      assert.equal(result.ok, false)
+      assert.deepEqual(result.issues, [])
+      assert.deepEqual(result.bannedSlugs, ['case-apple-control-center'])
+      return true
+    })
+  }
   assert.equal(read(prefs), beforeVerify)
   setSelection([], [])
   await checkComponentStyles(root, path.join(untarred, 'package'), path.join(project, 'tailwind consumer'))
@@ -1958,7 +1967,25 @@ async function checkExportKit({ project, nested, run, installedSnippets, gallery
   const keys = [...loaders.matchAll(/^  "([^"]+)":/gm)].map(match => match[1])
   assert.deepEqual(keys, ordered.map(row => row.slug))
   const [image] = packedComponents.find(component => component.media.length).media
-  fs.unlinkSync(path.join(untarred, 'package', image))
+  const imagePath = path.join(untarred, 'package', image)
+  const payload = gunzipSync(fs.readFileSync(fullTar.archive))
+  const imageOffset = payload.indexOf(fs.readFileSync(imagePath))
+  assert.ok(imageOffset > 0)
+  payload[imageOffset] ^= 1
+  const altered = kit('Altered.tgz')
+  fs.writeFileSync(altered, gzipSync(payload))
+  assert.throws(() => verifyReceived('Altered.tgz'), error => {
+    assert.equal(error.status, 1)
+    assert.deepEqual(JSON.parse(error.stdout).issues, [{ file: image, issue: 'different' }])
+    return true
+  })
+  const firstHeader = payload.subarray(0, 512) // The first entry is the components directory.
+  for (const invalid of [Buffer.concat([firstHeader, payload]), payload.subarray(0, -512)]) {
+    fs.writeFileSync(altered, gzipSync(invalid))
+    assert.throws(() => verifyReceived('Altered.tgz'), error =>
+      error.status === 1 && /Duplicate|Truncated/.test(JSON.parse(error.stdout).error))
+  }
+  fs.unlinkSync(imagePath)
   assert.throws(() => verifyReceived('Extracted tarball/package'), error => {
     assert.equal(error.status, 1)
     assert.deepEqual(JSON.parse(error.stdout).issues, [{ file: image, issue: 'missing' }])
@@ -1988,6 +2015,7 @@ async function checkExportKit({ project, nested, run, installedSnippets, gallery
   }
   const emptyTar = exportTo('Empty.tgz', '--tarball')
   assert.equal(emptyTar.components, 0)
+  assert.ok(verifyReceived('Empty.tgz').ok)
   assert.ok(check('Empty.tgz', '--tarball').ok)
   console.log(`Offline npm tarball: ${fullTar.bytes} bytes for ${fullTar.components} components and ${fullTar.mediaFiles} shared images. Extracted files matched the npm kit.`)
   const zip = exportTo('Catalog.zip', '--zip', ...flags)

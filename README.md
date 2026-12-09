@@ -243,11 +243,13 @@ For a client-side Vite app, run `vibe-dict export-kit ./design-kit --shared-medi
 
 From the project that owns the curation, run `vibe-dict export-kit ./design-kit --check` to verify a complete kit before sharing it. Include `--shared-media` when checking a shared-media export. The check compares the entire directory with a fresh export from the installed dictionary and active project preferences, including the manifest, rules and license notices. Keep the kit in a dedicated directory. Exit status 0 means an exact match. On drift, `--json` lists the relative paths and reasons in `issues` and the command exits with status 1. Checking only reads files.
 
-To verify a kit you received, run this command **from the receiving project** with the same dictionary revision as the producer. Point it at the exported directory, the extracted ZIP contents, or the `package/` directory of an extracted tarball.
+To verify a kit you received, run this command **from the receiving project** with the same dictionary revision as the producer. Pass the `.tgz` produced by `export-kit --tarball` directly to check it before installation. You can also check an exported directory, extracted ZIP contents, or the extracted `package/` directory.
 
 ```sh
-vibe-dict verify-kit ./design-kit --json
+vibe-dict verify-kit ./design-kit.tgz --json
 ```
+
+Direct tarball verification reads entries in memory (128 MiB limit for both the archive and its uncompressed contents). For larger or repacked kits, verify the extracted directory.
 
 The command takes the ordered selection and format from the kit, regenerates the expected files locally, and compares every file byte for byte. Exit status 0 means the kit matches its enclosed selection and every included component is allowed in the receiving project. On failure, `issues` lists file differences, `bannedSlugs` lists project bans found in the selection, and unreadable metadata produces an `error`. To check that the selection itself matches a separately reviewed shortlist, run `export-kit --from shortlist.json --check` in the producing project with its original export options.
 

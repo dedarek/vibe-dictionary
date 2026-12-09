@@ -7,7 +7,7 @@ import { readComponentSnippet } from './add-component.mjs'
 import { integrityFile, readIntegrityManifest, readVerifiedAsset } from './asset-integrity.mjs'
 import { checkExportDirectory } from './check-export.mjs'
 import { checkExportFile, publishExportFile } from './export-file.mjs'
-import { createNpmTarball } from './npm-tarball.mjs'
+import { checkTarballEntries, createNpmTarball, readKitTarball } from './npm-tarball.mjs'
 import { storedEntry, zipFileParts } from './zip-format.mjs'
 import { hostPackages } from './component-source.mjs'
 import { selectedProjectAssets } from './curation-rules.mjs'
@@ -160,20 +160,26 @@ export function checkKit(root, effects, library, output, options = {}) {
   return { directory, preferencesFile: library.preferencesFile, ...report }
 }
 
-// Received kits carry the producer's ordered selection and export format. Use
-// only catalog assets to derive paths and bytes during the directory comparison.
+// Regenerate both representations from trusted catalog assets and compare them
+// with the received files using the selection and format declared by the kit.
 export function verifyKit(root, effects, library, output) {
-  const directory = path.resolve(output)
-  if (!fs.lstatSync(directory, { throwIfNoEntry: false })?.isDirectory()) {
-    throw new Error(`请指定已解压的设计包目录: ${directory}`)
-  }
+  const location = path.resolve(output)
+  const stat = fs.lstatSync(location, { throwIfNoEntry: false })
+  const archive = stat?.isFile() && path.extname(location).toLowerCase() === '.tgz'
+  if (!archive && !stat?.isDirectory()) throw new Error(`请指定设计包目录或 export-kit 生成的 .tgz: ${location}`)
+  const entries = archive ? readKitTarball(location) : undefined
   function metadata(name, optional = false) {
-    const file = path.join(directory, name)
-    const stat = fs.lstatSync(file, { throwIfNoEntry: false })
-    if (!stat && optional) return
-    if (!stat?.isFile()) throw new Error(`缺少设计包元数据或文件类型不符: ${file}`)
+    const file = path.join(location, name)
+    let bytes
+    if (entries) bytes = entries.get(name)
+    else {
+      const stat = fs.lstatSync(file, { throwIfNoEntry: false })
+      if (stat) bytes = stat.isFile() ? fs.readFileSync(file) : null
+    }
+    if (bytes === undefined && optional) return
+    if (!Buffer.isBuffer(bytes)) throw new Error(`缺少设计包元数据或文件类型不符: ${file}`)
     try {
-      const data = JSON.parse(fs.readFileSync(file, 'utf8'))
+      const data = JSON.parse(bytes.toString('utf8'))
       if (!data || typeof data !== 'object' || Array.isArray(data)) throw new Error('需要 JSON 对象')
       return data
     } catch (error) {
@@ -181,14 +187,14 @@ export function verifyKit(root, effects, library, output) {
     }
   }
   const bySlug = new Map(effects.map(asset => [asset.slug, asset]))
-  const selection = normalizeSelection(metadata('vibe-library.json'), bySlug, path.join(directory, 'vibe-library.json'))
+  const selection = normalizeSelection(metadata('vibe-library.json'), bySlug, path.join(location, 'vibe-library.json'))
   const chosen = selectedProjectAssets(effects, selection)
   // A ranked shortlist can use a different order from the catalog.
   const byId = new Map(chosen.preferred.map(asset => [asset.id, asset]))
   chosen.preferred = Array.from(selection.favorites, id => byId.get(id))
   const manifest = metadata('manifest.json')
   if (!Array.isArray(manifest.components)) throw new Error('manifest.json: 缺少组件列表')
-  const pkg = metadata('package.json', true)
+  const pkg = metadata('package.json', !archive)
   if (pkg && typeof pkg.name !== 'string') throw new Error('package.json: 缺少 npm 包名')
   const options = {
     sharedMedia: manifest.components.some(component => Array.isArray(component?.media)),
@@ -196,9 +202,10 @@ export function verifyKit(root, effects, library, output) {
     lazy: Object.hasOwn(pkg?.exports ?? {}, './react/lazy'),
     componentStyles: Object.hasOwn(pkg?.exports ?? {}, './styles/*.css'),
   }
-  const report = checkExportDirectory(directory, target => emitKit(root, chosen, options, target))
+  const emit = target => emitKit(root, chosen, options, target)
+  const report = entries ? checkTarballEntries(entries, emit) : checkExportDirectory(location, emit)
   const bannedSlugs = chosen.preferred.filter(asset => library.deleted.has(asset.id)).map(asset => asset.slug)
-  return { directory, preferencesFile: library.preferencesFile, ...report, bannedSlugs, ok: report.ok && !bannedSlugs.length }
+  return { ...(archive ? { archive: location } : { directory: location }), preferencesFile: library.preferencesFile, ...report, bannedSlugs, ok: report.ok && !bannedSlugs.length }
 }
 
 export function exportKit(root, effects, library, output, options = {}) {

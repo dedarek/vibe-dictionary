@@ -247,3 +247,6 @@ All 404 snippets, offline CLI/MCP, TypeScript, production build and Pages checks
 Iteration 84 — `vibe-dict verify-kit <dir>` checks a received kit against its enclosed selection, the local dictionary and the receiving project's bans.
 An iteration 83 export matched all 859 files across 404 components and 21 shared images. Regression checks detected a missing image and a newly banned component.
 All 404 snippets, offline CLI/MCP, TypeScript, production build and Pages checks passed. Stats: 404 allowed, 0 favorites, 0 banned.
+Iteration 85 — Recipients can run `vibe-dict verify-kit ./design-kit.tgz` before installation. It checks file contents and project bans in memory.
+An iteration 84 tarball matched all 859 files across 404 components. Regression checks detected a changed image, a banned component, duplicate entries and a truncated tar stream.
+All 404 snippets, offline CLI/MCP, TypeScript, production build and Pages checks passed. Stats: 404 allowed, 0 favorites, 0 banned.

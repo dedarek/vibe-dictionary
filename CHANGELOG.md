@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Recipients can run `vibe-dict verify-kit ./design-kit.tgz` before installing a tarball from `export-kit`. It compares the enclosed files in memory and reports project bans.
+
 - `vibe-dict verify-kit <dir>` lets recipients check an extracted design kit against the local dictionary and their project bans using the selection and format enclosed in the kit.
 
 - `export-kit --component-styles` adds a Tailwind v4 stylesheet import per selected slug to npm kits. Apps can generate utilities for the components they render.

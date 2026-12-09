@@ -221,7 +221,7 @@ Vite 客户端项目可运行 `vibe-dict export-kit ./design-kit --shared-media`
 
 分享前，在保存策展偏好的项目中运行 `vibe-dict export-kit ./design-kit --check`，核对整个设计包。核对共享图片版时也要加上 `--shared-media`。命令按当前安装的词典和项目偏好逐文件比对，包括清单、规则和许可证。设计包目录中的额外文件也会计入差异。完全匹配时退出码为 0，有差异时为 1。加上 `--json` 可在 `issues` 中查看相对路径和原因，检查过程只读。
 
-收到设计包后，在**接收项目**中使用与导出方相同版本的词典，运行 `vibe-dict verify-kit ./design-kit --json`。路径可指向导出目录、解压后的 ZIP 目录或解压 tarball 得到的 `package/`。命令按包内清单的顺序和格式重新生成预期内容，逐文件核对字节，再检查接收项目的禁用项。全部匹配时退出码为 0。失败时退出码为 1，`issues` 列出文件差异，`bannedSlugs` 列出命中的禁用项。元数据无法读取时，`error` 给出原因。要核对包内选择是否符合另行审定的清单，可在导出项目中带上原导出选项运行 `export-kit --from shortlist.json --check`。
+收到设计包后，在**接收项目**中使用与导出方相同版本的词典，运行 `vibe-dict verify-kit ./design-kit.tgz --json`，可在安装前直接核对 `export-kit --tarball` 生成的包。命令在内存中读取归档，压缩前后大小上限均为 128 MiB。也可传入导出目录、解压后的 ZIP 目录或 tarball 的 `package/` 目录。较大或重新打包的归档可用目录方式核对。命令按包内清单的顺序和格式重新生成预期内容，逐文件核对字节，再检查接收项目的禁用项。全部匹配时退出码为 0。失败时退出码为 1，`issues` 列出文件差异，`bannedSlugs` 列出命中的禁用项。元数据无法读取时，`error` 给出原因。要核对包内选择是否符合另行审定的清单，可在导出项目中带上原导出选项运行 `export-kit --from shortlist.json --check`。
 
 运行 `vibe-dict audit --out ./design-kit/components --json` 可核对导出的源码和图片字节。若图片缺失或被改动，受影响组件的 `mediaIssues` 会列出文件及原因，命令退出码为 1。
 

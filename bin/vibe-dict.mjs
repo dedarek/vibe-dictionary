@@ -116,7 +116,7 @@ function printHelp() {
   vibe-dict sync-rules <file> [--check] [--json]  同步 Markdown 或 .cursorrules 中的设计规则段落
   vibe-dict export-skill [output-file] 导出可挂载到任意 Agent 的 SKILL.md 约束文件
   vibe-dict export-kit <dir|file.zip|file.tgz> [--zip|--tarball] [--from <file|->] [--package] [--package-name <name>] [--lazy] [--component-styles] [--shared-media] [--check] [--json] 导出所选组件、生成本地 npm 包或核对设计包
-  vibe-dict verify-kit <dir> [--json]   在接收项目核对已解压的设计包和本项目禁用项
+  vibe-dict verify-kit <dir|file.tgz> [--json]   在接收项目核对设计包内容和本项目禁用项
   vibe-dict export-shadcn <file.json> [--from <file|->] [--check] [--json] 导出或核对所选组件的 shadcn 安装文件
   vibe-dict export-shadcn <dir> --registry [--from <file|->] [--check] [--json] 导出或核对可按组件安装的静态 shadcn 注册表
   vibe-dict add <id-or-slug... | --favorites | --from <file|->> [--out <dir>] [--shared-media] [--dry-run] [--force] [--json]
@@ -310,13 +310,13 @@ function main(args) {
   const library = store.read()
   if (cmd === 'verify-kit') {
     const { positionals, values } = parseArgs({ args: args.slice(1), allowPositionals: true, options: { json: { type: 'boolean' } } })
-    if (positionals.length !== 1) throw new Error('用法: vibe-dict verify-kit <dir> [--json]')
+    if (positionals.length !== 1) throw new Error('用法: vibe-dict verify-kit <dir|file.tgz> [--json]')
     const report = verifyKit(ROOT, catalog.effects, library, positionals[0])
     if (values.json) console.log(JSON.stringify(report, null, 2))
     else {
       printExportIssues(report.issues)
       for (const slug of report.bannedSlugs) console.log(`接收项目已禁用: ${slug}`)
-      console.log(`${report.components} 个组件 · ${report.ok ? '核对通过' : '核对失败'} · ${report.directory}`)
+      console.log(`${report.components} 个组件 · ${report.ok ? '核对通过' : '核对失败'} · ${report.archive ?? report.directory}`)
     }
     return report.ok ? 0 : 1
   }
