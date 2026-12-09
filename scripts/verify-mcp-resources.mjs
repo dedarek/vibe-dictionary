@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
 import fs from 'node:fs'
 import path from 'node:path'
+import { componentBasename } from '../bin/add-component.mjs'
 
 export function checkMcpResources({ effects, project, nested, run, installedSnippets }) {
   const prefs = path.join(project, 'resource-library.json')
@@ -18,8 +20,9 @@ export function checkMcpResources({ effects, project, nested, run, installedSnip
   const read = uri => ['resources/read', { uri }]
   const slugs = effects.map(asset => asset.slug)
   select(slugs, [])
-  const [template] = call('resources/templates/list').result.resourceTemplates
+  const [template, imageTemplate] = call('resources/templates/list').result.resourceTemplates
   assert.equal(template.uriTemplate, uriFor('{slug}'))
+  assert.equal(imageTemplate.uriTemplate, 'vibe://components/{slug}/media/{filename}')
   const listed = []
   let cursor
   let firstPage
@@ -42,14 +45,70 @@ export function checkMcpResources({ effects, project, nested, run, installedSnip
 
   select([], [])
   assert.deepEqual(call('resources/list').result.resources.map(r => r.uri), [rules])
+  const sharedCode = (slug, args = {}) => ['tools/call', { name: 'get_asset_code', arguments: { slug, mediaMode: 'shared', ...args } }]
+  let imageComponents = 0
+  let embeddedBytes = 0
+  let sharedBytes = 0
   for (let start = 0; start < slugs.length; start += 4) {
     const batch = slugs.slice(start, start + 4)
     const replies = session(batch.map(slug => read(uriFor(slug))))
+    const shared = session(batch.map(slug => sharedCode(slug)))
     for (const [i, slug] of batch.entries()) {
       const snippet = JSON.parse(fs.readFileSync(path.join(installedSnippets, slug + '.json'), 'utf8'))
       assert.deepEqual(replies[i].result.contents, [{ uri: uriFor(slug), mimeType: template.mimeType, text: snippet.code }])
+      const { file, media, code } = JSON.parse(shared[i].result.content[0].text)
+      assert.equal(file, 'components/' + componentBasename(slug) + '.tsx')
+      if (!media.length) {
+        assert.equal(code === snippet.code, true, slug)
+        continue
+      }
+      const images = session(media.map(item => read(item.uri)))
+      const dataUris = new Map()
+      for (const [n, item] of media.entries()) {
+        const [resource] = images[n].result.contents
+        assert.equal(resource.uri, item.uri)
+        assert.equal(resource.uri, 'vibe://components/' + slug + '/' + item.file)
+        assert.equal(resource.mimeType, item.mimeType)
+        const bytes = Buffer.from(resource.blob, 'base64')
+        assert.equal(bytes.length, item.bytes)
+        assert.equal(path.parse(item.file).name, createHash('sha256').update(bytes).digest('hex'))
+        dataUris.set(item.file, JSON.stringify('data:' + resource.mimeType + ';base64,' + resource.blob))
+      }
+      const used = new Set()
+      const restored = code.replace(/new URL\("\.\.\/(media\/[^"]+)", import\.meta\.url\)\.href/g, (_, file) => {
+        used.add(file)
+        return dataUris.get(file)
+      })
+      assert.deepEqual([...used], media.map(item => item.file))
+      assert.equal(restored === snippet.code, true, 'MCP media round trip: ' + slug)
+      imageComponents++
+      embeddedBytes += Buffer.byteLength(snippet.code)
+      sharedBytes += Buffer.byteLength(code)
     }
   }
+  assert.ok(sharedBytes < embeddedBytes)
+  console.log(`Shared MCP source for ${imageComponents} image-bearing components: ${sharedBytes} vs ${embeddedBytes} embedded TSX bytes.`)
+
+  const slug = 'masonry-layout'
+  const full = JSON.parse(call(...sharedCode(slug)).result.content[0].text)
+  const first = JSON.parse(call(...sharedCode(slug, { pageBytes: 128 })).result.content[0].text)
+  const { uri, file } = first.media[0]
+  const cursorArgs = { cursor: first.page.nextCursor }
+  const [next, mixed, foreign, banned, stale, denied] = session([
+    sharedCode(slug, { ...cursorArgs, mediaMode: undefined }), sharedCode(slug, { ...cursorArgs, mediaMode: 'embedded' }),
+    read('vibe://components/case-apple-control-center/' + file),
+    ['tools/call', { name: 'ban_asset', arguments: { slug } }], read(uri), sharedCode(slug, cursorArgs),
+  ])
+  const page = JSON.parse(next.result.content[0].text)
+  assert.equal(page.page.offset, Buffer.byteLength(first.code))
+  assert.equal(first.code + page.code, full.code.slice(0, first.code.length + page.code.length))
+  assert.equal(page.page.totalBytes, Buffer.byteLength(full.code))
+  assert.deepEqual(page.media, first.media)
+  assert.equal(mixed.result.isError, true)
+  assert.equal(foreign.error.code, -32002)
+  assert.ok(!banned.result.isError)
+  assert.equal(stale.error.code, -32002)
+  assert.equal(denied.result.isError, true)
 
   const apple = 'case-apple-control-center'
   select([apple], [])

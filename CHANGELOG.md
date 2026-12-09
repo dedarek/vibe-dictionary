@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- MCP `get_asset_code` supports `mediaMode: "shared"` for reading TSX separately from its images. Each image is available as a project-checked binary resource.
+
 - `vibe-dict export-shadcn <dir> --registry` creates a static index and an individually installable shadcn item for each project favorite. Banned assets are excluded from both.
 
 - `vibe-dict export-kit <dir> --package` creates a private npm package with a TSX import path per favorite, dependency ranges and a Tailwind v4 source registration stylesheet.

@@ -3,6 +3,11 @@ import { createHash } from 'node:crypto'
 const extensions = new Map([
   ['image/jpeg', 'jpg'], ['image/png', 'png'], ['image/svg+xml', 'svg'], ['image/webp', 'webp'],
 ])
+const mimeByExtension = new Map([...extensions].map(([mime, extension]) => [extension, mime]))
+
+export function mediaMimeType(file) {
+  return mimeByExtension.get(file.slice(file.lastIndexOf('.') + 1))
+}
 
 // Only rewrite the image accessors emitted by generate-snippets. Leave other
 // string literals (including examples of data URIs) in the component alone.

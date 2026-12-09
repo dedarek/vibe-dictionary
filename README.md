@@ -227,7 +227,7 @@ args = ["/absolute/path/to/vibe-dictionary/bin/vibe-dict-mcp.mjs"]
 | `search_assets` | Search catalog text with `query`. The optional `status` filter works like `list_assets` and applies before `offset` and `limit`. |
 | `get_asset_details` | Pass a `slug` to read the catalog entry, interaction hint, implementation prompt and current project status. This reads only the catalog and preferences, including for banned assets. |
 | `get_design_system_prompt` | Pass `{"format":"compact"}` for the gallery’s Markdown rules. Omit `format` or use `"full"` to list all allowed entries as well. |
-| `get_asset_code` | For an allowed or favorite `slug`, read metadata and full source when available. Supply `pageBytes` for a source page or `cursor` to resume. A project ban returns a tool error on both full and paged reads. |
+| `get_asset_code` | For an allowed or favorite `slug`, read metadata and TSX. Set `mediaMode` to `"shared"` to fetch images separately. Supply `pageBytes` for a source page or `cursor` to resume. A project ban returns a tool error on both full and paged reads. |
 | `curate_assets` | Apply the JSON object from `vibe-dict diff --json` or supply explicit status changes. An empty list makes no changes. |
 | `list_presets` | List gallery preset IDs with their favorite and banned slugs. |
 | `preview_preset` | Pass an `id` to read the proposed changes and their `revision`. |
@@ -236,6 +236,8 @@ args = ["/absolute/path/to/vibe-dictionary/bin/vibe-dict-mcp.mjs"]
 | `ban_asset` | `slug` bans an asset, removes its favorite status, and saves the change. |
 
 For large components, call `get_asset_code` with `{"slug":"chat-starter","pageBytes":8192}`. Append the returned `code` string as-is. For each subsequent call, send the same slug and the previous `page.nextCursor` as `cursor`. Stop at `null`. Each page contains up to the requested number of UTF-8 source bytes (minimum budget 4). Metadata and JSON encoding add to the response size. The cursor keeps the byte budget and can be retried across server restarts. If the source changes, discard the partial result and start a new read.
+
+To inspect an image-heavy component, call `get_asset_code` with `{"slug":"masonry-layout","mediaMode":"shared"}`. The response includes the TSX, its destination `file`, and a `media` array with each image’s path, byte count, MIME type and URI. To run the component, save the TSX at `file`, call `resources/read` for each image URI, and base64-decode `contents[0].blob` into the corresponding media file. The paths match a CLI `--shared-media` kit. A page cursor remembers the media mode. Omitting the mode on a new read returns the standalone TSX with images embedded.
 
 ## Verifying a contribution
 

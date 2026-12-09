@@ -7,7 +7,10 @@ import { createCurationStore } from './curation.mjs'
 import { batchInput } from './curation-batch.mjs'
 import { compactRules, selectedAssets } from './curation-rules.mjs'
 import { listPresets, usePreset } from './presets.mjs'
-import { createProjectResources, ResourceError } from './mcp-resources.mjs'
+import { componentMediaUri, createProjectResources, ResourceError } from './mcp-resources.mjs'
+import { readComponentSnippet } from './add-component.mjs'
+import { kitComponent } from './kit-format.mjs'
+import { mediaMimeType, withSharedMedia } from './shared-media.mjs'
 import fs from 'node:fs'
 import path from 'node:path'
 import { createInterface } from 'node:readline'
@@ -136,12 +139,29 @@ function pageSource(slug, code, pageBytes, cursor) {
   }
 }
 
-function getAssetCode({ slug, pageBytes, cursor }) {
+function readSharedSource(asset) {
+  const snippet = readComponentSnippet(root, asset.slug)
+  const { code, media } = withSharedMedia(snippet.code)
+  return {
+    ...kitComponent(asset, snippet), code, sourceType: snippet.sourceType, sourceFile: null,
+    media: [...media].map(([file, bytes]) => ({
+      file, uri: componentMediaUri(asset.slug, file), mimeType: mediaMimeType(file), bytes: bytes.length,
+    })),
+  }
+}
+
+function getAssetCode({ slug, pageBytes, cursor, mediaMode }) {
   const asset = getAssetDetails({ slug })
   if (asset.status === 'deleted') throw new Error(`Source is banned by project curation: ${asset.slug}`)
-  const source = readSnippet(asset) ?? readComponentSource(asset)
+  const sharedPrefix = 'shared/'
+  const sharedCursor = cursor?.startsWith(sharedPrefix) ?? false
+  const shared = mediaMode === undefined ? sharedCursor : mediaMode === 'shared'
+  if (cursor !== undefined && sharedCursor !== shared) throw new Error('Source cursor uses a different media mode.')
+  const source = shared ? readSharedSource(asset) : readSnippet(asset) ?? readComponentSource(asset)
   if (pageBytes !== undefined || cursor !== undefined) {
-    return { ...asset, ...source, ...pageSource(asset.slug, source.code, pageBytes, cursor) }
+    const part = pageSource(asset.slug, source.code, pageBytes, sharedCursor ? cursor.slice(sharedPrefix.length) : cursor)
+    if (shared && part.page.nextCursor) part.page.nextCursor = sharedPrefix + part.page.nextCursor
+    return { ...asset, ...source, ...part }
   }
   return { ...asset, ...source }
 }
@@ -229,6 +249,7 @@ const tools = [
     description: 'Return metadata and source for a permitted asset. Project bans are checked on each call. Use pageBytes (e.g. 8192) for large components and pass page.nextCursor until null. With slug alone, code is the full source or null when unavailable.',
     inputSchema: inputSchema({
       ...slugInput.properties,
+      mediaMode: { type: 'string', enum: ['embedded', 'shared'], description: 'Defaults to embedded. Use shared to read TSX without inline image data. Save code at file and read each media URI with resources/read for the image bytes at its file path. The cursor remembers this mode.' },
       pageBytes: { type: 'integer', minimum: 4, description: 'Maximum UTF-8 bytes of code per page. The cursor remembers this budget.' },
       cursor: describeString('Pass the previous page.nextCursor for the same slug to read the next part.'),
     }, ['slug']),

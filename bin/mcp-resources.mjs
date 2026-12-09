@@ -1,5 +1,6 @@
 import { readComponentSnippet } from './add-component.mjs'
 import { compactRules, selectedAssets } from './curation-rules.mjs'
+import { mediaMimeType, withSharedMedia } from './shared-media.mjs'
 
 const rules = {
   uri: 'vibe://project/rules.md', name: 'Project design rules', mimeType: 'text/markdown',
@@ -8,6 +9,13 @@ const rules = {
 const source = {
   uriTemplate: 'vibe://components/{slug}.tsx', name: 'Component TSX', mimeType: 'text/plain',
   description: 'Standalone TSX for a component allowed by this project. Use a catalog slug.',
+}
+export function componentMediaUri(slug, file) {
+  return `vibe://components/${slug}/${file}`
+}
+const image = {
+  uriTemplate: componentMediaUri('{slug}', 'media/{filename}'), name: 'Component image',
+  description: 'Original image bytes for a permitted component. Use a URI returned by get_asset_code with mediaMode shared.',
 }
 const pageSize = 50
 
@@ -52,9 +60,17 @@ export function createProjectResources(root, effects, store) {
       const text = compactRules(selectedAssets(effects, library.favorites, library.deleted))
       return { contents: [{ uri, mimeType: rules.mimeType, text }] }
     }
-    const asset = effects[positions.get(uri)]
+    const media = /^vibe:\/\/components\/([a-z0-9-]+)\/(media\/[a-f0-9]{64}\.[a-z]+)$/.exec(uri)
+    const sourceUri = media ? source.uriTemplate.replace('{slug}', media[1]) : uri
+    const asset = effects[positions.get(sourceUri)]
     if (!asset || library.deleted.has(asset.id)) throw new ResourceError(-32002, 'Resource unavailable in this project.')
     const { code } = readComponentSnippet(root, asset.slug)
+    if (media) {
+      const file = media[2]
+      const bytes = withSharedMedia(code).media.get(file)
+      if (!bytes) throw new ResourceError(-32002, 'Image unavailable for this component.')
+      return { contents: [{ uri, mimeType: mediaMimeType(file), blob: bytes.toString('base64') }] }
+    }
     return { contents: [{ uri, mimeType: source.mimeType, text: code }] }
   }
 
@@ -62,7 +78,7 @@ export function createProjectResources(root, effects, store) {
     'resources/list': list,
     'resources/templates/list': ({ cursor }) => {
       if (cursor !== undefined) throw new ResourceError(-32602, 'Invalid resource template list cursor.')
-      return { resourceTemplates: [source] }
+      return { resourceTemplates: [source, image] }
     },
     'resources/read': read,
   }

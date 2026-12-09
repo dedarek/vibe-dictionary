@@ -124,3 +124,6 @@ All 404 snippets, CLI/MCP, TypeScript, production and Pages checks passed. Stats
 Iteration 43 — Added `vibe-dict export-shadcn <dir> --registry` to share favorites as individually installable static registry items.
 The index and all 404 items passed the official schemas. Every item matched Pages byte-for-byte. A shadcn client install remains unverified (npm ENOTCACHED / EPERM).
 Snippet sync, CLI/MCP, TypeScript, production and Pages checks passed. Stats: 404 allowed, 0 favorites, 0 banned.
+Iteration 44 — MCP `get_asset_code` now supports `mediaMode: "shared"` to read TSX first and retrieve original images on demand.
+Across 39 image-bearing components, tool response text fell from 2,606,739 to 1,342,769 bytes (48.5%). All 404 sources round-tripped byte-for-byte, and saved image URIs respected project bans.
+Snippet sync, offline CLI/MCP, TypeScript, production and Pages checks passed. Stats: 404 allowed, 0 favorites, 0 banned.
