@@ -12,7 +12,7 @@ export const defaultComponentDirectory = 'src/components/vibe'
 
 export function readComponentSnippet(root, slug, digests) {
   const file = `public/snippets/${slug}.json`
-  const bytes = digests ? readVerifiedAsset(root, file, digests) : fs.readFileSync(path.join(root, file))
+  const bytes = readVerifiedAsset(root, file, digests)
   const snippet = JSON.parse(bytes.toString('utf8'))
   const issue = snippetIssue(snippet, slug)
   if (issue) throw new Error(`${slug}: ${issue}`)

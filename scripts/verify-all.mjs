@@ -240,6 +240,52 @@ function checkFavoriteInstall({ project, nested, run }) {
   console.log(`Installed ${plan.components.length} favorites and ${plan.media.length} distinct images in one offline command. Verified conflict preflight, forced repair, replay and audit.`)
 }
 
+function checkAuditReferences(checkout, output, cli) {
+  const slug = 'case-apple-control-center'
+  const snippetPath = 'public/snippets/' + slug + '.json'
+  const packaged = path.join(checkout, snippetPath)
+  const installed = path.join(output, 'CaseAppleControlCenter.tsx')
+  const packagedNotice = path.join(checkout, 'LICENSE')
+  const installedNotice = path.join(output, 'licenses/vibe-dictionary-MIT.txt')
+  const manifest = path.join(checkout, 'src/data/asset-integrity.json')
+  const originals = new Map([packaged, installed, packagedNotice, installedNotice, manifest].map(file => [file, read(file)]))
+  const audit = () => JSON.parse(cli('audit', '--require-notices', '--json'))
+  const clean = audit()
+  const snippet = JSON.parse(originals.get(packaged))
+  try {
+    const edited = snippet.code + '\n// project and package edited together\n'
+    fs.writeFileSync(installed, edited)
+    fs.writeFileSync(packaged, JSON.stringify({ ...snippet, code: edited }))
+    for (const file of [packagedNotice, installedNotice]) fs.writeFileSync(file, 'matching edited notice')
+    assert.throws(audit, error => {
+      assert.equal(error.status, 1)
+      const report = JSON.parse(error.stdout)
+      assert.equal(report.ok, false)
+      const asset = report.components.find(item => item.slug === slug)
+      assert.equal(asset.source, 'unavailable')
+      assert.ok(asset.error.includes(snippetPath) && asset.error.includes('SHA-256'))
+      assert.deepEqual(report.components.filter(item => item.slug !== slug), clean.components.filter(item => item.slug !== slug))
+      assert.equal(report.noticeIssues.length, 1)
+      const [notice] = report.noticeIssues
+      assert.equal(notice.file, 'licenses/vibe-dictionary-MIT.txt')
+      assert.equal(notice.issue, 'unavailable')
+      assert.match(notice.error, /LICENSE: SHA-256/)
+      assert.ok(notice.requiredBy.includes('bento-grid'))
+      return true
+    })
+    fs.writeFileSync(installed, originals.get(installed))
+    fs.writeFileSync(packaged, JSON.stringify({ ...snippet, dependencies: [] }))
+    assert.throws(() => cli('audit', '--json'), error => error.status === 1 &&
+      JSON.parse(error.stdout).components.some(item => item.slug === slug && item.source === 'unavailable' && item.error.includes(snippetPath)))
+    fs.writeFileSync(manifest, '{')
+    assert.throws(audit, error => error.status === 1 && JSON.parse(error.stdout).error.includes(manifest))
+  } finally {
+    for (const [file, original] of originals) fs.writeFileSync(file, original)
+  }
+  assert.deepEqual(audit(), clean)
+  console.log('Installed audit rejected matching edits to packaged and installed TSX and notices, changed dependency metadata and a malformed integrity manifest. Restoring the inputs cleared the report.')
+}
+
 function checkInstalledAudit({ checkout, project, nested, run, mcp }) {
   const prefs = path.join(project, 'audit-library.json')
   const cli = (...args) => run('vibe-dict.mjs', args, undefined, nested, prefs)
@@ -255,6 +301,7 @@ function checkInstalledAudit({ checkout, project, nested, run, mcp }) {
   assert.equal(clean.components.length, 3)
   assert.ok(clean.components.every(item => item.source === 'identical'))
   assert.equal(clean.components.find(item => item.slug === apple).status, 'favorite')
+  checkAuditReferences(checkout, output, cli)
 
   const file = path.join(output, 'CaseAppleControlCenter.tsx')
   const shared = path.join(output, 'Shared.tsx')

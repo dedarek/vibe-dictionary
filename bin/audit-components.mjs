@@ -1,6 +1,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { componentBasename, defaultComponentDirectory, readComponentSnippet } from './add-component.mjs'
+import { integrityFile, readIntegrityManifest, readVerifiedAsset } from './asset-integrity.mjs'
 import { assetStatus } from './catalog-query.mjs'
 import { componentNotices } from './component-notices.mjs'
 import { selectedProjectAssets } from './curation-rules.mjs'
@@ -28,8 +29,9 @@ function compareSource(directory, file, expected) {
   return { source: 'different' }
 }
 
-function checkNotice(root, directory, { source, file }) {
+function checkNotice(root, directory, { source, file }, digests) {
   try {
+    const expected = readVerifiedAsset(root, source, digests)
     const target = path.join(directory, file)
     const folder = fs.lstatSync(path.dirname(target), { throwIfNoEntry: false })
     if (!folder) return { issue: 'missing' }
@@ -37,7 +39,7 @@ function checkNotice(root, directory, { source, file }) {
     const stat = fs.lstatSync(target, { throwIfNoEntry: false })
     if (!stat) return { issue: 'missing' }
     if (!stat.isFile()) return { issue: 'wrong-type' }
-    if (!fs.readFileSync(target).equals(fs.readFileSync(path.join(root, source)))) return { issue: 'different' }
+    if (!fs.readFileSync(target).equals(expected)) return { issue: 'different' }
   } catch (error) {
     return { issue: 'unavailable', error: error.message }
   }
@@ -72,15 +74,17 @@ export function auditComponents(root, effects, library, args) {
   const missingFavorites = preferred?.map(({ slug }) => ({ slug, file: componentBasename(slug) + '.tsx' }))
     .filter(({ file }) => !entries.has(file))
   const components = []
+  let digests
   for (const asset of effects) {
     const file = componentBasename(asset.slug) + '.tsx'
     const entry = entries.get(file)
     if (!entry) continue
+    digests ??= readIntegrityManifest(path.join(root, integrityFile))
     entries.delete(file)
     const identity = { slug: asset.slug, file, status: assetStatus(asset, library) }
     try {
       if (!entry.isFile()) throw new Error('目标不是普通文件')
-      const expected = readComponentSnippet(root, asset.slug)
+      const expected = readComponentSnippet(root, asset.slug, digests)
       if (requireNotices) {
         for (const notice of componentNotices(expected)) {
           if (!noticeUsers.has(notice)) noticeUsers.set(notice, [])
@@ -104,7 +108,7 @@ export function auditComponents(root, effects, library, args) {
   if (requireNotices) {
     report.noticeIssues = []
     for (const [notice, requiredBy] of noticeUsers) {
-      const problem = checkNotice(root, directory, notice)
+      const problem = checkNotice(root, directory, notice, digests)
       if (problem) report.noticeIssues.push({ file: notice.file, ...problem, requiredBy })
     }
     if (report.noticeIssues.length) report.ok = false

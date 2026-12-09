@@ -190,3 +190,6 @@ All 404 snippets, offline CLI/MCP, TypeScript, production and Pages checks passe
 Iteration 65 — Design kit and shadcn exports verify selected snippets and included licenses against the packaged SHA-256 manifest. The shadcn development route and production build use the same verification.
 An incorrect named export and an edited Apache notice each blocked kit, block and registry creation and their three --check commands. Failed exports left no partial artifacts.
 All 404 snippets, offline CLI/MCP, TypeScript, production and Pages checks passed. Stats: 404 allowed, 0 favorites, 0 banned.
+Iteration 66 — Offline `vibe-dict audit` verifies each packaged snippet against the SHA-256 manifest before comparing installed source or dependencies. `--require-notices` also verifies the packaged licenses.
+Matching edits to packaged and installed TSX and license files failed audit, as did altered dependency metadata and a malformed manifest. Restoring the originals cleared the report.
+All 404 snippets, offline CLI/MCP, TypeScript, production and Pages checks passed. Stats: 404 allowed, 0 favorites, 0 banned.

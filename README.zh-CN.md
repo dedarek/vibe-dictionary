@@ -160,6 +160,8 @@ Vite 客户端项目可运行 `vibe-dict export-kit ./design-kit --shared-media`
 
 用 `add` 安装组件后，运行 `vibe-dict audit --require-notices --json` 可逐字节核对 `licenses/` 下所需的许可声明。文件缺失、内容有改动、读取失败或类型不符时，命令以 1 退出。`noticeIssues` 按文件列出问题，`requiredBy` 列出用到该声明的已安装组件 slug。自定义路径时沿用安装时的 `--out`。对于导出的设计包，用 `export-kit --check` 核对包内的许可文件。
 
+审计会先用离线 SHA-256 清单核对每个待比对的词典源码包，再读取其源码和依赖。包损坏时，该组件标记为 `source: "unavailable"` 并给出文件路径。使用 `--require-notices` 时，词典许可原件损坏会在 `noticeIssues` 中标记为 `unavailable`。
+
 CI 可运行 `vibe-dict audit --json`。每个已识别组件分别报告源码比对结果 `source`（`identical`、`different`、`unavailable`）和策展状态 `status`。发现禁用组件、源码差异或读取失败时退出码为 1。未识别的文件名仅作提示。整个检查只读，源码差异可能来自项目修改或词典升级。
 
 运行 `vibe-dict audit --package-json ./package.json --json` 可检查业务项目是否声明了已复制组件所需的包。例如，Apple Control Center 和 Bento Grid 都用到 `lucide-react`。若项目漏写这个包，命令以 1 退出，`missingDependencies` 只列一次该包，并给出词典使用的版本范围以及 `requiredBy` 中的两个组件 slug。检查按原版组件所需的包名核对 dependencies、devDependencies、peerDependencies 和 optionalDependencies。实际安装版本及本地改写新增的导入需另行核对。
