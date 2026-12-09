@@ -1,3 +1,4 @@
+import { watchPhoto, neonStreet } from '../data/studioImages'
 import React, { useState, useRef, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import { Heart, Share2, Bookmark } from 'lucide-react'
@@ -67,7 +68,7 @@ export const Tilt3DDemo = React.memo(() => {
         }}
       >
         <img
-          src="/images/macro-watch.jpg"
+          src={watchPhoto}
           alt="Mechanical watch"
           className="absolute inset-0 w-full h-full object-cover"
         />
@@ -89,7 +90,7 @@ export const HoverRevealDemo = React.memo(() => {
     <div className="h-full w-full bg-zinc-50 dark:bg-zinc-950 [html:not(.dark)_&]:bg-zinc-50 [html.dark_&]:bg-zinc-950 text-zinc-900 in-[html.dark]:text-zinc-100 flex items-center justify-center p-4">
       <div className="group relative w-52 h-32 rounded-2xl border border-zinc-200 in-[html.dark]:border-white/15 overflow-hidden cursor-pointer">
         <img
-          src="/images/city-neon.jpg"
+          src={neonStreet}
           alt="Tokyo neon street"
           className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
         />
@@ -243,7 +244,7 @@ export const ImageMagnifierDemo = React.memo(() => {
       className="relative h-full w-full bg-zinc-50 dark:bg-zinc-950 [html:not(.dark)_&]:bg-zinc-50 [html.dark_&]:bg-zinc-950 text-zinc-900 in-[html.dark]:text-zinc-100 overflow-hidden select-none cursor-crosshair"
     >
       <img
-        src="/images/macro-watch.jpg"
+        src={watchPhoto}
         alt="Mechanical watch gears"
         className="w-full h-full object-cover"
       />
@@ -254,7 +255,7 @@ export const ImageMagnifierDemo = React.memo(() => {
           style={{
             left: pos.x,
             top: pos.y,
-            backgroundImage: 'url(/images/macro-watch.jpg)',
+            backgroundImage: `url(${watchPhoto})`,
             backgroundRepeat: 'no-repeat',
             backgroundSize: '260%',
             backgroundPosition: `${pos.px}% ${pos.py}%`,

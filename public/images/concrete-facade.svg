@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400">
+  <defs>
+    <linearGradient id="sky" x2="1" y2="1"><stop stop-color="#9faeaf"/><stop offset="1" stop-color="#e0d9cc"/></linearGradient>
+    <pattern id="bays" width="40" height="46" patternUnits="userSpaceOnUse">
+      <path fill="#d2c5ac" d="M0 0h40v46H0z"/><path fill="#776e61" d="M3 5h31v33H3z"/>
+      <path fill="#424846" d="M10 12h24v26H10z"/><path fill="#a99c88" d="m3 38 7-5h24v5z"/><path stroke="#fff4dc" d="M0 43h40"/>
+    </pattern>
+    <pattern id="panels" width="63" height="46" patternUnits="userSpaceOnUse">
+      <path fill="#8b8680" d="M0 0h63v46H0z"/><path stroke="#6f6b66" fill="none" d="M0 0h63v46"/><circle cx="6" cy="6" r="1" fill="#716c65"/>
+    </pattern>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h640v400H0z"/>
+  <g transform="matrix(1 -.42 0 1 -20 160)">
+    <path fill="url(#bays)" d="M0 54h178v410H0z"/>
+    <path fill="#ede2c9" d="M0 47h178v7H0z"/>
+  </g>
+  <g transform="matrix(1 -.42 0 1 125 155)">
+    <path fill="url(#bays)" d="M0 0h255v424H0z"/>
+    <path fill="#f0e4cc" d="M0-9h255v9H0z"/>
+  </g>
+  <path fill="url(#panels)" transform="matrix(1 .53 0 1 380 48)" d="M0 0h290v420H0z"/>
+  <path fill="#66635f" d="m380 39 260 138v9L380 48z"/>
+</svg>

@@ -1,0 +1,22 @@
+import assert from 'node:assert/strict'
+import fs from 'node:fs'
+import path from 'node:path'
+
+const [dist = 'dist', base = '/vibe-dictionary/'] = process.argv.slice(2)
+assert.ok(base.startsWith('/') && base.endsWith('/'), 'Expected the build base, including its trailing slash')
+const assets = path.join(dist, 'assets')
+const images = new Set()
+// Check the emitted URLs so this also covers tree-shaken vendor code, JSX props,
+// image lists and CSS backgrounds after Vite has substituted the deployment base.
+const imagePath = /["'`(](\/(?:[\w.%~-]+\/)*[\w.%~-]+\.(?:avif|gif|jpe?g|png|svg|webp))(?=["'`)#?])/gi
+for (const file of fs.readdirSync(assets).filter(name => /\.(js|css)$/.test(name))) {
+  const bundle = fs.readFileSync(path.join(assets, file), 'utf8')
+  for (const [, url] of bundle.matchAll(imagePath)) {
+    assert.ok(url.startsWith(base), `${file}: image outside deployment base ${base}: ${url}`)
+    const output = path.join(dist, decodeURIComponent(url.slice(base.length)))
+    assert.ok(fs.statSync(output, { throwIfNoEntry: false })?.isFile(), `${file}: missing image ${url}`)
+    images.add(url)
+  }
+}
+assert.ok(images.size, 'No image paths found in build output')
+console.log(`Verified ${images.size} emitted image URLs under ${base}.`)

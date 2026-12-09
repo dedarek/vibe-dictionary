@@ -360,18 +360,12 @@ function snippetCss(code, sourceType) {
 
 const mimeTypes = { '.jpg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.svg': 'image/svg+xml' }
 const assets = new Map()
-// The vendored Pro mark references a grain tile absent from public/.
-const grainTile = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="56"><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(#grain)"/></svg>'
 function readAsset(url) {
   if (!assets.has(url)) {
     const file = path.join(root, 'public', url)
     let mime = mimeTypes[path.extname(url)]
-    let bytes = mime && fs.existsSync(file) ? fs.readFileSync(file) : null
-    if (!bytes && url === '/brand/pro-logo-noise.webp') {
-      mime = 'image/svg+xml'
-      bytes = Buffer.from(grainTile)
-    }
-    if (bytes?.length > 16_384 && mime !== 'image/svg+xml') {
+    let bytes = fs.readFileSync(file)
+    if (bytes.length > 16_384 && mime !== 'image/svg+xml') {
       // Keep embedded preview media small when the WebP encoder is available.
       const result = spawnSync('cwebp', ['-quiet', '-q', '72', '-resize', '480', '0', file, '-o', '-'])
       if (result.status === 0 && result.stdout.length && result.stdout.length < bytes.length) {
@@ -379,7 +373,7 @@ function readAsset(url) {
         mime = 'image/webp'
       }
     }
-    assets.set(url, bytes ? `data:${mime};base64,${bytes.toString('base64')}` : null)
+    assets.set(url, `data:${mime};base64,${bytes.toString('base64')}`)
   }
   return assets.get(url)
 }
@@ -413,8 +407,8 @@ function render(entry, slug) {
         && node.templateSpans[0].expression.getText() === 'import.meta.env.BASE_URL'
       if (ts.isStringLiteral(node) || baseAsset) {
         const literal = baseAsset ? '/' + node.templateSpans[0].literal.text : node.text
-        const url = literal.match(/\/(?:images|avatars|brand|ai-chat|templates)\/[\w-]+\.(?:jpg|png|webp|svg)/)?.[0]
-        if (url && readAsset(url)) {
+        const url = literal.match(/\/(?:images|avatars|brand|ai-chat|templates|carousel)\/[\w-]+\.(?:jpg|png|webp|svg)/)?.[0]
+        if (url) {
           if (!assetNames.has(url)) assetNames.set(url, `vibeImage${assetNames.size + 1}`)
           const asset = assetNames.get(url) + '()'
           const value = url === literal ? asset : JSON.stringify(literal).replace(url, `" + ${asset} + "`)

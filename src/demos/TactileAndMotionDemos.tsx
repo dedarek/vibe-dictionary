@@ -1,3 +1,4 @@
+import { watchPhoto } from '../data/studioImages'
 import React, { useState, useRef, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { RotateCcw, ArrowUpDown, Sparkles } from 'lucide-react'
@@ -609,7 +610,7 @@ export const ProgressiveRenderingDemo = React.memo(() => {
         {stage === 0 && <div className="w-full h-full bg-zinc-100 in-[html.dark]:bg-zinc-800 animate-pulse" />}
         {stage >= 1 && (
           <img
-            src="/images/architecture.jpg"
+            src={watchPhoto}
             alt="Progressive"
             className={`w-full h-full object-cover transition-all duration-500 ${
               stage === 1 ? 'blur-lg scale-110 opacity-50' : stage === 2 ? 'blur-sm scale-105 opacity-80' : 'blur-0 scale-100 opacity-100'

@@ -1,3 +1,4 @@
+import { portraitPhoto, neonStreet, alpineNight } from '../data/studioImages'
 import React, { useState } from 'react'
 import { motion } from 'framer-motion'
 import { Sparkles, Cpu, BatteryCharging, Wifi, Sun, Volume2 } from 'lucide-react'
@@ -94,7 +95,7 @@ export const GlassmorphismDemo = React.memo(() => {
   return (
     <div className="relative h-full w-full bg-zinc-50 in-[html.dark]:bg-zinc-950 overflow-hidden flex items-center justify-center p-4">
       <img
-        src="/images/city-neon.jpg"
+        src={neonStreet}
         alt="Neon street"
         className="absolute inset-0 w-full h-full object-cover scale-105"
       />
@@ -106,7 +107,7 @@ export const GlassmorphismDemo = React.memo(() => {
           <Sparkles className="w-3.5 h-3.5 text-cyan-200" />
         </div>
         <div className="text-sm font-semibold">Glassmorphism</div>
-        <div className="text-[11px] text-white/80 mt-0.5">Real neon bokeh behind blur</div>
+        <div className="text-[11px] text-white/80 mt-0.5">Neon reflections</div>
         <div className="mt-2.5 flex items-center gap-2">
           <div className="h-1.5 flex-1 rounded-full bg-white/25 overflow-hidden">
             <div className="h-full w-2/3 bg-white/90 rounded-full" />
@@ -262,7 +263,7 @@ export const AuroraGradientDemo = React.memo(() => {
   return (
     <div className="relative h-full w-full bg-zinc-50 dark:bg-zinc-950 [html:not(.dark)_&]:bg-zinc-50 [html.dark_&]:bg-zinc-950 overflow-hidden flex items-end p-3">
       <img
-        src="/images/mountain-aurora.jpg"
+        src={alpineNight}
         alt="Starry alpine night"
         className="absolute inset-0 w-full h-full object-cover brightness-75"
       />
@@ -300,7 +301,7 @@ export const FilmGrainDemo = React.memo(() => {
       className="relative h-full w-full bg-zinc-50 in-[html.dark]:bg-zinc-950 overflow-hidden flex items-end p-3 cursor-pointer"
     >
       <img
-        src="/images/portrait.jpg"
+        src={portraitPhoto}
         alt="Editorial portrait"
         className="absolute inset-0 w-full h-full object-cover object-top"
       />
@@ -336,7 +337,7 @@ export const HalftoneDemo = React.memo(() => {
       className="relative h-full w-full bg-yellow-100 in-[html.dark]:bg-fuchsia-950 overflow-hidden flex items-end p-3"
     >
       <img
-        src="/images/portrait.jpg"
+        src={portraitPhoto}
         alt="Halftone portrait"
         className="absolute inset-0 w-full h-full object-cover object-top grayscale contrast-150 brightness-110 mix-blend-multiply in-[html.dark]:invert in-[html.dark]:mix-blend-screen"
       />
@@ -396,7 +397,7 @@ export const DuotoneDemo = React.memo(() => {
         </svg>
       )}
       <img
-        src="/images/portrait.jpg"
+        src={portraitPhoto}
         alt="Duotone portrait"
         className="absolute inset-0 w-full h-full object-cover object-top"
         style={{ filter: p.dark ? `url(#${filterId})` : 'none' }}

@@ -1,3 +1,4 @@
+import { portraitPhoto, watchPhoto, abstractArtwork } from '../data/studioImages'
 import { useEffect, useId, useRef, useState, type PointerEvent, type ReactNode } from 'react'
 import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring, useTransform } from 'framer-motion'
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check, ChevronLeft, ChevronRight, Crosshair, Fingerprint, Maximize2, RotateCcw, ScanLine, Shuffle, Sun, Volume1, Volume2, Waves } from 'lucide-react'
@@ -76,7 +77,7 @@ export function BitsTiltCard() {
         style={{ rotateX: reduce ? 0 : rotateX, rotateY: reduce ? 0 : rotateY }}
         className={`relative isolate grid aspect-[4/3] max-h-64 min-h-36 w-full items-end rounded-2xl border border-white/20 text-left text-white shadow-[0_8px_18px_#18181b35] [transform-style:preserve-3d] dark:shadow-[0_8px_28px_#0009] ${focus}`}>
         <span className="absolute inset-0 isolate overflow-hidden rounded-[inherit] bg-zinc-900">
-          <img src="/images/abstract-art.jpg" alt="" className={`size-full object-cover transition-[filter] duration-300 motion-reduce:transition-none ${monochrome ? 'grayscale' : ''}`} />
+          <img src={abstractArtwork} alt="" className={`size-full object-cover transition-[filter] duration-300 motion-reduce:transition-none ${monochrome ? 'grayscale' : ''}`} />
           <span className="absolute inset-0 bg-linear-to-t from-black/85 via-black/10 to-transparent" />
           <motion.span className="pointer-events-none absolute inset-0 mix-blend-screen" style={{ backgroundImage: glare }} />
         </span>
@@ -158,9 +159,9 @@ export function BitsElasticSlider() {
 }
 
 const menuItems = [
-  { label: 'Work', image: '/images/abstract-art.jpg' },
-  { label: 'Journal', image: '/images/macro-watch.jpg' },
-  { label: 'Contact', image: '/images/portrait.jpg' },
+  { label: 'Work', image: abstractArtwork },
+  { label: 'Journal', image: watchPhoto },
+  { label: 'Contact', image: portraitPhoto },
 ]
 
 export function BitsFlowingMenu() {
@@ -198,9 +199,9 @@ export function BitsFlowingMenu() {
 }
 
 const stackCards = [
-  { label: 'Field notes', image: '/images/portrait.jpg' },
-  { label: 'Colour studies', image: '/images/abstract-art.jpg' },
-  { label: 'Watchmaking', image: '/images/macro-watch.jpg' },
+  { label: 'Field notes', image: portraitPhoto },
+  { label: 'Colour studies', image: abstractArtwork },
+  { label: 'Watchmaking', image: watchPhoto },
 ]
 
 export function BitsStackCards() {
@@ -249,7 +250,7 @@ export function BitsPixelatedHover() {
   return <button onClick={() => setPinned(!pinned)} onPointerEnter={(event) => setHover(event.pointerType !== 'touch')}
     onPointerLeave={() => setHover(false)} aria-label="Pin the image reveal" aria-pressed={pinned}
     className={`relative aspect-[4/3] max-h-64 min-h-36 w-full overflow-hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-500 ${panel}`}>
-    <img alt="" src="/images/portrait.jpg" className="absolute inset-0 size-full object-cover object-[center_38%]" />
+    <img alt="" src={portraitPhoto} className="absolute inset-0 size-full object-cover object-[center_38%]" />
     <span className="absolute inset-0 grid grid-cols-8 grid-rows-5" aria-hidden="true">{Array.from({ length: 40 }, (_, index) => <motion.span key={index}
       className={['bg-zinc-200 dark:bg-zinc-800', 'bg-zinc-100 dark:bg-zinc-900', 'bg-rose-100 dark:bg-rose-950'][index * 7 % 13 % 3]}
       animate={{ opacity: revealed ? 0 : 1 }} transition={{ duration: 0.12, delay: reduce ? 0 : (index * 7 % 19) * 0.015 }} />)}</span>
@@ -332,8 +333,8 @@ export function BitsImageComparison() {
   const [position, setPosition] = useState(48)
   return <div className="w-full">
     <div className="relative aspect-[16/9] max-h-64 min-h-32 overflow-hidden rounded-2xl border border-zinc-200 dark:border-zinc-700">
-      <img src="/images/abstract-art.jpg" alt="Abstract artwork" className="size-full object-cover" />
-      <img src="/images/abstract-art.jpg" alt="" className="absolute inset-0 size-full object-cover grayscale" style={{ clipPath: `inset(0 ${100 - position}% 0 0)` }} />
+      <img src={abstractArtwork} alt="Abstract artwork" className="size-full object-cover" />
+      <img src={abstractArtwork} alt="" className="absolute inset-0 size-full object-cover grayscale" style={{ clipPath: `inset(0 ${100 - position}% 0 0)` }} />
       <span aria-hidden="true" className="absolute inset-y-0 w-0.5 bg-white shadow" style={{ left: `${position}%` }}><span className="absolute top-1/2 left-1/2 grid size-6 -translate-1/2 place-items-center rounded-full bg-white text-zinc-900"><ScanLine size={13} /></span></span>
     </div>
     <input aria-label="Black and white comparison position" className="mt-2 w-full accent-rose-700 dark:accent-rose-300" type="range" value={position} onChange={(event) => setPosition(event.target.valueAsNumber)} />
@@ -459,7 +460,7 @@ export function BitsFocusFrame() {
   const reduce = useReducedMotion()
   return <button aria-pressed={wide} aria-label="Toggle focus frame size" onClick={() => setWide(!wide)}
     className={`relative isolate grid aspect-[16/9] max-h-64 min-h-36 w-full place-items-center overflow-hidden ${focus} ${panel}`}>
-    <img alt="" src="/images/macro-watch.jpg" className="absolute inset-0 size-full object-cover" />
+    <img alt="" src={watchPhoto} className="absolute inset-0 size-full object-cover" />
     <motion.span aria-hidden="true" className="absolute rounded-lg border-2 border-white shadow-[0_0_0_100vmax_rgb(0_0_0/0.55)]"
       initial={false} animate={{ width: wide ? '75%' : '38%', height: wide ? '72%' : '50%' }} transition={{ duration: reduce ? 0 : 0.35 }} />
     <span className="absolute right-2 bottom-2 grid size-7 place-items-center rounded-md bg-white text-zinc-950"><Maximize2 size={15} /></span>
@@ -473,7 +474,7 @@ export function BitsDirectionalReveal() {
   function replay(next: number) { setDirection(next); setRun(run + 1) }
   return <div className="w-full">
     <div className="relative aspect-[16/9] max-h-64 min-h-32 overflow-hidden rounded-2xl bg-rose-100 dark:bg-rose-950">
-      <motion.img key={run} src="/images/abstract-art.jpg" alt="Abstract artwork" className="size-full object-cover"
+      <motion.img key={run} src={abstractArtwork} alt="Abstract artwork" className="size-full object-cover"
         initial={reduce ? false : { clipPath: direction === 1 ? 'inset(0 100% 0 0)' : 'inset(0 0 0 100%)' }}
         animate={{ clipPath: 'inset(0 0% 0 0%)' }} transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }} />
     </div>

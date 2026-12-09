@@ -20,7 +20,7 @@ const notifications: NotificationCenterItem[] = [
     description: "Can you review the new empty state before we ship the dashboard?",
     timestamp: "2m",
     unread: true,
-    avatar: { src: "/avatars/livia-saris.webp", alt: "Livia Saris" },
+    avatar: { src: `${import.meta.env.BASE_URL}avatars/livia-saris.webp`, alt: "Livia Saris" },
     actions: [
       { id: "reply", label: "Reply", variant: "primary" },
       { id: "view", label: "View thread", variant: "secondary" },
@@ -56,7 +56,7 @@ const notifications: NotificationCenterItem[] = [
     title: "Jaydon requested your review",
     description: "Pull request #284 updates the notification preferences flow.",
     timestamp: "Mon",
-    avatar: { src: "/avatars/jaydon-aminoff.webp", alt: "Jaydon Aminoff" },
+    avatar: { src: `${import.meta.env.BASE_URL}avatars/jaydon-aminoff.webp`, alt: "Jaydon Aminoff" },
     actions: [{ id: "review", label: "Review changes", variant: "secondary" }],
   },
   {

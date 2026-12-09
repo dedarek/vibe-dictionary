@@ -82,7 +82,7 @@ function DocumentPluginIcon({ className }: { className?: string }) {
   return localize((
     <span className={cx("inline-flex shrink-0", className)}>
       <Image
-        src="/ai-chat/plugin-documents.svg"
+        src={`${import.meta.env.BASE_URL}ai-chat/plugin-documents.svg`}
         alt=""
         width={48}
         height={48}
@@ -91,7 +91,7 @@ function DocumentPluginIcon({ className }: { className?: string }) {
         aria-hidden
       />
       <Image
-        src="/ai-chat/plugin-documents-dark.svg"
+        src={`${import.meta.env.BASE_URL}ai-chat/plugin-documents-dark.svg`}
         alt=""
         width={48}
         height={48}

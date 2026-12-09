@@ -44,7 +44,7 @@ The CLI and MCP use the same lookup order. An explicit `VIBE_LIBRARY_PATH` takes
 
 在业务项目根目录运行 `vibe-dict init`，或将画廊导出的 `vibe-library.json` 放到该目录。随后在项目子目录运行 `vibe-dict stats` 即可核对生效的文件。给桌面 MCP 客户端配置同一路径后，它和 CLI 就会共用收藏与黑名单。
 
-The gallery’s Code tab, CLI `add`, and MCP `get_asset_code` share the generated files in `public/snippets/<slug>.json`. Opening Code fetches only the selected asset. The CLI and MCP read it from disk. After editing a demo, run `node scripts/generate-snippets.mjs` to refresh the exports.
+The gallery’s Code tab, CLI `add`, and MCP `get_asset_code` share the generated files in `public/snippets/<slug>.json`. Opening Code fetches only the selected asset. The CLI and MCP read it from disk. After editing a demo, run `node scripts/generate-snippets.mjs` to refresh the exports. Use the named exports in `src/data/studioImages.ts` for studio photos and illustrations. The gallery resolves them against the Vite base path, and each standalone TSX embeds the media it uses.
 
 ## `vibe-dict-mcp` MCP server
 
@@ -91,7 +91,7 @@ After `npm ci`, run `npm run verify` to check catalog IDs and slugs, gallery reg
 
 ## GitHub Pages
 
-Set the Pages source to **GitHub Actions** in repository settings. The Deploy GitHub Pages workflow builds on pushes to `main` and supports manual runs from the Actions tab. After the first successful deployment, open the [online demo](https://dedarek.github.io/vibe-dictionary/). The CLI and MCP server run locally.
+Set the Pages source to **GitHub Actions** in repository settings. The Deploy GitHub Pages workflow builds on pushes to `main` and supports manual runs from the Actions tab. After the first successful deployment, open the [online demo](https://dedarek.github.io/vibe-dictionary/). Before upload, the workflow checks that image URLs in the built JavaScript and CSS resolve to files under the configured Pages path. The CLI and MCP server run locally.
 
 ## Attribution
 

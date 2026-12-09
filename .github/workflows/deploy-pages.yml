@@ -31,6 +31,10 @@ jobs:
         env:
           PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
         run: GITHUB_PAGES=true npm run build -- --base="${PAGES_BASE_PATH}/"
+      - name: Verify published image paths
+        env:
+          PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+        run: node scripts/verify-pages-media.mjs dist "${PAGES_BASE_PATH}/"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

@@ -106,14 +106,14 @@ type Customer = {
 };
 
 const PHOTO_PEOPLE: { name: string; avatar: string }[] = [
-  { name: "John Clarkson", avatar: "/avatars/john-clarkson.webp" },
-  { name: "Aspen Lubin", avatar: "/avatars/aspen-lubin.webp" },
-  { name: "Michael Ekstrom", avatar: "/avatars/michael-ekstrom.webp" },
-  { name: "Kianna Vaccaro", avatar: "/avatars/kianna-vaccaro.webp" },
-  { name: "Livia Saris", avatar: "/avatars/livia-saris.webp" },
-  { name: "Jaydon Aminoff", avatar: "/avatars/jaydon-aminoff.webp" },
-  { name: "Maria Lubin", avatar: "/avatars/maria-lubin.webp" },
-  { name: "Ann Press", avatar: "/avatars/ann-press.webp" },
+  { name: "John Clarkson", avatar: `${import.meta.env.BASE_URL}avatars/john-clarkson.webp` },
+  { name: "Aspen Lubin", avatar: `${import.meta.env.BASE_URL}avatars/aspen-lubin.webp` },
+  { name: "Michael Ekstrom", avatar: `${import.meta.env.BASE_URL}avatars/michael-ekstrom.webp` },
+  { name: "Kianna Vaccaro", avatar: `${import.meta.env.BASE_URL}avatars/kianna-vaccaro.webp` },
+  { name: "Livia Saris", avatar: `${import.meta.env.BASE_URL}avatars/livia-saris.webp` },
+  { name: "Jaydon Aminoff", avatar: `${import.meta.env.BASE_URL}avatars/jaydon-aminoff.webp` },
+  { name: "Maria Lubin", avatar: `${import.meta.env.BASE_URL}avatars/maria-lubin.webp` },
+  { name: "Ann Press", avatar: `${import.meta.env.BASE_URL}avatars/ann-press.webp` },
 ];
 
 const FIRST_NAMES = ["Marcus", "Cheyenne", "Alfredo", "Talan", "Roger", "Cristofer", "Emery", "Kadin", "Nolan", "Ruben", "Skylar", "Hanna", "Corey", "Miracle", "Zaire", "Cooper", "Leilani", "Alena", "Terry", "Jaxson"];

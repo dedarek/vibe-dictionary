@@ -1,3 +1,4 @@
+import { portraitPhoto, abstractArtwork, neonStreet } from '../data/studioImages'
 import React, { useState } from 'react'
 import { ArrowRight, Check, ChevronRight, ImagePlus, Send, Sparkles } from 'lucide-react'
 
@@ -156,8 +157,8 @@ export const AiChatStudioDemo = React.memo(() => {
 })
 
 const variants = [
-  { src: '/images/abstract-art.jpg', alt: 'Layered abstract artwork' },
-  { src: '/images/city-neon.jpg', alt: 'Neon-lit city at night' },
+  { src: abstractArtwork, alt: 'Layered abstract artwork' },
+  { src: neonStreet, alt: 'Neon-lit city at night' },
 ] as const
 
 export const AiImageGenDemo = React.memo(() => {
@@ -189,7 +190,7 @@ export const AiProfileDemo = React.memo(() => {
   return (
     <Preview title="AI profile" controls={<ViewSwitch label="Profile view" options={['Activity', 'Prompts']} value={view} onChange={setView} />}>
       <div className="flex items-center gap-2 p-1">
-        <img src="/images/portrait.jpg" alt="" className="size-8 rounded-full object-cover object-top" />
+        <img src={portraitPhoto} alt="" className="size-8 rounded-full object-cover object-top" />
         <div>
           <p className="text-xs font-semibold">@yuchen.ai</p>
           <p className={`${muted} text-[11px]`}>1.4M tokens · 94 prompts</p>

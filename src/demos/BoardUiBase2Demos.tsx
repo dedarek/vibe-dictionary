@@ -1,3 +1,4 @@
+import { portraitPhoto } from '../data/studioImages'
 import React, { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import {
@@ -317,7 +318,7 @@ export const SkeletonDemo = React.memo(() => {
       <div className="my-auto p-3 rounded-xl bg-white in-[html.dark]:bg-zinc-900 border border-zinc-200 in-[html.dark]:border-white/10 flex items-center gap-3">
         {loaded ? (
           <>
-            <img src="/images/portrait.jpg" alt="Profile" className="w-10 h-10 rounded-full object-cover object-top" />
+            <img src={portraitPhoto} alt="Profile" className="w-10 h-10 rounded-full object-cover object-top" />
             <div>
               <div className="text-xs font-bold text-zinc-900 in-[html.dark]:text-zinc-100">Lauren Chen</div>
               <div className="text-[11px] text-zinc-600 in-[html.dark]:text-zinc-400">Staff Product Designer</div>

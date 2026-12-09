@@ -1,3 +1,4 @@
+import { abstractArtwork, neonStreet } from '../data/studioImages'
 import React, { useState, useRef } from 'react'
 import { Sparkles, Layers, Sun } from 'lucide-react'
 
@@ -92,14 +93,14 @@ export const AmbientShadowDemo = React.memo(() => {
         style={{ transform: hover ? 'translateY(-5px)' : 'translateY(0)' }}
       >
         <img
-          src="/images/abstract-art.jpg"
+          src={abstractArtwork}
           alt=""
           aria-hidden="true"
           className="absolute inset-1 w-full h-full object-cover rounded-2xl blur-2xl transition-opacity duration-300"
           style={{ opacity: hover ? 0.9 : 0.65, transform: 'translateY(10px) scale(0.96)' }}
         />
         <div className="relative z-10 w-full h-full rounded-2xl overflow-hidden border border-zinc-300 in-[html.dark]:border-white/20">
-          <img src="/images/abstract-art.jpg" alt="Iridescent glass" className="w-full h-full object-cover" />
+          <img src={abstractArtwork} alt="Iridescent glass" className="w-full h-full object-cover" />
           <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent flex items-end p-2.5">
             <span className="text-[11px] font-semibold text-white">Color-Matched Glow</span>
           </div>
@@ -115,7 +116,7 @@ export const BackdropBlurDemo = React.memo(() => {
   return (
     <div className="relative h-full w-full bg-zinc-50 dark:bg-zinc-950 [html:not(.dark)_&]:bg-zinc-50 [html.dark_&]:bg-zinc-950 text-zinc-900 in-[html.dark]:text-zinc-100 overflow-hidden flex flex-col justify-between p-3">
       <img
-        src="/images/city-neon.jpg"
+        src={neonStreet}
         alt="Tokyo neon alley"
         className="absolute inset-0 w-full h-full object-cover"
       />
@@ -269,19 +270,19 @@ export const ChromaticAberrationDemo = React.memo(() => {
 
       <div className="relative isolate size-full overflow-hidden rounded-xl border border-zinc-300 bg-slate-950 in-[html.dark]:border-zinc-700">
         <img
-          src="/images/city-neon.jpg"
+          src={neonStreet}
           alt="Neon city with chromatic aberration"
           className="absolute inset-0 w-full h-full object-cover mix-blend-screen"
           style={{ filter: 'url(#ca-red)', transform: `translateX(${-offset}px) scale(1.04)` }}
         />
         <img
-          src="/images/city-neon.jpg"
+          src={neonStreet}
           alt=""
           className="absolute inset-0 w-full h-full object-cover mix-blend-screen"
           style={{ filter: 'url(#ca-green)', transform: 'scale(1.04)' }}
         />
         <img
-          src="/images/city-neon.jpg"
+          src={neonStreet}
           alt=""
           className="absolute inset-0 w-full h-full object-cover mix-blend-screen"
           style={{ filter: 'url(#ca-blue)', transform: `translateX(${offset}px) scale(1.04)` }}
@@ -318,7 +319,7 @@ export const LiquidGlassDemo = React.memo(() => {
         </filter>
       </svg>
 
-      <img src="/images/city-neon.jpg" alt="Liquid refraction" className="w-full h-full object-cover" />
+      <img src={neonStreet} alt="Liquid refraction" className="w-full h-full object-cover" />
 
       <div
         className="pointer-events-none absolute w-24 h-24 -translate-x-1/2 -translate-y-1/2 rounded-full border border-zinc-300 in-[html.dark]:border-white/60 shadow-[0_8px_28px_rgba(0,0,0,0.45),inset_0_2px_10px_rgba(255,255,255,0.7)]"

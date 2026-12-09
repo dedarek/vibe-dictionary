@@ -41,6 +41,8 @@ const METAL_BASE =
 const SOFT_LIGHT =
   "linear-gradient(49.14699952030495deg, rgba(7, 7, 7, 0.2) 0.21908%, rgba(216, 216, 216, 0.2) 3.5875%, rgba(53, 53, 53, 0.2) 3.5981%, rgba(56, 56, 56, 0.2) 21.225%, rgba(41, 41, 41, 0.2) 36.919%, rgba(180, 180, 180, 0.2) 66.954%, rgba(217, 217, 217, 0.2) 77.667%, rgba(50, 50, 50, 0.2) 89.8%, rgba(25, 25, 25, 0.2) 97.813%, rgba(53, 53, 53, 0.2) 97.824%, rgba(113, 113, 113, 0.2) 97.834%, rgba(18, 18, 18, 0.2) 105.62%)";
 
+const grainTile = `${import.meta.env.BASE_URL}brand/pro-logo-grain.svg`;
+
 /** The frame this is drawn at; `scale` is measured against it. */
 const BASE_SIZE = 56;
 
@@ -109,12 +111,11 @@ export function ProLogoMark({
           className="absolute inset-0 rounded-[12.432px] mix-blend-soft-light"
           style={{ backgroundImage: SOFT_LIGHT }}
         />
-        {/* 3. grain. Figma exports the full texture; it tiles at this size, so
-            only one tile is stored. */}
+        {/* 3. Tiled metal grain. */}
         <div
           className="absolute inset-0 rounded-[12.432px] opacity-10 mix-blend-overlay"
           style={{
-            backgroundImage: 'url("/brand/pro-logo-noise.webp")',
+            backgroundImage: `url(${grainTile})`,
             backgroundSize: "21.43256351351738px 54.806126698851585px",
             backgroundPosition: "top left",
           }}

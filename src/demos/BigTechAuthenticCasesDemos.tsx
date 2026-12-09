@@ -1,3 +1,4 @@
+import { portraitPhoto, watchPhoto, abstractArtwork } from '../data/studioImages'
 import { useEffect, useId, useState } from 'react'
 import type { CSSProperties } from 'react'
 import {
@@ -167,15 +168,10 @@ export function AppleStorePicker() {
   )
 }
 
-const visionPhotos = {
-  portrait: `${import.meta.env.BASE_URL}images/portrait.jpg`,
-  artwork: `${import.meta.env.BASE_URL}images/abstract-art.jpg`,
-  watch: `${import.meta.env.BASE_URL}images/macro-watch.jpg`,
-}
 const visionDestinations = [
-  { label: 'Library', icon: LayoutGrid, title: 'Spatial library', items: [['Portraits', visionPhotos.portrait], ['Abstract art', visionPhotos.artwork]] },
-  { label: 'Explore', icon: Image, title: 'Explore in space', items: [['Watchmaking', visionPhotos.watch], ['Color studies', visionPhotos.artwork]] },
-  { label: 'Sessions', icon: Clock, title: 'Recent sessions', items: [['Design review', visionPhotos.artwork], ['Studio session', visionPhotos.portrait]] },
+  { label: 'Library', icon: LayoutGrid, title: 'Spatial library', items: [['Portraits', portraitPhoto], ['Abstract art', abstractArtwork]] },
+  { label: 'Explore', icon: Image, title: 'Explore in space', items: [['Watchmaking', watchPhoto], ['Color studies', abstractArtwork]] },
+  { label: 'Sessions', icon: Clock, title: 'Recent sessions', items: [['Design review', abstractArtwork], ['Studio session', portraitPhoto]] },
 ]
 
 export function AppleVisionOrnament() {
@@ -184,7 +180,7 @@ export function AppleVisionOrnament() {
   return (
     <Study family="apple">
       <div className="bt-panel bt-vision">
-        <img className="bt-vision-backdrop" src={visionPhotos.artwork} alt="" />
+        <img className="bt-vision-backdrop" src={abstractArtwork} alt="" />
         <section className="bt-panel bt-vision-window bt-stack" aria-live="polite">
           <h2>{destination.title}</h2>
           <ul className="bt-vision-content">

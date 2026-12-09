@@ -553,7 +553,7 @@ export function DashboardSidebar({
       <SettingsModal
         isOpen={settingsOpen}
         onClose={() => setSettingsOpen(false)}
-        planArtSrc="/templates/settings-plan-art.png"
+        planArtSrc={`${import.meta.env.BASE_URL}templates/settings-plan-art.png`}
       />
     </aside>
   ));

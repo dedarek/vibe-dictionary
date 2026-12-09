@@ -29,7 +29,7 @@ export function DrawerPreviewCard() {
           <div className="relative -mx-2 mb-6">
             <div className="h-[72px] overflow-hidden rounded-2xl bg-background-tertiary-default">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/templates/ai-profile-cover.png" alt="" className="size-full object-cover object-[50%_45%]" />
+              <img src={`${import.meta.env.BASE_URL}images/abstract-art.jpg`} alt="" className="size-full object-cover object-[50%_45%]" />
             </div>
             <Avatar
               initials="M"

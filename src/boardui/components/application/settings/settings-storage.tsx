@@ -74,11 +74,11 @@ type FileKind = "document" | "spreadsheet" | "video";
 
 const FILE_ICONS: Record<FileKind, { light: string; dark?: string }> = {
   document: {
-    light: "/ai-chat/plugin-documents.svg",
-    dark: "/ai-chat/plugin-documents-dark.svg",
+    light: `${import.meta.env.BASE_URL}ai-chat/plugin-documents.svg`,
+    dark: `${import.meta.env.BASE_URL}ai-chat/plugin-documents-dark.svg`,
   },
-  spreadsheet: { light: "/ai-chat/plugin-spreadsheets.svg" },
-  video: { light: "/ai-chat/plugin-videos.svg" },
+  spreadsheet: { light: `${import.meta.env.BASE_URL}ai-chat/plugin-spreadsheets.svg` },
+  video: { light: `${import.meta.env.BASE_URL}ai-chat/plugin-videos.svg` },
 };
 
 const KIND_LABELS: Record<FileKind, string> = {

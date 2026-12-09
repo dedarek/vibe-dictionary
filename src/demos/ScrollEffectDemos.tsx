@@ -1,3 +1,4 @@
+import { watchPhoto, abstractArtwork, concreteFacade, neonStreet, alpineNight } from '../data/studioImages'
 import React, { useState, useRef, useEffect } from 'react'
 import { ChevronLeft, ChevronRight, RotateCcw, Rocket } from 'lucide-react'
 
@@ -15,7 +16,7 @@ export const ParallaxScrollingDemo = React.memo(() => {
           className="absolute inset-x-0 -top-6 h-56 overflow-hidden opacity-85"
           style={{ transform: `translateY(${scrollTop * 0.65}px)` }}
         >
-          <img src="/images/mountain-aurora.jpg" alt="Alpine parallax" className="w-full h-full object-cover" />
+          <img src={alpineNight} alt="Alpine parallax" className="w-full h-full object-cover" />
           <div className="absolute inset-0 bg-gradient-to-b from-transparent to-zinc-50 in-[html.dark]:to-zinc-950" />
         </div>
 
@@ -103,10 +104,10 @@ export const ScrollRevealDemo = React.memo(() => {
 export const ScrollSnapDemo = React.memo(() => {
   const [active, setActive] = useState(0)
   const slides = [
-    { title: '01 · Alpine Night', img: '/images/mountain-aurora.jpg' },
-    { title: '02 · Shinjuku Neon', img: '/images/city-neon.jpg' },
-    { title: '03 · Brutal Concrete', img: '/images/architecture.jpg' },
-    { title: '04 · Prism Glass', img: '/images/abstract-art.jpg' },
+    { title: '01 · Alpine Night', img: alpineNight },
+    { title: '02 · Shinjuku Neon', img: neonStreet },
+    { title: '03 · Brutal Concrete', img: concreteFacade },
+    { title: '04 · Prism Glass', img: abstractArtwork },
   ]
   return (
     <div className="relative h-full w-full bg-zinc-50 dark:bg-zinc-950 [html:not(.dark)_&]:bg-zinc-50 [html.dark_&]:bg-zinc-950 text-zinc-900 in-[html.dark]:text-zinc-100">
@@ -204,11 +205,11 @@ export const HorizontalScrollDemo = React.memo(() => {
   const ref = useRef<HTMLDivElement>(null)
   const scrollBy = (dx: number) => ref.current?.scrollBy({ left: dx, behavior: 'smooth' })
   const items = [
-    { label: '01 Neon', img: '/images/city-neon.jpg' },
-    { label: '02 Alpine', img: '/images/mountain-aurora.jpg' },
-    { label: '03 Facade', img: '/images/architecture.jpg' },
-    { label: '04 Watch', img: '/images/macro-watch.jpg' },
-    { label: '05 Prism', img: '/images/abstract-art.jpg' },
+    { label: '01 Neon', img: neonStreet },
+    { label: '02 Alpine', img: alpineNight },
+    { label: '03 Facade', img: concreteFacade },
+    { label: '04 Watch', img: watchPhoto },
+    { label: '05 Prism', img: abstractArtwork },
   ]
 
   return (

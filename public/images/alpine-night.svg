@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400">
+  <defs>
+    <linearGradient id="sky" x2=".25" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#0a1129"/><stop offset=".56" stop-color="#243a59"/><stop offset="1" stop-color="#759598"/>
+    </linearGradient>
+    <linearGradient id="light" x2=".2" y2="1">
+      <stop stop-color="#6fdcc1" stop-opacity="0"/><stop offset=".65" stop-color="#88efcf" stop-opacity=".48"/><stop offset="1" stop-color="#658fb8" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="blur"><feGaussianBlur stdDeviation="7"/></filter>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h640v400H0z"/>
+  <g fill="#e8fcff" opacity=".8">
+    <circle cx="57" cy="95" r="1.4"/><circle cx="112" cy="46" r="1"/><circle cx="227" cy="68" r="1.3"/><circle cx="273" cy="28" r="1"/>
+    <circle cx="342" cy="98" r="1.2"/><circle cx="401" cy="46" r="1"/><circle cx="526" cy="69" r="1.6"/><circle cx="594" cy="108" r="1"/>
+  </g>
+  <path fill="url(#light)" filter="url(#blur)" d="M-40 54C104 184 187 18 309 92S471 53 680 12v58c-159 11-209 131-348 63S126 212-40 145z"/>
+  <path fill="#485c77" d="m0 267 77-60 37 18 105-116 68 86 79-41 48 55 97-92 129 123v160H0z"/>
+  <path fill="#c3d3df" d="m140 196 79-87 42 53-34-25-8 28-10-17-25 32 5-21zm318-30 53-49 51 49-46-28-15 22 1-18z"/>
+  <path fill="#24374f" d="m0 225 66 37 59-17 68 25 99-55 57 25 67-45 68 55 67-21 89 31v140H0z"/>
+  <path fill="#101f33" d="m0 267 95 15 50 20 81-11 78 26 91-14 98-33 64 8 83-25v147H0z"/>
+</svg>

@@ -1,3 +1,4 @@
+import { portraitPhoto, watchPhoto, neonStreet, alpineNight } from '../data/studioImages'
 import React, { useState, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import {
@@ -131,7 +132,7 @@ export const AvatarDemo = React.memo(() => {
     <div className="h-full w-full bg-zinc-50 dark:bg-zinc-950 [html:not(.dark)_&]:bg-zinc-50 [html.dark_&]:bg-zinc-950 text-zinc-900 in-[html.dark]:text-zinc-100 p-3 flex flex-col items-center justify-center gap-3">
       <div className="flex items-center -space-x-2">
         <div className="relative w-11 h-11 rounded-full border-2 border-zinc-50 in-[html.dark]:border-zinc-950 overflow-hidden bg-indigo-600 flex items-center justify-center text-xs font-bold text-white">
-          {fallback ? 'AL' : <img src="/images/portrait.jpg" alt="User" className="w-full h-full object-cover object-top" />}
+          {fallback ? 'AL' : <img src={portraitPhoto} alt="User" className="w-full h-full object-cover object-top" />}
           <span className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-zinc-50 in-[html.dark]:border-zinc-950" />
         </div>
         <div className="w-11 h-11 rounded-full border-2 border-zinc-50 in-[html.dark]:border-zinc-950 bg-rose-600 flex items-center justify-center text-xs font-bold text-white">
@@ -240,9 +241,9 @@ export const ButtonGroupDemo = React.memo(() => {
 export const CarouselDemo = React.memo(() => {
   const [idx, setIdx] = useState(0)
   const slides = [
-    { title: 'Neon Street', img: '/images/city-neon.jpg' },
-    { title: 'Alpine Peaks', img: '/images/mountain-aurora.jpg' },
-    { title: 'Macro Watch', img: '/images/macro-watch.jpg' },
+    { title: 'Neon Street', img: neonStreet },
+    { title: 'Alpine Peaks', img: alpineNight },
+    { title: 'Macro Watch', img: watchPhoto },
   ]
   return (
     <div className="relative h-full w-full bg-zinc-50 dark:bg-zinc-950 [html:not(.dark)_&]:bg-zinc-50 [html.dark_&]:bg-zinc-950 text-zinc-900 in-[html.dark]:text-zinc-100 p-3 flex flex-col justify-between">

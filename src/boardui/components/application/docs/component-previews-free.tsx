@@ -515,11 +515,15 @@ function CarouselPreviewCard() {
     <Center>
       <div ref={ref} className="w-full max-w-[240px]">
         <Carousel aria-label="Preview" showArrows={false}>
-          {["kitchen", "space-squid", "sunrise"].map((name) => (
-            <CarouselItem key={name}>
+          {[
+            `${import.meta.env.BASE_URL}carousel/kitchen.webp`,
+            `${import.meta.env.BASE_URL}carousel/space-squid.webp`,
+            `${import.meta.env.BASE_URL}carousel/sunrise.webp`,
+          ].map((src) => (
+            <CarouselItem key={src}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src={`/carousel/${name}.webp`}
+                src={src}
                 alt=""
                 className="h-[110px] w-full rounded-2lg object-cover"
               />
@@ -1000,7 +1004,7 @@ export const FREE_COMPONENT_PREVIEWS: Partial<Record<PreviewHref, () => React.Re
   "/components/agent-thinking": AgentThinkingPreview,
   "/components/settings-modal": () => (
     <InlineScaled width={560} factor={0.9}>
-      <SettingsGeneral planArtSrc="/templates/settings-plan-art.png" />
+      <SettingsGeneral planArtSrc={`${import.meta.env.BASE_URL}templates/settings-plan-art.png`} />
     </InlineScaled>
   ),
   "/components/accordion": AccordionPreviewCard,
@@ -1024,9 +1028,9 @@ export const FREE_COMPONENT_PREVIEWS: Partial<Record<PreviewHref, () => React.Re
     <Center>
       <div className="flex items-center">
         {[
-          { src: "/avatars/john-clarkson.webp", alt: "John Clarkson", initials: undefined },
-          { src: "/avatars/aspen-lubin.webp", alt: "Aspen Lubin", initials: undefined },
-          { src: "/avatars/kianna-vaccaro.webp", alt: "Kianna Vaccaro", initials: undefined },
+          { src: `${import.meta.env.BASE_URL}avatars/john-clarkson.webp`, alt: "John Clarkson", initials: undefined },
+          { src: `${import.meta.env.BASE_URL}avatars/aspen-lubin.webp`, alt: "Aspen Lubin", initials: undefined },
+          { src: `${import.meta.env.BASE_URL}avatars/kianna-vaccaro.webp`, alt: "Kianna Vaccaro", initials: undefined },
           { src: undefined, alt: "Mertcan Esmergul", initials: "M" },
         ].map((person, i) => (
           <div

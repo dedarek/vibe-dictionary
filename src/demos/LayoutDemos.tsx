@@ -1,3 +1,4 @@
+import { portraitPhoto, watchPhoto, abstractArtwork, concreteFacade, neonStreet, alpineNight } from '../data/studioImages'
 import React, { useState, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Plus, Menu, X, ChevronLeft, ChevronRight, Smartphone, Tablet, Monitor, Camera, FileText, Image as ImageIcon } from 'lucide-react'
@@ -5,12 +6,12 @@ import { Plus, Menu, X, ChevronLeft, ChevronRight, Smartphone, Tablet, Monitor, 
 // 63. Masonry Layout
 export const MasonryLayoutDemo = React.memo(() => {
   const photos = [
-    '/images/portrait.jpg',
-    '/images/city-neon.jpg',
-    '/images/mountain-aurora.jpg',
-    '/images/macro-watch.jpg',
-    '/images/architecture.jpg',
-    '/images/abstract-art.jpg',
+    portraitPhoto,
+    neonStreet,
+    alpineNight,
+    watchPhoto,
+    concreteFacade,
+    abstractArtwork,
   ]
   const [heights, setHeights] = useState([54, 82, 46, 72, 54, 76])
   return (
@@ -65,7 +66,7 @@ export const SplitScreenDemo = React.memo(() => {
       className="relative h-full w-full overflow-hidden select-none cursor-ew-resize bg-zinc-50 dark:bg-zinc-950 [html:not(.dark)_&]:bg-zinc-50 [html.dark_&]:bg-zinc-950 text-zinc-900 in-[html.dark]:text-zinc-100"
     >
       <img
-        src="/images/portrait.jpg"
+        src={portraitPhoto}
         alt="B&W side"
         className="absolute inset-0 w-full h-full object-cover object-top grayscale contrast-125"
       />
@@ -74,7 +75,7 @@ export const SplitScreenDemo = React.memo(() => {
         style={{ clipPath: `inset(0 ${100 - split}% 0 0)` }}
       >
         <img
-          src="/images/portrait.jpg"
+          src={portraitPhoto}
           alt="Color side"
           className="w-full h-full object-cover object-top"
         />
@@ -108,7 +109,7 @@ export const AsymmetricLayoutDemo = React.memo(() => {
             flip ? 'col-start-6 col-span-7' : 'col-span-7'
           } relative h-28 rounded-xl overflow-hidden border border-zinc-200 in-[html.dark]:border-white/15 p-2.5 flex flex-col justify-between transition-all duration-300`}
         >
-          <img src="/images/architecture.jpg" alt="Architecture" className="absolute inset-0 w-full h-full object-cover" />
+          <img src={concreteFacade} alt="Architecture" className="absolute inset-0 w-full h-full object-cover" />
           <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
           <span className="relative z-10 text-[10px] font-mono text-amber-100">EDITORIAL</span>
           <span className="relative z-10 text-xs font-bold text-white">Off-Balance Tension</span>
@@ -118,7 +119,7 @@ export const AsymmetricLayoutDemo = React.memo(() => {
             flip ? 'col-start-1 col-span-4 row-start-1' : 'col-span-4 col-start-9'
           } relative h-20 rounded-xl overflow-hidden border border-zinc-200 in-[html.dark]:border-white/15 -mt-6`}
         >
-          <img src="/images/portrait.jpg" alt="Editorial accent" className="w-full h-full object-cover object-top" />
+          <img src={portraitPhoto} alt="Editorial accent" className="w-full h-full object-cover object-top" />
         </div>
       </div>
       <button
@@ -378,9 +379,9 @@ export const DrawerDemo = React.memo(() => {
 export const LightboxDemo = React.memo(() => {
   const [idx, setIdx] = useState<number | null>(null)
   const items = [
-    { title: 'Tokyo Neon', img: '/images/city-neon.jpg' },
-    { title: 'Alpine Night', img: '/images/mountain-aurora.jpg' },
-    { title: 'Architecture', img: '/images/architecture.jpg' },
+    { title: 'Tokyo Neon', img: neonStreet },
+    { title: 'Alpine Night', img: alpineNight },
+    { title: 'Architecture', img: concreteFacade },
   ]
   return (
     <div className="relative h-full w-full bg-zinc-50 dark:bg-zinc-950 [html:not(.dark)_&]:bg-zinc-50 [html.dark_&]:bg-zinc-950 text-zinc-900 in-[html.dark]:text-zinc-100 p-3 flex items-center justify-center">

@@ -98,6 +98,8 @@ function checkExports(temp) {
     assert.equal(snippet.slug, slug, `Mislabeled snippet: ${slug}`)
     assert.ok(snippet.code?.trim(), `Empty snippet: ${slug}`)
     checkImageUrls(slug + '.tsx', snippet.code)
+    assert.doesNotMatch(snippet.code, /import\.meta\.env\.BASE_URL|["'`(]\/(?:images|avatars|brand|ai-chat|templates|carousel)\/[^"'()`\s]+\.(?:jpg|png|svg|webp)/,
+      `${slug}: standalone export depends on gallery media paths`)
     for (const { fileName: specifier } of ts.preProcessFile(snippet.code).importedFiles) {
       const declared = snippet.dependencies.some((pkg) => specifier === pkg || specifier.startsWith(pkg + '/'))
       assert.ok(declared && !specifier.startsWith('.'), `${slug}: unpackaged import ${specifier}`)

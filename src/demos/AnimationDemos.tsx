@@ -1,3 +1,4 @@
+import { abstractArtwork, concreteFacade, alpineNight } from '../data/studioImages'
 import React, { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { RotateCcw, Shuffle, Swords, Zap } from 'lucide-react'
@@ -249,9 +250,9 @@ export const MorphingDemo = React.memo(() => {
 export const SharedElementDemo = React.memo(() => {
   const [selected, setSelected] = useState<number | null>(null)
   const cards = [
-    { id: 1, title: 'Alpine', img: '/images/mountain-aurora.jpg' },
-    { id: 2, title: 'Facade', img: '/images/architecture.jpg' },
-    { id: 3, title: 'Prism', img: '/images/abstract-art.jpg' },
+    { id: 1, title: 'Alpine', img: alpineNight },
+    { id: 2, title: 'Facade', img: concreteFacade },
+    { id: 3, title: 'Prism', img: abstractArtwork },
   ]
 
   return (

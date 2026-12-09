@@ -1,3 +1,4 @@
+import { portraitPhoto, watchPhoto } from '../data/studioImages'
 import { useEffect, useId, useRef, useState } from 'react'
 import { animate, motion, useMotionValue, useReducedMotion, useSpring, useTransform, type MotionValue } from 'framer-motion'
 import { Activity, ArrowRight, AudioLines, Box, CalendarDays, Camera, Check, Cloud, Code2, Command, Compass, Cpu, Database, Files, Folder, Globe2, Image, Layers, Link, LockKeyhole, Magnet, Music2, Pause, Play, RotateCcw, Sparkles, Star, Zap } from 'lucide-react'
@@ -331,7 +332,7 @@ export function MagicAvatarStack() {
   const avatars = [{ label: 'ML', color: 'bg-violet-200 text-violet-950 dark:bg-violet-800 dark:text-violet-100' }, { label: 'JO', color: 'bg-sky-200 text-sky-950 dark:bg-sky-800 dark:text-sky-100' }, { label: 'SK', color: 'bg-emerald-200 text-emerald-950 dark:bg-emerald-800 dark:text-emerald-100' }]
   return <button aria-expanded={open} aria-label={open ? 'Collapse contributors' : 'Expand contributors'} onClick={() => setOpen(!open)} className="grid w-full justify-items-center gap-3 rounded-xl py-3 focus-visible:outline-2 focus-visible:outline-violet-500">
     <div className={`flex pl-2 ${open ? 'gap-3' : 'gap-0'}`}>
-      {avatars.map(({ label, color }) => <motion.span layout={reduce ? false : 'position'} key={label} className={`relative -ml-2 grid size-12 place-items-center overflow-hidden rounded-full border-2 border-white text-xs font-semibold shadow-sm dark:border-zinc-900 ${color}`}>{label === 'ML' ? <img src="/images/portrait.jpg" alt="" className="size-full object-cover" /> : label}</motion.span>)}
+      {avatars.map(({ label, color }) => <motion.span layout={reduce ? false : 'position'} key={label} className={`relative -ml-2 grid size-12 place-items-center overflow-hidden rounded-full border-2 border-white text-xs font-semibold shadow-sm dark:border-zinc-900 ${color}`}>{label === 'ML' ? <img src={portraitPhoto} alt="" className="size-full object-cover" /> : label}</motion.span>)}
     </div>
     <span className="text-xs font-medium">{open ? 'Mira · Jonah · Sam' : '3 contributors'}</span>
   </button>
@@ -427,8 +428,8 @@ export function MagicLensReveal() {
   const [position, setPosition] = useState(50)
   return <div className="w-full">
     <div className="relative aspect-[16/8] overflow-hidden rounded-2xl border border-zinc-200 bg-violet-100 dark:border-zinc-700 dark:bg-violet-950">
-      <img src="/images/macro-watch.jpg" alt="Watch dial" className="size-full object-cover grayscale" />
-      <img src="/images/macro-watch.jpg" alt="" className="absolute inset-0 size-full object-cover" style={{ clipPath: `circle(35px at ${position}% 50%)` }} />
+      <img src={watchPhoto} alt="Watch dial" className="size-full object-cover grayscale" />
+      <img src={watchPhoto} alt="" className="absolute inset-0 size-full object-cover" style={{ clipPath: `circle(35px at ${position}% 50%)` }} />
       <span aria-hidden="true" className="absolute top-1/2 size-[70px] -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white shadow-sm" style={{ left: `${position}%` }} />
     </div>
     <input className="mt-2 w-full accent-violet-700 dark:accent-violet-300" aria-label="Lens position" type="range" value={position} min={15} max={85} onChange={(event) => setPosition(event.target.valueAsNumber)} />

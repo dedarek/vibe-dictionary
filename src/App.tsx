@@ -180,6 +180,20 @@ export function App() {
 
   useEffect(() => {
     let active = true
+    function readCachedPreferences() {
+      if (!active) return
+      try {
+        const cached = JSON.parse(localStorage.getItem(LS_KEY) || '{}')
+        if (Array.isArray(cached.favorites)) setFavorites(cached.favorites)
+        if (Array.isArray(cached.deleted)) setDeleted(cached.deleted)
+      } catch {
+        // A missing or unreadable browser library starts empty.
+      }
+    }
+    if (import.meta.env.PROD) {
+      readCachedPreferences()
+      return
+    }
     fetch('/api/preferences')
       .then((r) => (r.ok ? r.json() : Promise.reject()))
       .then((data) => {
@@ -190,15 +204,7 @@ export function App() {
         setDeleted(dels)
         localStorage.setItem(LS_KEY, JSON.stringify({ favorites: favs, deleted: dels }))
       })
-      .catch(() => {
-        try {
-          const cached = JSON.parse(localStorage.getItem(LS_KEY) || '{}')
-          if (Array.isArray(cached.favorites)) setFavorites(cached.favorites)
-          if (Array.isArray(cached.deleted)) setDeleted(cached.deleted)
-        } catch {
-          // ignore
-        }
-      })
+      .catch(readCachedPreferences)
     return () => {
       active = false
     }
@@ -206,6 +212,7 @@ export function App() {
 
   const persistPreferences = useCallback((nextFavs: number[], nextDels: number[]) => {
     localStorage.setItem(LS_KEY, JSON.stringify({ favorites: nextFavs, deleted: nextDels }))
+    if (import.meta.env.PROD) return
     fetch('/api/preferences', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
