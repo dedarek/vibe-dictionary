@@ -11,7 +11,7 @@ import { compactRules, selectedAssets, selectedProjectAssets } from './curation-
 import { diagnose } from './doctor.mjs'
 import { manifestDependencies } from './dependency-filter.mjs'
 import { checkKit, exportKit } from './export-kit.mjs'
-import { exportShadcn } from './export-shadcn.mjs'
+import { exportShadcn, parseShadcnArgs } from './export-shadcn.mjs'
 import { listPresets, usePreset } from './presets.mjs'
 import { syncRules } from './sync-rules.mjs'
 import path from 'node:path'
@@ -115,8 +115,8 @@ function printHelp() {
   vibe-dict sync-rules <file> [--check] [--json]  同步 Markdown 或 .cursorrules 中的设计规则段落
   vibe-dict export-skill [output-file] 导出可挂载到任意 Agent 的 SKILL.md 约束文件
   vibe-dict export-kit <dir> [--package] [--shared-media] [--check] [--json] 导出收藏组件、生成本地 npm 包或核对设计包
-  vibe-dict export-shadcn <file.json> [--check] [--json] 导出或核对收藏组件的 shadcn 安装文件
-  vibe-dict export-shadcn <dir> --registry [--check] [--json] 导出或核对可按组件安装的静态 shadcn 注册表
+  vibe-dict export-shadcn <file.json> [--from <file|->] [--check] [--json] 导出或核对所选组件的 shadcn 安装文件
+  vibe-dict export-shadcn <dir> --registry [--from <file|->] [--check] [--json] 导出或核对可按组件安装的静态 shadcn 注册表
   vibe-dict add <id-or-slug... | --favorites | --from <file|->> [--out <dir>] [--shared-media] [--dry-run] [--force] [--json]
                                        安装组件并列出导入语句和依赖（默认 ./src/components/vibe）
   vibe-dict show <id-or-slug>           查看单个资产详情与 Prompt
@@ -281,7 +281,8 @@ function main(args) {
   // Finish reading a piped shortlist before looking up current project bans.
   const addOptions = cmd === 'add' ? parseAddArgs(args.slice(1)) : undefined
   const auditOptions = cmd === 'audit' ? parseAuditArgs(args.slice(1)) : undefined
-  const from = addOptions?.from ?? auditOptions?.from
+  const shadcnOptions = cmd === 'export-shadcn' ? parseShadcnArgs(args.slice(1)) : undefined
+  const from = addOptions?.from ?? auditOptions?.from ?? shadcnOptions?.from
   const shortlist = from && readShortlist(from, bySlug)
   const library = store.read()
   if (cmd === 'export-kit') {
@@ -306,18 +307,14 @@ function main(args) {
     return check && !report.ok ? 1 : 0
   }
   if (cmd === 'export-shadcn') {
-    const [, output, ...flags] = args
-    if (!output || output.startsWith('--') || flags.some(flag => !['--registry', '--check', '--json'].includes(flag))) {
-      throw new Error('用法: vibe-dict export-shadcn <file.json> [--check] [--json] 或 export-shadcn <dir> --registry [--check] [--json]')
-    }
-    const check = hasFlag('--check')
-    const report = exportShadcn(ROOT, catalog.effects, library, output, { registry: hasFlag('--registry'), check })
+    const { output, registry, check } = shadcnOptions
+    const report = exportShadcn(ROOT, catalog.effects, library, output, { registry, check, shortlist })
     if (hasFlag('--json')) console.log(JSON.stringify(report, null, 2))
     else if (check) {
       printExportIssues(report.issues)
-      console.log(`${report.ok ? 'shadcn 导出与当前策展一致' : 'shadcn 导出需要同步'} · ${report.destination}`)
+      console.log(`${report.ok ? 'shadcn 导出与当前选择一致' : 'shadcn 导出需要同步'} · ${report.destination}`)
     } else if (report.indexFile) console.log(`已导出 ${report.components} 个独立组件条目 · 索引: ${report.indexFile}`)
-    else console.log(`已导出 ${report.components} 个收藏组件 → ${report.destination}`)
+    else console.log(`已导出 ${report.components} 个组件 → ${report.destination}`)
     return check && !report.ok ? 1 : 0
   }
   if (cmd === 'audit') {

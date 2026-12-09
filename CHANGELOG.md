@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- `vibe-dict export-shadcn --from` accepts a ranked shortlist from a file or stdin for block and registry exports, including `--check`. Both formats enforce current project bans.
+
 - `vibe-dict audit --require-from shortlist.json` checks that every component in a saved search result is installed. CI can also pipe the list through stdin and read the missing filenames from `missingRequested`.
 
 - `vibe-dict add --from shortlist.json` installs a saved JSON search result in rank order. Use `--from -` to pipe `list --fields slug` directly into the installer.

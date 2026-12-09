@@ -199,3 +199,6 @@ All 404 snippets, offline CLI/MCP, TypeScript, production and Pages checks passe
 Iteration 68 — `vibe-dict audit --require-from` checks a saved or piped install shortlist and reports missing TSX filenames in search order.
 An empty install reported all 404 requested components. A partial install reported a missing selection alongside a banned component outside the list and passed after repair.
 All 404 snippets, offline CLI/MCP, TypeScript, production and Pages checks passed. Stats: 404 allowed, 0 favorites, 0 banned.
+Iteration 69 — `vibe-dict export-shadcn --from` exports a ranked JSON shortlist from a file or stdin as a block or registry while preserving project favorites.
+The offline CLI exported and checked a 404-component registry, detected a reordered block and rejected newly banned selections before writing either format.
+All 404 snippets, offline CLI/MCP, TypeScript, production and Pages checks passed. Stats: 404 allowed, 0 favorites, 0 banned.

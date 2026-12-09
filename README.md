@@ -97,6 +97,17 @@ vibe-dict export-shadcn ./team-registry --registry
 
 `registry.json` lists the available slugs. Each `<slug>.json` contains that component’s TSX, dependencies and licenses. An empty selection produces an empty index. Share the directory for local installs, or serve it as static files. When replacing a hosted registry, switch to the new directory as a whole so removed components disappear from their old URLs.
 
+To share a search result, pass its JSON file to either export format. The first occurrence of each slug sets its position. The command reads current project bans and leaves favorites in place.
+
+```sh
+vibe-dict list --brand apple --limit 3 --fields slug > shortlist.json
+vibe-dict export-shadcn ./apple-block.json --from shortlist.json
+vibe-dict export-shadcn ./apple-registry --registry --from shortlist.json
+vibe-dict export-shadcn ./apple-registry --registry --from shortlist.json --check
+```
+
+Use `--from -` to read the same JSON from stdin. For an empty shortlist, registry export creates an empty index and block export requires at least one component. Block `--check` expects the file to be absent in that case.
+
 Before publishing, run `vibe-dict export-shadcn ./team-registry --registry --check` from the curated project. It compares every file in that dedicated directory with the current export, including old items that are still reachable by URL after removal from the index. For a single block, run `vibe-dict export-shadcn ./vibe-favorites.json --check`. A project with no favorites should have no block file and an empty registry index. Both checks read local files and exit 0 for an exact byte match or 1 on drift or error. Add `--json` to get the affected paths and reasons in `issues`.
 
 For a hosted registry, add the URL template to the existing `registries` object in the recipient’s `components.json`. For example, set `"@team": "https://design.example.com/r/{name}.json"` using your host and path. If Apple Control Center is in the export, install it with `npx shadcn@latest add @team/case-apple-control-center`. [shadcn registry namespaces](https://ui.shadcn.com/docs/registry/namespace)

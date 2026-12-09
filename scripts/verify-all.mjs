@@ -136,7 +136,7 @@ function checkShortlistInstall({ project, nested, run }) {
   const audit = (source, input, ...flags) => JSON.parse(cli(
     ['audit', '--out', directory, '--require-from', source, '--json', ...flags], input))
   const missingRows = slugs => slugs.map(slug => ({ slug, file: componentBasename(slug) + '.tsx' }))
-  const auditFailure = (call, inspect) => assert.throws(call, error => {
+  const reportFailure = (call, inspect) => assert.throws(call, error => {
     assert.equal(error.status, 1)
     const report = JSON.parse(error.stdout)
     assert.equal(report.ok, false)
@@ -144,10 +144,10 @@ function checkShortlistInstall({ project, nested, run }) {
     return true
   })
   assert.deepEqual(audit('-', '[]').missingRequested, [])
-  auditFailure(() => audit('-', catalogList), report => {
+  reportFailure(() => audit('-', catalogList), report => {
     assert.deepEqual(report.missingRequested, missingRows(effects.map(asset => asset.slug)))
   })
-  auditFailure(() => audit(file), report => assert.deepEqual(report.missingRequested, missingRows(expected)))
+  reportFailure(() => audit(file), report => assert.deepEqual(report.missingRequested, missingRows(expected)))
   fails(() => audit('-', '[{}]'), /slug/)
   fails(() => audit('-', '[{"slug":"unknown-slug"}]'), /未找到/)
   fails(() => audit(file, undefined, '--require-from', file), /--require-from/)
@@ -175,7 +175,7 @@ function checkShortlistInstall({ project, nested, run }) {
   add(['token-input'])
   cli(['delete', 'token-input'])
   cli(['favorite', expected[0]])
-  auditFailure(() => audit(file, undefined, '--require-favorites', '--require-notices'), partial => {
+  reportFailure(() => audit(file, undefined, '--require-favorites', '--require-notices'), partial => {
     assert.deepEqual(partial.missingRequested, missingRows([expected[0]]))
     assert.deepEqual(partial.missingFavorites, partial.missingRequested)
     assert.equal(partial.components.find(item => item.slug === 'token-input').status, 'deleted')
@@ -184,6 +184,39 @@ function checkShortlistInstall({ project, nested, run }) {
   cli(['restore', 'token-input'])
   assert.equal(add(['--from', file]).components[0].action, 'create')
   assert.ok(audit(file, undefined, '--require-favorites', '--require-notices').ok)
+  const block = path.join(project, 'shortlist-block.json')
+  const registry = path.join(project, 'shortlist-registry')
+  const exportList = (output, source, input, ...flags) => JSON.parse(cli(
+    ['export-shadcn', output, '--from', source, '--json', ...flags], input))
+  const preferencesBeforeExport = read(prefs)
+  const order = [...ranked].reverse()
+  fs.writeFileSync(path.join(nested, file), JSON.stringify([...order, order[0]]))
+  assert.equal(exportList(block, file).components, order.length)
+  assert.deepEqual(readJson(block).files.filter(f => f.type === 'registry:component').map(f => f.path),
+    order.map(row => 'vibe/' + componentBasename(row.slug) + '.tsx'))
+  assert.equal(exportList(block, '-', JSON.stringify(order), '--check').ok, true)
+  const full = exportList(registry, '-', catalogList, '--registry')
+  assert.deepEqual(readJson(full.indexFile).items.map(item => item.name), effects.map(asset => asset.slug))
+  assert.equal(exportList(registry, '-', catalogList, '--registry', '--check').ok, true)
+  reportFailure(() => exportList(block, '-', JSON.stringify(ranked), '--check'), result =>
+    assert.deepEqual(result.issues, [{ file: path.basename(block), issue: 'different' }]))
+  assert.equal(read(prefs), preferencesBeforeExport)
+  const absent = path.join(project, 'absent-block.json')
+  fails(() => exportList(absent, '-', '[]'), /清单为空/)
+  assert.equal(exportList(absent, '-', '[]', '--check').ok, true)
+  const empty = exportList(path.join(project, 'empty-shortlist-registry'), '-', '[]', '--registry')
+  assert.deepEqual(readJson(empty.indexFile).items, [])
+  for (const source of ['[{}]', '[{"slug":"unknown-slug"}]']) {
+    fails(() => exportList(absent, '-', source), /slug|未找到/)
+  }
+  fails(() => exportList(absent, file, undefined, '--from', file), /--from/)
+  cli(['delete', order.at(-1).slug])
+  fails(() => exportList(absent, file), /拉黑/)
+  fails(() => exportList(absent, file, undefined, '--registry'), /拉黑/)
+  fails(() => exportList(block, file, undefined, '--check'), /拉黑/)
+  fails(() => exportList(registry, file, undefined, '--registry', '--check'), /拉黑/)
+  assert.equal(fs.existsSync(absent), false)
+  console.log(`Offline shadcn exported and checked a ${full.components}-item piped registry and a ranked block. Changed order, duplicate rows, empty lists and later bans passed.`)
   console.log(`Shortlist audit reported ${effects.length} missing components from stdin, caught a partial install alongside a separate ban and passed after repair.`)
   console.log(`Offline add planned ${effects.length} list results from stdin and installed a ranked file shortlist with deduplication, current bans and replay checks.`)
 }

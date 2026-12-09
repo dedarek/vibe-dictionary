@@ -78,6 +78,17 @@ vibe-dict export-shadcn ./team-registry --registry
 
 `registry.json` 列出可安装的 slug，每个 `<slug>.json` 自带对应组件的 TSX、依赖和许可。收藏为空时只生成空索引。可直接分享目录供本地安装，也可部署到静态服务器。更新时整体切换到新目录，撤下组件的旧 URL 才会一并失效。
 
+要分享一组搜索结果，可将清单直接导出为单文件或注册表。组件按 slug 首次出现的顺序排列。命令读取项目当前的黑名单，保留个人收藏。
+
+```sh
+vibe-dict list --brand apple --limit 3 --fields slug > shortlist.json
+vibe-dict export-shadcn ./apple-block.json --from shortlist.json
+vibe-dict export-shadcn ./apple-registry --registry --from shortlist.json
+vibe-dict export-shadcn ./apple-registry --registry --from shortlist.json --check
+```
+
+使用 `--from -` 可从标准输入读取同一份 JSON。清单为空时，注册表导出生成空索引。单文件导出至少需要一个组件，空清单的单文件 `--check` 要求目标文件不存在。
+
 发布前，在维护收藏的项目中运行 `vibe-dict export-shadcn ./team-registry --registry --check`。它逐个比对注册表专用目录里的文件，能找出已从索引移除、仍可通过旧 URL 安装的组件。单文件导出使用 `vibe-dict export-shadcn ./vibe-favorites.json --check`。收藏为空时，单文件应已撤下，注册表则应保留空索引。两种检查都只读本地文件，字节完全一致时退出码为 0，有差异或出错时为 1。加上 `--json` 可从 `issues` 读取差异路径和原因。
 
 托管后，在接收方 `components.json` 的 `registries` 中加入 `"@team": "https://design.example.com/r/{name}.json"`，将域名和路径替换为实际地址。例如，注册表收录 Apple 控制中心后，运行 `npx shadcn@latest add @team/case-apple-control-center` 即可单独安装。[shadcn 命名空间说明](https://ui.shadcn.com/docs/registry/namespace)
