@@ -59,13 +59,14 @@ function emitKit(root, chosen, options, { mkdir, write: writeFile }) {
     const component = kitComponent(asset, snippet)
     let code = snippet.code
     if (sharedMedia) {
-      const shared = withSharedMedia(code)
+      const shared = withSharedMedia(code, '..', { staticImports: npmPackage })
       code = shared.code
       component.media = [...shared.media.keys()]
       for (const [asset, bytes] of shared.media) {
         if (writtenMedia.has(asset)) continue
         if (!writtenMedia.size) mkdir('media')
         write(asset, bytes)
+        if (npmPackage) write(asset + '.d.ts', 'declare const url: string;\nexport default url;\n')
         writtenMedia.add(asset)
       }
     }

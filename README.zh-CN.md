@@ -181,7 +181,7 @@ vibe-dict export-kit ./design-kit.tgz --tarball --check
 
 将生成的压缩包复制到接收项目，运行 `npm install ./design-kit.tgz` 安装。压缩包使用与 `--package` 目录导出相同的包清单和版本号。可用 `--from` 指定排序清单，用 `--shared-media` 对图片去重。核对时使用相同选项和 Node.js 工具链，`--check` 会逐字节比对压缩包。包内声明了所选组件的依赖版本范围，可按 slug 导入。例如，收藏 Apple 控制中心后，使用 `import { AppleControlCenter } from '@vibe-dictionary/kit/case-apple-control-center'`。
 
-在应用的 Tailwind v4 样式表中，紧跟 Tailwind 的导入添加 `@import "@vibe-dictionary/kit/tailwind.css";`，让 Tailwind 扫描包内的 TSX，并沿用上文的 `.dark` 配置。Vite 项目同时使用 `--package` 和 `--shared-media` 时，在 Vite 配置中加入 `optimizeDeps: { exclude: ['@vibe-dictionary/kit'] }`，开发服务器即可按组件位置解析图片。
+在应用的 Tailwind v4 样式表中，紧跟 Tailwind 的导入添加 `@import "@vibe-dictionary/kit/tailwind.css";`，让 Tailwind 扫描包内的 TSX，并沿用上文的 `.dark` 配置。新导出的共享图片 npm 包使用静态图片导入。即使通过团队组件包二次导出，Vite 默认的依赖预打包也能解析图片。已有的包可重新导出并安装以获得修复。
 
 Vite 客户端项目可运行 `vibe-dict export-kit ./design-kit --shared-media`，让多个组件共用同一张图片。复制 `components/` 时一起复制同级的 `media/`；清单中每个组件的 `media` 数组列出它用到的文件。Vite 构建时会按部署路径生成图片地址。默认导出仍将图片嵌入 TSX，适合单文件复用。
 

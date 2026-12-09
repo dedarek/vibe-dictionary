@@ -42,6 +42,11 @@ export async function checkPackageInstall(root, directory, app, tarball) {
     '@import "@vibe-dictionary/kit/tailwind.css";',
     '@custom-variant dark (&:where(.dark, .dark *));',
   ].join('\n'))
+  // Type-check a consumer that imports TSX without global Vite image declarations.
+  fs.symlinkSync(path.join(root, 'node_modules/@types'), path.join(app, 'node_modules/@types'), 'junction')
+  execFileSync(process.execPath, [path.join(root, 'node_modules/typescript/bin/tsc'), '--noEmit', '--strict',
+    '--skipLibCheck', '--target', 'ES2022', '--module', 'ESNext', '--moduleResolution', 'bundler',
+    '--jsx', 'react-jsx', '--types', 'react', 'main.ts'], { cwd: app, stdio: 'pipe' })
   const { output } = await build({
     root: app, configFile: false, envFile: false, logLevel: 'silent', base: '/consumer/',
     plugins: [tailwindcss()], esbuild: { jsx: 'automatic' },
@@ -57,20 +62,33 @@ export async function checkPackageInstall(root, directory, app, tarball) {
   assert.match(css, /bg-zinc-950/, 'Missing dark surface from the installed component')
   const image = output.find(item => item.fileName.endsWith('.webp'))
   assert.ok(image && entry.code.includes('/consumer/' + image.fileName), 'Unable to resolve the installed shared image')
+  const media = files.find(file => file.endsWith('.webp'))
+  assert.deepEqual(Buffer.from(image.source), fs.readFileSync(path.join(installed, media)))
+
+  // A team's JS package can re-export the TSX. Vite relocates the component
+  // into its dependency cache when pre-bundling that JavaScript entry.
+  const facade = path.join(app, 'node_modules/team-ui')
+  fs.mkdirSync(facade)
+  fs.writeFileSync(path.join(facade, 'package.json'), JSON.stringify({ name: 'team-ui', type: 'module', exports: './index.js' }))
+  fs.writeFileSync(path.join(facade, 'index.js'), 'export { DuotoneDemo } from "@vibe-dictionary/kit/duotone"')
+  fs.writeFileSync(path.join(app, 'dev.ts'), 'export { DuotoneDemo } from "team-ui"')
   const server = await createServer({
     root: app, configFile: false, envFile: false, logLevel: 'silent', esbuild: { jsx: 'automatic' },
-    optimizeDeps: { exclude: [kit.name] },
     server: { middlewareMode: true, hmr: false, ws: false, watch: null },
   })
   try {
-    const main = await server.transformRequest('/main.ts')
-    const file = '/node_modules/@vibe-dictionary/kit/components/Duotone.tsx'
-    assert.ok(main.code.includes(file), 'Dev import did not resolve to the installed component')
-    const demo = await server.transformRequest(file)
-    const media = files.find(file => file.startsWith('media/'))
-    assert.ok(demo.code.includes('/node_modules/@vibe-dictionary/kit/' + media), 'Missing installed dev image URL')
+    const main = await server.transformRequest('/dev.ts')
+    const optimized = main.code.match(/from "([^"]*\/\.vite\/deps\/team-ui\.js[^"]*)"/)
+    assert.ok(optimized, 'Expected Vite to pre-bundle the consuming package')
+    await server.waitForRequestsIdle()
+    const demo = await server.transformRequest(optimized[1])
+    const assetUrl = '/node_modules/@vibe-dictionary/kit/' + media
+    assert.ok(demo.code.includes(assetUrl + '?import'), 'Optimized component lost its installed image path')
+    const asset = await server.transformRequest(assetUrl + '?import')
+    assert.ok(asset.code.includes(JSON.stringify(assetUrl)), 'Missing Vite dev image URL')
+    assert.deepEqual(fs.readFileSync(path.join(app, assetUrl)), Buffer.from(image.source))
   } finally {
     await server.close()
   }
-  console.log('Direct offline npm tarball installed Apple Control Center and Duotone. Slug imports, ban exclusion, Tailwind and shared media passed consumer checks.')
+  console.log('Offline npm kit passed slug imports, Tailwind, production subpath and default Vite pre-bundling through a team package. Dev and production images matched byte for byte.')
 }

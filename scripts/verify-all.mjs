@@ -1890,6 +1890,21 @@ async function checkExportKit({ project, nested, run, installedSnippets, gallery
   execFileSync('tar', ['-xzf', fullTar.archive, '-C', untarred])
   assert.deepEqual(fs.readdirSync(untarred), ['package'])
   assert.ok(check('Extracted tarball/package', ...flags).ok)
+  const packageAudit = () => JSON.parse(run('vibe-dict.mjs', ['audit', '--out',
+    path.join(untarred, 'package/components'), '--require-from', shortlist, '--json'], undefined, nested, prefs))
+  assert.ok(packageAudit().ok)
+  const packedComponents = readJson(path.join(untarred, 'package/manifest.json')).components
+  const [image] = packedComponents.find(component => component.media.length).media
+  fs.unlinkSync(path.join(untarred, 'package', image))
+  assert.throws(packageAudit, error => {
+    assert.equal(error.status, 1)
+    const affected = JSON.parse(error.stdout).components.filter(component => component.mediaIssues)
+    assert.deepEqual(affected.map(component => component.slug).sort(),
+      packedComponents.filter(component => component.media.includes(image)).map(component => component.slug).sort())
+    assert.ok(affected.every(component => component.source === 'identical'
+      && component.mediaIssues.length === 1 && component.mediaIssues[0].file === image && component.mediaIssues[0].issue === 'missing'))
+    return true
+  })
   assert.throws(() => exportTo('Catalog.tgz', '--tarball'), error => error.status === 1 && /已存在/.test(error.stdout))
   const changed = fs.readFileSync(fullTar.archive)
   changed[changed.length - 1] ^= 1

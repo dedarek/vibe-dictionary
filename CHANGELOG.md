@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Shared-media npm kits use static image imports so Vite can pre-bundle components re-exported by another package and resolve their local images.
+
 - `vibe-dict export-kit --tarball` writes a local npm-installable `.tgz` from favorites or a ranked shortlist. It supports shared images and byte-for-byte verification.
 
 - The offline CLI can export favorites or a shortlist to a ZIP with `export-kit --zip`. Shared images and private npm package files use the same layout as directory exports.

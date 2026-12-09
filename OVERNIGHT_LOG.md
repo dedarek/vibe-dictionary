@@ -229,3 +229,6 @@ All 404 snippets, offline CLI/MCP, TypeScript, production and Pages checks passe
 Iteration 78 — `vibe-dict export-kit --tarball` exports favorites or a ranked shortlist directly to an npm-installable .tgz with optional shared images.
 A ranked 404-component kit with 21 shared images used 1,030,897 bytes, 28.3% smaller than the equivalent ZIP. Its extracted files matched the directory export, and an offline consumer installed and built Apple Control Center and Duotone.
 All 404 snippets, offline CLI/MCP, TypeScript, production and Pages checks passed. Stats: 404 allowed, 0 favorites, 0 banned.
+Iteration 79 — Shared-media npm kits use typed static image imports so Vite can pre-bundle components re-exported by a team package with its default settings.
+All 39 image-bearing components resolved their 21 shared images in development and reproduced the original image bytes in a production subpath build.
+All 404 snippets, offline CLI/MCP, strict TypeScript consumer, production and Pages checks passed. Stats: 404 allowed, 0 favorites, 0 banned.

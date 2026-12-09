@@ -205,7 +205,7 @@ Copy the file to the receiving app and run `npm install ./design-kit.tgz`. The t
 import { AppleControlCenter } from '@vibe-dictionary/kit/case-apple-control-center'
 ```
 
-Add `@import "@vibe-dictionary/kit/tailwind.css";` just after the Tailwind import in the app’s v4 stylesheet. This registers the installed components for utility generation. Keep the root `.dark` variant described above. When combining `--package` and `--shared-media` in Vite, add `optimizeDeps: { exclude: ['@vibe-dictionary/kit'] }` to the app’s Vite config so the dev server resolves images beside the installed TSX.
+Add `@import "@vibe-dictionary/kit/tailwind.css";` just after the Tailwind import in the app’s v4 stylesheet. This registers the installed components for utility generation. Keep the root `.dark` variant described above. New shared-media npm kits use static image imports. Vite resolves those images with its default dependency optimizer, including when another package re-exports a component. Re-export and reinstall older kits to pick up this change.
 
 For a client-side Vite app, run `vibe-dict export-kit ./design-kit --shared-media` to store each distinct image once. Copy `components/` and its sibling `media/` together. Each component’s `media` array in the manifest lists the files it uses. Vite resolves the module-relative image URLs against your deployment base. The default export keeps images embedded for single-file reuse.
 

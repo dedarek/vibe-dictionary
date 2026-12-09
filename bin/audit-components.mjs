@@ -14,8 +14,9 @@ function compareSource(directory, file, expected) {
 
   // Individual installs keep media inside --out. Kits share it beside components/.
   for (const mediaBase of ['.', '..']) {
-    if (!actual.includes(`new URL("${mediaBase}/media/`)) continue
-    const shared = withSharedMedia(expected, mediaBase)
+    const staticImports = mediaBase === '..' && actual.includes(' from "../media/')
+    if (!staticImports && !actual.includes(`new URL("${mediaBase}/media/`)) continue
+    const shared = withSharedMedia(expected, mediaBase, { staticImports })
     if (!shared.media.size || !actual.equals(Buffer.from(shared.code))) continue
     const mediaIssues = []
     for (const [asset, bytes] of shared.media) {
