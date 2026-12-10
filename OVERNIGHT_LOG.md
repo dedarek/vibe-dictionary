@@ -376,3 +376,6 @@ TypeScript, production build, all 684 snippets, independent lazy loading and ful
 Iteration 128 — Added 10 lazy-loaded Stripe cases (IDs 741–750), including quote conversion, credit notes and network authorization analytics. Stripe reached 25/50 and the authentic catalog reached 350.
 Ego Lite failed to start for local preview QA. WebKit exercised all ten exported workflows at 1024px light and 375px dark with zero script errors, external requests or horizontal overflow.
 TypeScript, production build, all 694 snippets, independent lazy loading and full verification passed. Stats: 694 allowed, 0 favorites, 0 banned.
+Iteration 129 — Added 10 lazy-loaded Microsoft cases (IDs 751–760), including Excel PivotTable Fields, Word Mail Merge and PowerToys PowerRename. Microsoft reached 25/50 and the authentic catalog reached 360.
+WebKit and Ego Lite exercised all ten exported workflows at 1024px light and 375px dark with zero script errors, external requests or horizontal overflow. Ego Lite reconnected on retry.
+TypeScript, production build, all 704 snippets, independent lazy loading and full verification passed. Stats: 704 allowed, 0 favorites, 0 banned.

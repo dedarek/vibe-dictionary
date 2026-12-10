@@ -386,7 +386,16 @@
       "case-stripe-dashboard-object-search",
       "case-stripe-network-authorization",
       "case-stripe-connect-payout-schedule",
-      "case-stripe-checkout-shipping-method"
+      "case-stripe-checkout-shipping-method",
+      "case-microsoft-excel-worksheet-outline",
+      "case-microsoft-word-navigation-headings",
+      "case-microsoft-word-mail-merge-preview",
+      "case-microsoft-powerpoint-selection-pane",
+      "case-microsoft-powerpoint-presenter-view",
+      "case-microsoft-calculator-programmer-bits",
+      "case-microsoft-powertoys-powerrename",
+      "case-microsoft-outlook-color-categories",
+      "case-microsoft-forms-branching-options"
     ]
   },
   {
@@ -578,7 +587,8 @@
       "case-apple-calendar-month-list",
       "case-apple-preview-adjust-size",
       "case-apple-messages-tapback",
-      "case-tencent-price-range-slider"
+      "case-tencent-price-range-slider",
+      "case-microsoft-excel-pivottable-fields"
     ]
   },
   {

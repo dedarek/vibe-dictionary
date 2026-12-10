@@ -32,6 +32,7 @@ const stripeBatch3 = demoPack(() => import('./authentic/StripeBatch3'))
 
 const microsoft = demoPack(() => import('./authentic/VSCode'))
 const microsoftBatch2 = demoPack(() => import('./authentic/MicrosoftBatch2'))
+const microsoftBatch3 = demoPack(() => import('./authentic/MicrosoftBatch3'))
 const alibaba = demoPack(() => import('./authentic/AntDesign'))
 const alibabaBatch2 = demoPack(() => import('./authentic/AlibabaBatch2'))
 const githubBatch2 = demoPack(() => import('./authentic/GitHubBatch2'))
@@ -401,6 +402,16 @@ const demos = {
   'case-stripe-network-authorization': stripeBatch3(m => m.AcceptanceAnalytics),
   'case-stripe-connect-payout-schedule': stripeBatch3(m => m.ConnectSchedule),
   'case-stripe-checkout-shipping-method': stripeBatch3(m => m.CheckoutShipping),
+  'case-microsoft-excel-pivottable-fields': microsoftBatch3(m => m.PivotFields),
+  'case-microsoft-excel-worksheet-outline': microsoftBatch3(m => m.WorksheetOutline),
+  'case-microsoft-word-navigation-headings': microsoftBatch3(m => m.WordNavigation),
+  'case-microsoft-word-mail-merge-preview': microsoftBatch3(m => m.MailMerge),
+  'case-microsoft-powerpoint-selection-pane': microsoftBatch3(m => m.SlideSelection),
+  'case-microsoft-powerpoint-presenter-view': microsoftBatch3(m => m.PresenterView),
+  'case-microsoft-calculator-programmer-bits': microsoftBatch3(m => m.ProgrammerBits),
+  'case-microsoft-powertoys-powerrename': microsoftBatch3(m => m.PowerRename),
+  'case-microsoft-outlook-color-categories': microsoftBatch3(m => m.OutlookCategories),
+  'case-microsoft-forms-branching-options': microsoftBatch3(m => m.FormsBranching),
 } satisfies Record<CaseSlug, DemoEntry>
 
 export const BIGTECH_AUTHENTIC_DEMO_MAP: Record<string, DemoEntry> = demos

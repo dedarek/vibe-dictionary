@@ -695,5 +695,15 @@
   "public/snippets/case-stripe-dashboard-object-search.json": "18ae59040902d341d466dafcf2a1e30cd2a4cf4c94de1e396bd53650d159d993",
   "public/snippets/case-stripe-network-authorization.json": "d05606f3abe814c1d3799344da933a3861c90ca934e0ad22521b125cb930839f",
   "public/snippets/case-stripe-connect-payout-schedule.json": "10d4cdea762c9c5c52f70413da2441c43f2dd959a5075aa5b145735767d3451b",
-  "public/snippets/case-stripe-checkout-shipping-method.json": "fa12de9754d61e76fc572728507711eac2ce97b5c34b9d96dccbdd7601eed869"
+  "public/snippets/case-stripe-checkout-shipping-method.json": "fa12de9754d61e76fc572728507711eac2ce97b5c34b9d96dccbdd7601eed869",
+  "public/snippets/case-microsoft-excel-pivottable-fields.json": "ab9c1f36500fb6ae087457a07292afc242642e8eff1929b91fa7c35fbe011e63",
+  "public/snippets/case-microsoft-excel-worksheet-outline.json": "f989202e909f98e64241c24ecfce0083c23c0e9e4c107aba16f6ff247c0a8fe8",
+  "public/snippets/case-microsoft-word-navigation-headings.json": "e3e66143ff3685bbd7cf6754715643ffbe0b719236a38914cfbef9b50bd7be19",
+  "public/snippets/case-microsoft-word-mail-merge-preview.json": "6377cd89956dc41a7d503d0543ac8d4ffa8a3010958514e5835a5b4c38e80e82",
+  "public/snippets/case-microsoft-powerpoint-selection-pane.json": "f4e6d5437a218ac8761b9961669053f5352f0b05158f2e777f6631e667e3788b",
+  "public/snippets/case-microsoft-powerpoint-presenter-view.json": "d5eede78e2c8a0a7b0e16980bcdf8a60d0b17e2e17ab39e8a367fdb1b1592c56",
+  "public/snippets/case-microsoft-calculator-programmer-bits.json": "3b84576748b4182d8c3795bc9fd7d36cdd3338aeef2ae2ecf3a9cf1f18b7297a",
+  "public/snippets/case-microsoft-powertoys-powerrename.json": "db9e862d404cfbc3fa4cee5d8a8bd8195b64bcd3eac658d6d174e0a995fe22aa",
+  "public/snippets/case-microsoft-outlook-color-categories.json": "96cb59b66821e305cc654f75ac0502fb76f68244bf14a691688df68fa6a1f39c",
+  "public/snippets/case-microsoft-forms-branching-options.json": "b4057b231af0c22697950706f498059aaba1d320d1cf11e7fb8e1a7347997d83"
 }
