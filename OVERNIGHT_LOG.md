@@ -325,3 +325,6 @@ TypeScript, production build, all 514 snippets, full verification and lazy-pack 
 Iteration 111 — Added 10 lazy-loaded Notion cases (IDs 571–580). Notion reached 15/50 and the authentic catalog reached 180.
 Ego Lite could not launch in the sandbox. WebKit exercised all ten exported workflows at 1024px light and 375px dark with zero external requests or horizontal overflow.
 TypeScript, production build, all 524 snippets, full verification and lazy-pack checks passed. Stats: 524 allowed, 0 favorites, 0 banned.
+Iteration 112 — Added 10 lazy-loaded Stripe cases (IDs 581–590). Stripe reached 15/50 and the authentic catalog grew from 180 to 190.
+Ego Lite could not launch in the sandbox. WebKit exercised all ten exported workflows at 1024px light and 375px dark with zero script errors, external requests or horizontal overflow.
+TypeScript, production build, all 534 standalone exports and lazy-pack checks passed. Full verification hit the 15s MCP subprocess deadline twice (resource reads, then asset access). Stats: 534 allowed, 0 favorites, 0 banned.

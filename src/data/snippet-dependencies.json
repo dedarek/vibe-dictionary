@@ -233,7 +233,17 @@
       "case-notion-button-insert-blocks",
       "case-notion-multi-select-options",
       "case-notion-donut-drilldown",
-      "case-notion-page-backlinks"
+      "case-notion-page-backlinks",
+      "case-stripe-payment-link-preview",
+      "case-stripe-radar-review-queue",
+      "case-stripe-issuing-card-controls",
+      "case-stripe-terminal-simulated-reader",
+      "case-stripe-billing-test-clock",
+      "case-stripe-revenue-waterfall",
+      "case-stripe-tiered-price-preview",
+      "case-stripe-billing-meter-preview",
+      "case-stripe-payment-partial-refund",
+      "case-stripe-elements-appearance"
     ]
   },
   {

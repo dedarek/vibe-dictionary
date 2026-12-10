@@ -9304,6 +9304,176 @@
         "mentions"
       ],
       "vibePrompt": "Navigate a wiki through page mentions and backlinks derived from the same links, and retrace the visited pages."
+    },
+    {
+      "id": 581,
+      "slug": "case-stripe-payment-link-preview",
+      "name": "Stripe Payment Link Checkout Preview",
+      "description": "商家允许调整数量后，买家预览可选择册数，并即时查看应付金额。",
+      "category": "big-tech-authentic",
+      "interactionHint": "开启 Let customers adjust quantity，选择 3 册，核对 $54.00。",
+      "brands": [
+        "stripe"
+      ],
+      "tags": [
+        "payment-links",
+        "checkout",
+        "quantity"
+      ],
+      "vibePrompt": "Configure adjustable quantity for a publication and use the buyer preview to recalculate the order total."
+    },
+    {
+      "id": 582,
+      "slug": "case-stripe-radar-review-queue",
+      "name": "Stripe Radar Review Queue",
+      "description": "按笔查看 Radar 风险分数与风险提示，批准后可在已关闭队列追溯。",
+      "category": "big-tech-authentic",
+      "interactionHint": "选择 Alex Chen，核对风险分数 68，批准后到 Closed 查看。",
+      "brands": [
+        "stripe"
+      ],
+      "tags": [
+        "radar",
+        "risk",
+        "reviews"
+      ],
+      "vibePrompt": "Inspect the risk score and strongest signal for a payment and approve the review to move it into the closed queue."
+    },
+    {
+      "id": 583,
+      "slug": "case-stripe-issuing-card-controls",
+      "name": "Stripe Issuing Virtual Card Controls",
+      "description": "虚拟卡的启用状态决定下一笔模拟授权能否通过。",
+      "category": "big-tech-authentic",
+      "interactionHint": "停用虚拟卡并模拟一笔授权，再启用卡片重试。",
+      "brands": [
+        "stripe"
+      ],
+      "tags": [
+        "issuing",
+        "virtual-card",
+        "authorizations"
+      ],
+      "vibePrompt": "Deactivate and reactivate a virtual card and simulate the same authorization against each card status."
+    },
+    {
+      "id": 584,
+      "slug": "case-stripe-terminal-simulated-reader",
+      "name": "Stripe Terminal Simulated Reader",
+      "description": "收银台和读卡器同步显示收款、出示测试卡以及拒付后的重试状态。",
+      "category": "big-tech-authentic",
+      "interactionHint": "选择 Declined 后收款并出示测试卡，再换 Approved 重试。",
+      "brands": [
+        "stripe"
+      ],
+      "tags": [
+        "terminal",
+        "reader",
+        "test-cards"
+      ],
+      "vibePrompt": "Collect a counter payment on a simulated reader, test a decline, cancel collection or retry with an approved card."
+    },
+    {
+      "id": 585,
+      "slug": "case-stripe-billing-test-clock",
+      "name": "Stripe Billing Test Clock",
+      "description": "推进模拟时间，查看试用结束与续订产生的逐笔账单事件。",
+      "category": "big-tech-authentic",
+      "interactionHint": "将时间从 4 月 1 日推进到 5 月 8 日，查看两笔 $24.00 记录。",
+      "brands": [
+        "stripe"
+      ],
+      "tags": [
+        "billing",
+        "test-clock",
+        "subscriptions"
+      ],
+      "vibePrompt": "Advance a subscription simulation across trial end and renewal boundaries, preserving the intermediate billing events."
+    },
+    {
+      "id": 586,
+      "slug": "case-stripe-revenue-waterfall",
+      "name": "Stripe Revenue Recognition Waterfall",
+      "description": "收入矩阵按入账月和确认月交叉展示，选中单元格可追溯发票和期末递延余额。",
+      "category": "big-tech-authentic",
+      "interactionHint": "选择 5 月入账、6 月确认的单元格，查看 IX-0034 的 $150.00。",
+      "brands": [
+        "stripe"
+      ],
+      "tags": [
+        "revenue-recognition",
+        "waterfall",
+        "invoices"
+      ],
+      "vibePrompt": "Inspect a revenue schedule by booking cohort and recognition month and drill into the source invoice and remaining deferred balance."
+    },
+    {
+      "id": 587,
+      "slug": "case-stripe-tiered-price-preview",
+      "name": "Stripe Tiered Price Preview",
+      "description": "同一用量可按分段累进或全量阶梯定价，逐档列出计费用量与金额。",
+      "category": "big-tech-authentic",
+      "interactionHint": "保留 18 单位，从 Graduated 切换为 Volume，比较 $49.20 和 $43.20。",
+      "brands": [
+        "stripe"
+      ],
+      "tags": [
+        "billing",
+        "tiered-pricing",
+        "simulation"
+      ],
+      "vibePrompt": "Compare graduated and volume pricing across tier boundaries with a usage slider, billed units and per-tier subtotals."
+    },
+    {
+      "id": 588,
+      "slug": "case-stripe-billing-meter-preview",
+      "name": "Stripe Billing Meter Preview",
+      "description": "在草稿中调整示例事件值，即时预览求和、计数与末值三种聚合方式。",
+      "category": "big-tech-authentic",
+      "interactionHint": "将第三个事件改为 200，再比较 Sum、Count 和 Last。",
+      "brands": [
+        "stripe"
+      ],
+      "tags": [
+        "usage-based",
+        "meters",
+        "aggregation"
+      ],
+      "vibePrompt": "Edit sample meter events and preview Sum, Count and Last aggregation before configuring a usage-based price."
+    },
+    {
+      "id": 589,
+      "slug": "case-stripe-payment-partial-refund",
+      "name": "Stripe Partial Refund",
+      "description": "部分退款按时间保留金额与原因，可退余额随每次操作递减。",
+      "category": "big-tech-authentic",
+      "interactionHint": "先退 $24.00，再打开退款表单，核对剩余 $72.00。",
+      "brands": [
+        "stripe"
+      ],
+      "tags": [
+        "payments",
+        "refunds",
+        "balance"
+      ],
+      "vibePrompt": "Issue partial refunds against one successful payment, validate each amount against the remaining balance and retain the reason for each refund."
+    },
+    {
+      "id": 590,
+      "slug": "case-stripe-elements-appearance",
+      "name": "Stripe Elements Appearance Playground",
+      "description": "主题与输入框布局同时映射到支付预览和 Appearance API 配置。",
+      "category": "big-tech-authentic",
+      "interactionHint": "选择 night 主题并将 Inputs 改为 condensed，核对预览和配置。",
+      "brands": [
+        "stripe"
+      ],
+      "tags": [
+        "elements",
+        "appearance",
+        "payment-element"
+      ],
+      "vibePrompt": "Customize the theme and input grouping of a sample Payment Element with a synchronized appearance configuration."
     }
   ]
 }

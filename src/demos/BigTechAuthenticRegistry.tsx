@@ -19,6 +19,7 @@ const figmaBatch2 = demoPack(() => import('./authentic/FigmaBatch2'))
 const notion = demoPack(() => import('./authentic/Notion'))
 const notionBatch2 = demoPack(() => import('./authentic/NotionBatch2'))
 const stripe = demoPack(() => import('./authentic/Stripe'))
+const stripeBatch2 = demoPack(() => import('./authentic/StripeBatch2'))
 
 const microsoft = demoPack(() => import('./authentic/VSCode'))
 const alibaba = demoPack(() => import('./authentic/AntDesign'))
@@ -214,6 +215,16 @@ const demos = {
   'case-notion-multi-select-options': notionBatch2(m => m.NotionMultiSelect),
   'case-notion-donut-drilldown': notionBatch2(m => m.NotionDonutChart),
   'case-notion-page-backlinks': notionBatch2(m => m.NotionBacklinks),
+  'case-stripe-payment-link-preview': stripeBatch2(m => m.PaymentLinkPreview),
+  'case-stripe-radar-review-queue': stripeBatch2(m => m.RadarReviews),
+  'case-stripe-issuing-card-controls': stripeBatch2(m => m.IssuingCardControls),
+  'case-stripe-terminal-simulated-reader': stripeBatch2(m => m.TerminalReader),
+  'case-stripe-billing-test-clock': stripeBatch2(m => m.BillingTestClock),
+  'case-stripe-revenue-waterfall': stripeBatch2(m => m.RevenueWaterfall),
+  'case-stripe-tiered-price-preview': stripeBatch2(m => m.TieredPrice),
+  'case-stripe-billing-meter-preview': stripeBatch2(m => m.MeterPreview),
+  'case-stripe-payment-partial-refund': stripeBatch2(m => m.PartialRefund),
+  'case-stripe-elements-appearance': stripeBatch2(m => m.ElementsAppearance),
 } satisfies Record<CaseSlug, DemoEntry>
 
 export const BIGTECH_AUTHENTIC_DEMO_MAP: Record<string, DemoEntry> = demos
