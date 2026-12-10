@@ -176,7 +176,16 @@
       "case-google-m3-time-dial",
       "case-google-drive-storage",
       "case-google-photos-album",
-      "case-google-chrome-tab-group"
+      "case-google-chrome-tab-group",
+      "case-openai-canvas-versions",
+      "case-openai-saved-memories",
+      "case-openai-gpt-builder-preview",
+      "case-openai-voice-separate-mode",
+      "case-openai-sora-storyboard",
+      "case-openai-branch-conversation",
+      "case-openai-project-chat-move",
+      "case-openai-structured-output-schema",
+      "case-openai-data-analysis-chart"
     ]
   },
   {
@@ -348,7 +357,8 @@
       "case-stripe-event-deliveries",
       "case-apple-photos-filters",
       "case-apple-clock-stopwatch",
-      "case-google-studio-realtime"
+      "case-google-studio-realtime",
+      "case-openai-batch-job-monitor"
     ]
   },
   {

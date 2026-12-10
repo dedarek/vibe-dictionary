@@ -6,6 +6,7 @@ const appleBatch2 = demoPack(() => import('./authentic/AppleBatch2'))
 const google = demoPack(() => import('./authentic/Google'))
 const googleBatch2 = demoPack(() => import('./authentic/GoogleBatch2'))
 const openai = demoPack(() => import('./authentic/OpenAI'))
+const openaiBatch2 = demoPack(() => import('./authentic/OpenAIBatch2'))
 const aws = demoPack(() => import('./authentic/AWS'))
 const tencent = demoPack(() => import('./authentic/Tencent'))
 const linear = demoPack(() => import('./authentic/LinearVercel'))
@@ -148,6 +149,16 @@ const demos = {
   'case-google-photos-album': googleBatch2(m => m.GooglePhotosAlbum),
   'case-google-chrome-tab-group': googleBatch2(m => m.GoogleChromeTabGroup),
   'case-google-studio-realtime': googleBatch2(m => m.GoogleStudioRealtime),
+  'case-openai-canvas-versions': openaiBatch2(m => m.OpenAICanvas),
+  'case-openai-saved-memories': openaiBatch2(m => m.OpenAIMemory),
+  'case-openai-gpt-builder-preview': openaiBatch2(m => m.OpenAIGptBuilder),
+  'case-openai-voice-separate-mode': openaiBatch2(m => m.OpenAIVoice),
+  'case-openai-sora-storyboard': openaiBatch2(m => m.OpenAISoraStoryboard),
+  'case-openai-branch-conversation': openaiBatch2(m => m.OpenAIBranchChat),
+  'case-openai-project-chat-move': openaiBatch2(m => m.OpenAIProjectChats),
+  'case-openai-batch-job-monitor': openaiBatch2(m => m.OpenAIBatches),
+  'case-openai-structured-output-schema': openaiBatch2(m => m.OpenAIStructuredOutput),
+  'case-openai-data-analysis-chart': openaiBatch2(m => m.OpenAIDataAnalysis),
 } satisfies Record<CaseSlug, DemoEntry>
 
 export const BIGTECH_AUTHENTIC_DEMO_MAP: Record<string, DemoEntry> = demos

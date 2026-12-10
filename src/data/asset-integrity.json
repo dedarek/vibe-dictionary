@@ -465,5 +465,15 @@
   "public/snippets/case-google-drive-storage.json": "1005425727531458277f743d5c4e5cc8c0f63c4e9f3443216df5d24825054ae3",
   "public/snippets/case-google-photos-album.json": "f24c53a32b7cdc2c5f41ba3f1b5fffa04631ed0ae04ead32469d44dfaf1390b8",
   "public/snippets/case-google-chrome-tab-group.json": "765a59c3e2780806a4784aba5cdd9890d6b786eadd1f2a54d4451ae2feaac0aa",
-  "public/snippets/case-google-studio-realtime.json": "4761afc336a0834e4109a845e1f977e30b6bd94b0a033f68d49c295bec102fc5"
+  "public/snippets/case-google-studio-realtime.json": "4761afc336a0834e4109a845e1f977e30b6bd94b0a033f68d49c295bec102fc5",
+  "public/snippets/case-openai-canvas-versions.json": "234f605b5ab21dd77821057104022552eb15908194f2053007bbdb3fe1631443",
+  "public/snippets/case-openai-saved-memories.json": "15c176cd0e841b0510cfd7cb0bb205d0cad092d35d9c611f4fa60a073b28e7c1",
+  "public/snippets/case-openai-gpt-builder-preview.json": "e55838c8943675227787d33cff95decad94f44ffb16d8992a09c6f2f75b3c780",
+  "public/snippets/case-openai-voice-separate-mode.json": "2877903be9b20698c6f46ac0686055801dfa43603bb63da9f119d2f770eada40",
+  "public/snippets/case-openai-sora-storyboard.json": "a4cc8d3dfea9407a874e617ac26153fb168c1320a2257869162556260ef06bbf",
+  "public/snippets/case-openai-branch-conversation.json": "18067a827e97619704c773d039b268923bf561512eac672ac83f3a59ab251429",
+  "public/snippets/case-openai-project-chat-move.json": "19103402af52632e8cf3cc229bb02264a77a54a55056271c7d45b1ceccf8a666",
+  "public/snippets/case-openai-batch-job-monitor.json": "56290d8e7ff434b27ace5c5bc65552611d18329f6e69847b4714a1bb355e9e1a",
+  "public/snippets/case-openai-structured-output-schema.json": "b080d1d762d08adac0ec4303e3b6fceaa70f4c05a2581f8081adfbdcb0cbf724",
+  "public/snippets/case-openai-data-analysis-chart.json": "a10bd44967809b1bcd705003e5fa7b8c1d5c78e34236a60eafa11f36fefa7a80"
 }

@@ -8284,6 +8284,176 @@
         "analytics"
       ],
       "vibePrompt": "Build a Studio realtime report from local sample counts. Switch between 48 hourly and 60 minute bins and filter by video, deriving the chart, totals and rankings from the same series."
+    },
+    {
+      "id": 521,
+      "slug": "case-openai-canvas-versions",
+      "name": "ChatGPT Canvas Version History",
+      "description": "对话与文稿并排显示，用版本箭头回看段落，比较或恢复修改。",
+      "category": "big-tech-authentic",
+      "interactionHint": "点 Show changes 比较两稿，回到上一版并恢复，再编辑开头。",
+      "brands": [
+        "openai"
+      ],
+      "tags": [
+        "canvas",
+        "revision",
+        "writing"
+      ],
+      "vibePrompt": "Pair a writing canvas with its chat. Navigate saved versions, compare paragraphs, edit the latest draft and restore a snapshot as a new version."
+    },
+    {
+      "id": 522,
+      "slug": "case-openai-saved-memories",
+      "name": "ChatGPT Saved Memories",
+      "description": "在个性化设置中搜索已保存的记忆，按具体条目确认删除。",
+      "category": "big-tech-authentic",
+      "interactionHint": "搜索 tile，取消一次删除，再确认删除并清空搜索。",
+      "brands": [
+        "openai"
+      ],
+      "tags": [
+        "memory",
+        "personalization",
+        "search"
+      ],
+      "vibePrompt": "Recreate the saved memories manager with live filtering, an item-specific confirmation and distinct empty search and empty library states."
+    },
+    {
+      "id": 523,
+      "slug": "case-openai-gpt-builder-preview",
+      "name": "Custom GPT Builder Preview",
+      "description": "编辑器将名称、描述和开场问题同步到右侧 GPT 预览。",
+      "category": "big-tech-authentic",
+      "interactionHint": "修改名称与开场问题，在预览中点问题，再开启新的预览对话。",
+      "brands": [
+        "openai"
+      ],
+      "tags": [
+        "gpt-builder",
+        "configure",
+        "preview"
+      ],
+      "vibePrompt": "Pair the classic GPT configuration form with a live preview. Reflect name, description and starter edits, then open the starter in a separate preview conversation."
+    },
+    {
+      "id": 524,
+      "slug": "case-openai-voice-separate-mode",
+      "name": "ChatGPT Voice Separate Mode",
+      "description": "蓝色流动光球搭配静音和字幕控件，结束示例会话后回看文字记录。",
+      "category": "big-tech-authentic",
+      "interactionHint": "开启字幕、切换静音，再结束语音对话并查看记录。",
+      "brands": [
+        "openai"
+      ],
+      "tags": [
+        "voice",
+        "captions",
+        "orb"
+      ],
+      "vibePrompt": "Recreate the separate-mode voice orb around a local sample conversation. Pause the orb on mute, show response captions and reveal the transcript on exit."
+    },
+    {
+      "id": 525,
+      "slug": "case-openai-sora-storyboard",
+      "name": "Sora Storyboard Timeline",
+      "description": "分镜卡片按时长铺开，拖动时间轴可预览对应镜头。",
+      "category": "big-tech-authentic",
+      "interactionHint": "选第二个镜头，修改起点与描述，再拖动时间轴核对切换位置。",
+      "brands": [
+        "openai"
+      ],
+      "tags": [
+        "sora",
+        "storyboard",
+        "timeline"
+      ],
+      "vibePrompt": "Build the classic Sora storyboard with timestamped scene cards and local reference stills. Scrub a ten-second sequence, edit prompts and retime cards without crossing their neighbors."
+    },
+    {
+      "id": 526,
+      "slug": "case-openai-branch-conversation",
+      "name": "ChatGPT Conversation Branch",
+      "description": "从指定回复分出新对话，原对话保留该回复之后的消息。",
+      "category": "big-tech-authentic",
+      "interactionHint": "打开第一条回复的更多菜单，创建分支、发送追问，再返回原对话。",
+      "brands": [
+        "openai"
+      ],
+      "tags": [
+        "chatgpt",
+        "branching",
+        "conversation"
+      ],
+      "vibePrompt": "Branch from a selected assistant reply into an independent conversation. Copy only the prefix through that reply and keep later follow-ups scoped to their thread."
+    },
+    {
+      "id": 527,
+      "slug": "case-openai-project-chat-move",
+      "name": "ChatGPT Project Chat Organizer",
+      "description": "从侧栏浏览项目，将已有对话移入项目或移回聊天记录。",
+      "category": "big-tech-authentic",
+      "interactionHint": "将 Tile patterns 移到 Field guide，核对两处的列表，再移出项目。",
+      "brands": [
+        "openai"
+      ],
+      "tags": [
+        "projects",
+        "sidebar",
+        "move"
+      ],
+      "vibePrompt": "Render a ChatGPT project sidebar and chat list. Move the selected chat between projects and history, updating both membership and counts."
+    },
+    {
+      "id": 528,
+      "slug": "case-openai-batch-job-monitor",
+      "name": "OpenAI Platform Batch Jobs",
+      "description": "任务列表按状态筛选，展开后可核对完成、失败和剩余请求数。",
+      "category": "big-tech-authentic",
+      "interactionHint": "筛选 Cancelled 并展开任务，再对比 Completed 的请求分布。",
+      "brands": [
+        "openai"
+      ],
+      "tags": [
+        "batch-api",
+        "jobs",
+        "request-counts"
+      ],
+      "vibePrompt": "Build a Platform batch job list from local job snapshots. Filter by lifecycle status and expand request counts with a proportional completion and failure meter."
+    },
+    {
+      "id": 529,
+      "slug": "case-openai-structured-output-schema",
+      "name": "OpenAI Structured Outputs Schema",
+      "description": "设置必填属性及类型，用 JSON 样本检查严格结构化输出。",
+      "category": "big-tech-authentic",
+      "interactionHint": "把类型改成 string，修正样本，然后打开 Schema JSON 核对约束。",
+      "brands": [
+        "openai"
+      ],
+      "tags": [
+        "structured-outputs",
+        "json-schema",
+        "validation"
+      ],
+      "vibePrompt": "Configure a required property in a strict Responses API text format. Validate a sample object locally and inspect the matching JSON schema including additionalProperties."
+    },
+    {
+      "id": 530,
+      "slug": "case-openai-data-analysis-chart",
+      "name": "ChatGPT Data Analysis Chart",
+      "description": "图表和数据表共享一份月度销量数据，在两种视图间保留所选月份。",
+      "category": "big-tech-authentic",
+      "interactionHint": "点选三月的柱子，切到表格选六月，再返回图表核对销量。",
+      "brands": [
+        "openai"
+      ],
+      "tags": [
+        "data-analysis",
+        "chart",
+        "table"
+      ],
+      "vibePrompt": "Recreate a ChatGPT analysis result with an accessible interactive column chart and a table view. Keep the selected observation and numeric readout synchronized."
     }
   ]
 }
