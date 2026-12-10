@@ -30,6 +30,8 @@ type FilterKey =
   | 'brand:stripe'
   | 'brand:microsoft'
   | 'brand:alibaba'
+  | 'brand:shopify'
+  | 'brand:airbnb'
   | 'brand:bytedance'
   | 'brand:anthropic'
   | 'brand:github'
@@ -56,6 +58,8 @@ const BRAND_SECTIONS: Array<{ key: FilterKey; brand: string; label: string; subt
   { key: 'brand:openai', brand: 'openai', label: 'OpenAI · AI 原生', subtitle: 'ChatGPT · Agents & Composers' },
   { key: 'brand:anthropic', brand: 'anthropic', label: 'Anthropic · Claude', subtitle: 'Chat, Artifacts & Claude Code' },
   { key: 'brand:aws', brand: 'aws', label: 'AWS · 云控制台', subtitle: 'Cloudscape · Tables & Reliability' },
+  { key: 'brand:shopify', brand: 'shopify', label: 'Shopify · Polaris', subtitle: 'Admin, Checkout & POS' },
+  { key: 'brand:airbnb', brand: 'airbnb', label: 'Airbnb · 爱彼迎', subtitle: 'Homes, Trips & Hosting' },
   { key: 'brand:bytedance', brand: 'bytedance', label: '字节跳动 · 飞书', subtitle: 'Feishu · Base, Docs & Meetings' },
   { key: 'brand:tencent', brand: 'tencent', label: '腾讯 · TDesign / 微信', subtitle: 'TDesign · Mobile & Enterprise' },
   { key: 'brand:linear', brand: 'linear', label: 'Linear / Vercel · 极简开发', subtitle: 'Linear / Vercel · Command & Speed' },

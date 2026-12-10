@@ -4,3 +4,6 @@ export const abstractArtwork = `${import.meta.env.BASE_URL}images/abstract-art.j
 export const alpineNight = `${import.meta.env.BASE_URL}images/alpine-night.svg`
 export const neonStreet = `${import.meta.env.BASE_URL}images/neon-street.svg`
 export const concreteFacade = `${import.meta.env.BASE_URL}images/concrete-facade.svg`
+export const portoFacade = `${import.meta.env.BASE_URL}images/porto-facade.webp`
+export const portoDining = `${import.meta.env.BASE_URL}images/porto-dining.webp`
+export const portoRiver = `${import.meta.env.BASE_URL}images/porto-river.webp`

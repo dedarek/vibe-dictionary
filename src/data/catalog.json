@@ -7604,6 +7604,346 @@
         "vote-shares"
       ],
       "vibePrompt": "Present an anonymous single-choice group chat ballot. Lock the submitted vote and calculate result bars from the updated counts."
+    },
+    {
+      "id": 481,
+      "slug": "case-airbnb-split-search",
+      "name": "Airbnb Split Search Pill",
+      "description": "目的地、周末和人数共同筛选波尔图房源。",
+      "category": "big-tech-authentic",
+      "interactionHint": "选择街区、日期和人数，点击搜索查看符合条件的房源。",
+      "brands": [
+        "airbnb"
+      ],
+      "tags": [
+        "search",
+        "destinations",
+        "occupancy"
+      ],
+      "vibePrompt": "Build a pill with Where, When and Who segments. Filter the same local inventory by district, availability and capacity when Search is pressed."
+    },
+    {
+      "id": 482,
+      "slug": "case-airbnb-guest-picker",
+      "name": "Airbnb Guest Stepper",
+      "description": "成人和儿童共用人数上限，婴儿和宠物分别计数。",
+      "category": "big-tech-authentic",
+      "interactionHint": "调整四类人数后保存，或收起面板放弃更改。",
+      "brands": [
+        "airbnb"
+      ],
+      "tags": [
+        "guests",
+        "stepper",
+        "popover"
+      ],
+      "vibePrompt": "Stage occupancy changes independently for adults, children, infants and pets. Enforce a shared guest limit and reflect saved counts in the compact selector."
+    },
+    {
+      "id": 483,
+      "slug": "case-airbnb-flexible-dates",
+      "name": "Airbnb Flexible Dates",
+      "description": "灵活日期将周末、整周或整月的停留时长与多个出行月份组合。",
+      "category": "big-tech-authentic",
+      "interactionHint": "选择停留时长和月份，应用后重新编辑或清除。",
+      "brands": [
+        "airbnb"
+      ],
+      "tags": [
+        "flexible-dates",
+        "duration",
+        "multi-select"
+      ],
+      "vibePrompt": "Combine one flexible trip duration with any set of months. Apply the selection to a chronological summary and reopen the picker to revise it."
+    },
+    {
+      "id": 484,
+      "slug": "case-airbnb-category-rail",
+      "name": "Airbnb Classic Categories Rail",
+      "description": "经典分类栏以线描图标区分建筑、地理环境和旅行主题。",
+      "category": "big-tech-authentic",
+      "interactionHint": "横向浏览并切换分类，核对房源封面、名称和地点。",
+      "brands": [
+        "airbnb"
+      ],
+      "tags": [
+        "categories",
+        "scroll",
+        "discovery"
+      ],
+      "vibePrompt": "Build the classic horizontal Airbnb category rail with line icons and a dark active underline. Switch the featured home, location and cover with each category."
+    },
+    {
+      "id": 485,
+      "slug": "case-airbnb-listing-card",
+      "name": "Airbnb Guest Favorite Listing Card",
+      "description": "房客推荐房源卡叠放收藏按钮、照片指示点和评分。",
+      "category": "big-tech-authentic",
+      "interactionHint": "翻看街景、餐厅和阳台照片，点爱心收藏，再次点击取消。",
+      "brands": [
+        "airbnb"
+      ],
+      "tags": [
+        "guest-favorite",
+        "wishlist",
+        "carousel"
+      ],
+      "vibePrompt": "Layer a Guest favorite badge and a reversible wishlist heart over three local property photographs. Keep photo navigation and save state independent."
+    },
+    {
+      "id": 486,
+      "slug": "case-airbnb-map-prices",
+      "name": "Airbnb Map Price Pins",
+      "description": "河畔地图上的价格标记与房源摘要共用两晚总价。",
+      "category": "big-tech-authentic",
+      "interactionHint": "切换地图价格标记，对照房源位置、封面、评分和总价。",
+      "brands": [
+        "airbnb"
+      ],
+      "tags": [
+        "map",
+        "price-pins",
+        "listing"
+      ],
+      "vibePrompt": "Plot three price pills along a schematic Douro river map. Select a pin to invert its color and show the matching property and two-night total."
+    },
+    {
+      "id": 487,
+      "slug": "case-airbnb-price-breakdown",
+      "name": "Airbnb Checkout Price Breakdown",
+      "description": "结算明细将房费、单次清洁费和税费汇入住宿总价。",
+      "category": "big-tech-authentic",
+      "interactionHint": "增减住宿天数，打开价格明细核对各项费用。",
+      "brands": [
+        "airbnb"
+      ],
+      "tags": [
+        "checkout",
+        "price-breakdown",
+        "dialog"
+      ],
+      "vibePrompt": "Calculate a checkout total from nightly charges, a flat cleaning fee and per-night taxes. Open an accessible modal with the itemized sum for the selected stay."
+    },
+    {
+      "id": 488,
+      "slug": "case-airbnb-review-ratings",
+      "name": "Airbnb Review Rating Distribution",
+      "description": "星级分布汇总全部评价，评价正文可以搜索并按日期或评分排序。",
+      "category": "big-tech-authentic",
+      "interactionHint": "选择最低评分优先，再搜索 balcony 查看对应点评。",
+      "brands": [
+        "airbnb"
+      ],
+      "tags": [
+        "reviews",
+        "distribution",
+        "sorting"
+      ],
+      "vibePrompt": "Derive the five-star distribution and overall score from the review collection. Sort the matching reviews by recency or rating without changing the distribution."
+    },
+    {
+      "id": 489,
+      "slug": "case-airbnb-host-passport",
+      "name": "Airbnb Rooms Host Passport",
+      "description": "房东护照把肖像、认证标志和接待记录排在双栏卡片内。",
+      "category": "big-tech-authentic",
+      "interactionHint": "打开房东介绍，查看所在地、语言和职业，再关闭。",
+      "brands": [
+        "airbnb"
+      ],
+      "tags": [
+        "rooms",
+        "host-passport",
+        "profile"
+      ],
+      "vibePrompt": "Recreate the Rooms Host Passport with a verified portrait and a column of hosting statistics. Open the personal profile sheet for the host’s languages and story."
+    },
+    {
+      "id": 490,
+      "slug": "case-airbnb-host-calendar",
+      "name": "Airbnb Host Availability Calendar",
+      "description": "房东月历逐日显示价格、已订和屏蔽状态。",
+      "category": "big-tech-authentic",
+      "interactionHint": "选一天改价并保存，屏蔽或重新开放该晚，再切换日期核对。",
+      "brands": [
+        "airbnb"
+      ],
+      "tags": [
+        "hosting",
+        "calendar",
+        "availability"
+      ],
+      "vibePrompt": "Edit nightly prices and availability from a monthly host calendar. Keep booked nights locked and persist each saved override when switching days."
+    },
+    {
+      "id": 491,
+      "slug": "case-shopify-order-index",
+      "name": "Polaris Order IndexTable",
+      "description": "订单视图按编号或客户筛选，可批量归档并恢复订单。",
+      "category": "big-tech-authentic",
+      "interactionHint": "搜索客户或编号，勾选订单归档，再到 Archived 恢复。",
+      "brands": [
+        "shopify"
+      ],
+      "tags": [
+        "index-table",
+        "bulk-actions",
+        "orders"
+      ],
+      "vibePrompt": "Filter an order index by customer or order number. Select visible rows, move them between open and archived views, and retain their fulfillment status."
+    },
+    {
+      "id": 492,
+      "slug": "case-shopify-partial-fulfillment",
+      "name": "Shopify Partial Fulfillment",
+      "description": "按商品分批发货，订单卡保留每个包裹的商品快照与待发数量。",
+      "category": "big-tech-authentic",
+      "interactionHint": "减少一件表带后发货，再单独发出余下的一件。",
+      "brands": [
+        "shopify"
+      ],
+      "tags": [
+        "fulfillment",
+        "line-items",
+        "shipment"
+      ],
+      "vibePrompt": "Stage quantities per line item and create numbered shipments. Deduct each batch from the remaining units and update the order fulfillment badge."
+    },
+    {
+      "id": 493,
+      "slug": "case-shopify-order-discount",
+      "name": "Shopify Amount Off Order",
+      "description": "订单折扣编辑器同步显示折扣摘要，支持百分比及固定金额。",
+      "category": "big-tech-authentic",
+      "interactionHint": "输入折扣码，切换金额类型并保存，查看生效状态。",
+      "brands": [
+        "shopify"
+      ],
+      "tags": [
+        "discount-code",
+        "percentage",
+        "merchant-admin"
+      ],
+      "vibePrompt": "Configure a named order discount using a fixed amount or percentage. Preview its terms, validate the value, and save it as an active discount."
+    },
+    {
+      "id": 494,
+      "slug": "case-shopify-checkout-summary",
+      "name": "Shopify Checkout Order Summary",
+      "description": "结算摘要列出商品、运费与订单优惠，金额随优惠码更新。",
+      "category": "big-tech-authentic",
+      "interactionHint": "应用 FIELD15 核对商品小计的 15% 折扣，再移除优惠码。",
+      "brands": [
+        "shopify"
+      ],
+      "tags": [
+        "checkout",
+        "order-summary",
+        "discount-allocation"
+      ],
+      "vibePrompt": "Collapse the checkout line items, apply or remove FIELD15, and calculate the total after a merchandise-only discount plus shipping."
+    },
+    {
+      "id": 495,
+      "slug": "case-shopify-inventory-matrix",
+      "name": "Shopify Inventory by Location",
+      "description": "地点库存矩阵区分可售、已占用和在手总量，支持暂存多处调整。",
+      "category": "big-tech-authentic",
+      "interactionHint": "点可售数量修改并应用，再保存或放弃待处理的调整。",
+      "brands": [
+        "shopify"
+      ],
+      "tags": [
+        "inventory",
+        "locations",
+        "stock-adjustment"
+      ],
+      "vibePrompt": "Edit available units per location, update on-hand counts using committed and unavailable stock, and stage multiple adjustments for a single save."
+    },
+    {
+      "id": 496,
+      "slug": "case-shopify-sales-trend",
+      "name": "Shopify Analytics Sales Comparison",
+      "description": "销售曲线用实线和虚线比较两周，选中日期可读取两期金额。",
+      "category": "big-tech-authentic",
+      "interactionHint": "切换日期范围，移动指针或点选星期查看当日对比。",
+      "brands": [
+        "shopify"
+      ],
+      "tags": [
+        "analytics",
+        "sales",
+        "time-series"
+      ],
+      "vibePrompt": "Chart seven daily sales totals against a dashed previous-week series. Recalculate the headline and percentage change by week and inspect each day."
+    },
+    {
+      "id": 497,
+      "slug": "case-shopify-collection-rules",
+      "name": "Shopify Smart Collection Conditions",
+      "description": "商品系列按产品类型和价格自动匹配，可切换全部或任一条件。",
+      "category": "big-tech-authentic",
+      "interactionHint": "选择 Watches 并切换条件组合，查看匹配商品和空状态。",
+      "brands": [
+        "shopify"
+      ],
+      "tags": [
+        "smart-collection",
+        "conditions",
+        "merchandising"
+      ],
+      "vibePrompt": "Combine product type and price conditions with all or any matching. Recompute the matching product list and handle an empty collection."
+    },
+    {
+      "id": 498,
+      "slug": "case-shopify-bulk-prices",
+      "name": "Shopify Variant Bulk Editor",
+      "description": "变体价格网格逐格标出修改，统一保存或撤回本轮编辑。",
+      "category": "big-tech-authentic",
+      "interactionHint": "改动两个颜色的价格，保存后再次编辑并点 Discard 比较。",
+      "brands": [
+        "shopify"
+      ],
+      "tags": [
+        "bulk-editor",
+        "variants",
+        "pricing"
+      ],
+      "vibePrompt": "Edit variant prices in a compact bulk editor. Track dirty cells, validate currency precision, and commit or discard the batch together."
+    },
+    {
+      "id": 499,
+      "slug": "case-shopify-search-listing",
+      "name": "Shopify Search Engine Listing",
+      "description": "搜索引擎预览随页面标题、描述与商品网址联动。",
+      "category": "big-tech-authentic",
+      "interactionHint": "打开 Edit website SEO，更改标题和 URL handle 后保存。",
+      "brands": [
+        "shopify"
+      ],
+      "tags": [
+        "seo",
+        "url-handle",
+        "search-preview"
+      ],
+      "vibePrompt": "Edit a product search listing with a live title, description and storefront breadcrumb. Cancel edits or save a valid URL handle."
+    },
+    {
+      "id": 500,
+      "slug": "case-shopify-pos-smart-grid",
+      "name": "Shopify POS Smart Grid",
+      "description": "收银台商品磁贴把变体加入当前购物车，可调整数量并核对小计。",
+      "category": "big-tech-authentic",
+      "interactionHint": "点商品磁贴，打开购物车调整数量，再返回收银台。",
+      "brands": [
+        "shopify"
+      ],
+      "tags": [
+        "point-of-sale",
+        "smart-grid",
+        "cart"
+      ],
+      "vibePrompt": "Add variants from POS smart grid tiles, review the current cart, and change line quantities with an immediately recalculated total."
     }
   ]
 }

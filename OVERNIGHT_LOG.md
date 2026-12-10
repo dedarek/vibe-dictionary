@@ -295,3 +295,9 @@ All 414 snippets, TypeScript, production build, verification suite and lazy-pack
 Iteration 101 — Added 10 interactive ByteDance / Feishu cases (IDs 471–480) in a new lazy-loaded brand section. Authentic cases increased from 70 to 80.
 All ten standalone snippets passed React DOM interaction checks. Ego Lite and Chromium could not launch in the sandbox, so desktop/mobile screenshots remain unverified.
 TypeScript, production build, all 424 snippets, the full verification suite and lazy-pack checks passed. Stats: 424 allowed, 0 favorites, 0 banned.
+Iteration 102 — Added 10 interactive Airbnb cases (IDs 481–490) in a lazy-loaded brand section. Airbnb reached 10/50 and the authentic catalog grew from 80 to 90.
+Ego Lite exercised all ten exported cases at 375px dark and checked 1024px light and 375px dark layouts. All images loaded locally, with no horizontal overflow.
+TypeScript, production build, all 434 snippets, full verification, lazy-pack and Pages media checks passed. Stats: 434 allowed, 0 favorites, 0 banned.
+Iteration 103 — Added 10 interactive Shopify cases (IDs 491–500) in a lazy-loaded Polaris section. Shopify reached 10/50 and the authentic catalog reached 100.
+Ego Lite exercised all ten exported workflows and checked 1024px light and 375px dark layouts, with local media and no horizontal overflow.
+TypeScript, production build, all 444 snippets and the full verification suite passed. Stats: 444 allowed, 0 favorites, 0 banned.

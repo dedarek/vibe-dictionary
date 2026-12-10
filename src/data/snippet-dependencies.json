@@ -139,7 +139,27 @@
       "case-bytedance-docs-comment-history",
       "case-bytedance-minutes-speaker-timeline",
       "case-bytedance-meetings-countdown",
-      "case-bytedance-chat-poll"
+      "case-bytedance-chat-poll",
+      "case-airbnb-split-search",
+      "case-airbnb-guest-picker",
+      "case-airbnb-flexible-dates",
+      "case-airbnb-category-rail",
+      "case-airbnb-listing-card",
+      "case-airbnb-map-prices",
+      "case-airbnb-price-breakdown",
+      "case-airbnb-review-ratings",
+      "case-airbnb-host-passport",
+      "case-airbnb-host-calendar",
+      "case-shopify-order-index",
+      "case-shopify-partial-fulfillment",
+      "case-shopify-order-discount",
+      "case-shopify-checkout-summary",
+      "case-shopify-inventory-matrix",
+      "case-shopify-sales-trend",
+      "case-shopify-collection-rules",
+      "case-shopify-bulk-prices",
+      "case-shopify-search-listing",
+      "case-shopify-pos-smart-grid"
     ]
   },
   {

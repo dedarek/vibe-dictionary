@@ -19,6 +19,10 @@ const github = demoPack(() => import('./authentic/GitHub'))
 const bytedance = demoPack(() => import('./authentic/ByteDance'))
 const anthropic = demoPack(() => import('./authentic/Anthropic'))
 
+const airbnb = demoPack(() => import('./authentic/Airbnb'))
+
+const shopify = demoPack(() => import('./authentic/Shopify'))
+
 type CaseSlug = (typeof BIGTECH_AUTHENTIC_EFFECTS)[number]['slug']
 
 const demos = {
@@ -102,6 +106,26 @@ const demos = {
   'case-bytedance-minutes-speaker-timeline': bytedance(m => m.LarkMinutes),
   'case-bytedance-meetings-countdown': bytedance(m => m.LarkCountdown),
   'case-bytedance-chat-poll': bytedance(m => m.LarkChatPoll),
+  'case-airbnb-split-search': airbnb(m => m.AirbnbSplitSearch),
+  'case-airbnb-guest-picker': airbnb(m => m.AirbnbGuestPicker),
+  'case-airbnb-flexible-dates': airbnb(m => m.AirbnbFlexibleDates),
+  'case-airbnb-category-rail': airbnb(m => m.AirbnbCategoryRail),
+  'case-airbnb-listing-card': airbnb(m => m.AirbnbListingCard),
+  'case-airbnb-map-prices': airbnb(m => m.AirbnbMapPrices),
+  'case-airbnb-price-breakdown': airbnb(m => m.AirbnbPriceBreakdown),
+  'case-airbnb-review-ratings': airbnb(m => m.AirbnbReviewRatings),
+  'case-airbnb-host-passport': airbnb(m => m.AirbnbHostPassport),
+  'case-airbnb-host-calendar': airbnb(m => m.AirbnbHostCalendar),
+  'case-shopify-order-index': shopify(m => m.ShopifyOrderIndex),
+  'case-shopify-partial-fulfillment': shopify(m => m.ShopifyFulfillment),
+  'case-shopify-order-discount': shopify(m => m.ShopifyOrderDiscount),
+  'case-shopify-checkout-summary': shopify(m => m.ShopifyCheckoutSummary),
+  'case-shopify-inventory-matrix': shopify(m => m.ShopifyInventoryMatrix),
+  'case-shopify-sales-trend': shopify(m => m.ShopifySalesTrend),
+  'case-shopify-collection-rules': shopify(m => m.ShopifyCollectionRules),
+  'case-shopify-bulk-prices': shopify(m => m.ShopifyBulkPrices),
+  'case-shopify-search-listing': shopify(m => m.ShopifySearchListing),
+  'case-shopify-pos-smart-grid': shopify(m => m.ShopifyPosGrid),
 } satisfies Record<CaseSlug, DemoEntry>
 
 export const BIGTECH_AUTHENTIC_DEMO_MAP: Record<string, DemoEntry> = demos
