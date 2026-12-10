@@ -349,3 +349,6 @@ TypeScript, production build, 594 snippets, lazy-pack checks and full verificati
 Iteration 119 — Added 10 lazy-loaded Shopify Polaris cases (IDs 651–660). Shopify reached 20/50 and the authentic catalog reached 260.
 Ego Lite failed to start for local QA. WebKit exercised all ten exported workflows at 1024px light and 375px dark with zero script errors, external requests or horizontal overflow.
 TypeScript, production build, all 604 snippets, lazy-pack checks and full verification passed after resizing the watch media. Stats: 604 allowed, 0 favorites, 0 banned.
+Iteration 120 — Added 10 lazy-loaded Apple cases (IDs 661–670). Apple reached 25/50 and the authentic catalog reached 270.
+Ego Lite failed to start. WebKit exercised all ten exported workflows at 1024px light and 375px dark with zero script errors, external requests or horizontal overflow.
+TypeScript, production build, 614 snippets and lazy-pack checks passed. Full verification passed on retry after an offline npm install timeout. Stats: 614 allowed, 0 favorites, 0 banned.

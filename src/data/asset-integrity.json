@@ -605,5 +605,15 @@
   "public/snippets/case-shopify-customer-segment.json": "c9c9d846a623d5d376cb2c0a7c9b598b59f1a8026f8e59fa70938827188df7b1",
   "public/snippets/case-shopify-store-menu.json": "f724cf9d08f8719ba04f4b98c8115c16618382f0ed2f711f3f8f059c22f7d549",
   "public/snippets/case-shopify-shipping-threshold.json": "d7d1d0f13a3bf91dd9bd28ab4384b5b80ee010081a469050b73818273158ff83",
-  "public/snippets/case-shopify-product-boost.json": "62caa91ef11fb2acab989f2395332de2e3c488a4e341d2df642e4fe70d92e8e8"
+  "public/snippets/case-shopify-product-boost.json": "62caa91ef11fb2acab989f2395332de2e3c488a4e341d2df642e4fe70d92e8e8",
+  "public/snippets/case-apple-compass-bearing.json": "b40bd2702b4874355f2f954022d4051d3bbe25db726601051c47362f12348726",
+  "public/snippets/case-apple-calculator-convert.json": "3344aafff241c19fa515367d0eb2ef4d3556dd397ab684c221cb4f1b7b4edbc4",
+  "public/snippets/case-apple-clock-alarm-repeat.json": "4301953710680762c28388c92a827a0726ae260116b5a2066cf388aff6ae9c6f",
+  "public/snippets/case-apple-calendar-month-list.json": "35bafabe354a4aea67acc068b3311c2704cbcc1fd4d3875fc96de5ed4892ca63",
+  "public/snippets/case-apple-preview-adjust-size.json": "6e139280a6d1702a22e8b7783bdd2be71d7102ae46a75f24fd7046c220dee414",
+  "public/snippets/case-apple-shortcuts-icon.json": "c8cdbc8852f5c8bc0b838919646ffa2528cdb4913a8bf5e6f16c03fc0a925122",
+  "public/snippets/case-apple-messages-tapback.json": "1c7a3684cfdf3f95d7dd9b729ef3d77d8a8cd678d91d819014f1439d25ceee6f",
+  "public/snippets/case-apple-voice-memos-trim.json": "cd45a77b620b3ba205de725513f8dc98b47a679b9233ee969407a83d9e6a2031",
+  "public/snippets/case-apple-music-playing-next.json": "941ab2266186db931fbc539a6b1225027e641bc16f95e76692704ff236a1bb2b",
+  "public/snippets/case-apple-home-light-control.json": "00331a20a6ae1749bfc5e7f69cb48af890a2e15762fa3bb0431a7ebfc97fc2b6"
 }

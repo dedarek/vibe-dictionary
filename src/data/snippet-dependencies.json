@@ -301,7 +301,13 @@
       "case-shopify-customer-segment",
       "case-shopify-store-menu",
       "case-shopify-shipping-threshold",
-      "case-shopify-product-boost"
+      "case-shopify-product-boost",
+      "case-apple-calculator-convert",
+      "case-apple-clock-alarm-repeat",
+      "case-apple-shortcuts-icon",
+      "case-apple-voice-memos-trim",
+      "case-apple-music-playing-next",
+      "case-apple-home-light-control"
     ]
   },
   {
@@ -488,7 +494,11 @@
       "case-airbnb-host-guidebook",
       "case-airbnb-host-earnings",
       "case-airbnb-stay-discounts",
-      "case-airbnb-cohost-permissions"
+      "case-airbnb-cohost-permissions",
+      "case-apple-compass-bearing",
+      "case-apple-calendar-month-list",
+      "case-apple-preview-adjust-size",
+      "case-apple-messages-tapback"
     ]
   },
   {

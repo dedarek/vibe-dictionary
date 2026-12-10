@@ -10674,6 +10674,176 @@
         "ranking"
       ],
       "vibePrompt": "Assign a product boost to a search term and inspect the ranked results before and after saving or removing the boost."
+    },
+    {
+      "id": 661,
+      "slug": "case-apple-compass-bearing",
+      "name": "Compass Bearing Lock",
+      "description": "指南针锁定当前方位，用红色扇区标记偏航角度。",
+      "category": "big-tech-authentic",
+      "interactionHint": "轻点表盘锁定方位，再拖动航向滑杆越过正北。",
+      "brands": [
+        "apple"
+      ],
+      "tags": [
+        "compass",
+        "bearing",
+        "dial"
+      ],
+      "vibePrompt": "Rotate a compass dial, pin a bearing and show the shortest angular deviation across north."
+    },
+    {
+      "id": 662,
+      "slug": "case-apple-calculator-convert",
+      "name": "Calculator Length Conversion",
+      "description": "计算器双行显示长度数值与换算结果。",
+      "category": "big-tech-authentic",
+      "interactionHint": "用数字键输入距离，切换单位并交换上下两行。",
+      "brands": [
+        "apple"
+      ],
+      "tags": [
+        "calculator",
+        "units",
+        "keypad"
+      ],
+      "vibePrompt": "Enter a length on the Calculator keypad, select units on either readout and reverse the conversion."
+    },
+    {
+      "id": 663,
+      "slug": "case-apple-clock-alarm-repeat",
+      "name": "Clock Alarm Repeat Schedule",
+      "description": "闹钟编辑页将时间与重复日期一起保存。",
+      "category": "big-tech-authentic",
+      "interactionHint": "点时间编辑闹钟，在 Repeat 中选择日期，保存后切换闹钟开关。",
+      "brands": [
+        "apple"
+      ],
+      "tags": [
+        "clock",
+        "alarm",
+        "schedule"
+      ],
+      "vibePrompt": "Edit an alarm time and its repeat days, save or cancel the draft and toggle the alarm."
+    },
+    {
+      "id": 664,
+      "slug": "case-apple-calendar-month-list",
+      "name": "Calendar Month List",
+      "description": "月历用圆点标出活动日期，选中日期后列出当天安排。",
+      "category": "big-tech-authentic",
+      "interactionHint": "选择 6 月 10 日和其他日期，对照活动时间及空日程。",
+      "brands": [
+        "apple"
+      ],
+      "tags": [
+        "calendar",
+        "agenda",
+        "month"
+      ],
+      "vibePrompt": "Select a day in the Calendar month grid to inspect its color-coded events or empty agenda."
+    },
+    {
+      "id": 665,
+      "slug": "case-apple-preview-adjust-size",
+      "name": "Preview Adjust Size",
+      "description": "预览的图像尺寸面板可锁定宽高比，也可分别修改宽高。",
+      "category": "big-tech-authentic",
+      "interactionHint": "打开 Adjust Size，调整像素尺寸并确认，查看图片与尺寸读数。",
+      "brands": [
+        "apple"
+      ],
+      "tags": [
+        "preview",
+        "image-size",
+        "aspect-ratio"
+      ],
+      "vibePrompt": "Resize a local image in a macOS Preview dimensions sheet with proportional scaling and explicit apply or cancel."
+    },
+    {
+      "id": 666,
+      "slug": "case-apple-shortcuts-icon",
+      "name": "Shortcuts Color and Glyph",
+      "description": "快捷指令图块随所选底色和图标实时更新。",
+      "category": "big-tech-authentic",
+      "interactionHint": "点省略号，选一个颜色和图标，点 Done 保存。",
+      "brands": [
+        "apple"
+      ],
+      "tags": [
+        "shortcuts",
+        "glyph",
+        "palette"
+      ],
+      "vibePrompt": "Customize the color and glyph of a shortcut tile and save its appearance."
+    },
+    {
+      "id": 667,
+      "slug": "case-apple-messages-tapback",
+      "name": "Messages Tapbacks",
+      "description": "对话气泡各自记录一个回应，再选相同表情即可撤下。",
+      "category": "big-tech-authentic",
+      "interactionHint": "选中一条消息添加回应，点回应更换表情，或再次选择以移除。",
+      "brands": [
+        "apple"
+      ],
+      "tags": [
+        "messages",
+        "tapback",
+        "reaction"
+      ],
+      "vibePrompt": "Attach a Tapback to a specific message, replace it or select it again to remove it."
+    },
+    {
+      "id": 668,
+      "slug": "case-apple-voice-memos-trim",
+      "name": "Voice Memos Waveform Trim",
+      "description": "黄色双手柄在录音波形上圈定要保留的片段。",
+      "category": "big-tech-authentic",
+      "interactionHint": "拖动起止手柄，点 Trim 查看新时长，再用 Undo 恢复。",
+      "brands": [
+        "apple"
+      ],
+      "tags": [
+        "voice-memos",
+        "waveform",
+        "trim"
+      ],
+      "vibePrompt": "Drag the yellow trim handles to keep a section of a recording and undo the edit to restore the waveform."
+    },
+    {
+      "id": 669,
+      "slug": "case-apple-music-playing-next",
+      "name": "Apple Music Playing Next",
+      "description": "待播歌曲可拖动排序，点歌会切到该曲及其后续队列。",
+      "category": "big-tech-authentic",
+      "interactionHint": "拖动歌曲或用上下箭头排序，再选择一首歌查看剩余队列。",
+      "brands": [
+        "apple"
+      ],
+      "tags": [
+        "apple-music",
+        "queue",
+        "reorder"
+      ],
+      "vibePrompt": "Reorder upcoming songs by dragging or keyboard controls, then select a track and advance the queue."
+    },
+    {
+      "id": 670,
+      "slug": "case-apple-home-light-control",
+      "name": "Home Light Accessory Control",
+      "description": "家庭 App 的灯光面板联动纵向调光器、色温预设和电源状态。",
+      "category": "big-tech-authentic",
+      "interactionHint": "拖动亮度，选择灯色，再开关电源检查亮度恢复。",
+      "brands": [
+        "apple"
+      ],
+      "tags": [
+        "home",
+        "light",
+        "dimmer"
+      ],
+      "vibePrompt": "Dim a Home accessory with a vertical control, switch its light color and restore its previous brightness after turning it off."
     }
   ]
 }

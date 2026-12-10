@@ -2,6 +2,7 @@ import type { BIGTECH_AUTHENTIC_EFFECTS } from '../data/bigTechAuthenticPack'
 import { demoPack, type DemoEntry } from './demoPack'
 
 const apple = demoPack(() => import('./BigTechAuthenticCasesDemos'))
+const appleBatch3 = demoPack(() => import('./authentic/AppleBatch3'))
 const appleBatch2 = demoPack(() => import('./authentic/AppleBatch2'))
 const google = demoPack(() => import('./authentic/Google'))
 const googleBatch2 = demoPack(() => import('./authentic/GoogleBatch2'))
@@ -302,6 +303,16 @@ const demos = {
   'case-shopify-store-menu': shopifyBatch2(m => m.StoreMenu),
   'case-shopify-shipping-threshold': shopifyBatch2(m => m.ShippingThreshold),
   'case-shopify-product-boost': shopifyBatch2(m => m.ProductBoost),
+  'case-apple-compass-bearing': appleBatch3(m => m.CompassBearing),
+  'case-apple-calculator-convert': appleBatch3(m => m.CalculatorConvert),
+  'case-apple-clock-alarm-repeat': appleBatch3(m => m.AlarmRepeat),
+  'case-apple-calendar-month-list': appleBatch3(m => m.CalendarMonthList),
+  'case-apple-preview-adjust-size': appleBatch3(m => m.PreviewAdjustSize),
+  'case-apple-shortcuts-icon': appleBatch3(m => m.ShortcutIcon),
+  'case-apple-messages-tapback': appleBatch3(m => m.MessagesTapback),
+  'case-apple-voice-memos-trim': appleBatch3(m => m.VoiceMemoTrim),
+  'case-apple-music-playing-next': appleBatch3(m => m.MusicPlayingNext),
+  'case-apple-home-light-control': appleBatch3(m => m.HomeLamp),
 } satisfies Record<CaseSlug, DemoEntry>
 
 export const BIGTECH_AUTHENTIC_DEMO_MAP: Record<string, DemoEntry> = demos
