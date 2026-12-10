@@ -43,6 +43,7 @@ const github = demoPack(() => import('./authentic/GitHub'))
 const bytedanceBatch2 = demoPack(() => import('./authentic/ByteDanceBatch2'))
 const bytedance = demoPack(() => import('./authentic/ByteDance'))
 const anthropicBatch2 = demoPack(() => import('./authentic/AnthropicBatch2'))
+const anthropicBatch3 = demoPack(() => import('./authentic/AnthropicBatch3'))
 const anthropic = demoPack(() => import('./authentic/Anthropic'))
 
 const airbnbBatch2 = demoPack(() => import('./authentic/AirbnbBatch2'))
@@ -434,6 +435,16 @@ const demos = {
   'case-github-saved-replies': githubBatch3(m => m.SavedReplies),
   'case-github-multifile-gist': githubBatch3(m => m.GistComposer),
   'case-github-repository-traffic': githubBatch3(m => m.TrafficGraph),
+  'case-anthropic-design-layer-properties': anthropicBatch3(m => m.DesignProperties),
+  'case-anthropic-slides-presenter': anthropicBatch3(m => m.SlidePresenter),
+  'case-anthropic-docs-suggested-edits': anthropicBatch3(m => m.WritingSuggestions),
+  'case-anthropic-artifact-duplicate': anthropicBatch3(m => m.ArtifactDuplicate),
+  'case-anthropic-memory-topics': anthropicBatch3(m => m.MemoryTopics),
+  'case-anthropic-project-archive': anthropicBatch3(m => m.ProjectArchive),
+  'case-anthropic-cowork-schedule': anthropicBatch3(m => m.CoworkSchedule),
+  'case-anthropic-code-theme': anthropicBatch3(m => m.TerminalTheme),
+  'case-anthropic-code-side-question': anthropicBatch3(m => m.SideQuestion),
+  'case-anthropic-code-activity-stats': anthropicBatch3(m => m.ActivityStats),
 } satisfies Record<CaseSlug, DemoEntry>
 
 export const BIGTECH_AUTHENTIC_DEMO_MAP: Record<string, DemoEntry> = demos

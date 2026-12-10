@@ -415,7 +415,17 @@
       "case-github-milestone-priority",
       "case-github-saved-replies",
       "case-github-multifile-gist",
-      "case-github-repository-traffic"
+      "case-github-repository-traffic",
+      "case-anthropic-design-layer-properties",
+      "case-anthropic-slides-presenter",
+      "case-anthropic-docs-suggested-edits",
+      "case-anthropic-artifact-duplicate",
+      "case-anthropic-memory-topics",
+      "case-anthropic-project-archive",
+      "case-anthropic-cowork-schedule",
+      "case-anthropic-code-theme",
+      "case-anthropic-code-side-question",
+      "case-anthropic-code-activity-stats"
     ]
   },
   {

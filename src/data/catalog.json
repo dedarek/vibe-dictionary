@@ -12714,6 +12714,176 @@
         "time-series"
       ],
       "vibePrompt": "Inspect fourteen days of repository views or clones with a shared daily cursor and distinct total and unique series."
+    },
+    {
+      "id": 781,
+      "slug": "case-anthropic-design-layer-properties",
+      "name": "Claude Design Layer Properties",
+      "description": "在画布上点选标题或图注，属性面板会跟随所选文字图层。",
+      "category": "big-tech-authentic",
+      "interactionHint": "选中图注，修改文字和墨色，再切回标题。",
+      "brands": [
+        "anthropic"
+      ],
+      "tags": [
+        "design",
+        "canvas",
+        "properties"
+      ],
+      "vibePrompt": "Select either text layer on an exhibition card and change its wording and ink independently in the properties panel."
+    },
+    {
+      "id": 782,
+      "slug": "case-anthropic-slides-presenter",
+      "name": "Claude Slides Presentation",
+      "description": "从缩略图选择起始页，在演示视图里翻阅温室导览。",
+      "category": "big-tech-authentic",
+      "interactionHint": "选中第二页并开始演示，按方向键翻页，按 Esc 返回编辑视图。",
+      "brands": [
+        "anthropic"
+      ],
+      "tags": [
+        "slides",
+        "presentation",
+        "keyboard"
+      ],
+      "vibePrompt": "Choose a slide thumbnail, present the deck from that slide, navigate by keyboard and return focus to the presentation control."
+    },
+    {
+      "id": 783,
+      "slug": "case-anthropic-docs-suggested-edits",
+      "name": "Claude for Google Docs Suggested Edits",
+      "description": "逐条审阅 Claude 的文字建议，在文稿中核对已接受的改动。",
+      "category": "big-tech-authentic",
+      "interactionHint": "接受第一条建议，拒绝第二条，再撤销最后一次决定。",
+      "brands": [
+        "anthropic"
+      ],
+      "tags": [
+        "google-docs",
+        "suggestions",
+        "writing"
+      ],
+      "vibePrompt": "Review proposed replacements one at a time, accept or reject each edit and undo a decision while reading the resulting document."
+    },
+    {
+      "id": 784,
+      "slug": "case-anthropic-artifact-duplicate",
+      "name": "Claude Shared Artifact Duplication",
+      "description": "共享配色板可生成独立的私有副本，两份作品可来回查看。",
+      "category": "big-tech-authentic",
+      "interactionHint": "复制作品，编辑副本里的 Leaf 色块，再打开原作核对。",
+      "brands": [
+        "anthropic"
+      ],
+      "tags": [
+        "artifacts",
+        "duplicate",
+        "palette"
+      ],
+      "vibePrompt": "Duplicate a shared color palette, edit a named swatch in the private copy and revisit either version."
+    },
+    {
+      "id": 785,
+      "slug": "case-anthropic-memory-topics",
+      "name": "Claude Memory Topics",
+      "description": "从主题列表进入 Claude 记住的内容，可以逐项修订。",
+      "category": "big-tech-authentic",
+      "interactionHint": "打开写作偏好，保存修改，再从主题列表重新进入。",
+      "brands": [
+        "anthropic"
+      ],
+      "tags": [
+        "memory",
+        "topics",
+        "settings"
+      ],
+      "vibePrompt": "Open a memory topic, edit or cancel its text and retain saved changes when browsing other topics."
+    },
+    {
+      "id": 786,
+      "slug": "case-anthropic-project-archive",
+      "name": "Claude Project Archive",
+      "description": "项目列表分开展示活跃与归档项目，并保留每个项目的对话与知识文件数。",
+      "category": "big-tech-authentic",
+      "interactionHint": "从项目菜单归档 Winter glasshouse，在 Archived 中找到并还原。",
+      "brands": [
+        "anthropic"
+      ],
+      "tags": [
+        "projects",
+        "archive",
+        "restore"
+      ],
+      "vibePrompt": "Archive a project after confirmation and restore it from the archived list with its chats and knowledge intact."
+    },
+    {
+      "id": 787,
+      "slug": "case-anthropic-cowork-schedule",
+      "name": "Claude Cowork Scheduled Tasks",
+      "description": "排程面板显示任务的执行时间、频率和指令，可暂停或恢复。",
+      "category": "big-tech-authentic",
+      "interactionHint": "编辑任务的时间和指令，保存后暂停，再恢复。",
+      "brands": [
+        "anthropic"
+      ],
+      "tags": [
+        "cowork",
+        "schedule",
+        "recurrence"
+      ],
+      "vibePrompt": "Edit the recurring task name, prompt, frequency and local time, save the schedule and pause or resume automatic runs."
+    },
+    {
+      "id": 788,
+      "slug": "case-anthropic-code-theme",
+      "name": "Claude Code Terminal Theme Picker",
+      "description": "终端主题选择器用同一段代码差异预览不同配色。",
+      "category": "big-tech-authentic",
+      "interactionHint": "用方向键切换到色觉友好模式，对比增删行并应用。",
+      "brands": [
+        "anthropic"
+      ],
+      "tags": [
+        "claude-code",
+        "theme",
+        "diff"
+      ],
+      "vibePrompt": "Preview terminal palettes against a code diff with arrow keys and apply the selected theme."
+    },
+    {
+      "id": 789,
+      "slug": "case-anthropic-code-side-question",
+      "name": "Claude Code Side Questions",
+      "description": "从主会话已有的文件记录发起旁问，答案在独立浮层中显示。",
+      "category": "big-tech-authentic",
+      "interactionHint": "依次提出两个旁问，用方括号切换答案，再按 Esc 返回主会话。",
+      "brands": [
+        "anthropic"
+      ],
+      "tags": [
+        "claude-code",
+        "btw",
+        "conversation"
+      ],
+      "vibePrompt": "Ask contextual side questions about a file already read, revisit earlier answers and dismiss the overlay to return to the main turn."
+    },
+    {
+      "id": 790,
+      "slug": "case-anthropic-code-activity-stats",
+      "name": "Claude Code Activity Stats",
+      "description": "热力日历显示本地会话活跃度，汇总随时间范围与指标更新。",
+      "category": "big-tech-authentic",
+      "interactionHint": "切换近七天和全部时间，比较会话数、消息量与活跃天数。",
+      "brands": [
+        "anthropic"
+      ],
+      "tags": [
+        "claude-code",
+        "stats",
+        "activity"
+      ],
+      "vibePrompt": "Compare session and message activity over different time windows using a daily heatmap and totals from the same records."
     }
   ]
 }

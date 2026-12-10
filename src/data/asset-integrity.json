@@ -725,5 +725,15 @@
   "public/snippets/case-github-milestone-priority.json": "29e9e698cf590667bd9b3a7839e11959ce31d049a5263723c578e4572872391d",
   "public/snippets/case-github-saved-replies.json": "24961851a185d5c0696254d92f6d886bfe37bd5e815787ee26c4135f490c351a",
   "public/snippets/case-github-multifile-gist.json": "ee615695d25c4b545165f03d8df950a97e6da83149610ebf8a06aac3cfab9480",
-  "public/snippets/case-github-repository-traffic.json": "5f2213f81c2e4c14a02f7bcac811c3f78e5c37a6a6eb72724eb68a06c7552cd5"
+  "public/snippets/case-github-repository-traffic.json": "5f2213f81c2e4c14a02f7bcac811c3f78e5c37a6a6eb72724eb68a06c7552cd5",
+  "public/snippets/case-anthropic-design-layer-properties.json": "52cdf42b17b0a239f4be171b2414db4c2ce87a2d62f82d49801d178b8b8a905f",
+  "public/snippets/case-anthropic-slides-presenter.json": "17b3adfa740540e8e0b5b5ff24a5d3fdf4b9b65840bd11dc596d4b987c1a1205",
+  "public/snippets/case-anthropic-docs-suggested-edits.json": "9692e726a033a0d905df3e4aa96a18d222bda230081293b8c1ae2f920ccb14c4",
+  "public/snippets/case-anthropic-artifact-duplicate.json": "bc42904410eb308026678b664fd6a4e9a1d44fc6b396d486b627f38a28480a46",
+  "public/snippets/case-anthropic-memory-topics.json": "5e3754d7cb5c9ff1ab4e3ca32602ae7f661bd2e4a221c75b160eefb022d0454c",
+  "public/snippets/case-anthropic-project-archive.json": "a6fd5bc2eea3fad774e42596f0fdd8d1cfc75b1ea0c5f8ef388970f02f50efae",
+  "public/snippets/case-anthropic-cowork-schedule.json": "85b47523a2b6dabcb207ad239d2108128eec2dd3f5846871a2aa24454a6d9288",
+  "public/snippets/case-anthropic-code-theme.json": "9111279a123cefdd8f4fd88c0f68d8ab807a2e6b0c112228a8e09cf19d35c29b",
+  "public/snippets/case-anthropic-code-side-question.json": "b5c2cbf9f704506467cb5b61340106e3e464c7c9d659528e6718fc058115edcb",
+  "public/snippets/case-anthropic-code-activity-stats.json": "821902ad9322bae42417ec31dc7dcd412605463851fd918606d665b61af197d6"
 }
