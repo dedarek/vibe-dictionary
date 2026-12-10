@@ -785,5 +785,15 @@
   "public/snippets/case-google-gmail-conversation-labels.json": "a054d8084dea378657f9a18188a5c24d9ecd2391b3f82b8fb3d96d7482efe43e",
   "public/snippets/case-google-calendar-world-clock.json": "424f0332c5c0bb914b125024c875350ac8128986f15f06dd08954ab105476d72",
   "public/snippets/case-google-sheets-market-slicer.json": "ad2f227fd47c9181f5fe75a0b302345416d00b6111d814c8630e67a22d9fd5dd",
-  "public/snippets/case-google-photos-collage-editor.json": "0fd77bf21e0787620895985500da3b7c8f43106a0a4333837f454863818af7e4"
+  "public/snippets/case-google-photos-collage-editor.json": "0fd77bf21e0787620895985500da3b7c8f43106a0a4333837f454863818af7e4",
+  "public/snippets/case-openai-interactive-pythagorean-theorem.json": "4e8f86b842772eecf4e4d855ce659f6f035968efb37d01864d130a9ae567c7fe",
+  "public/snippets/case-openai-chat-appearance-accent.json": "5e7bab642548c59977e80a7e4ef8ba331a58ffce413c051b632ab81ef90cf9df",
+  "public/snippets/case-openai-archive-chat-history.json": "f7e622782644cfe8af5e54b5f9d56898f016909dae578d65e4c5bc78784321c0",
+  "public/snippets/case-openai-library-attachments.json": "a81c40291fa054c7585241ee7fbae3edddb015abef05af0adf18adf6f3535f37",
+  "public/snippets/case-openai-edited-message-versions.json": "e32dfc3f5e286ebaf1f4f543b0f0542789d2a065ffd542e33208ee926635ca85",
+  "public/snippets/case-openai-codex-inline-review-comments.json": "3380f305d9dc0101e25d99fd48f09c2e689da1e3437b33669e43240f22614fa6",
+  "public/snippets/case-openai-codex-worktree-handoff.json": "af24cbaccde345154576fe0865955304c0dacfd34e11706f74b4c57fdc9074cc",
+  "public/snippets/case-openai-project-key-permissions.json": "f2b01ccc5a5508af2529387f407336de06e9153b31131e88af2f406c4c453829",
+  "public/snippets/case-openai-gym-frozen-lake.json": "5dbae9cd2f94af60121314004cf379b6cfb0d4f40b872a6c8cac9779f5d9188b",
+  "public/snippets/case-openai-gym-cart-pole.json": "01c342531b1a6509045ec87bf135cce0edd1d05e71f79615ad9263eb959920d2"
 }

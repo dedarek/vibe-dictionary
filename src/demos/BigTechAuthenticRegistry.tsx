@@ -10,6 +10,7 @@ const googleBatch4 = demoPack(() => import('./authentic/GoogleBatch4'))
 const googleBatch3 = demoPack(() => import('./authentic/GoogleBatch3'))
 const googleBatch2 = demoPack(() => import('./authentic/GoogleBatch2'))
 const openai = demoPack(() => import('./authentic/OpenAI'))
+const openaiBatch4 = demoPack(() => import('./authentic/OpenAIBatch4'))
 const openaiBatch3 = demoPack(() => import('./authentic/OpenAIBatch3'))
 const openaiBatch2 = demoPack(() => import('./authentic/OpenAIBatch2'))
 const aws = demoPack(() => import('./authentic/AWS'))
@@ -500,6 +501,16 @@ const demos = {
   'case-google-calendar-world-clock': googleBatch4(m => m.CalendarWorldClock),
   'case-google-sheets-market-slicer': googleBatch4(m => m.SheetsSlicer),
   'case-google-photos-collage-editor': googleBatch4(m => m.PhotosCollage),
+  'case-openai-interactive-pythagorean-theorem': openaiBatch4(m => m.TriangleLesson),
+  'case-openai-chat-appearance-accent': openaiBatch4(m => m.ChatAppearance),
+  'case-openai-archive-chat-history': openaiBatch4(m => m.ArchivedChats),
+  'case-openai-library-attachments': openaiBatch4(m => m.LibraryAttachments),
+  'case-openai-edited-message-versions': openaiBatch4(m => m.MessageVersions),
+  'case-openai-codex-inline-review-comments': openaiBatch4(m => m.InlineReview),
+  'case-openai-codex-worktree-handoff': openaiBatch4(m => m.WorktreeHandoff),
+  'case-openai-project-key-permissions': openaiBatch4(m => m.KeyPermissions),
+  'case-openai-gym-frozen-lake': openaiBatch4(m => m.FrozenLake),
+  'case-openai-gym-cart-pole': openaiBatch4(m => m.CartPole),
 } satisfies Record<CaseSlug, DemoEntry>
 
 export const BIGTECH_AUTHENTIC_DEMO_MAP: Record<string, DemoEntry> = demos

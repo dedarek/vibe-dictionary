@@ -13734,6 +13734,176 @@
         "layout"
       ],
       "vibePrompt": "Arrange three local photos in a collage, swap slots with drag or keyboard controls, and save the composition for review."
+    },
+    {
+      "id": 841,
+      "slug": "case-openai-interactive-pythagorean-theorem",
+      "name": "ChatGPT · Pythagorean theorem",
+      "description": "交互式直角三角形将两条直角边、斜边与平方和放在同一张图中。",
+      "category": "big-tech-authentic",
+      "interactionHint": "拖动两条边，观察三角形比例和斜边长度。",
+      "brands": [
+        "openai"
+      ],
+      "tags": [
+        "interactive-learning",
+        "geometry",
+        "diagram"
+      ],
+      "vibePrompt": "Adjust both legs of a right triangle and inspect the scaled diagram, sum of squares and calculated hypotenuse."
+    },
+    {
+      "id": 842,
+      "slug": "case-openai-chat-appearance-accent",
+      "name": "ChatGPT · Appearance and accent color",
+      "description": "外观面板用一段对话预览消息气泡的强调色和明暗主题。",
+      "category": "big-tech-authentic",
+      "interactionHint": "选择强调色，切换预览的明暗模式。",
+      "brands": [
+        "openai"
+      ],
+      "tags": [
+        "appearance",
+        "accent-color",
+        "personalization"
+      ],
+      "vibePrompt": "Choose a ChatGPT accent swatch and preview it on a message bubble in system, light or dark appearance."
+    },
+    {
+      "id": 843,
+      "slug": "case-openai-archive-chat-history",
+      "name": "ChatGPT · Archived chats",
+      "description": "历史与归档列表共享一组对话，归档后可将原对话移回历史。",
+      "category": "big-tech-authentic",
+      "interactionHint": "还原一条归档对话，在历史列表中找到它并重新归档。",
+      "brands": [
+        "openai"
+      ],
+      "tags": [
+        "chat-history",
+        "archive",
+        "data-controls"
+      ],
+      "vibePrompt": "Archive and restore conversations between history and the archived chats manager while preserving their titles and dates."
+    },
+    {
+      "id": 844,
+      "slug": "case-openai-library-attachments",
+      "name": "ChatGPT · Add from library",
+      "description": "从文件库筛选照片、文档和表格，选中的文件作为附件回到输入框。",
+      "category": "big-tech-authentic",
+      "interactionHint": "搜索并勾选文件，加入草稿，再移除附件或继续添加。",
+      "brands": [
+        "openai"
+      ],
+      "tags": [
+        "library",
+        "attachments",
+        "composer"
+      ],
+      "vibePrompt": "Filter saved files, select across file types and attach the selection to a chat draft with removable file chips."
+    },
+    {
+      "id": 845,
+      "slug": "case-openai-edited-message-versions",
+      "name": "ChatGPT · See versions",
+      "description": "版本预览保留编辑前后的提问及各自后续对话。",
+      "category": "big-tech-authentic",
+      "interactionHint": "打开版本历史，用箭头查看旧回复，再关闭预览回到当前对话。",
+      "brands": [
+        "openai"
+      ],
+      "tags": [
+        "chat-history",
+        "message-editing",
+        "versions"
+      ],
+      "vibePrompt": "Browse earlier versions of an edited message with their own follow-up exchanges, then close the preview to return to the latest thread."
+    },
+    {
+      "id": 846,
+      "slug": "case-openai-codex-inline-review-comments",
+      "name": "Codex · Inline review comments",
+      "description": "代码差异中的行号对应独立的批注，待审意见可合并发回任务。",
+      "category": "big-tech-authentic",
+      "interactionHint": "选择一行添加反馈，再选择其他行，汇总后发送到本地示例线程。",
+      "brands": [
+        "openai"
+      ],
+      "tags": [
+        "codex",
+        "diff",
+        "inline-review"
+      ],
+      "vibePrompt": "Annotate individual old and new diff lines, edit pending comments and send the review together to the example thread."
+    },
+    {
+      "id": 847,
+      "slug": "case-openai-codex-worktree-handoff",
+      "name": "Codex · Worktree handoff",
+      "description": "交接面板显示当前检出分支与工作树状态，可将同一任务移回本机。",
+      "category": "big-tech-authentic",
+      "interactionHint": "预览交接并确认，在本机与原工作树之间往返。",
+      "brands": [
+        "openai"
+      ],
+      "tags": [
+        "codex",
+        "worktree",
+        "handoff"
+      ],
+      "vibePrompt": "Preview and confirm moving a sample thread between its worktree and local checkout, keeping branch ownership visible at each step."
+    },
+    {
+      "id": 848,
+      "slug": "case-openai-project-key-permissions",
+      "name": "OpenAI Platform · API key permissions",
+      "description": "项目密钥的受限权限可按 API 资源设置，保存后显示有效权限。",
+      "category": "big-tech-authentic",
+      "interactionHint": "调整文件和向量库权限，保存后重新编辑，比较只读模式。",
+      "brands": [
+        "openai"
+      ],
+      "tags": [
+        "platform",
+        "api-keys",
+        "permissions"
+      ],
+      "vibePrompt": "Edit a sample project key, set restricted resource scopes, and inspect the effective permissions after saving or canceling."
+    },
+    {
+      "id": 849,
+      "slug": "case-openai-gym-frozen-lake",
+      "name": "OpenAI Gym · FrozenLake-v1",
+      "description": "四乘四冰面沿用原版固定地图，冰洞、终点与回合奖励按实际步进更新。",
+      "category": "big-tech-authentic",
+      "interactionHint": "用方向键穿过冰面，抵达旗帜或落入冰洞后重置。",
+      "brands": [
+        "openai"
+      ],
+      "tags": [
+        "gym",
+        "gridworld",
+        "reinforcement-learning"
+      ],
+      "vibePrompt": "Navigate the deterministic original 4×4 FrozenLake map with directional actions, terminal holes, a goal reward and episode reset."
+    },
+    {
+      "id": 850,
+      "slug": "case-openai-gym-cart-pole",
+      "name": "OpenAI Gym · CartPole-v1",
+      "description": "小车与倒立摆按经典控制方程步进，角度、位置和累计奖励同步更新。",
+      "category": "big-tech-authentic",
+      "interactionHint": "左右施力或运行平衡策略，暂停检查状态并重置回合。",
+      "brands": [
+        "openai"
+      ],
+      "tags": [
+        "gym",
+        "classic-control",
+        "simulation"
+      ],
+      "vibePrompt": "Step the original CartPole dynamics with left and right forces, run or pause a balancing policy, and reset after reaching a terminal state."
     }
   ]
 }

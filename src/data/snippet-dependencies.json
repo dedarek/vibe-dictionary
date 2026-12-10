@@ -471,7 +471,17 @@
       "case-google-gmail-conversation-labels",
       "case-google-calendar-world-clock",
       "case-google-sheets-market-slicer",
-      "case-google-photos-collage-editor"
+      "case-google-photos-collage-editor",
+      "case-openai-interactive-pythagorean-theorem",
+      "case-openai-chat-appearance-accent",
+      "case-openai-archive-chat-history",
+      "case-openai-library-attachments",
+      "case-openai-edited-message-versions",
+      "case-openai-codex-inline-review-comments",
+      "case-openai-codex-worktree-handoff",
+      "case-openai-project-key-permissions",
+      "case-openai-gym-frozen-lake",
+      "case-openai-gym-cart-pole"
     ]
   },
   {
