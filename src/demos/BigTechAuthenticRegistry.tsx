@@ -14,6 +14,7 @@ const openaiBatch4 = demoPack(() => import('./authentic/OpenAIBatch4'))
 const openaiBatch3 = demoPack(() => import('./authentic/OpenAIBatch3'))
 const openaiBatch2 = demoPack(() => import('./authentic/OpenAIBatch2'))
 const aws = demoPack(() => import('./authentic/AWS'))
+const awsBatch4 = demoPack(() => import('./authentic/AWSBatch4'))
 const awsBatch3 = demoPack(() => import('./authentic/AWSBatch3'))
 const awsBatch2 = demoPack(() => import('./authentic/AWSBatch2'))
 const tencent = demoPack(() => import('./authentic/Tencent'))
@@ -511,6 +512,16 @@ const demos = {
   'case-openai-project-key-permissions': openaiBatch4(m => m.KeyPermissions),
   'case-openai-gym-frozen-lake': openaiBatch4(m => m.FrozenLake),
   'case-openai-gym-cart-pole': openaiBatch4(m => m.CartPole),
+  'case-aws-s3-upload-objects': awsBatch4(m => m.S3Upload),
+  'case-aws-xray-segment-timeline': awsBatch4(m => m.TraceTimeline),
+  'case-aws-codepipeline-manual-approval': awsBatch4(m => m.PipelineApproval),
+  'case-aws-textract-form-pairs': awsBatch4(m => m.TextractForms),
+  'case-aws-cloudwatch-logs-insights-query': awsBatch4(m => m.LogsInsights),
+  'case-aws-cloudtrail-compare-events': awsBatch4(m => m.TrailCompare),
+  'case-aws-ec2-spot-pricing-history': awsBatch4(m => m.SpotHistory),
+  'case-aws-budgets-alert-threshold': awsBatch4(m => m.BudgetThreshold),
+  'case-aws-quicksight-geography-drilldown': awsBatch4(m => m.QuickSightDrill),
+  'case-aws-mediaconvert-input-clips': awsBatch4(m => m.InputClips),
 } satisfies Record<CaseSlug, DemoEntry>
 
 export const BIGTECH_AUTHENTIC_DEMO_MAP: Record<string, DemoEntry> = demos

@@ -13904,6 +13904,176 @@
         "simulation"
       ],
       "vibePrompt": "Step the original CartPole dynamics with left and right forces, run or pause a balancing policy, and reset after reaching a terminal state."
+    },
+    {
+      "id": 851,
+      "slug": "case-aws-s3-upload-objects",
+      "name": "Amazon S3 · Upload objects",
+      "description": "文件队列按对象键列出文件名与字节数，提交后逐项显示结果。",
+      "category": "big-tech-authentic",
+      "interactionHint": "拖入本地文件或使用样本，移除一项，再提交到示例桶。",
+      "brands": [
+        "aws"
+      ],
+      "tags": [
+        "s3",
+        "file-upload",
+        "object-storage"
+      ],
+      "vibePrompt": "Stage files by picker or drag and drop, inspect their sizes, remove objects and submit the local upload queue."
+    },
+    {
+      "id": 852,
+      "slug": "case-aws-xray-segment-timeline",
+      "name": "AWS X-Ray · Segment timeline",
+      "description": "同一条请求中的服务段与子段按起止时间绘制，宽度对应实际耗时。",
+      "category": "big-tech-authentic",
+      "interactionHint": "选择 DynamoDB 子段查看耗时，再折叠和展开调用层级。",
+      "brands": [
+        "aws"
+      ],
+      "tags": [
+        "x-ray",
+        "trace",
+        "waterfall"
+      ],
+      "vibePrompt": "Inspect a checkout trace waterfall, select aligned subsegments for elapsed time and offsets, and collapse the parent segment."
+    },
+    {
+      "id": 853,
+      "slug": "case-aws-codepipeline-manual-approval",
+      "name": "AWS CodePipeline · Manual approval",
+      "description": "发布流水线暂停在人工审批阶段，审批结果决定部署是否开始。",
+      "category": "big-tech-authentic",
+      "interactionHint": "打开审查并填写意见，分别在两次示例执行中批准和拒绝。",
+      "brands": [
+        "aws"
+      ],
+      "tags": [
+        "codepipeline",
+        "manual-approval",
+        "release"
+      ],
+      "vibePrompt": "Review a pending pipeline action with optional comments and follow the approved or rejected execution into its next stage."
+    },
+    {
+      "id": 854,
+      "slug": "case-aws-textract-form-pairs",
+      "name": "Amazon Textract · Analyze document forms",
+      "description": "采购单原文与识别出的键值对双向联动，所选字段显示识别置信度。",
+      "category": "big-tech-authentic",
+      "interactionHint": "点击原文中的日期，或从字段列表选择采购单号。",
+      "brands": [
+        "aws"
+      ],
+      "tags": [
+        "textract",
+        "forms",
+        "key-value"
+      ],
+      "vibePrompt": "Connect a purchase order document to extracted key-value pairs, highlighting the corresponding field and its confidence."
+    },
+    {
+      "id": 855,
+      "slug": "case-aws-cloudwatch-logs-insights-query",
+      "name": "CloudWatch Logs Insights · Query editor",
+      "description": "日志查询编辑器使用本地事件样本，执行字段选择、级别过滤、时间排序与条数限制。",
+      "category": "big-tech-authentic",
+      "interactionHint": "运行错误日志样例，修改级别或条数，再检查结果。",
+      "brands": [
+        "aws"
+      ],
+      "tags": [
+        "cloudwatch",
+        "logs-insights",
+        "query-editor"
+      ],
+      "vibePrompt": "Run editable Logs Insights sample queries against local events, inspecting sorted and filtered results or an unsupported command error."
+    },
+    {
+      "id": 856,
+      "slug": "case-aws-cloudtrail-compare-events",
+      "name": "AWS CloudTrail · Compare events",
+      "description": "事件历史中的多条管理操作可并排比较，显示各自的执行者、资源和事件来源。",
+      "category": "big-tech-authentic",
+      "interactionHint": "勾选两条或三条事件打开比较，再返回调整选择。",
+      "brands": [
+        "aws"
+      ],
+      "tags": [
+        "cloudtrail",
+        "event-history",
+        "comparison"
+      ],
+      "vibePrompt": "Select CloudTrail management events, compare their times, identities, sources and resources, and return with selection preserved."
+    },
+    {
+      "id": 857,
+      "slug": "case-aws-ec2-spot-pricing-history",
+      "name": "Amazon EC2 · Spot pricing history",
+      "description": "阶梯折线展示同一实例类型在两个可用区的示例价格历史。",
+      "category": "big-tech-authentic",
+      "interactionHint": "切换实例类型，移动日期游标，读取当日两个可用区的小时价格。",
+      "brands": [
+        "aws"
+      ],
+      "tags": [
+        "ec2",
+        "spot-instances",
+        "price-history"
+      ],
+      "vibePrompt": "Compare seven days of sample Spot prices across two Availability Zones using an instance selector and keyboard-accessible date cursor."
+    },
+    {
+      "id": 858,
+      "slug": "case-aws-budgets-alert-threshold",
+      "name": "AWS Budgets · Alert threshold",
+      "description": "实际和预测支出分别与告警线比较，支持预算百分比与绝对金额。",
+      "category": "big-tech-authentic",
+      "interactionHint": "切换触发依据，调整阈值并保存告警，查看金额换算。",
+      "brands": [
+        "aws"
+      ],
+      "tags": [
+        "budgets",
+        "threshold",
+        "forecast"
+      ],
+      "vibePrompt": "Configure an actual or forecasted budget alert, convert a percentage to an equivalent dollar threshold, and save the rule."
+    },
+    {
+      "id": 859,
+      "slug": "case-aws-quicksight-geography-drilldown",
+      "name": "Amazon QuickSight · Geographic drill-down",
+      "description": "订单柱状图按区域汇总，从选中区域可下钻到构成该总数的城市。",
+      "category": "big-tech-authentic",
+      "interactionHint": "选中 West 并下钻，检查城市订单数，再返回区域层级。",
+      "brands": [
+        "aws"
+      ],
+      "tags": [
+        "quicksight",
+        "bar-chart",
+        "drill-down"
+      ],
+      "vibePrompt": "Select a region bar, drill down to its city order totals, and drill back up with the original region selected."
+    },
+    {
+      "id": 860,
+      "slug": "case-aws-mediaconvert-input-clips",
+      "name": "AWS Elemental MediaConvert · Input clips",
+      "description": "输入时间线以 24 fps 帧号选择片段，按时间顺序拼接并计算总时长。",
+      "category": "big-tech-authentic",
+      "interactionHint": "调整首尾帧，连续添加两个片段，再移除末段修改剪点。",
+      "brands": [
+        "aws"
+      ],
+      "tags": [
+        "mediaconvert",
+        "timecode",
+        "input-clipping"
+      ],
+      "vibePrompt": "Mark frame-accurate in and out points on a 24 fps timeline, append nonoverlapping clips and inspect their combined duration."
     }
   ]
 }

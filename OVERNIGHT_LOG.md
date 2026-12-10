@@ -406,3 +406,6 @@ TypeScript, production build, independent lazy loading and full verification pas
 Iteration 138 — Added 10 lazy-loaded OpenAI cases (IDs 841–850), including ChatGPT interactive geometry, Codex inline reviews, API key permissions, FrozenLake and CartPole. OpenAI reached 35/50 and the authentic catalog reached 450.
 WebKit exercised all ten exports at 1024px light and 375px dark with zero script errors, external requests or horizontal overflow. Ego Lite failed to reconnect for interaction testing.
 TypeScript, production build, independent lazy loading and full verification passed for all 794 assets. Stats: 794 allowed, 0 favorites, 0 banned.
+Iteration 139 — Added 10 lazy-loaded AWS Cloudscape cases (IDs 851–860), including S3 upload, the X-Ray segment timeline, Textract forms and MediaConvert input clips. AWS reached 35/50 and the authentic catalog reached 460.
+WebKit exercised all ten exported workflows at 1024px light and 375px dark with zero script errors, external requests or horizontal overflow. Ego Lite failed to reconnect for interaction testing.
+TypeScript, production build, independent lazy loading and full verification passed for all 804 assets. Stats: 804 allowed, 0 favorites, 0 banned.

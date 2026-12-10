@@ -481,7 +481,17 @@
       "case-openai-codex-worktree-handoff",
       "case-openai-project-key-permissions",
       "case-openai-gym-frozen-lake",
-      "case-openai-gym-cart-pole"
+      "case-openai-gym-cart-pole",
+      "case-aws-s3-upload-objects",
+      "case-aws-xray-segment-timeline",
+      "case-aws-codepipeline-manual-approval",
+      "case-aws-textract-form-pairs",
+      "case-aws-cloudwatch-logs-insights-query",
+      "case-aws-cloudtrail-compare-events",
+      "case-aws-ec2-spot-pricing-history",
+      "case-aws-budgets-alert-threshold",
+      "case-aws-quicksight-geography-drilldown",
+      "case-aws-mediaconvert-input-clips"
     ]
   },
   {

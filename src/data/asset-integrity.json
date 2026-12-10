@@ -795,5 +795,15 @@
   "public/snippets/case-openai-codex-worktree-handoff.json": "af24cbaccde345154576fe0865955304c0dacfd34e11706f74b4c57fdc9074cc",
   "public/snippets/case-openai-project-key-permissions.json": "f2b01ccc5a5508af2529387f407336de06e9153b31131e88af2f406c4c453829",
   "public/snippets/case-openai-gym-frozen-lake.json": "5dbae9cd2f94af60121314004cf379b6cfb0d4f40b872a6c8cac9779f5d9188b",
-  "public/snippets/case-openai-gym-cart-pole.json": "01c342531b1a6509045ec87bf135cce0edd1d05e71f79615ad9263eb959920d2"
+  "public/snippets/case-openai-gym-cart-pole.json": "01c342531b1a6509045ec87bf135cce0edd1d05e71f79615ad9263eb959920d2",
+  "public/snippets/case-aws-s3-upload-objects.json": "57086194d21714e81c1d5b09f3ad37ce2c124a14441ed40b875ebc00fea93b3b",
+  "public/snippets/case-aws-xray-segment-timeline.json": "604fd84ae0564b112b78ce97a15d085efa69ac005977fe906db5e93fd8af9380",
+  "public/snippets/case-aws-codepipeline-manual-approval.json": "1918480917af13773a7a356cad27a4cd84b7e82e4b56e917e55a75e3a76612d5",
+  "public/snippets/case-aws-textract-form-pairs.json": "7cfe99f3126cb1b71415e6644d64d361714481292295ea21d17e3b436ded699f",
+  "public/snippets/case-aws-cloudwatch-logs-insights-query.json": "06192c9208162861a871477b4a6aa8f2ef4bcbb3cf65c52c5c1960312e9ab8ff",
+  "public/snippets/case-aws-cloudtrail-compare-events.json": "57052977e8c82270f3fd79cae8088f17d8e04448f12720ec3a1122cf5c2287c9",
+  "public/snippets/case-aws-ec2-spot-pricing-history.json": "f92857d6472c064ef8e15f5dd77112b0ab19b96328bc00e6d10a2bac598f273e",
+  "public/snippets/case-aws-budgets-alert-threshold.json": "804f170cfb394d6a5ac73bf6ea527c922b36bd70f7eeb58695023669a43d7377",
+  "public/snippets/case-aws-quicksight-geography-drilldown.json": "df25ba96030d16fb0ae70ae813bce8cb8e5b011fdfb89da2bce9969019d057be",
+  "public/snippets/case-aws-mediaconvert-input-clips.json": "ccfd4d220b753417a11e5785b3c081db3ba01aca1f76cb4988cd9b30d05de061"
 }
