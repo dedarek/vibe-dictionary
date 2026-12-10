@@ -13224,6 +13224,176 @@
         "room-access"
       ],
       "vibePrompt": "Choose the physical property and guest access type in a stepped setup flow, then preview the listing title and room access plan."
+    },
+    {
+      "id": 811,
+      "slug": "case-shopify-flow-test-run",
+      "name": "Shopify Flow · Test Workflow",
+      "description": "订单创建事件沿金额条件进入标签操作，测试结果标出命中或跳过的分支。",
+      "category": "big-tech-authentic",
+      "interactionHint": "分别选择两笔订单并运行测试，查看 VIP 标签操作的预期结果。",
+      "brands": [
+        "shopify"
+      ],
+      "tags": [
+        "flow",
+        "test-event",
+        "condition"
+      ],
+      "vibePrompt": "Run two sample order events through a Shopify Flow condition and preview whether the order tag action would run."
+    },
+    {
+      "id": 812,
+      "slug": "case-shopify-pos-register-session",
+      "name": "Shopify POS · Cash Tracking",
+      "description": "收银班次汇总备用金、销售、退款和取现，并与实际盘点金额核对。",
+      "category": "big-tech-authentic",
+      "interactionHint": "打开现金盘点，输入实收金额，核对差额后结束班次。",
+      "brands": [
+        "shopify"
+      ],
+      "tags": [
+        "pos",
+        "cash-tracking",
+        "register"
+      ],
+      "vibePrompt": "Reconcile a register session by counting the drawer and comparing it with the opening float and signed cash activity."
+    },
+    {
+      "id": 813,
+      "slug": "case-shopify-buy-x-get-y",
+      "name": "Shopify Buy X Get Y",
+      "description": "促销规则与购物车联动，赠品数量按达标件数及已加入的商品计算。",
+      "category": "big-tech-authentic",
+      "interactionHint": "更改购买门槛，在购物车加入表带与收纳包，核对赠品折扣。",
+      "brands": [
+        "shopify"
+      ],
+      "tags": [
+        "discount",
+        "buy-x-get-y",
+        "cart"
+      ],
+      "vibePrompt": "Preview a Buy X Get Y discount against cart quantities. Only discount reward items the shopper actually adds."
+    },
+    {
+      "id": 814,
+      "slug": "case-shopify-collection-product-order",
+      "name": "Shopify Collection · Product Order",
+      "description": "商品列表保留手动顺序，也能按标题或基础价格排序。",
+      "category": "big-tech-authentic",
+      "interactionHint": "拖动商品或点箭头换位，再切换价格排序并返回手动顺序。",
+      "brands": [
+        "shopify"
+      ],
+      "tags": [
+        "collection",
+        "sort",
+        "reorder"
+      ],
+      "vibePrompt": "Merchandise a Shopify collection using drag or move buttons, and switch sort modes without losing the manual order."
+    },
+    {
+      "id": 815,
+      "slug": "case-shopify-search-synonym-group",
+      "name": "Shopify Search & Discovery · Synonyms",
+      "description": "同义词分组将顾客的搜索用语关联到商品标题。",
+      "category": "big-tech-authentic",
+      "interactionHint": "把 wristband 加入分组，搜索该词，再移除它对比匹配结果。",
+      "brands": [
+        "shopify"
+      ],
+      "tags": [
+        "synonyms",
+        "search",
+        "discovery"
+      ],
+      "vibePrompt": "Edit a synonym group and search a sample catalog to see how equivalent terms return matching products."
+    },
+    {
+      "id": 816,
+      "slug": "case-shopify-complementary-products",
+      "name": "Shopify Complementary Products",
+      "description": "商家挑选搭配商品，商品页预览随推荐设置和当前购物车变化。",
+      "category": "big-tech-authentic",
+      "interactionHint": "勾选搭配商品，在店面预览加入购物车，再清空购物车。",
+      "brands": [
+        "shopify"
+      ],
+      "tags": [
+        "recommendations",
+        "storefront",
+        "cross-sell"
+      ],
+      "vibePrompt": "Choose complementary products for a field watch and preview a storefront that excludes products already in the cart."
+    },
+    {
+      "id": 817,
+      "slug": "case-shopify-b2b-volume-pricing",
+      "name": "Shopify B2B · Volume Pricing",
+      "description": "批发目录按同一变体的最低起订量、订购倍数和数量阶梯计算单价。",
+      "category": "big-tech-authentic",
+      "interactionHint": "调整首档折扣门槛，每次增加六件，核对当前单价与批发小计。",
+      "brands": [
+        "shopify"
+      ],
+      "tags": [
+        "b2b",
+        "catalog",
+        "price-break"
+      ],
+      "vibePrompt": "Adjust a quantity price break and order in packs of six to see the active tier and extended wholesale price."
+    },
+    {
+      "id": 818,
+      "slug": "case-shopify-translate-adapt-product",
+      "name": "Shopify Translate & Adapt · Product Title",
+      "description": "商品原标题和译文对照显示，店面按当前语言展示已保存的标题。",
+      "category": "big-tech-authentic",
+      "interactionHint": "修改法语标题，切换到德语再返回，保存或放弃该语言的草稿。",
+      "brands": [
+        "shopify"
+      ],
+      "tags": [
+        "localization",
+        "translation",
+        "product"
+      ],
+      "vibePrompt": "Edit independent French and German product title drafts beside the source text and preview each saved translation."
+    },
+    {
+      "id": 819,
+      "slug": "case-shopify-local-delivery-radius",
+      "name": "Shopify Local Delivery · Radius Zone",
+      "description": "配送范围图与结账预览共同反映半径、测试地址和最低订单金额。",
+      "category": "big-tech-authentic",
+      "interactionHint": "调整配送半径，选择地址并切换购物车小计，查看本地配送的可用条件。",
+      "brands": [
+        "shopify"
+      ],
+      "tags": [
+        "local-delivery",
+        "radius",
+        "eligibility"
+      ],
+      "vibePrompt": "Preview local delivery eligibility from the delivery radius, a sample address distance and a minimum order subtotal."
+    },
+    {
+      "id": 820,
+      "slug": "case-shopify-variant-media-picker",
+      "name": "Shopify Product Variants · Image Picker",
+      "description": "变体媒体选择器为每种配色单独保留一张商品图片。",
+      "category": "big-tech-authentic",
+      "interactionHint": "选择一个表带变体，替换其图片，再切换变体核对各自的媒体。",
+      "brands": [
+        "shopify"
+      ],
+      "tags": [
+        "variants",
+        "product-media",
+        "image-picker"
+      ],
+      "vibePrompt": "Assign a single product image to each strap variant using a visual media picker with a cancelable selection."
     }
   ]
 }

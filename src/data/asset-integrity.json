@@ -755,5 +755,15 @@
   "public/snippets/case-airbnb-special-offer.json": "9c5ae73e77cc9f243592c10c231c41c6874ac7f4372ac32f13b7924345339a14",
   "public/snippets/case-airbnb-cohost-payout.json": "e1c75048eea8b62bc4baaca5ad0f981d6f26b6ca8472b8a07a936f49edce84ca",
   "public/snippets/case-airbnb-listing-amenities.json": "3c4d817d89ee6ffbaec7f43a299b3fe0ce9bd37baafdeca801d588dc38aa708c",
-  "public/snippets/case-airbnb-property-setup.json": "03bcf21aa4ccbc34134b1790f42256dc56943a53446cc34944bbaf5f52c5e729"
+  "public/snippets/case-airbnb-property-setup.json": "03bcf21aa4ccbc34134b1790f42256dc56943a53446cc34944bbaf5f52c5e729",
+  "public/snippets/case-shopify-flow-test-run.json": "5fb5d6be2704bb106efa9da6517e3706fcba9917f3b075ed2cabace697f710b9",
+  "public/snippets/case-shopify-pos-register-session.json": "5e5d2e522d30c5f96e832bab252308719a736952de9f8350a3be44566f16285b",
+  "public/snippets/case-shopify-buy-x-get-y.json": "b6124cca0415e3ad8040296ae339e97475f8bfc8c7f9675c6b8a92bade72d2a6",
+  "public/snippets/case-shopify-collection-product-order.json": "a9baf5848802aa5ca376d11e7501b85e83887a64cb22d07cf7cc95b4f7ee4162",
+  "public/snippets/case-shopify-search-synonym-group.json": "a109cb9b58d175df0c7b74e64624fea6308f8aa33d3dec927ab1ac831e646e59",
+  "public/snippets/case-shopify-complementary-products.json": "2ff928a4328a7ef40d98704e340345e5ae1c40d732ac05dbdb924bf5a794a40b",
+  "public/snippets/case-shopify-b2b-volume-pricing.json": "eb11b94c777e8b470090f2fe3f5c9f14bd25310e32e1f13719b377cbf9ad421a",
+  "public/snippets/case-shopify-translate-adapt-product.json": "657d006e19a898140db2086314470c3f958f8c891f66011dd9be31bde4d8027c",
+  "public/snippets/case-shopify-local-delivery-radius.json": "8ef6896356937146042d862584356402287df6aebafbdb1624abd0058b7942a8",
+  "public/snippets/case-shopify-variant-media-picker.json": "8b384c720b085b0a0bf698d9dbfb482f605e65f22801343f114f0c204a844006"
 }

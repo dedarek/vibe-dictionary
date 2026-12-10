@@ -51,6 +51,7 @@ const airbnbBatch3 = demoPack(() => import('./authentic/AirbnbBatch3'))
 const airbnbBatch2 = demoPack(() => import('./authentic/AirbnbBatch2'))
 const airbnb = demoPack(() => import('./authentic/Airbnb'))
 
+const shopifyBatch3 = demoPack(() => import('./authentic/ShopifyBatch3'))
 const shopifyBatch2 = demoPack(() => import('./authentic/ShopifyBatch2'))
 const shopify = demoPack(() => import('./authentic/Shopify'))
 
@@ -467,6 +468,16 @@ const demos = {
   'case-airbnb-cohost-payout': airbnbBatch3(m => m.CohostPayout),
   'case-airbnb-listing-amenities': airbnbBatch3(m => m.ListingAmenities),
   'case-airbnb-property-setup': airbnbBatch3(m => m.PropertySetup),
+  'case-shopify-flow-test-run': shopifyBatch3(m => m.FlowTestRun),
+  'case-shopify-pos-register-session': shopifyBatch3(m => m.RegisterSession),
+  'case-shopify-buy-x-get-y': shopifyBatch3(m => m.BuyGetOffer),
+  'case-shopify-collection-product-order': shopifyBatch3(m => m.CollectionOrder),
+  'case-shopify-search-synonym-group': shopifyBatch3(m => m.SynonymGroup),
+  'case-shopify-complementary-products': shopifyBatch3(m => m.ComplementaryProducts),
+  'case-shopify-b2b-volume-pricing': shopifyBatch3(m => m.VolumePricing),
+  'case-shopify-translate-adapt-product': shopifyBatch3(m => m.TranslateProduct),
+  'case-shopify-local-delivery-radius': shopifyBatch3(m => m.LocalDeliveryZone),
+  'case-shopify-variant-media-picker': shopifyBatch3(m => m.VariantImage),
 } satisfies Record<CaseSlug, DemoEntry>
 
 export const BIGTECH_AUTHENTIC_DEMO_MAP: Record<string, DemoEntry> = demos

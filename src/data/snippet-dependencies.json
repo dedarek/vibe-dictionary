@@ -443,7 +443,17 @@
       "case-airbnb-travel-stamps",
       "case-airbnb-group-messages",
       "case-airbnb-listing-amenities",
-      "case-airbnb-property-setup"
+      "case-airbnb-property-setup",
+      "case-shopify-flow-test-run",
+      "case-shopify-pos-register-session",
+      "case-shopify-buy-x-get-y",
+      "case-shopify-collection-product-order",
+      "case-shopify-search-synonym-group",
+      "case-shopify-complementary-products",
+      "case-shopify-b2b-volume-pricing",
+      "case-shopify-translate-adapt-product",
+      "case-shopify-local-delivery-radius",
+      "case-shopify-variant-media-picker"
     ]
   },
   {

@@ -394,3 +394,6 @@ TypeScript, production build, independent lazy loading and full verification pas
 Iteration 134 — Added 10 lazy-loaded Airbnb cases (IDs 801–810), including trip postcards, travel stamps, photography services and co-host payouts. Airbnb reached 30/50 and the authentic catalog reached 410.
 WebKit exercised all ten exported workflows at 1024px light and 375px dark with zero script errors, external requests or horizontal overflow. Ego Lite failed to start on both attempts.
 TypeScript, production build, independent lazy loading and full verification passed for all 754 assets. Stats: 754 allowed, 0 favorites, 0 banned.
+Iteration 135 — Added 10 lazy-loaded Shopify Polaris cases (IDs 811–820), including Flow test runs, POS cash tracking, B2B volume pricing and variant media. Shopify reached 30/50 and the authentic catalog reached 420.
+WebKit and Ego Lite exercised all ten exported workflows at 1024px light and 375px dark with zero script errors, external requests or horizontal overflow. Ego Lite reconnected on retry.
+TypeScript, production build, independent lazy loading and full verification passed for all 764 assets. Stats: 764 allowed, 0 favorites, 0 banned.
