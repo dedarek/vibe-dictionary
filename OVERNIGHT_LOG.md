@@ -292,3 +292,6 @@ All 404 snippets, offline CLI/MCP regressions, TypeScript, production build and 
 Iteration 100 — Added 10 interactive Anthropic cases (IDs 461–470) in a lazy-loaded Claude brand section, bringing the authentic catalog from 60 to 70.
 Ego Lite exercised all ten cases and checked 1024px light and 375px dark layouts, with no horizontal overflow.
 All 414 snippets, TypeScript, production build, verification suite and lazy-pack checks passed. Stats: 414 allowed, 0 favorites, 0 banned.
+Iteration 101 — Added 10 interactive ByteDance / Feishu cases (IDs 471–480) in a new lazy-loaded brand section. Authentic cases increased from 70 to 80.
+All ten standalone snippets passed React DOM interaction checks. Ego Lite and Chromium could not launch in the sandbox, so desktop/mobile screenshots remain unverified.
+TypeScript, production build, all 424 snippets, the full verification suite and lazy-pack checks passed. Stats: 424 allowed, 0 favorites, 0 banned.

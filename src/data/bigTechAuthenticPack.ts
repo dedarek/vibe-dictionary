@@ -1,7 +1,7 @@
 import type { EffectCategory, EffectItem } from './effects'
 
 const categoryId = 'big-tech-authentic'
-type Brand = 'apple' | 'google' | 'openai' | 'aws' | 'tencent' | 'linear' | 'figma' | 'notion' | 'stripe' | 'microsoft' | 'alibaba' | 'github' | 'anthropic'
+type Brand = 'apple' | 'google' | 'openai' | 'aws' | 'tencent' | 'linear' | 'figma' | 'notion' | 'stripe' | 'microsoft' | 'alibaba' | 'github' | 'anthropic' | 'bytedance'
 type BigTechCategory = Omit<EffectCategory, 'id'> & { id: typeof categoryId }
 type BigTechEffect<Slug extends string> = Omit<EffectItem, 'category' | 'brands' | 'tags' | 'slug'> & {
   category: typeof categoryId
@@ -308,4 +308,44 @@ export const BIGTECH_AUTHENTIC_EFFECTS = [
     '回溯菜单按用户消息列出检查点，确认后只还原文件内容。',
     '选择一条历史消息，预览快照，再执行 Restore code only。', ['claude-code', 'checkpoints', 'restore'],
     'List checkpoints by user prompt and preview the file as it stood before that turn. Require a second action to restore just the code while preserving conversation history.'),
+  effect(471, 'bytedance', 'case-bytedance-approval-card', 'Feishu Approval Bot Card',
+    '审批机器人卡片列出外出事由、申请人和时段，审批意见随最终决定留在记录中。',
+    '选择同意或拒绝，填写意见并确认，查看审批记录。', ['approval', 'bot-card', 'decision'],
+    'Build a Feishu Approval bot card with request facts, an optional decision note and a final approval record.'),
+  effect(472, 'bytedance', 'case-bytedance-base-views', 'Feishu Base View Switcher',
+    '同一批录音在表格、按状态分组的看板和画册中展示。',
+    '在表格中修改录音状态，切换看板和画册核对归组。', ['bitable', 'kanban', 'gallery'],
+    'Project one editable Base record set into a grid, a grouped kanban and a gallery. Carry single-option field changes across all three views.'),
+  effect(473, 'bytedance', 'case-bytedance-base-slicer', 'Feishu Base Dashboard Slicer',
+    '地点切片器联动素材时长指标和采集员条形图。',
+    '切换江岸和老城，对照总时长与两位采集员的贡献。', ['base-dashboard', 'slicer', 'bar-chart'],
+    'Filter raw recording rows with a Base tile slicer and recompute both the number card and the bar chart on a fixed scale.'),
+  effect(474, 'bytedance', 'case-bytedance-okr-progress', 'Feishu OKR Progress Update',
+    '关键结果用采样点数量衡量进度，记录状态和本次进展说明。',
+    '更新采样点数量、状态和说明，取消或保存后核对进度。', ['okr', 'key-result', 'progress'],
+    'Show a measurable Feishu key result with a progress bar. Stage count, status and progress notes together before publishing an update.'),
+  effect(475, 'bytedance', 'case-bytedance-messenger-reactions', 'Feishu Messenger Named Reactions',
+    '消息气泡下的表情回复列出成员姓名，自己的回应可以撤回。',
+    '从表情面板选择收到，再点击消息下的同一表情撤回。', ['messenger', 'emoji', 'reactions'],
+    'Group emoji reactions by name under a Feishu chat bubble. Toggle the current member independently and remove empty groups.'),
+  effect(476, 'bytedance', 'case-bytedance-calendar-availability', 'Feishu Calendar Availability',
+    '参与人的忙闲矩阵按半小时对齐，选中的空档显示在两人的日程中。',
+    '选一个双方都有空的时段，创建日程后再更改时间。', ['calendar', 'availability', 'scheduling'],
+    'Align two participant schedules in half-hour columns. Offer their common free slots and reflect the scheduled review in both rows.'),
+  effect(477, 'bytedance', 'case-bytedance-docs-comment-history', 'Feishu Docs Anchored Comment',
+    '正文划线关联批注，解决后归入评论历史，重开时保留回复。',
+    '回复陈默，解决评论，再从评论历史重新打开。', ['docs', 'comments', 'history'],
+    'Anchor a reply thread to a marked phrase. Resolve it into comment history and restore the original thread and its replies.'),
+  effect(478, 'bytedance', 'case-bytedance-minutes-speaker-timeline', 'Feishu Minutes Speaker Timeline',
+    '发言人时间轴联动妙记文字记录，搜索词在原句中高亮。',
+    '搜索渡口，点击第二条结果跳到对应时间，再切换发言片段。', ['minutes', 'speaker-timeline', 'transcript'],
+    'Size speaker timeline segments by their duration. Select a segment or a search hit to move the transcript cursor and highlight literal matches.'),
+  effect(479, 'bytedance', 'case-bytedance-meetings-countdown', 'Feishu Meetings Countdown',
+    '会中倒计时提供预设时长、按分钟延长和提前结束确认。',
+    '选时长后启动，延长三分钟，确认结束并重设。', ['meetings', 'countdown', 'timer'],
+    'Run a wall-clock meeting countdown with Feishu duration presets, extension increments, confirmed early end and reset.'),
+  effect(480, 'bytedance', 'case-bytedance-chat-poll', 'Feishu Group Chat Poll',
+    '群聊匿名投票在提交后展示每个选项的票数、占比和自己的选择。',
+    '选择下一期的采集地点，提交投票后查看结果。', ['messenger', 'poll', 'vote-shares'],
+    'Present an anonymous single-choice group chat ballot. Lock the submitted vote and calculate result bars from the updated counts.'),
 ] as const

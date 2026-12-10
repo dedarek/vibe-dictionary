@@ -415,5 +415,15 @@
   "public/snippets/case-anthropic-document-citations.json": "e03652b6cab5d6b6021115a4f968ab417fd6d9960f0764043e47364432297e9b",
   "public/snippets/case-anthropic-connector-permissions.json": "05dada02571f6b65a111d3f23445c7369f75951310662f53fb0c6fba97fd703c",
   "public/snippets/case-anthropic-code-edit.json": "b2bc4744a87afda13c1e0454c142c64c67237fb1d29cfb6b7f380bb3eb7f28ef",
-  "public/snippets/case-anthropic-code-rewind.json": "a2935637c9cac7a9a3e24e3d99af99b47f3b054970ef2530616b47756f5525a0"
+  "public/snippets/case-anthropic-code-rewind.json": "a2935637c9cac7a9a3e24e3d99af99b47f3b054970ef2530616b47756f5525a0",
+  "public/snippets/case-bytedance-approval-card.json": "4a0e56a2c9ebb059b3ffaa35ccb6de970f1ba813c072e381950bfc51a2d5906f",
+  "public/snippets/case-bytedance-base-views.json": "8c31f7986430c4be136fbe3f3132d006ae4663d477bbb4f0cf8ca37e913bad17",
+  "public/snippets/case-bytedance-base-slicer.json": "d10b51bcfd126f5d02b3ca98290b1c49ead55c0ae394d95fb4a95bd301a262fe",
+  "public/snippets/case-bytedance-okr-progress.json": "dddc7c1b8047a63963a47869ce5b6b82f947548844db04b38a37802fa24a8a68",
+  "public/snippets/case-bytedance-messenger-reactions.json": "895efd88b5c01209d58daec7f52c88cc6e3af9970df432b256a478ce92ba4157",
+  "public/snippets/case-bytedance-calendar-availability.json": "39cda321c4f6f2e7a46dbcbe5085c3f8bb9617ed7097e5921f8c11230c34384f",
+  "public/snippets/case-bytedance-docs-comment-history.json": "fc2d319cbb855226e2698a7f65db314049c4ffb497fa9960161c6b10b709cbb5",
+  "public/snippets/case-bytedance-minutes-speaker-timeline.json": "334ff9392e46195d547171ccc4305fe5732318ea2e251bf70a60047cd4f70d07",
+  "public/snippets/case-bytedance-meetings-countdown.json": "ef333c269a8d42fca54c51f4a2612b0cd8b7e979ef377684fafc1551829fded1",
+  "public/snippets/case-bytedance-chat-poll.json": "19b2b2893f88438f4e91cd423176abf2e5ca1c9333b9257af42873ea440e30c4"
 }

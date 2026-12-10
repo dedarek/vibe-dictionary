@@ -7434,6 +7434,176 @@
         "restore"
       ],
       "vibePrompt": "List checkpoints by user prompt and preview the file as it stood before that turn. Require a second action to restore just the code while preserving conversation history."
+    },
+    {
+      "id": 471,
+      "slug": "case-bytedance-approval-card",
+      "name": "Feishu Approval Bot Card",
+      "description": "审批机器人卡片列出外出事由、申请人和时段，审批意见随最终决定留在记录中。",
+      "category": "big-tech-authentic",
+      "interactionHint": "选择同意或拒绝，填写意见并确认，查看审批记录。",
+      "brands": [
+        "bytedance"
+      ],
+      "tags": [
+        "approval",
+        "bot-card",
+        "decision"
+      ],
+      "vibePrompt": "Build a Feishu Approval bot card with request facts, an optional decision note and a final approval record."
+    },
+    {
+      "id": 472,
+      "slug": "case-bytedance-base-views",
+      "name": "Feishu Base View Switcher",
+      "description": "同一批录音在表格、按状态分组的看板和画册中展示。",
+      "category": "big-tech-authentic",
+      "interactionHint": "在表格中修改录音状态，切换看板和画册核对归组。",
+      "brands": [
+        "bytedance"
+      ],
+      "tags": [
+        "bitable",
+        "kanban",
+        "gallery"
+      ],
+      "vibePrompt": "Project one editable Base record set into a grid, a grouped kanban and a gallery. Carry single-option field changes across all three views."
+    },
+    {
+      "id": 473,
+      "slug": "case-bytedance-base-slicer",
+      "name": "Feishu Base Dashboard Slicer",
+      "description": "地点切片器联动素材时长指标和采集员条形图。",
+      "category": "big-tech-authentic",
+      "interactionHint": "切换江岸和老城，对照总时长与两位采集员的贡献。",
+      "brands": [
+        "bytedance"
+      ],
+      "tags": [
+        "base-dashboard",
+        "slicer",
+        "bar-chart"
+      ],
+      "vibePrompt": "Filter raw recording rows with a Base tile slicer and recompute both the number card and the bar chart on a fixed scale."
+    },
+    {
+      "id": 474,
+      "slug": "case-bytedance-okr-progress",
+      "name": "Feishu OKR Progress Update",
+      "description": "关键结果用采样点数量衡量进度，记录状态和本次进展说明。",
+      "category": "big-tech-authentic",
+      "interactionHint": "更新采样点数量、状态和说明，取消或保存后核对进度。",
+      "brands": [
+        "bytedance"
+      ],
+      "tags": [
+        "okr",
+        "key-result",
+        "progress"
+      ],
+      "vibePrompt": "Show a measurable Feishu key result with a progress bar. Stage count, status and progress notes together before publishing an update."
+    },
+    {
+      "id": 475,
+      "slug": "case-bytedance-messenger-reactions",
+      "name": "Feishu Messenger Named Reactions",
+      "description": "消息气泡下的表情回复列出成员姓名，自己的回应可以撤回。",
+      "category": "big-tech-authentic",
+      "interactionHint": "从表情面板选择收到，再点击消息下的同一表情撤回。",
+      "brands": [
+        "bytedance"
+      ],
+      "tags": [
+        "messenger",
+        "emoji",
+        "reactions"
+      ],
+      "vibePrompt": "Group emoji reactions by name under a Feishu chat bubble. Toggle the current member independently and remove empty groups."
+    },
+    {
+      "id": 476,
+      "slug": "case-bytedance-calendar-availability",
+      "name": "Feishu Calendar Availability",
+      "description": "参与人的忙闲矩阵按半小时对齐，选中的空档显示在两人的日程中。",
+      "category": "big-tech-authentic",
+      "interactionHint": "选一个双方都有空的时段，创建日程后再更改时间。",
+      "brands": [
+        "bytedance"
+      ],
+      "tags": [
+        "calendar",
+        "availability",
+        "scheduling"
+      ],
+      "vibePrompt": "Align two participant schedules in half-hour columns. Offer their common free slots and reflect the scheduled review in both rows."
+    },
+    {
+      "id": 477,
+      "slug": "case-bytedance-docs-comment-history",
+      "name": "Feishu Docs Anchored Comment",
+      "description": "正文划线关联批注，解决后归入评论历史，重开时保留回复。",
+      "category": "big-tech-authentic",
+      "interactionHint": "回复陈默，解决评论，再从评论历史重新打开。",
+      "brands": [
+        "bytedance"
+      ],
+      "tags": [
+        "docs",
+        "comments",
+        "history"
+      ],
+      "vibePrompt": "Anchor a reply thread to a marked phrase. Resolve it into comment history and restore the original thread and its replies."
+    },
+    {
+      "id": 478,
+      "slug": "case-bytedance-minutes-speaker-timeline",
+      "name": "Feishu Minutes Speaker Timeline",
+      "description": "发言人时间轴联动妙记文字记录，搜索词在原句中高亮。",
+      "category": "big-tech-authentic",
+      "interactionHint": "搜索渡口，点击第二条结果跳到对应时间，再切换发言片段。",
+      "brands": [
+        "bytedance"
+      ],
+      "tags": [
+        "minutes",
+        "speaker-timeline",
+        "transcript"
+      ],
+      "vibePrompt": "Size speaker timeline segments by their duration. Select a segment or a search hit to move the transcript cursor and highlight literal matches."
+    },
+    {
+      "id": 479,
+      "slug": "case-bytedance-meetings-countdown",
+      "name": "Feishu Meetings Countdown",
+      "description": "会中倒计时提供预设时长、按分钟延长和提前结束确认。",
+      "category": "big-tech-authentic",
+      "interactionHint": "选时长后启动，延长三分钟，确认结束并重设。",
+      "brands": [
+        "bytedance"
+      ],
+      "tags": [
+        "meetings",
+        "countdown",
+        "timer"
+      ],
+      "vibePrompt": "Run a wall-clock meeting countdown with Feishu duration presets, extension increments, confirmed early end and reset."
+    },
+    {
+      "id": 480,
+      "slug": "case-bytedance-chat-poll",
+      "name": "Feishu Group Chat Poll",
+      "description": "群聊匿名投票在提交后展示每个选项的票数、占比和自己的选择。",
+      "category": "big-tech-authentic",
+      "interactionHint": "选择下一期的采集地点，提交投票后查看结果。",
+      "brands": [
+        "bytedance"
+      ],
+      "tags": [
+        "messenger",
+        "poll",
+        "vote-shares"
+      ],
+      "vibePrompt": "Present an anonymous single-choice group chat ballot. Lock the submitted vote and calculate result bars from the updated counts."
     }
   ]
 }

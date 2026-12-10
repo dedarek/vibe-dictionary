@@ -16,6 +16,7 @@ const microsoft = demoPack(() => import('./authentic/VSCode'))
 const alibaba = demoPack(() => import('./authentic/AntDesign'))
 const github = demoPack(() => import('./authentic/GitHub'))
 
+const bytedance = demoPack(() => import('./authentic/ByteDance'))
 const anthropic = demoPack(() => import('./authentic/Anthropic'))
 
 type CaseSlug = (typeof BIGTECH_AUTHENTIC_EFFECTS)[number]['slug']
@@ -91,6 +92,16 @@ const demos = {
   'case-anthropic-connector-permissions': anthropic(m => m.ClaudeConnectorPermissions),
   'case-anthropic-code-edit': anthropic(m => m.ClaudeCodeEdit),
   'case-anthropic-code-rewind': anthropic(m => m.ClaudeCodeRewind),
+  'case-bytedance-approval-card': bytedance(m => m.LarkApproval),
+  'case-bytedance-base-views': bytedance(m => m.LarkBaseViews),
+  'case-bytedance-base-slicer': bytedance(m => m.LarkBaseSlicer),
+  'case-bytedance-okr-progress': bytedance(m => m.LarkOkr),
+  'case-bytedance-messenger-reactions': bytedance(m => m.LarkReactions),
+  'case-bytedance-calendar-availability': bytedance(m => m.LarkCalendar),
+  'case-bytedance-docs-comment-history': bytedance(m => m.LarkDocThread),
+  'case-bytedance-minutes-speaker-timeline': bytedance(m => m.LarkMinutes),
+  'case-bytedance-meetings-countdown': bytedance(m => m.LarkCountdown),
+  'case-bytedance-chat-poll': bytedance(m => m.LarkChatPoll),
 } satisfies Record<CaseSlug, DemoEntry>
 
 export const BIGTECH_AUTHENTIC_DEMO_MAP: Record<string, DemoEntry> = demos

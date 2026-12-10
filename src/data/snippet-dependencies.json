@@ -129,7 +129,17 @@
       "case-anthropic-document-citations",
       "case-anthropic-connector-permissions",
       "case-anthropic-code-edit",
-      "case-anthropic-code-rewind"
+      "case-anthropic-code-rewind",
+      "case-bytedance-approval-card",
+      "case-bytedance-base-views",
+      "case-bytedance-base-slicer",
+      "case-bytedance-okr-progress",
+      "case-bytedance-messenger-reactions",
+      "case-bytedance-calendar-availability",
+      "case-bytedance-docs-comment-history",
+      "case-bytedance-minutes-speaker-timeline",
+      "case-bytedance-meetings-countdown",
+      "case-bytedance-chat-poll"
     ]
   },
   {
