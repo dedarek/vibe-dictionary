@@ -715,5 +715,15 @@
   "public/snippets/case-alibaba-expanded-print-orders.json": "a1eabb1aff9dc35e32acff5281443acf7cac63351361e24905119f5f9cb29681",
   "public/snippets/case-alibaba-proof-splitter.json": "faaf399e9a59ce0878e243f5146b15da7a2ae721040492f38341759e924fc9af",
   "public/snippets/case-alibaba-g2-legend-filter.json": "ccf55928e17e1d7352e9bae2874619dda987cc163a63627265cd666255115933",
-  "public/snippets/case-alibaba-g6-neighbor-selection.json": "273973346c730f341184e1033ff1ffee5c7927ef83b3a5e7606065511852461e"
+  "public/snippets/case-alibaba-g6-neighbor-selection.json": "273973346c730f341184e1033ff1ffee5c7927ef83b3a5e7606065511852461e",
+  "public/snippets/case-github-contribution-calendar.json": "70b334661296beae22e479c3c9566230009e83ef999c8df2c6307a39b911ae0a",
+  "public/snippets/case-github-file-finder.json": "fa09caaa1f7bc2b33cd378ed91ca9010714b6fe4f2a56c9f0afd46255b40b3c7",
+  "public/snippets/case-github-symbols-pane.json": "1006f670cc5c9625bdc809a5a95736ae1137690ebb7e0e3a09289e489ff3543c",
+  "public/snippets/case-github-compare-branches.json": "f93744e109e2dfd8dcda0491a4f6319b0c7331c644b8eaa75c29f8e24ddc41fb",
+  "public/snippets/case-github-pull-request-merge-method.json": "8fe7f9d064974e18f0a35c0436ec4c900ff54fd5f1eed933503521d599f77e98",
+  "public/snippets/case-github-create-fork.json": "e6231b6604ac636dbebf96053e86084442a8a73c95a64a754e9a5c407d9f3812",
+  "public/snippets/case-github-milestone-priority.json": "29e9e698cf590667bd9b3a7839e11959ce31d049a5263723c578e4572872391d",
+  "public/snippets/case-github-saved-replies.json": "24961851a185d5c0696254d92f6d886bfe37bd5e815787ee26c4135f490c351a",
+  "public/snippets/case-github-multifile-gist.json": "ee615695d25c4b545165f03d8df950a97e6da83149610ebf8a06aac3cfab9480",
+  "public/snippets/case-github-repository-traffic.json": "5f2213f81c2e4c14a02f7bcac811c3f78e5c37a6a6eb72724eb68a06c7552cd5"
 }

@@ -37,6 +37,7 @@ const alibaba = demoPack(() => import('./authentic/AntDesign'))
 const alibabaBatch2 = demoPack(() => import('./authentic/AlibabaBatch2'))
 const alibabaBatch3 = demoPack(() => import('./authentic/AlibabaBatch3'))
 const githubBatch2 = demoPack(() => import('./authentic/GitHubBatch2'))
+const githubBatch3 = demoPack(() => import('./authentic/GitHubBatch3'))
 const github = demoPack(() => import('./authentic/GitHub'))
 
 const bytedanceBatch2 = demoPack(() => import('./authentic/ByteDanceBatch2'))
@@ -423,6 +424,16 @@ const demos = {
   'case-alibaba-proof-splitter': alibabaBatch3(m => m.ProofSplitter),
   'case-alibaba-g2-legend-filter': alibabaBatch3(m => m.ChannelLegend),
   'case-alibaba-g6-neighbor-selection': alibabaBatch3(m => m.ContributorGraph),
+  'case-github-contribution-calendar': githubBatch3(m => m.ContributionCalendar),
+  'case-github-file-finder': githubBatch3(m => m.FileFinder),
+  'case-github-symbols-pane': githubBatch3(m => m.SymbolsPane),
+  'case-github-compare-branches': githubBatch3(m => m.CompareBranches),
+  'case-github-pull-request-merge-method': githubBatch3(m => m.MergeMethod),
+  'case-github-create-fork': githubBatch3(m => m.ForkRepository),
+  'case-github-milestone-priority': githubBatch3(m => m.MilestonePriority),
+  'case-github-saved-replies': githubBatch3(m => m.SavedReplies),
+  'case-github-multifile-gist': githubBatch3(m => m.GistComposer),
+  'case-github-repository-traffic': githubBatch3(m => m.TrafficGraph),
 } satisfies Record<CaseSlug, DemoEntry>
 
 export const BIGTECH_AUTHENTIC_DEMO_MAP: Record<string, DemoEntry> = demos

@@ -405,7 +405,17 @@
       "case-alibaba-expanded-print-orders",
       "case-alibaba-proof-splitter",
       "case-alibaba-g2-legend-filter",
-      "case-alibaba-g6-neighbor-selection"
+      "case-alibaba-g6-neighbor-selection",
+      "case-github-contribution-calendar",
+      "case-github-file-finder",
+      "case-github-symbols-pane",
+      "case-github-compare-branches",
+      "case-github-pull-request-merge-method",
+      "case-github-create-fork",
+      "case-github-milestone-priority",
+      "case-github-saved-replies",
+      "case-github-multifile-gist",
+      "case-github-repository-traffic"
     ]
   },
   {

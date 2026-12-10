@@ -12544,6 +12544,176 @@
         "click-select"
       ],
       "vibePrompt": "Select a publishing role to highlight neighboring nodes and edges within one or two hops."
+    },
+    {
+      "id": 771,
+      "slug": "case-github-contribution-calendar",
+      "name": "GitHub Profile Contribution Calendar",
+      "description": "年度贡献图用五档绿色标出每日活跃度，所选日期关联下方的仓库活动。",
+      "category": "big-tech-authentic",
+      "interactionHint": "点选日期方格，按方向键换日或换周，再切换年份。",
+      "brands": [
+        "github"
+      ],
+      "tags": [
+        "profile",
+        "contributions",
+        "calendar"
+      ],
+      "vibePrompt": "Explore a year of contributions in a Sunday-first calendar with keyboard navigation, year selection and a daily commit timeline."
+    },
+    {
+      "id": 772,
+      "slug": "case-github-file-finder",
+      "name": "GitHub Go to File",
+      "description": "仓库文件查找器按路径模糊匹配，选中结果后展开带行号的文件。",
+      "category": "big-tech-authentic",
+      "interactionHint": "输入 palt，按向下键选中测试文件并回车，再返回搜索。",
+      "brands": [
+        "github"
+      ],
+      "tags": [
+        "repository",
+        "file-finder",
+        "keyboard"
+      ],
+      "vibePrompt": "Filter repository paths with fuzzy matching, move through results with the arrow keys and open the selected file without losing the search."
+    },
+    {
+      "id": 773,
+      "slug": "case-github-symbols-pane",
+      "name": "GitHub Code Symbols Pane",
+      "description": "符号面板将函数定义和文件内引用对应到高亮代码行。",
+      "category": "big-tech-authentic",
+      "interactionHint": "选中 clamp，跳转到引用，再返回全部符号查看 hex。",
+      "brands": [
+        "github"
+      ],
+      "tags": [
+        "code-navigation",
+        "symbols",
+        "references"
+      ],
+      "vibePrompt": "Navigate between a symbol definition and its call site in a numbered TypeScript file."
+    },
+    {
+      "id": 774,
+      "slug": "case-github-compare-branches",
+      "name": "GitHub Branch Comparison",
+      "description": "选择基准和对比分支后，提交列表与文件增删统计显示对比分支独有的改动。",
+      "category": "big-tech-authentic",
+      "interactionHint": "将 compare 切到 docs/keys，查看 Files changed，再让两个分支相同。",
+      "brands": [
+        "github"
+      ],
+      "tags": [
+        "branches",
+        "compare",
+        "commits"
+      ],
+      "vibePrompt": "Choose a base and head, inspect the incoming commits and changed files, and handle identical or fully included histories."
+    },
+    {
+      "id": 775,
+      "slug": "case-github-pull-request-merge-method",
+      "name": "GitHub Pull Request Merge Methods",
+      "description": "绿色分体按钮提供合并提交、压缩合并和变基三种方式，确认后显示对应提交结果。",
+      "category": "big-tech-authentic",
+      "interactionHint": "选择 Squash and merge，修改提交标题并确认合并。",
+      "brands": [
+        "github"
+      ],
+      "tags": [
+        "pull-request",
+        "merge-method",
+        "split-button"
+      ],
+      "vibePrompt": "Select a merge strategy, confirm its commit message where applicable, and show the resulting merged pull request."
+    },
+    {
+      "id": 776,
+      "slug": "case-github-create-fork",
+      "name": "GitHub Create a New Fork",
+      "description": "派生仓库表单收集所有者、仓库名和分支范围，创建后显示新仓库的分支。",
+      "category": "big-tech-authentic",
+      "interactionHint": "修改仓库名，取消仅复制 main，然后创建并核对分支列表。",
+      "brands": [
+        "github"
+      ],
+      "tags": [
+        "fork",
+        "repository",
+        "branches"
+      ],
+      "vibePrompt": "Fork a repository into a chosen namespace with a custom name and either its default branch or all branches."
+    },
+    {
+      "id": 777,
+      "slug": "case-github-milestone-priority",
+      "name": "GitHub Milestone Issue Priority",
+      "description": "里程碑把完成比例、开放事项的优先顺序和已关闭事项放在同一视图。",
+      "category": "big-tech-authentic",
+      "interactionHint": "拖动开放事项或用箭头调整顺序，查看 Closed 后返回。",
+      "brands": [
+        "github"
+      ],
+      "tags": [
+        "milestones",
+        "issues",
+        "reorder"
+      ],
+      "vibePrompt": "Prioritize open milestone issues by dragging or using move controls and retain their order when inspecting closed work."
+    },
+    {
+      "id": 778,
+      "slug": "case-github-saved-replies",
+      "name": "GitHub Issue Saved Replies",
+      "description": "工单评论框按标题筛选常用回复，模板插入光标位置后还能编辑。",
+      "category": "big-tech-authentic",
+      "interactionHint": "筛选 reproduction，插入模板，补充说明后发表评论。",
+      "brands": [
+        "github"
+      ],
+      "tags": [
+        "issues",
+        "saved-replies",
+        "composer"
+      ],
+      "vibePrompt": "Filter saved replies by title, insert one at the selection, edit the resulting draft and post it to the conversation."
+    },
+    {
+      "id": 779,
+      "slug": "case-github-multifile-gist",
+      "name": "GitHub Multi-file Gist",
+      "description": "Gist 编辑器为每份文件保留名称与内容，并用公开或秘密可见性创建代码清单。",
+      "category": "big-tech-authentic",
+      "interactionHint": "添加 notes.md 并填写内容，选中 Public，创建后核对两个文件。",
+      "brands": [
+        "github"
+      ],
+      "tags": [
+        "gist",
+        "multi-file",
+        "visibility"
+      ],
+      "vibePrompt": "Compose and name multiple gist files, select public or secret visibility and render the resulting files with line numbers."
+    },
+    {
+      "id": 780,
+      "slug": "case-github-repository-traffic",
+      "name": "GitHub Repository Traffic",
+      "description": "仓库流量图展示十四天的访问或克隆趋势，两条曲线分别记录总量和去重人数。",
+      "category": "big-tech-authentic",
+      "interactionHint": "切换到 Git clones，移动指针或拖动日期滑杆查看当天克隆数与人数。",
+      "brands": [
+        "github"
+      ],
+      "tags": [
+        "insights",
+        "traffic",
+        "time-series"
+      ],
+      "vibePrompt": "Inspect fourteen days of repository views or clones with a shared daily cursor and distinct total and unique series."
     }
   ]
 }

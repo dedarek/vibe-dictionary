@@ -382,3 +382,6 @@ TypeScript, production build, all 704 snippets, independent lazy loading and ful
 Iteration 130 — Added eight Ant Design and two AntV cases (IDs 761–770) in one lazy-loaded batch. Alibaba reached 25/50 and the authentic catalog reached 370.
 Ego Lite and WebKit exercised all ten workflows at 1024px light and 375px dark with zero script errors, external requests or horizontal overflow. Ego Lite reconnected on retry.
 TypeScript, production build, all 714 snippets, independent lazy loading and full verification passed. Stats: 714 allowed, 0 favorites, 0 banned.
+Iteration 131 — Added 10 lazy-loaded GitHub Primer cases (IDs 771–780), including the contribution calendar, pull request merge methods and repository traffic. GitHub reached 25/50 and the authentic catalog reached 380.
+WebKit and Ego Lite exercised all ten workflows at 1024px light and 375px dark with zero script errors, external requests or page overflow. Ego Lite reconnected on retry.
+TypeScript, production build, independent lazy loading and full verification passed for all 724 assets. Stats: 724 allowed, 0 favorites, 0 banned.
