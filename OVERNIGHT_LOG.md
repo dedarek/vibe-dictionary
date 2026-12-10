@@ -343,3 +343,9 @@ TypeScript, production build, all 574 snippets, full verification and lazy-pack 
 Iteration 117 — Added 10 lazy-loaded ByteDance Arco Design cases (IDs 631–640). ByteDance reached 20/50 and the authentic catalog reached 240.
 Ego Lite failed to launch for QA. WebKit exercised all ten standalone workflows at 1024px light and 375px dark with zero script errors, external requests or horizontal overflow.
 TypeScript, production build, 584 snippets and lazy-pack checks passed. Full verification passed on retry after offline npm timeouts. Stats: 584 allowed, 0 favorites, 0 banned.
+Iteration 118 — Added 10 lazy-loaded Airbnb cases (IDs 641–650). Airbnb reached 20/50 and the authentic catalog reached 250.
+Ego Lite failed to start. WebKit exercised all ten workflows at 1024px light and 375px dark with zero script errors, external requests or horizontal overflow.
+TypeScript, production build, 594 snippets, lazy-pack checks and full verification passed after resizing local Porto photos for cards. Stats: 594 allowed, 0 favorites, 0 banned.
+Iteration 119 — Added 10 lazy-loaded Shopify Polaris cases (IDs 651–660). Shopify reached 20/50 and the authentic catalog reached 260.
+Ego Lite failed to start for local QA. WebKit exercised all ten exported workflows at 1024px light and 375px dark with zero script errors, external requests or horizontal overflow.
+TypeScript, production build, all 604 snippets, lazy-pack checks and full verification passed after resizing the watch media. Stats: 604 allowed, 0 favorites, 0 banned.

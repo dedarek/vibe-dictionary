@@ -7,3 +7,13 @@ export const concreteFacade = `${import.meta.env.BASE_URL}images/concrete-facade
 export const portoFacade = `${import.meta.env.BASE_URL}images/porto-facade.webp`
 export const portoDining = `${import.meta.env.BASE_URL}images/porto-dining.webp`
 export const portoRiver = `${import.meta.env.BASE_URL}images/porto-river.webp`
+
+export const portoFacadeSmall = `${import.meta.env.BASE_URL}images/porto-facade-small.webp`
+export const portoFacadeCover = `${import.meta.env.BASE_URL}images/porto-facade-cover.webp`
+export const portoRiverSmall = `${import.meta.env.BASE_URL}images/porto-river-small.webp`
+export const portoRiverCover = `${import.meta.env.BASE_URL}images/porto-river-cover.webp`
+export const portoDiningSmall = `${import.meta.env.BASE_URL}images/porto-dining-small.webp`
+export const portoDiningCover = `${import.meta.env.BASE_URL}images/porto-dining-cover.webp`
+
+export const fieldWatchThumb = `${import.meta.env.BASE_URL}images/field-watch-thumb.webp`
+export const fieldWatchBanner = `${import.meta.env.BASE_URL}images/field-watch-banner.webp`

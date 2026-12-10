@@ -33,8 +33,10 @@ const bytedance = demoPack(() => import('./authentic/ByteDance'))
 const anthropicBatch2 = demoPack(() => import('./authentic/AnthropicBatch2'))
 const anthropic = demoPack(() => import('./authentic/Anthropic'))
 
+const airbnbBatch2 = demoPack(() => import('./authentic/AirbnbBatch2'))
 const airbnb = demoPack(() => import('./authentic/Airbnb'))
 
+const shopifyBatch2 = demoPack(() => import('./authentic/ShopifyBatch2'))
 const shopify = demoPack(() => import('./authentic/Shopify'))
 
 type CaseSlug = (typeof BIGTECH_AUTHENTIC_EFFECTS)[number]['slug']
@@ -280,6 +282,26 @@ const demos = {
   'case-bytedance-arco-press-timeline': bytedanceBatch2(m => m.PressTimeline),
   'case-bytedance-arco-print-steps': bytedanceBatch2(m => m.PrintSteps),
   'case-bytedance-arco-edition-table': bytedanceBatch2(m => m.EditionTable),
+  'case-airbnb-shared-wishlist': airbnbBatch2(m => m.SharedWishlist),
+  'case-airbnb-photo-tour': airbnbBatch2(m => m.PhotoTour),
+  'case-airbnb-accessibility-filters': airbnbBatch2(m => m.AccessibilityFilters),
+  'case-airbnb-arrival-guide': airbnbBatch2(m => m.ArrivalGuide),
+  'case-airbnb-checkout-instructions': airbnbBatch2(m => m.CheckoutInstructions),
+  'case-airbnb-host-guidebook': airbnbBatch2(m => m.HostGuidebook),
+  'case-airbnb-scheduled-replies': airbnbBatch2(m => m.ScheduledReplies),
+  'case-airbnb-host-earnings': airbnbBatch2(m => m.HostEarnings),
+  'case-airbnb-stay-discounts': airbnbBatch2(m => m.StayDiscounts),
+  'case-airbnb-cohost-permissions': airbnbBatch2(m => m.CohostPermissions),
+  'case-shopify-gift-card-issue': shopifyBatch2(m => m.GiftCardIssue),
+  'case-shopify-payout-detail': shopifyBatch2(m => m.PayoutDetail),
+  'case-shopify-theme-sections': shopifyBatch2(m => m.ThemeSections),
+  'case-shopify-bundle-inventory': shopifyBatch2(m => m.BundleInventory),
+  'case-shopify-transfer-receipt': shopifyBatch2(m => m.TransferReceipt),
+  'case-shopify-create-return': shopifyBatch2(m => m.CreateReturn),
+  'case-shopify-customer-segment': shopifyBatch2(m => m.CustomerSegment),
+  'case-shopify-store-menu': shopifyBatch2(m => m.StoreMenu),
+  'case-shopify-shipping-threshold': shopifyBatch2(m => m.ShippingThreshold),
+  'case-shopify-product-boost': shopifyBatch2(m => m.ProductBoost),
 } satisfies Record<CaseSlug, DemoEntry>
 
 export const BIGTECH_AUTHENTIC_DEMO_MAP: Record<string, DemoEntry> = demos

@@ -10334,6 +10334,346 @@
         "sorting"
       ],
       "vibePrompt": "Sort print quantities while keeping expanded binding details attached to each edition."
+    },
+    {
+      "id": 641,
+      "slug": "case-airbnb-shared-wishlist",
+      "name": "Airbnb Shared Wishlist Votes",
+      "description": "同行者在心愿单上为每套房投票、留言。",
+      "category": "big-tech-authentic",
+      "interactionHint": "给第一套房投赞成票，再写一条小组备注。",
+      "brands": [
+        "airbnb"
+      ],
+      "tags": [
+        "wishlist",
+        "votes",
+        "notes"
+      ],
+      "vibePrompt": "Vote up or down on individual homes and edit a note shared with the group."
+    },
+    {
+      "id": 642,
+      "slug": "case-airbnb-photo-tour",
+      "name": "Airbnb Listing Photo Tour",
+      "description": "照片按空间分组，每张照片都有独立说明。",
+      "category": "big-tech-authentic",
+      "interactionHint": "选中外观照片，编辑说明，再切换空间核对。",
+      "brands": [
+        "airbnb"
+      ],
+      "tags": [
+        "photo-tour",
+        "rooms",
+        "caption"
+      ],
+      "vibePrompt": "Browse a room-indexed photo tour and edit a caption without changing the other spaces."
+    },
+    {
+      "id": 643,
+      "slug": "case-airbnb-accessibility-filters",
+      "name": "Airbnb Accessibility Search Filters",
+      "description": "按无台阶入口、无障碍车位和淋浴间组合筛选房源。",
+      "category": "big-tech-authentic",
+      "interactionHint": "同时勾选入口和车位，打开结果，再返回调整条件。",
+      "brands": [
+        "airbnb"
+      ],
+      "tags": [
+        "search",
+        "accessibility",
+        "filters"
+      ],
+      "vibePrompt": "Combine specific accessibility requirements, inspect matching homes and revise the filters."
+    },
+    {
+      "id": 644,
+      "slug": "case-airbnb-arrival-guide",
+      "name": "Airbnb Self Check-in Guide",
+      "description": "入住指南依次展示入口、钥匙盒和进门步骤。",
+      "category": "big-tech-authentic",
+      "interactionHint": "翻到钥匙盒步骤，查看密码，然后进入最后一步。",
+      "brands": [
+        "airbnb"
+      ],
+      "tags": [
+        "trips",
+        "check-in",
+        "lockbox"
+      ],
+      "vibePrompt": "Walk through a self check-in guide with a local property photo, a revealable lockbox code and bounded navigation."
+    },
+    {
+      "id": 645,
+      "slug": "case-airbnb-checkout-instructions",
+      "name": "Airbnb Checkout Instructions Editor",
+      "description": "房东选择退房事项，在房客视图中核对要求。",
+      "category": "big-tech-authentic",
+      "interactionHint": "添加关灯和锁门事项，预览退房说明。",
+      "brands": [
+        "airbnb"
+      ],
+      "tags": [
+        "checkout",
+        "hosting",
+        "guest-preview"
+      ],
+      "vibePrompt": "Choose standard checkout tasks and preview the guest instructions with the checkout time."
+    },
+    {
+      "id": 646,
+      "slug": "case-airbnb-host-guidebook",
+      "name": "Airbnb Host Guidebook",
+      "description": "房东将附近去处和自己的推荐理由收入旅行指南。",
+      "category": "big-tech-authentic",
+      "interactionHint": "把花园加入指南，写下到访建议并保存。",
+      "brands": [
+        "airbnb"
+      ],
+      "tags": [
+        "guidebook",
+        "places",
+        "hosting"
+      ],
+      "vibePrompt": "Add a place and a personal recommendation to a host guidebook organized by category."
+    },
+    {
+      "id": 647,
+      "slug": "case-airbnb-scheduled-replies",
+      "name": "Airbnb Scheduled Quick Replies",
+      "description": "按预订时间线查看消息、跳过提醒或恢复发送安排。",
+      "category": "big-tech-authentic",
+      "interactionHint": "展开退房提醒，跳过后再恢复。",
+      "brands": [
+        "airbnb"
+      ],
+      "tags": [
+        "messages",
+        "timeline",
+        "quick-replies"
+      ],
+      "vibePrompt": "Inspect a guest-specific quick reply timeline and skip or resume individual scheduled messages."
+    },
+    {
+      "id": 648,
+      "slug": "case-airbnb-host-earnings",
+      "name": "Airbnb Host Earnings Chart",
+      "description": "房东在柱状图上选择月份，按房源查看收入和已订晚数。",
+      "category": "big-tech-authentic",
+      "interactionHint": "选择三月，再切换到露台房源核对收入。",
+      "brands": [
+        "airbnb"
+      ],
+      "tags": [
+        "earnings",
+        "chart",
+        "listing-filter"
+      ],
+      "vibePrompt": "Filter an interactive monthly earnings chart by listing and inspect the amount and booked nights for a month."
+    },
+    {
+      "id": 649,
+      "slug": "case-airbnb-stay-discounts",
+      "name": "Airbnb Length-of-Stay Discounts",
+      "description": "折扣滑杆实时重算周租与月租价格。",
+      "category": "big-tech-authentic",
+      "interactionHint": "上调周租折扣并保存，再切换月租检查独立设置。",
+      "brands": [
+        "airbnb"
+      ],
+      "tags": [
+        "pricing",
+        "discount",
+        "slider"
+      ],
+      "vibePrompt": "Set separate weekly and monthly discounts with a live stay total and an explicit save action."
+    },
+    {
+      "id": 650,
+      "slug": "case-airbnb-cohost-permissions",
+      "name": "Airbnb Co-host Permissions",
+      "description": "房东为合作房东选择日历、消息或完整管理权限。",
+      "category": "big-tech-authentic",
+      "interactionHint": "选中日历与消息权限，保存后核对合作房东的权限摘要。",
+      "brands": [
+        "airbnb"
+      ],
+      "tags": [
+        "co-host",
+        "permissions",
+        "radio-group"
+      ],
+      "vibePrompt": "Review the three co-host access levels and apply the selected permission to a co-host."
+    },
+    {
+      "id": 651,
+      "slug": "case-shopify-gift-card-issue",
+      "name": "Shopify Gift Card Issuance",
+      "description": "面额与顾客写入礼品卡，创建时展示完整卡号，详情页仅显示末四位。",
+      "category": "big-tech-authentic",
+      "interactionHint": "输入面额、选择顾客并创建礼品卡，点击 Done 核对余额。",
+      "brands": [
+        "shopify"
+      ],
+      "tags": [
+        "gift-card",
+        "balance",
+        "issuance"
+      ],
+      "vibePrompt": "Issue a gift card for a chosen value and customer, then mask the code on the balance detail view."
+    },
+    {
+      "id": 652,
+      "slug": "case-shopify-payout-detail",
+      "name": "Shopify Payments Payout Detail",
+      "description": "每笔到账金额都能按收款、退款和手续费对账。",
+      "category": "big-tech-authentic",
+      "interactionHint": "选择到账日期，在金额明细与逐笔交易间切换。",
+      "brands": [
+        "shopify"
+      ],
+      "tags": [
+        "payments",
+        "payout",
+        "reconciliation"
+      ],
+      "vibePrompt": "Reconcile a Shopify Payments deposit against charges, refunds and fees, then inspect the net transactions for that date."
+    },
+    {
+      "id": 653,
+      "slug": "case-shopify-theme-sections",
+      "name": "Shopify Dawn Theme Sections",
+      "description": "Dawn 首页预览随区块的顺序和可见性实时更新。",
+      "category": "big-tech-authentic",
+      "interactionHint": "拖动或用箭头移动区块，点眼睛切换预览可见性。",
+      "brands": [
+        "shopify"
+      ],
+      "tags": [
+        "dawn",
+        "theme-editor",
+        "reorder"
+      ],
+      "vibePrompt": "Reorder Dawn homepage sections by dragging or using arrow controls and toggle their visibility in a live storefront preview."
+    },
+    {
+      "id": 654,
+      "slug": "case-shopify-bundle-inventory",
+      "name": "Shopify Bundles Component Inventory",
+      "description": "套装可售数量取决于最先用尽的组件。",
+      "category": "big-tech-authentic",
+      "interactionHint": "调整手表和表带的单套用量，比较各组件还能组成多少套。",
+      "brands": [
+        "shopify"
+      ],
+      "tags": [
+        "bundles",
+        "inventory",
+        "components"
+      ],
+      "vibePrompt": "Change component quantities in a fixed bundle and calculate available kits from the limiting component."
+    },
+    {
+      "id": 655,
+      "slug": "case-shopify-transfer-receipt",
+      "name": "Shopify Inventory Transfer Receipt",
+      "description": "收货单分别记录调拨商品的接收、拒收和取消数量。",
+      "category": "big-tech-authentic",
+      "interactionHint": "分批保存收货数量，为余下商品选择处理方式。",
+      "brands": [
+        "shopify"
+      ],
+      "tags": [
+        "transfers",
+        "shipment",
+        "receiving"
+      ],
+      "vibePrompt": "Receive a transfer in partial quantities, record accepted, rejected or canceled units, and close the transfer when all units are accounted for."
+    },
+    {
+      "id": 656,
+      "slug": "case-shopify-create-return",
+      "name": "Shopify Order Return",
+      "description": "订单退货单按已发货件数核对退回商品与小计。",
+      "category": "big-tech-authentic",
+      "interactionHint": "调整数量并选择退货原因，创建退货单后查看退款状态。",
+      "brands": [
+        "shopify"
+      ],
+      "tags": [
+        "returns",
+        "order",
+        "quantity"
+      ],
+      "vibePrompt": "Prepare an in-person return from a fulfilled order, record a reason, and review the returned subtotal and pending refund."
+    },
+    {
+      "id": 657,
+      "slug": "case-shopify-customer-segment",
+      "name": "Shopify ShopifyQL Customer Segment",
+      "description": "查询编辑器按订单数或累计消费金额筛选顾客。",
+      "category": "big-tech-authentic",
+      "interactionHint": "选择过滤字段，调整门槛并运行查询，核对匹配的顾客。",
+      "brands": [
+        "shopify"
+      ],
+      "tags": [
+        "customers",
+        "segment",
+        "shopifyql"
+      ],
+      "vibePrompt": "Build a ShopifyQL customer filter and run it to refresh the matching customers, including an empty result."
+    },
+    {
+      "id": 658,
+      "slug": "case-shopify-store-menu",
+      "name": "Shopify Storefront Menu Editor",
+      "description": "商店主菜单以树状层级组织顶层链接和下拉菜单。",
+      "category": "big-tech-authentic",
+      "interactionHint": "给 Shop 添加一个系列链接，折叠菜单检查层级。",
+      "brands": [
+        "shopify"
+      ],
+      "tags": [
+        "navigation",
+        "menu",
+        "nesting"
+      ],
+      "vibePrompt": "Add a labeled collection link at the root or under Shop and inspect the collapsible storefront navigation tree."
+    },
+    {
+      "id": 659,
+      "slug": "case-shopify-shipping-threshold",
+      "name": "Shopify Free Shipping Threshold",
+      "description": "按购物车金额预览标准运费与免邮门槛。",
+      "category": "big-tech-authentic",
+      "interactionHint": "调整免邮门槛，再拖动订单金额查看运费何时变为免费。",
+      "brands": [
+        "shopify"
+      ],
+      "tags": [
+        "shipping",
+        "flat-rate",
+        "checkout"
+      ],
+      "vibePrompt": "Configure a flat shipping rate with an optional free-shipping threshold and test the checkout charge at different cart subtotals."
+    },
+    {
+      "id": 660,
+      "slug": "case-shopify-product-boost",
+      "name": "Shopify Search & Discovery Product Boost",
+      "description": "按搜索词提升指定商品的排序，预览对应结果。",
+      "category": "big-tech-authentic",
+      "interactionHint": "为一个搜索词保存商品提升，切换词条对比排序，再移除提升。",
+      "brands": [
+        "shopify"
+      ],
+      "tags": [
+        "search",
+        "merchandising",
+        "ranking"
+      ],
+      "vibePrompt": "Assign a product boost to a search term and inspect the ranked results before and after saving or removing the boost."
     }
   ]
 }

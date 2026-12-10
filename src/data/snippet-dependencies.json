@@ -287,7 +287,21 @@
       "case-bytedance-arco-proof-rating",
       "case-bytedance-arco-press-timeline",
       "case-bytedance-arco-print-steps",
-      "case-bytedance-arco-edition-table"
+      "case-bytedance-arco-edition-table",
+      "case-airbnb-shared-wishlist",
+      "case-airbnb-arrival-guide",
+      "case-airbnb-checkout-instructions",
+      "case-airbnb-scheduled-replies",
+      "case-shopify-gift-card-issue",
+      "case-shopify-payout-detail",
+      "case-shopify-theme-sections",
+      "case-shopify-bundle-inventory",
+      "case-shopify-transfer-receipt",
+      "case-shopify-create-return",
+      "case-shopify-customer-segment",
+      "case-shopify-store-menu",
+      "case-shopify-shipping-threshold",
+      "case-shopify-product-boost"
     ]
   },
   {
@@ -468,7 +482,13 @@
       "case-alibaba-quota-dashboard",
       "case-alibaba-ecs-snapshot-policy",
       "case-alibaba-arms-trace-waterfall",
-      "case-bytedance-arco-proof-watermark"
+      "case-bytedance-arco-proof-watermark",
+      "case-airbnb-photo-tour",
+      "case-airbnb-accessibility-filters",
+      "case-airbnb-host-guidebook",
+      "case-airbnb-host-earnings",
+      "case-airbnb-stay-discounts",
+      "case-airbnb-cohost-permissions"
     ]
   },
   {
