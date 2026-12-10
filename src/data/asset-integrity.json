@@ -625,5 +625,15 @@
   "public/snippets/case-google-photos-adjust.json": "91d4a90cc418c24b435515dcfe4981eb8a6a03e7799501c9e02228a76c08037b",
   "public/snippets/case-google-meet-change-layout.json": "926c56dc75ecd5af4a8acc38edd1fbc10eaa66ec07aadde5cd888b10881db43a",
   "public/snippets/case-google-clock-stopwatch-laps.json": "d246e76b2479d0ce505d2291e3c4d1cc2be1c3da6c423190fd8b452d5667d8b8",
-  "public/snippets/case-google-chrome-reading-list.json": "14630a0deebd618cb2e09450b656a97dd2f259da73a6a9b7c85f48e7073bb18e"
+  "public/snippets/case-google-chrome-reading-list.json": "14630a0deebd618cb2e09450b656a97dd2f259da73a6a9b7c85f48e7073bb18e",
+  "public/snippets/case-openai-search-chat-history.json": "00808704e93b5f046728310439b1ce0ff56753914717b5638be4789ad9883ae4",
+  "public/snippets/case-openai-explore-gpts.json": "7f89a7d382baa533327ce837f6e763b1acfd615a535bc025b36e91e7307511a6",
+  "public/snippets/case-openai-deep-research-sites.json": "88d1f53698eaa38a2eed7cc4740a7049c0df2556e2178217f9a85809d2f832d3",
+  "public/snippets/case-openai-scheduled-task-editor.json": "8d85c5f4c4a7304bb010f2eeb73e89c137d878da04fcdf0171c2d0697bb7ba68",
+  "public/snippets/case-openai-image-edit-comments.json": "3e0429879eeee3c1a9e958c892e30c487887f9e6a07d945171aed93ad5c37325",
+  "public/snippets/case-openai-search-citations.json": "7e4c1e63ed7c2607afee12d25600cc9109b658dc9519f53ad11f5178677ab3b9",
+  "public/snippets/case-openai-study-mode-check.json": "81b2b247ead900eb4c26c07f80676ab360987894fcce1db76909d81cfe8da6da",
+  "public/snippets/case-openai-playground-prompt-variables.json": "3fac11ce6c8d3d4bcd7565ca9f6526a6d2fc440abf6608b328d63c7f58c18aa6",
+  "public/snippets/case-openai-platform-string-grader.json": "92add6badc1552be744b661ec73a0777b2b4a0de4766d73bb7c40b4e0d60fac1",
+  "public/snippets/case-openai-codex-agent-internet.json": "3038374435cd2dbc5baa7b957d637b3b0f4af1d992082ccaf40e2429fc8e62e1"
 }

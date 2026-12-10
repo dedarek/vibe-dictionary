@@ -355,3 +355,6 @@ TypeScript, production build, 614 snippets and lazy-pack checks passed. Full ver
 Iteration 121 — Added 10 lazy-loaded Google cases (IDs 671–680). Google reached 25/50 and the authentic catalog reached 280.
 Ego Lite failed to start. WebKit exercised all ten exported workflows at 1024px light and 375px dark with zero script errors, external requests or horizontal overflow.
 TypeScript, production build, 624 snippets, lazy-pack checks and full verification passed. Stats: 624 allowed, 0 favorites, 0 banned.
+Iteration 122 — Added 10 lazy-loaded OpenAI cases (IDs 681–690). OpenAI reached 25/50 and the authentic catalog reached 290.
+WebKit and Ego Lite exercised all ten exported workflows at 1024px light and 375px dark with zero script errors, external requests or horizontal overflow. Ego Lite reconnected on retry.
+TypeScript, production build, 634 snippets, independent lazy-pack checks and full verification passed. Stats: 634 allowed, 0 favorites, 0 banned.

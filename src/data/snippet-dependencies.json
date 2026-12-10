@@ -317,7 +317,17 @@
       "case-google-photos-adjust",
       "case-google-meet-change-layout",
       "case-google-clock-stopwatch-laps",
-      "case-google-chrome-reading-list"
+      "case-google-chrome-reading-list",
+      "case-openai-search-chat-history",
+      "case-openai-explore-gpts",
+      "case-openai-deep-research-sites",
+      "case-openai-scheduled-task-editor",
+      "case-openai-image-edit-comments",
+      "case-openai-search-citations",
+      "case-openai-study-mode-check",
+      "case-openai-playground-prompt-variables",
+      "case-openai-platform-string-grader",
+      "case-openai-codex-agent-internet"
     ]
   },
   {

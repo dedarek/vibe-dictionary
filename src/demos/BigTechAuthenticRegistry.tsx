@@ -8,6 +8,7 @@ const google = demoPack(() => import('./authentic/Google'))
 const googleBatch3 = demoPack(() => import('./authentic/GoogleBatch3'))
 const googleBatch2 = demoPack(() => import('./authentic/GoogleBatch2'))
 const openai = demoPack(() => import('./authentic/OpenAI'))
+const openaiBatch3 = demoPack(() => import('./authentic/OpenAIBatch3'))
 const openaiBatch2 = demoPack(() => import('./authentic/OpenAIBatch2'))
 const aws = demoPack(() => import('./authentic/AWS'))
 const awsBatch2 = demoPack(() => import('./authentic/AWSBatch2'))
@@ -324,6 +325,16 @@ const demos = {
   'case-google-meet-change-layout': googleBatch3(m => m.MeetLayout),
   'case-google-clock-stopwatch-laps': googleBatch3(m => m.ClockStopwatch),
   'case-google-chrome-reading-list': googleBatch3(m => m.ChromeReadingList),
+  'case-openai-search-chat-history': openaiBatch3(m => m.SearchChats),
+  'case-openai-explore-gpts': openaiBatch3(m => m.ExploreGPTs),
+  'case-openai-deep-research-sites': openaiBatch3(m => m.ResearchSites),
+  'case-openai-scheduled-task-editor': openaiBatch3(m => m.ScheduledTask),
+  'case-openai-image-edit-comments': openaiBatch3(m => m.ImageComments),
+  'case-openai-search-citations': openaiBatch3(m => m.SearchCitations),
+  'case-openai-study-mode-check': openaiBatch3(m => m.StudyMode),
+  'case-openai-playground-prompt-variables': openaiBatch3(m => m.PromptVariables),
+  'case-openai-platform-string-grader': openaiBatch3(m => m.StringGrader),
+  'case-openai-codex-agent-internet': openaiBatch3(m => m.CodexInternet),
 } satisfies Record<CaseSlug, DemoEntry>
 
 export const BIGTECH_AUTHENTIC_DEMO_MAP: Record<string, DemoEntry> = demos

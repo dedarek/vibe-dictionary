@@ -11014,6 +11014,176 @@
         "side-panel"
       ],
       "vibePrompt": "Save the current tab to a reading list, open a saved tab and move entries between unread and read groups."
+    },
+    {
+      "id": 681,
+      "slug": "case-openai-search-chat-history",
+      "name": "ChatGPT Search Chats",
+      "description": "对话检索同时匹配标题、提问和回复，结果按日期分组。",
+      "category": "big-tech-authentic",
+      "interactionHint": "搜索 Porto，打开通过消息正文匹配的对话，再返回结果。",
+      "brands": [
+        "openai"
+      ],
+      "tags": [
+        "chatgpt",
+        "search",
+        "history"
+      ],
+      "vibePrompt": "Search saved chat titles and messages, open a matching conversation and retain the query on return."
+    },
+    {
+      "id": 682,
+      "slug": "case-openai-explore-gpts",
+      "name": "ChatGPT Explore GPTs",
+      "description": "GPT 商店按用途展示助手，详情页提供作者与开场问题。",
+      "category": "big-tech-authentic",
+      "interactionHint": "筛选 Education，打开 Code Tutor 并选择对话开场问题。",
+      "brands": [
+        "openai"
+      ],
+      "tags": [
+        "gpt-store",
+        "discovery",
+        "starters"
+      ],
+      "vibePrompt": "Filter featured GPTs by category, inspect the builder profile and start a conversation from a suggested question."
+    },
+    {
+      "id": 683,
+      "slug": "case-openai-deep-research-sites",
+      "name": "Deep Research Site Controls",
+      "description": "研究面板支持批量添加域名，限定来源或优先搜索指定网站。",
+      "category": "big-tech-authentic",
+      "interactionHint": "输入两个逗号分隔的网址，切换全网检索并查看计划的来源范围。",
+      "brands": [
+        "openai"
+      ],
+      "tags": [
+        "deep-research",
+        "sources",
+        "domains"
+      ],
+      "vibePrompt": "Normalize and deduplicate website inputs, remove sources and choose between site-only and prioritized web research."
+    },
+    {
+      "id": 684,
+      "slug": "case-openai-scheduled-task-editor",
+      "name": "ChatGPT Scheduled Task Editor",
+      "description": "定时任务卡展示重复周期与时间，可修改日程并暂停或恢复。",
+      "category": "big-tech-authentic",
+      "interactionHint": "修改执行时间并保存，暂停任务，再恢复原有排期。",
+      "brands": [
+        "openai"
+      ],
+      "tags": [
+        "tasks",
+        "schedule",
+        "recurrence"
+      ],
+      "vibePrompt": "Edit a recurring task name, cadence and time, discard a draft or save it, then pause and resume the schedule."
+    },
+    {
+      "id": 685,
+      "slug": "case-openai-image-edit-comments",
+      "name": "ChatGPT Image Edit Comments",
+      "description": "在照片上定位修改区域，编号标记与下方的编辑意见一一对应。",
+      "category": "big-tech-authentic",
+      "interactionHint": "点 Comment，在不同位置各加一条修改意见，再移除第一条。",
+      "brands": [
+        "openai"
+      ],
+      "tags": [
+        "images",
+        "annotations",
+        "editor"
+      ],
+      "vibePrompt": "Place numbered edit comments on a photograph, describe the change at each point and remove individual annotations."
+    },
+    {
+      "id": 686,
+      "slug": "case-openai-search-citations",
+      "name": "ChatGPT Search Citations",
+      "description": "回答中的行内引文对应来源面板中的条目，可检视摘要并打开原文。",
+      "category": "big-tech-authentic",
+      "interactionHint": "点第二段的引文，切换查看第一条来源，再关闭面板。",
+      "brands": [
+        "openai"
+      ],
+      "tags": [
+        "search",
+        "citations",
+        "sources"
+      ],
+      "vibePrompt": "Open a cited source from an inline citation and inspect its supporting excerpt and original article in the sources panel."
+    },
+    {
+      "id": 687,
+      "slug": "case-openai-study-mode-check",
+      "name": "ChatGPT Study Mode Knowledge Check",
+      "description": "通过连续两道中位数问题引导学习，答题时可请求提示并重新作答。",
+      "category": "big-tech-authentic",
+      "interactionHint": "请求提示，完成奇数与偶数样本的两道题，再开始一轮练习。",
+      "brands": [
+        "openai"
+      ],
+      "tags": [
+        "study-mode",
+        "tutoring",
+        "knowledge-check"
+      ],
+      "vibePrompt": "Work through two guided median questions with optional hints, answer feedback, progression and replay."
+    },
+    {
+      "id": 688,
+      "slug": "case-openai-playground-prompt-variables",
+      "name": "OpenAI Playground Prompt Variables",
+      "description": "模板中的占位符生成变量输入框，预览显示替换后的完整消息。",
+      "category": "big-tech-authentic",
+      "interactionHint": "编辑城市，再在模板中加入新的变量并赋值，检查最终提示词。",
+      "brands": [
+        "openai"
+      ],
+      "tags": [
+        "playground",
+        "prompt",
+        "variables"
+      ],
+      "vibePrompt": "Derive variable inputs from double-braced placeholders and preview the fully bound user message."
+    },
+    {
+      "id": 689,
+      "slug": "case-openai-platform-string-grader",
+      "name": "OpenAI Platform String Check Grader",
+      "description": "以字符串比较规则测试样本输出与参考答案，显示二元分数。",
+      "category": "big-tech-authentic",
+      "interactionHint": "运行精确匹配，切换为包含或忽略大小写并比较得分。",
+      "brands": [
+        "openai"
+      ],
+      "tags": [
+        "graders",
+        "string-check",
+        "platform"
+      ],
+      "vibePrompt": "Test sample text against a reference using equality, inequality, substring or case-insensitive substring matching."
+    },
+    {
+      "id": 690,
+      "slug": "case-openai-codex-agent-internet",
+      "name": "Codex Cloud Agent Internet Access",
+      "description": "按环境配置代理联网范围、附加域名与允许的 HTTP 方法。",
+      "category": "big-tech-authentic",
+      "interactionHint": "开启网络，选定域名范围后保存，再打开环境检查配置。",
+      "brands": [
+        "openai"
+      ],
+      "tags": [
+        "codex",
+        "environment",
+        "allowlist"
+      ],
+      "vibePrompt": "Configure agent-phase internet access, domain allowlist and HTTP method restrictions in a local Codex environment settings study."
     }
   ]
 }
