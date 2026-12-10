@@ -159,7 +159,15 @@
       "case-shopify-collection-rules",
       "case-shopify-bulk-prices",
       "case-shopify-search-listing",
-      "case-shopify-pos-smart-grid"
+      "case-shopify-pos-smart-grid",
+      "case-apple-finder-gallery",
+      "case-apple-reminders-groceries",
+      "case-apple-weather-locations",
+      "case-apple-books-themes",
+      "case-apple-notes-pinned-folder",
+      "case-apple-safari-tab-groups",
+      "case-apple-health-sleep-stages",
+      "case-apple-time-machine-restore"
     ]
   },
   {
@@ -328,7 +336,9 @@
       "case-linear-issue-row",
       "case-figma-fill",
       "case-figma-constraints",
-      "case-stripe-event-deliveries"
+      "case-stripe-event-deliveries",
+      "case-apple-photos-filters",
+      "case-apple-clock-stopwatch"
     ]
   },
   {

@@ -445,5 +445,15 @@
   "public/snippets/case-shopify-collection-rules.json": "289cccb7535f20d0416440aae093cff1d5eebbe2f7f3ebcbaba2d823cfa1a2c5",
   "public/snippets/case-shopify-bulk-prices.json": "dc93ab2becbf8990b285dba75b73c2cb4f9e7c8cf971041df12ca7f3a50617f8",
   "public/snippets/case-shopify-search-listing.json": "02e0d30f08b4fc1871ee14fb1f4362f58e6706754e04741ea84da8026ebd934a",
-  "public/snippets/case-shopify-pos-smart-grid.json": "a34d1fc924c85a058ae7f3f1f87cc77199b3c7d0dde0e9346eb681f2df38021b"
+  "public/snippets/case-shopify-pos-smart-grid.json": "a34d1fc924c85a058ae7f3f1f87cc77199b3c7d0dde0e9346eb681f2df38021b",
+  "public/snippets/case-apple-finder-gallery.json": "b546e1321f553c7748af82ecbd6a01b6cadf0fb6461ac0ca7c56cd612397fd0c",
+  "public/snippets/case-apple-reminders-groceries.json": "4559dae2a21b8d75f0e7fb85a90d843353ad749a3d49bcf1307296e19cf05577",
+  "public/snippets/case-apple-photos-filters.json": "d5b266b9b18f918f0ca63f1ad8e27b3fe20d249b8cf5d47fda8801e7fdf038c5",
+  "public/snippets/case-apple-clock-stopwatch.json": "71cd317028ef46ba5e99b26b525fa9253e2a7d303f37159d530aef93225278a2",
+  "public/snippets/case-apple-weather-locations.json": "dbf0d3e35b6b0eb745c6c849c16732349d5536c5040330f1f9e8197c1a179a7c",
+  "public/snippets/case-apple-books-themes.json": "dbd07db9a1a7ecb438137a6343d2005b6cd16f768675376167efd01407bcb4ac",
+  "public/snippets/case-apple-notes-pinned-folder.json": "43423a9b9491b571dbbebf2d35cc17d43fba810704160475ce6fa29f5634aa21",
+  "public/snippets/case-apple-safari-tab-groups.json": "983a91a86d500b46bd60aa0a7c7888efe407a684df6e9cbea086a97474ed3975",
+  "public/snippets/case-apple-health-sleep-stages.json": "6509707e662230a6bcab13c13c4f7407485be13dbe94548aa267e656b3c01bdd",
+  "public/snippets/case-apple-time-machine-restore.json": "f29511463e7b1b856364cf9ed97c13dff2b2770d98e6421ecb25fa1d5f8e9883"
 }

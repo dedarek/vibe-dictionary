@@ -7944,6 +7944,176 @@
         "cart"
       ],
       "vibePrompt": "Add variants from POS smart grid tiles, review the current cart, and change line quantities with an immediately recalculated total."
+    },
+    {
+      "id": 501,
+      "slug": "case-apple-finder-gallery",
+      "name": "Finder Gallery View",
+      "description": "Finder 画廊用胶片条浏览照片，预览面板显示文件信息。",
+      "category": "big-tech-authentic",
+      "interactionHint": "选择缩略图，再用左右方向键浏览并展开文件信息。",
+      "brands": [
+        "apple"
+      ],
+      "tags": [
+        "finder",
+        "gallery",
+        "preview"
+      ],
+      "vibePrompt": "Build a Finder Gallery window with a keyboard-accessible filmstrip, a large image preview and a toggleable file inspector."
+    },
+    {
+      "id": 502,
+      "slug": "case-apple-reminders-groceries",
+      "name": "Reminders Grocery List",
+      "description": "采购清单按货架类别分组，圆形完成按钮与已完成计数联动。",
+      "category": "big-tech-authentic",
+      "interactionHint": "勾选食材，再显示已完成项目并撤销勾选。",
+      "brands": [
+        "apple"
+      ],
+      "tags": [
+        "reminders",
+        "groceries",
+        "checklist"
+      ],
+      "vibePrompt": "Group grocery reminders by department. Complete items with circular controls, reveal completed items and return them to their original groups."
+    },
+    {
+      "id": 503,
+      "slug": "case-apple-photos-filters",
+      "name": "Photos Filter Editor",
+      "description": "照片编辑器在原图下方排列滤镜缩略图，可调节所选滤镜的强度。",
+      "category": "big-tech-authentic",
+      "interactionHint": "选择 Mono 并调节强度，点 Done 保存或 Cancel 撤回本次修改。",
+      "brands": [
+        "apple"
+      ],
+      "tags": [
+        "photos",
+        "filters",
+        "image-editing"
+      ],
+      "vibePrompt": "Preview Photos filters on a local image, adjust intensity and preserve committed edits when cancelling a later editing session."
+    },
+    {
+      "id": 504,
+      "slug": "case-apple-clock-stopwatch",
+      "name": "Clock Stopwatch Laps",
+      "description": "大号等宽数字计时，分圈列表标出最快与最慢的已完成圈。",
+      "category": "big-tech-authentic",
+      "interactionHint": "开始计时，记录两圈，停止后继续或清零。",
+      "brands": [
+        "apple"
+      ],
+      "tags": [
+        "clock",
+        "stopwatch",
+        "laps"
+      ],
+      "vibePrompt": "Track elapsed time with a monotonic clock, record splits, distinguish the fastest and slowest finished laps and support pause, resume and reset."
+    },
+    {
+      "id": 505,
+      "slug": "case-apple-weather-locations",
+      "name": "Weather Location List",
+      "description": "城市天气卡显示当前气温和高低温，点开后查看当地逐小时预报。",
+      "category": "big-tech-authentic",
+      "interactionHint": "打开 Porto 的逐小时预报，再返回城市列表切换地点。",
+      "brands": [
+        "apple"
+      ],
+      "tags": [
+        "weather",
+        "forecast",
+        "locations"
+      ],
+      "vibePrompt": "Create a Weather location list with distinct sky conditions, daily temperature ranges and a navigable hourly forecast for each city."
+    },
+    {
+      "id": 506,
+      "slug": "case-apple-books-themes",
+      "name": "Apple Books Themes & Settings",
+      "description": "阅读主题同时改变纸色和文字颜色，字号调整直接作用于正文。",
+      "category": "big-tech-authentic",
+      "interactionHint": "切换 Paper 与 Quiet，改变字号，再收起阅读设置。",
+      "brands": [
+        "apple"
+      ],
+      "tags": [
+        "books",
+        "typography",
+        "themes"
+      ],
+      "vibePrompt": "Pair a reflowing book page with a Themes and Settings sheet. Apply named reading themes and bounded text-size steps to the passage."
+    },
+    {
+      "id": 507,
+      "slug": "case-apple-notes-pinned-folder",
+      "name": "Notes Pinned Folder",
+      "description": "置顶与普通笔记分组排列，可搜索正文或打开笔记阅读。",
+      "category": "big-tech-authentic",
+      "interactionHint": "置顶一条笔记，搜索正文，打开笔记后返回核对分组。",
+      "brands": [
+        "apple"
+      ],
+      "tags": [
+        "notes",
+        "pinning",
+        "search"
+      ],
+      "vibePrompt": "Organize a Notes folder into pinned and dated sections. Search titles and content, toggle pins and open the full note while retaining the search."
+    },
+    {
+      "id": 508,
+      "slug": "case-apple-safari-tab-groups",
+      "name": "Safari Tab Groups",
+      "description": "Safari 标签页总览用缩略图呈现当前标签组，底栏可切换分组。",
+      "category": "big-tech-authentic",
+      "interactionHint": "从底栏切换到 Architecture，打开标签页，再返回总览。",
+      "brands": [
+        "apple"
+      ],
+      "tags": [
+        "safari",
+        "tab-groups",
+        "navigation"
+      ],
+      "vibePrompt": "Switch Safari Tab Groups from the overview toolbar, open a page from its preview tile and return to the same group."
+    },
+    {
+      "id": 509,
+      "slug": "case-apple-health-sleep-stages",
+      "name": "Health Sleep Stages",
+      "description": "睡眠时间轴以四色标出夜醒、快速眼动、核心与深度睡眠。",
+      "category": "big-tech-authentic",
+      "interactionHint": "点选一个阶段查看时长与分布，再切换到 Amounts。",
+      "brands": [
+        "apple"
+      ],
+      "tags": [
+        "health",
+        "sleep",
+        "timeline"
+      ],
+      "vibePrompt": "Render an overnight sleep-stage timeline with duration-proportional intervals and transitions. Isolate a stage and compare amounts derived from the same samples."
+    },
+    {
+      "id": 510,
+      "slug": "case-apple-time-machine-restore",
+      "name": "Time Machine File Restore",
+      "description": "层叠的访达窗口随备份时间变化，可将缺失文件恢复到当前目录。",
+      "category": "big-tech-authentic",
+      "interactionHint": "选择 Monday，选中 Packing list.txt 并恢复，再查看当前目录。",
+      "brands": [
+        "apple"
+      ],
+      "tags": [
+        "time-machine",
+        "backup",
+        "restore"
+      ],
+      "vibePrompt": "Browse dated Time Machine snapshots, select a missing file and restore it into the current Documents folder while preserving historical snapshots."
     }
   ]
 }

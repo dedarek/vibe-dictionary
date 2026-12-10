@@ -2,6 +2,7 @@ import type { BIGTECH_AUTHENTIC_EFFECTS } from '../data/bigTechAuthenticPack'
 import { demoPack, type DemoEntry } from './demoPack'
 
 const apple = demoPack(() => import('./BigTechAuthenticCasesDemos'))
+const appleBatch2 = demoPack(() => import('./authentic/AppleBatch2'))
 const google = demoPack(() => import('./authentic/Google'))
 const openai = demoPack(() => import('./authentic/OpenAI'))
 const aws = demoPack(() => import('./authentic/AWS'))
@@ -126,6 +127,16 @@ const demos = {
   'case-shopify-bulk-prices': shopify(m => m.ShopifyBulkPrices),
   'case-shopify-search-listing': shopify(m => m.ShopifySearchListing),
   'case-shopify-pos-smart-grid': shopify(m => m.ShopifyPosGrid),
+  'case-apple-finder-gallery': appleBatch2(m => m.AppleFinderGallery),
+  'case-apple-reminders-groceries': appleBatch2(m => m.AppleGroceryList),
+  'case-apple-photos-filters': appleBatch2(m => m.ApplePhotosFilters),
+  'case-apple-clock-stopwatch': appleBatch2(m => m.AppleStopwatch),
+  'case-apple-weather-locations': appleBatch2(m => m.AppleWeatherLocations),
+  'case-apple-books-themes': appleBatch2(m => m.AppleBooksThemes),
+  'case-apple-notes-pinned-folder': appleBatch2(m => m.ApplePinnedNotes),
+  'case-apple-safari-tab-groups': appleBatch2(m => m.AppleSafariTabGroups),
+  'case-apple-health-sleep-stages': appleBatch2(m => m.AppleSleepStages),
+  'case-apple-time-machine-restore': appleBatch2(m => m.AppleTimeMachine),
 } satisfies Record<CaseSlug, DemoEntry>
 
 export const BIGTECH_AUTHENTIC_DEMO_MAP: Record<string, DemoEntry> = demos
