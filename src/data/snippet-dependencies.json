@@ -243,7 +243,15 @@
       "case-stripe-tiered-price-preview",
       "case-stripe-billing-meter-preview",
       "case-stripe-payment-partial-refund",
-      "case-stripe-elements-appearance"
+      "case-stripe-elements-appearance",
+      "case-microsoft-windows-snap-assist",
+      "case-microsoft-windows-clipboard-history",
+      "case-microsoft-excel-region-slicer",
+      "case-microsoft-word-track-changes",
+      "case-microsoft-powerpoint-slide-sorter",
+      "case-microsoft-onenote-notebook-pages",
+      "case-microsoft-todo-my-day",
+      "case-microsoft-teams-breakout-rooms"
     ]
   },
   {
@@ -418,7 +426,9 @@
       "case-google-studio-realtime",
       "case-openai-batch-job-monitor",
       "case-tencent-wechat-chat-text-size",
-      "case-tencent-tdesign-color-panel"
+      "case-tencent-tdesign-color-panel",
+      "case-microsoft-excel-conditional-data-bars",
+      "case-microsoft-outlook-scheduling-assistant"
     ]
   },
   {

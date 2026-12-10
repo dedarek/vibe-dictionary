@@ -22,6 +22,7 @@ const stripe = demoPack(() => import('./authentic/Stripe'))
 const stripeBatch2 = demoPack(() => import('./authentic/StripeBatch2'))
 
 const microsoft = demoPack(() => import('./authentic/VSCode'))
+const microsoftBatch2 = demoPack(() => import('./authentic/MicrosoftBatch2'))
 const alibaba = demoPack(() => import('./authentic/AntDesign'))
 const github = demoPack(() => import('./authentic/GitHub'))
 
@@ -225,6 +226,16 @@ const demos = {
   'case-stripe-billing-meter-preview': stripeBatch2(m => m.MeterPreview),
   'case-stripe-payment-partial-refund': stripeBatch2(m => m.PartialRefund),
   'case-stripe-elements-appearance': stripeBatch2(m => m.ElementsAppearance),
+  'case-microsoft-windows-snap-assist': microsoftBatch2(m => m.SnapAssist),
+  'case-microsoft-windows-clipboard-history': microsoftBatch2(m => m.ClipboardHistory),
+  'case-microsoft-excel-region-slicer': microsoftBatch2(m => m.ExcelSlicer),
+  'case-microsoft-excel-conditional-data-bars': microsoftBatch2(m => m.ExcelDataBars),
+  'case-microsoft-word-track-changes': microsoftBatch2(m => m.WordTrackChanges),
+  'case-microsoft-powerpoint-slide-sorter': microsoftBatch2(m => m.SlideSorter),
+  'case-microsoft-outlook-scheduling-assistant': microsoftBatch2(m => m.OutlookSchedule),
+  'case-microsoft-onenote-notebook-pages': microsoftBatch2(m => m.OneNoteNotebook),
+  'case-microsoft-todo-my-day': microsoftBatch2(m => m.MyDay),
+  'case-microsoft-teams-breakout-rooms': microsoftBatch2(m => m.TeamsBreakouts),
 } satisfies Record<CaseSlug, DemoEntry>
 
 export const BIGTECH_AUTHENTIC_DEMO_MAP: Record<string, DemoEntry> = demos

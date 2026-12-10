@@ -9474,6 +9474,176 @@
         "payment-element"
       ],
       "vibePrompt": "Customize the theme and input grouping of a sample Payment Element with a synchronized appearance configuration."
+    },
+    {
+      "id": 591,
+      "slug": "case-microsoft-windows-snap-assist",
+      "name": "Windows 11 Snap Assist",
+      "description": "贴靠布局先为资源管理器分配空间，再用另一扇窗口填满桌面。",
+      "category": "big-tech-authentic",
+      "interactionHint": "选择 Wide left，再点 Notepad，核对两扇窗口的宽度。",
+      "brands": [
+        "microsoft"
+      ],
+      "tags": [
+        "windows-11",
+        "snap-layouts",
+        "desktop"
+      ],
+      "vibePrompt": "Choose a split ratio and complete the second snap zone with an open app."
+    },
+    {
+      "id": 592,
+      "slug": "case-microsoft-windows-clipboard-history",
+      "name": "Windows Clipboard History",
+      "description": "剪贴板历史支持固定条目、清空未固定内容和粘贴到便笺。",
+      "category": "big-tech-authentic",
+      "interactionHint": "固定 Platform 04，点击 Clear all，再把保留的内容粘贴进 Notepad。",
+      "brands": [
+        "microsoft"
+      ],
+      "tags": [
+        "windows-11",
+        "clipboard",
+        "pinning"
+      ],
+      "vibePrompt": "Pin a clipboard entry, clear unpinned history and paste surviving entries into a local note."
+    },
+    {
+      "id": 593,
+      "slug": "case-microsoft-excel-region-slicer",
+      "name": "Excel Table Slicer",
+      "description": "地区切片器联动站点明细与出行总数。",
+      "category": "big-tech-authentic",
+      "interactionHint": "选择 Central，再开启 Multi-select 加上 East，核对 108 趟。",
+      "brands": [
+        "microsoft"
+      ],
+      "tags": [
+        "excel",
+        "slicer",
+        "filters"
+      ],
+      "vibePrompt": "Filter station rows with an Excel slicer, combine regions and clear the filter."
+    },
+    {
+      "id": 594,
+      "slug": "case-microsoft-excel-conditional-data-bars",
+      "name": "Excel Conditional Formatting Data Bars",
+      "description": "工作表把上下车人数显示为单元格内的数据条，最大值决定相对长度。",
+      "category": "big-tech-authentic",
+      "interactionHint": "把 Harbor 改为 96，观察其他条形缩短，再切换 Solid fill。",
+      "brands": [
+        "microsoft"
+      ],
+      "tags": [
+        "excel",
+        "conditional-formatting",
+        "data-bars"
+      ],
+      "vibePrompt": "Edit station counts directly in worksheet cells and compare gradient and solid bars scaled to the largest value."
+    },
+    {
+      "id": 595,
+      "slug": "case-microsoft-word-track-changes",
+      "name": "Word Track Changes Review",
+      "description": "修订模式保留原文与替换文字，接受或拒绝后自动定位下一处。",
+      "category": "big-tech-authentic",
+      "interactionHint": "切换 No Markup 预览，再回到 All Markup，接受第一处、拒绝第二处。",
+      "brands": [
+        "microsoft"
+      ],
+      "tags": [
+        "word",
+        "revisions",
+        "review"
+      ],
+      "vibePrompt": "Toggle the markup view and review two text replacements in sequence, preserving each editorial decision."
+    },
+    {
+      "id": 596,
+      "slug": "case-microsoft-powerpoint-slide-sorter",
+      "name": "PowerPoint Slide Sorter",
+      "description": "缩略图保留各页的标题与版式，重新排序时页码同步更新。",
+      "category": "big-tech-authentic",
+      "interactionHint": "把 Next stops 拖到首位，或选中后点两次 Earlier。",
+      "brands": [
+        "microsoft"
+      ],
+      "tags": [
+        "powerpoint",
+        "slides",
+        "reorder"
+      ],
+      "vibePrompt": "Reorder a deck by dragging slide thumbnails or using keyboard-accessible move controls."
+    },
+    {
+      "id": 597,
+      "slug": "case-microsoft-outlook-scheduling-assistant",
+      "name": "Outlook Scheduling Assistant",
+      "description": "日程网格并排呈现三位参与人的忙闲时段，选定的列对应会议开始时间。",
+      "category": "big-tech-authentic",
+      "interactionHint": "对比 09:30 与 10:00 的冲突，使用 10:00 写入会议草稿。",
+      "brands": [
+        "microsoft"
+      ],
+      "tags": [
+        "outlook",
+        "calendar",
+        "availability"
+      ],
+      "vibePrompt": "Check attendees against half-hour slots and apply a selected time to a local meeting draft."
+    },
+    {
+      "id": 598,
+      "slug": "case-microsoft-onenote-notebook-pages",
+      "name": "OneNote Sections & Pages",
+      "description": "彩色分区下的页面可新增与改写，页签标题跟随笔记标题更新。",
+      "category": "big-tech-authentic",
+      "interactionHint": "在 Design archive 新增一页，编辑标题和正文，再切换分区回来查看。",
+      "brands": [
+        "microsoft"
+      ],
+      "tags": [
+        "onenote",
+        "notebook",
+        "pages"
+      ],
+      "vibePrompt": "Navigate notebook sections, add a page and edit its title and content in place."
+    },
+    {
+      "id": 599,
+      "slug": "case-microsoft-todo-my-day",
+      "name": "Microsoft To Do My Day",
+      "description": "当天建议可逐项加入 My Day，勾选后的任务保留在当天清单。",
+      "category": "big-tech-authentic",
+      "interactionHint": "从灯泡打开 Suggestions，加入 Print the route map，然后勾选完成。",
+      "brands": [
+        "microsoft"
+      ],
+      "tags": [
+        "to-do",
+        "my-day",
+        "suggestions"
+      ],
+      "vibePrompt": "Add suggested tasks to My Day and check them off in the daily list."
+    },
+    {
+      "id": 600,
+      "slug": "case-microsoft-teams-breakout-rooms",
+      "name": "Teams Breakout Rooms",
+      "description": "组织者在分组草稿中调整参会人，保存后可在会议中打开或关闭房间。",
+      "category": "big-tech-authentic",
+      "interactionHint": "将 Sam Lee 分到 Room 2，保存并打开两个房间。",
+      "brands": [
+        "microsoft"
+      ],
+      "tags": [
+        "teams",
+        "meetings",
+        "breakout-rooms"
+      ],
+      "vibePrompt": "Assign participants to breakout rooms with save and cancel, then open and close the rooms."
     }
   ]
 }

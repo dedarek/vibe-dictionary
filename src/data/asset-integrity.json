@@ -535,5 +535,15 @@
   "public/snippets/case-stripe-tiered-price-preview.json": "4e78e19ba35eb252827ef77f5442aa52778d1a73862fa72589f8023165e6ef5d",
   "public/snippets/case-stripe-billing-meter-preview.json": "08a05de102b94cb962d95bc1c7959d10e3fcb37c5051ac493c8b87ea86ee8d44",
   "public/snippets/case-stripe-payment-partial-refund.json": "ab3f8ca4b3ff724dd392c3078b45d46fc4b35ff8b7d6c2b8b6edbfee9c535eb7",
-  "public/snippets/case-stripe-elements-appearance.json": "9454846001e4547e40f12830da63d4ed17e8dc88a363eccc6448e2be43555d5c"
+  "public/snippets/case-stripe-elements-appearance.json": "9454846001e4547e40f12830da63d4ed17e8dc88a363eccc6448e2be43555d5c",
+  "public/snippets/case-microsoft-windows-snap-assist.json": "b3440552e5b7b45a1794794ff268e1942fa807ff1ae0276d4ca0b5b667bc7263",
+  "public/snippets/case-microsoft-windows-clipboard-history.json": "42f6f6bcde6ea094639d46a6587127f65912dde64ce64d5fe43fe0ec07354ec3",
+  "public/snippets/case-microsoft-excel-region-slicer.json": "5b849c3b13386e08cfc12bafbd94e5ddc43c84293e33b9f538e698215c283e91",
+  "public/snippets/case-microsoft-excel-conditional-data-bars.json": "09539c82571ec71ddfe762ac5983f579ab88e64c61d173e7b1d9e102cfed0716",
+  "public/snippets/case-microsoft-word-track-changes.json": "307f307a1aa4cae8f0c761def68608898d0fb4802f2dfad03d7c2878e410ca0d",
+  "public/snippets/case-microsoft-powerpoint-slide-sorter.json": "af086ec6e5c65442ce272831ac75c29b472e4c9a46885ac79536bbc3e6202198",
+  "public/snippets/case-microsoft-outlook-scheduling-assistant.json": "7f1082ebfe49ef0d9b35faf9938ca3596bb4830a3f4f70a8ef0e22d440998562",
+  "public/snippets/case-microsoft-onenote-notebook-pages.json": "578e62b94545299cd994df2ec85cea46364201922c4ea0e1d5ea0620823cb94b",
+  "public/snippets/case-microsoft-todo-my-day.json": "1aced160b413935833c33d8b92d410d9af821990cd2d03aa2a285ea3c08af8ca",
+  "public/snippets/case-microsoft-teams-breakout-rooms.json": "28153b8d0cdc1177611fae4c91021287c516d09093ff2212a259a984683c9ca8"
 }
