@@ -615,5 +615,15 @@
   "public/snippets/case-apple-messages-tapback.json": "1c7a3684cfdf3f95d7dd9b729ef3d77d8a8cd678d91d819014f1439d25ceee6f",
   "public/snippets/case-apple-voice-memos-trim.json": "cd45a77b620b3ba205de725513f8dc98b47a679b9233ee969407a83d9e6a2031",
   "public/snippets/case-apple-music-playing-next.json": "941ab2266186db931fbc539a6b1225027e641bc16f95e76692704ff236a1bb2b",
-  "public/snippets/case-apple-home-light-control.json": "00331a20a6ae1749bfc5e7f69cb48af890a2e15762fa3bb0431a7ebfc97fc2b6"
+  "public/snippets/case-apple-home-light-control.json": "00331a20a6ae1749bfc5e7f69cb48af890a2e15762fa3bb0431a7ebfc97fc2b6",
+  "public/snippets/case-google-gmail-undo-send.json": "c48af6625c9bec1693a554195f1aa4d99b4f48e3b91bf7c59557b98747572730",
+  "public/snippets/case-google-docs-page-setup.json": "5208458a4fc1537f5d1900f878e8e68bfc87ca2fce8134af2d430b23095a202a",
+  "public/snippets/case-google-sheets-color-scale.json": "c8b27061b034f07627708167c78f05c7ce2ab3e9a4ca3f4bb4051911f21caf1c",
+  "public/snippets/case-google-slides-skip-slide.json": "7a5ab3a3290ba332997233b5903b2b4d30f19d2284fd5351e58123c805897f85",
+  "public/snippets/case-google-forms-answer-key.json": "2e8ae407ac7180a02e6b6df42e6eca1b94e4f502071e4566d8f6fe618fe7f872",
+  "public/snippets/case-google-maps-measure-distance.json": "50e151a879678f4cac8d7dc9b50da1d75c67458c8c3b9c569db8402ff0404d2a",
+  "public/snippets/case-google-photos-adjust.json": "91d4a90cc418c24b435515dcfe4981eb8a6a03e7799501c9e02228a76c08037b",
+  "public/snippets/case-google-meet-change-layout.json": "926c56dc75ecd5af4a8acc38edd1fbc10eaa66ec07aadde5cd888b10881db43a",
+  "public/snippets/case-google-clock-stopwatch-laps.json": "d246e76b2479d0ce505d2291e3c4d1cc2be1c3da6c423190fd8b452d5667d8b8",
+  "public/snippets/case-google-chrome-reading-list.json": "14630a0deebd618cb2e09450b656a97dd2f259da73a6a9b7c85f48e7073bb18e"
 }

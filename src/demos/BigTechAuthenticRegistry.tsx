@@ -5,6 +5,7 @@ const apple = demoPack(() => import('./BigTechAuthenticCasesDemos'))
 const appleBatch3 = demoPack(() => import('./authentic/AppleBatch3'))
 const appleBatch2 = demoPack(() => import('./authentic/AppleBatch2'))
 const google = demoPack(() => import('./authentic/Google'))
+const googleBatch3 = demoPack(() => import('./authentic/GoogleBatch3'))
 const googleBatch2 = demoPack(() => import('./authentic/GoogleBatch2'))
 const openai = demoPack(() => import('./authentic/OpenAI'))
 const openaiBatch2 = demoPack(() => import('./authentic/OpenAIBatch2'))
@@ -313,6 +314,16 @@ const demos = {
   'case-apple-voice-memos-trim': appleBatch3(m => m.VoiceMemoTrim),
   'case-apple-music-playing-next': appleBatch3(m => m.MusicPlayingNext),
   'case-apple-home-light-control': appleBatch3(m => m.HomeLamp),
+  'case-google-gmail-undo-send': googleBatch3(m => m.GmailUndoSend),
+  'case-google-docs-page-setup': googleBatch3(m => m.DocsPageSetup),
+  'case-google-sheets-color-scale': googleBatch3(m => m.SheetsColorScale),
+  'case-google-slides-skip-slide': googleBatch3(m => m.SlidesSkipSlide),
+  'case-google-forms-answer-key': googleBatch3(m => m.FormsAnswerKey),
+  'case-google-maps-measure-distance': googleBatch3(m => m.MapsMeasureDistance),
+  'case-google-photos-adjust': googleBatch3(m => m.PhotosAdjust),
+  'case-google-meet-change-layout': googleBatch3(m => m.MeetLayout),
+  'case-google-clock-stopwatch-laps': googleBatch3(m => m.ClockStopwatch),
+  'case-google-chrome-reading-list': googleBatch3(m => m.ChromeReadingList),
 } satisfies Record<CaseSlug, DemoEntry>
 
 export const BIGTECH_AUTHENTIC_DEMO_MAP: Record<string, DemoEntry> = demos

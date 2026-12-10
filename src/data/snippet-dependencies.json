@@ -307,7 +307,17 @@
       "case-apple-shortcuts-icon",
       "case-apple-voice-memos-trim",
       "case-apple-music-playing-next",
-      "case-apple-home-light-control"
+      "case-apple-home-light-control",
+      "case-google-gmail-undo-send",
+      "case-google-docs-page-setup",
+      "case-google-sheets-color-scale",
+      "case-google-slides-skip-slide",
+      "case-google-forms-answer-key",
+      "case-google-maps-measure-distance",
+      "case-google-photos-adjust",
+      "case-google-meet-change-layout",
+      "case-google-clock-stopwatch-laps",
+      "case-google-chrome-reading-list"
     ]
   },
   {

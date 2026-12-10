@@ -10844,6 +10844,176 @@
         "dimmer"
       ],
       "vibePrompt": "Dim a Home accessory with a vertical control, switch its light color and restore its previous brightness after turning it off."
+    },
+    {
+      "id": 671,
+      "slug": "case-google-gmail-undo-send",
+      "name": "Gmail Undo Send",
+      "description": "发送后，Gmail 在短暂的撤销窗口内保留原草稿。",
+      "category": "big-tech-authentic",
+      "interactionHint": "编辑正文并发送，在十秒内点 Undo 取回草稿。",
+      "brands": [
+        "google"
+      ],
+      "tags": [
+        "gmail",
+        "compose",
+        "undo"
+      ],
+      "vibePrompt": "Compose a message and restore its subject and body with Undo during a ten-second send cancellation period."
+    },
+    {
+      "id": 672,
+      "slug": "case-google-docs-page-setup",
+      "name": "Google Docs Page Setup",
+      "description": "页面设置同步预览纸张方向与底色。",
+      "category": "big-tech-authentic",
+      "interactionHint": "打开 Page setup，选择横向和底色，取消或应用后核对纸张。",
+      "brands": [
+        "google"
+      ],
+      "tags": [
+        "docs",
+        "orientation",
+        "page-color"
+      ],
+      "vibePrompt": "Preview letter paper in portrait or landscape with a page color, then apply or discard the draft settings."
+    },
+    {
+      "id": 673,
+      "slug": "case-google-sheets-color-scale",
+      "name": "Google Sheets Color Scale",
+      "description": "按选区最小值和最大值为销量单元格连续着色。",
+      "category": "big-tech-authentic",
+      "interactionHint": "打开条件格式，切换色阶和作用范围，对照周六与周日两列。",
+      "brands": [
+        "google"
+      ],
+      "tags": [
+        "sheets",
+        "conditional-formatting",
+        "color-scale"
+      ],
+      "vibePrompt": "Apply a continuous color scale to a spreadsheet range and recalculate the endpoints when the range changes."
+    },
+    {
+      "id": 674,
+      "slug": "case-google-slides-skip-slide",
+      "name": "Google Slides Skip Slide",
+      "description": "胶片栏保留跳过的幻灯片，放映时仅展示启用的页面。",
+      "category": "big-tech-authentic",
+      "interactionHint": "跳过第二页，再从首页放映并前进，退出后恢复第二页。",
+      "brands": [
+        "google"
+      ],
+      "tags": [
+        "slides",
+        "filmstrip",
+        "presentation"
+      ],
+      "vibePrompt": "Mark slides as skipped in the filmstrip and step through the remaining deck in presentation mode."
+    },
+    {
+      "id": 675,
+      "slug": "case-google-forms-answer-key",
+      "name": "Google Forms Quiz Answer Key",
+      "description": "出题视图设置正确选项与分值，答题预览按同一答案表评分。",
+      "category": "big-tech-authentic",
+      "interactionHint": "设定答案与分值，预览并提交一次作答，查看所得分数。",
+      "brands": [
+        "google"
+      ],
+      "tags": [
+        "forms",
+        "quiz",
+        "answer-key"
+      ],
+      "vibePrompt": "Set the correct multiple-choice response and point value, take the quiz and inspect the graded response."
+    },
+    {
+      "id": 676,
+      "slug": "case-google-maps-measure-distance",
+      "name": "Google Maps Measure Distance",
+      "description": "地图上的测量折线累加各段直线距离，以公里和英里显示总长。",
+      "category": "big-tech-authentic",
+      "interactionHint": "点击地图或添加地标延长路线，点节点移除，也可撤销最后一点。",
+      "brands": [
+        "google"
+      ],
+      "tags": [
+        "maps",
+        "polyline",
+        "distance"
+      ],
+      "vibePrompt": "Measure a multi-point path on a local river map, add or remove vertices and convert total length between kilometres and miles."
+    },
+    {
+      "id": 677,
+      "slug": "case-google-photos-adjust",
+      "name": "Google Photos Adjust",
+      "description": "调节面板将亮度、对比度和饱和度实时应用到河岸照片。",
+      "category": "big-tech-authentic",
+      "interactionHint": "调整两个参数后保存，再次编辑，取消改动并检查保留的效果。",
+      "brands": [
+        "google"
+      ],
+      "tags": [
+        "photos",
+        "adjustments",
+        "image-editor"
+      ],
+      "vibePrompt": "Adjust brightness, contrast and saturation on a local Porto photograph, then save the edit or cancel back to the saved appearance."
+    },
+    {
+      "id": 678,
+      "slug": "case-google-meet-change-layout",
+      "name": "Google Meet Change Layout",
+      "description": "同一场会议在网格、聚焦发言人及侧栏三种布局间切换。",
+      "category": "big-tech-authentic",
+      "interactionHint": "打开 Change layout，对比 Spotlight 和 Sidebar 中参会人画面的位置。",
+      "brands": [
+        "google"
+      ],
+      "tags": [
+        "meet",
+        "tiles",
+        "spotlight"
+      ],
+      "vibePrompt": "Rearrange meeting participants into tiled, spotlight and sidebar layouts while keeping the active speaker identifiable."
+    },
+    {
+      "id": 679,
+      "slug": "case-google-clock-stopwatch-laps",
+      "name": "Google Clock Stopwatch Laps",
+      "description": "秒表用刻度盘标示秒数，计圈列表同时记录分段耗时和累计用时。",
+      "category": "big-tech-authentic",
+      "interactionHint": "启动秒表并记两圈，暂停、继续，再暂停并归零。",
+      "brands": [
+        "google"
+      ],
+      "tags": [
+        "clock",
+        "stopwatch",
+        "laps"
+      ],
+      "vibePrompt": "Run a stopwatch against a monotonic clock, capture split and total lap times, pause, resume and reset."
+    },
+    {
+      "id": 680,
+      "slug": "case-google-chrome-reading-list",
+      "name": "Chrome Reading List",
+      "description": "阅读清单按已读和未读分组，地址栏反映当前选中的页面。",
+      "category": "big-tech-authentic",
+      "interactionHint": "保存当前标签页，将页面标为已读，再切回未读或移除。",
+      "brands": [
+        "google"
+      ],
+      "tags": [
+        "chrome",
+        "reading-list",
+        "side-panel"
+      ],
+      "vibePrompt": "Save the current tab to a reading list, open a saved tab and move entries between unread and read groups."
     }
   ]
 }
