@@ -35,6 +35,7 @@ const microsoftBatch2 = demoPack(() => import('./authentic/MicrosoftBatch2'))
 const microsoftBatch3 = demoPack(() => import('./authentic/MicrosoftBatch3'))
 const alibaba = demoPack(() => import('./authentic/AntDesign'))
 const alibabaBatch2 = demoPack(() => import('./authentic/AlibabaBatch2'))
+const alibabaBatch3 = demoPack(() => import('./authentic/AlibabaBatch3'))
 const githubBatch2 = demoPack(() => import('./authentic/GitHubBatch2'))
 const github = demoPack(() => import('./authentic/GitHub'))
 
@@ -412,6 +413,16 @@ const demos = {
   'case-microsoft-powertoys-powerrename': microsoftBatch3(m => m.PowerRename),
   'case-microsoft-outlook-color-categories': microsoftBatch3(m => m.OutlookCategories),
   'case-microsoft-forms-branching-options': microsoftBatch3(m => m.FormsBranching),
+  'case-alibaba-address-cascader': alibabaBatch3(m => m.AddressCascader),
+  'case-alibaba-editorial-calendar': alibabaBatch3(m => m.ArchiveCalendar),
+  'case-alibaba-album-preview-group': alibabaBatch3(m => m.AlbumPreview),
+  'case-alibaba-proof-watermark': alibabaBatch3(m => m.ProofWatermark),
+  'case-alibaba-edition-tour': alibabaBatch3(m => m.EditionTour),
+  'case-alibaba-editor-mentions': alibabaBatch3(m => m.EditorMentions),
+  'case-alibaba-expanded-print-orders': alibabaBatch3(m => m.ExpandedPrintOrders),
+  'case-alibaba-proof-splitter': alibabaBatch3(m => m.ProofSplitter),
+  'case-alibaba-g2-legend-filter': alibabaBatch3(m => m.ChannelLegend),
+  'case-alibaba-g6-neighbor-selection': alibabaBatch3(m => m.ContributorGraph),
 } satisfies Record<CaseSlug, DemoEntry>
 
 export const BIGTECH_AUTHENTIC_DEMO_MAP: Record<string, DemoEntry> = demos

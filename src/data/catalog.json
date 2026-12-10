@@ -12374,6 +12374,176 @@
         "survey"
       ],
       "vibePrompt": "Route attendance choices to follow-up questions or the end of a form, then test each path in respondent preview."
+    },
+    {
+      "id": 761,
+      "slug": "case-alibaba-address-cascader",
+      "name": "Ant Design Address Cascader",
+      "description": "省、市、区三级菜单逐列展开，选定行政区后回填采集地点。",
+      "category": "big-tech-authentic",
+      "interactionHint": "选择江苏、苏州、姑苏，再打开菜单核对完整路径。",
+      "brands": [
+        "alibaba"
+      ],
+      "tags": [
+        "cascader",
+        "address",
+        "hierarchy"
+      ],
+      "vibePrompt": "Navigate province, city and district columns and commit a complete address when a leaf is selected."
+    },
+    {
+      "id": 762,
+      "slug": "case-alibaba-editorial-calendar",
+      "name": "Ant Design Calendar Agenda",
+      "description": "月历用蓝点标出排期，选中日期即显示编辑部当天的议程。",
+      "category": "big-tech-authentic",
+      "interactionHint": "点选 12 月 18 日，再翻到次年 1 月 6 日查看装订安排。",
+      "brands": [
+        "alibaba"
+      ],
+      "tags": [
+        "calendar",
+        "agenda",
+        "date-cell"
+      ],
+      "vibePrompt": "Navigate month boundaries and inspect the editorial sessions attached to marked calendar dates."
+    },
+    {
+      "id": 763,
+      "slug": "case-alibaba-album-preview-group",
+      "name": "Ant Design Image PreviewGroup",
+      "description": "建筑图集的缩略图共用一个预览器，可逐张翻阅、旋转和缩放。",
+      "category": "big-tech-authentic",
+      "interactionHint": "打开餐厅内景，放大并旋转，再切换到杜罗河岸。",
+      "brands": [
+        "alibaba"
+      ],
+      "tags": [
+        "image",
+        "preview-group",
+        "zoom"
+      ],
+      "vibePrompt": "Open a local architectural contact sheet, rotate and magnify the current photograph, and step between plates."
+    },
+    {
+      "id": 764,
+      "slug": "case-alibaba-proof-watermark",
+      "name": "Ant Design Proof Watermark",
+      "description": "重复文字按设置的角度铺在排版校样上，正文始终可读。",
+      "category": "big-tech-authentic",
+      "interactionHint": "编辑水印文字，再拖动角度滑杆对照纸样。",
+      "brands": [
+        "alibaba"
+      ],
+      "tags": [
+        "watermark",
+        "rotation",
+        "proof"
+      ],
+      "vibePrompt": "Edit the text and tilt of a repeating watermark directly over a print proof."
+    },
+    {
+      "id": 765,
+      "slug": "case-alibaba-edition-tour",
+      "name": "Ant Design Field Tour",
+      "description": "聚光遮罩逐项定位期刊交付单的刊名、版次和责任编辑。",
+      "category": "big-tech-authentic",
+      "interactionHint": "开始字段导览，前进或返回一步，最后关闭导览。",
+      "brands": [
+        "alibaba"
+      ],
+      "tags": [
+        "tour",
+        "spotlight",
+        "popover"
+      ],
+      "vibePrompt": "Step through three anchored field explanations with a spotlight, back navigation and dismissal."
+    },
+    {
+      "id": 766,
+      "slug": "case-alibaba-editor-mentions",
+      "name": "Ant Design Editor Mentions",
+      "description": "批注输入框按光标处的 @ 前缀筛选编辑成员。",
+      "category": "big-tech-authentic",
+      "interactionHint": "在 @ 后输入 l，用方向键选中编辑并回车，再发布批注。",
+      "brands": [
+        "alibaba"
+      ],
+      "tags": [
+        "mentions",
+        "autocomplete",
+        "editorial"
+      ],
+      "vibePrompt": "Filter editor handles at the caret, insert a mention with the keyboard or pointer and post the proof comment."
+    },
+    {
+      "id": 767,
+      "slug": "case-alibaba-expanded-print-orders",
+      "name": "Ant Design Expandable Table",
+      "description": "印单明细嵌在对应表格行下，多笔订单可以同时展开核对。",
+      "category": "big-tech-authentic",
+      "interactionHint": "展开京都印单核对插页页数，再单独收起波尔图的明细。",
+      "brands": [
+        "alibaba"
+      ],
+      "tags": [
+        "table",
+        "expandable",
+        "print-orders"
+      ],
+      "vibePrompt": "Expand print orders independently to compare the assigned printer and page counts by section."
+    },
+    {
+      "id": 768,
+      "slug": "case-alibaba-proof-splitter",
+      "name": "Ant Design Resizable Splitter",
+      "description": "分隔条联动调整建筑原片与图注的宽度。",
+      "category": "big-tech-authentic",
+      "interactionHint": "拖动中间的分隔条，或聚焦后用方向键微调，再复位。",
+      "brands": [
+        "alibaba"
+      ],
+      "tags": [
+        "splitter",
+        "resize",
+        "panels"
+      ],
+      "vibePrompt": "Resize a photograph beside its caption with pointer capture or arrow keys, then restore the initial split."
+    },
+    {
+      "id": 769,
+      "slug": "case-alibaba-g2-legend-filter",
+      "name": "AntV G2 Legend Filter",
+      "description": "分类图例控制各发行渠道的分组柱，汇总同步反映所选系列。",
+      "category": "big-tech-authentic",
+      "interactionHint": "点击图例隐藏书店，核对四周总量，再恢复该渠道。",
+      "brands": [
+        "alibaba"
+      ],
+      "tags": [
+        "antv-g2",
+        "legend-filter",
+        "grouped-columns"
+      ],
+      "vibePrompt": "Toggle distribution channels in a grouped column chart and reconcile visible series with their four-week total."
+    },
+    {
+      "id": 770,
+      "slug": "case-alibaba-g6-neighbor-selection",
+      "name": "AntV G6 Neighbor Selection",
+      "description": "点击协作图节点可点亮相邻岗位和连线，关联范围支持一度与二度。",
+      "category": "big-tech-authentic",
+      "interactionHint": "选中印务，从一度切换到二度关系，再次点选清除高亮。",
+      "brands": [
+        "alibaba"
+      ],
+      "tags": [
+        "antv-g6",
+        "graph",
+        "click-select"
+      ],
+      "vibePrompt": "Select a publishing role to highlight neighboring nodes and edges within one or two hops."
     }
   ]
 }

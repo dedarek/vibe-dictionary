@@ -705,5 +705,15 @@
   "public/snippets/case-microsoft-calculator-programmer-bits.json": "3b84576748b4182d8c3795bc9fd7d36cdd3338aeef2ae2ecf3a9cf1f18b7297a",
   "public/snippets/case-microsoft-powertoys-powerrename.json": "db9e862d404cfbc3fa4cee5d8a8bd8195b64bcd3eac658d6d174e0a995fe22aa",
   "public/snippets/case-microsoft-outlook-color-categories.json": "96cb59b66821e305cc654f75ac0502fb76f68244bf14a691688df68fa6a1f39c",
-  "public/snippets/case-microsoft-forms-branching-options.json": "b4057b231af0c22697950706f498059aaba1d320d1cf11e7fb8e1a7347997d83"
+  "public/snippets/case-microsoft-forms-branching-options.json": "b4057b231af0c22697950706f498059aaba1d320d1cf11e7fb8e1a7347997d83",
+  "public/snippets/case-alibaba-address-cascader.json": "7767200bbc869bdf2a3ca2afbddd2cad0141a851effbe09a90be97fa40ac110e",
+  "public/snippets/case-alibaba-editorial-calendar.json": "eb9cf2c81496efed5d9d825f311748eb97efbf61c6f27a13fee4dfbac9ee1344",
+  "public/snippets/case-alibaba-album-preview-group.json": "91f49b64d8a6f145a914988d10a228d10d08408967428f5d3cf2ce20c03087ff",
+  "public/snippets/case-alibaba-proof-watermark.json": "a4e06ede764c517a8b40adaa08cf02ca59865ea596209caf4ae38da58e9f2d71",
+  "public/snippets/case-alibaba-edition-tour.json": "aa0abc9f6b85e93acdf655c7fcba3781e7607614606409f6c7d1e71f9d5ba60d",
+  "public/snippets/case-alibaba-editor-mentions.json": "77e3cf3aff5da925d6c6c6a3a90645e43c0d757a068d3babc8524cd46c3dd306",
+  "public/snippets/case-alibaba-expanded-print-orders.json": "a1eabb1aff9dc35e32acff5281443acf7cac63351361e24905119f5f9cb29681",
+  "public/snippets/case-alibaba-proof-splitter.json": "faaf399e9a59ce0878e243f5146b15da7a2ae721040492f38341759e924fc9af",
+  "public/snippets/case-alibaba-g2-legend-filter.json": "ccf55928e17e1d7352e9bae2874619dda987cc163a63627265cd666255115933",
+  "public/snippets/case-alibaba-g6-neighbor-selection.json": "273973346c730f341184e1033ff1ffee5c7927ef83b3a5e7606065511852461e"
 }

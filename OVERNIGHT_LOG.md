@@ -379,3 +379,6 @@ TypeScript, production build, all 694 snippets, independent lazy loading and ful
 Iteration 129 — Added 10 lazy-loaded Microsoft cases (IDs 751–760), including Excel PivotTable Fields, Word Mail Merge and PowerToys PowerRename. Microsoft reached 25/50 and the authentic catalog reached 360.
 WebKit and Ego Lite exercised all ten exported workflows at 1024px light and 375px dark with zero script errors, external requests or horizontal overflow. Ego Lite reconnected on retry.
 TypeScript, production build, all 704 snippets, independent lazy loading and full verification passed. Stats: 704 allowed, 0 favorites, 0 banned.
+Iteration 130 — Added eight Ant Design and two AntV cases (IDs 761–770) in one lazy-loaded batch. Alibaba reached 25/50 and the authentic catalog reached 370.
+Ego Lite and WebKit exercised all ten workflows at 1024px light and 375px dark with zero script errors, external requests or horizontal overflow. Ego Lite reconnected on retry.
+TypeScript, production build, all 714 snippets, independent lazy loading and full verification passed. Stats: 714 allowed, 0 favorites, 0 banned.
