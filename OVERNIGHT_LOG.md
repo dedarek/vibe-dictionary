@@ -397,3 +397,6 @@ TypeScript, production build, independent lazy loading and full verification pas
 Iteration 135 — Added 10 lazy-loaded Shopify Polaris cases (IDs 811–820), including Flow test runs, POS cash tracking, B2B volume pricing and variant media. Shopify reached 30/50 and the authentic catalog reached 420.
 WebKit and Ego Lite exercised all ten exported workflows at 1024px light and 375px dark with zero script errors, external requests or horizontal overflow. Ego Lite reconnected on retry.
 TypeScript, production build, independent lazy loading and full verification passed for all 764 assets. Stats: 764 allowed, 0 favorites, 0 banned.
+Iteration 136 — Added 10 lazy-loaded Apple cases (IDs 821–830), including Maps multistop directions, Digital Color Meter and Logic Pro Step Sequencer. Apple reached 35/50 and the authentic catalog reached 430.
+Ego Lite and WebKit exercised all ten exports at 1024px light and 375px dark with zero script errors, external requests or horizontal overflow. Ego Lite also verified drag reordering and sequencer audio output.
+TypeScript, production build, independent lazy loading and full verification passed for all 774 assets. Stats: 774 allowed, 0 favorites, 0 banned.

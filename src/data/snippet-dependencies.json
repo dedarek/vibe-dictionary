@@ -453,7 +453,15 @@
       "case-shopify-b2b-volume-pricing",
       "case-shopify-translate-adapt-product",
       "case-shopify-local-delivery-radius",
-      "case-shopify-variant-media-picker"
+      "case-shopify-variant-media-picker",
+      "case-apple-maps-route-stops",
+      "case-apple-freeform-board-scenes",
+      "case-apple-keynote-light-table",
+      "case-apple-digital-color-meter-aperture",
+      "case-apple-pages-document-statistics",
+      "case-apple-logic-step-sequencer",
+      "case-apple-mail-smart-mailbox",
+      "case-apple-desktop-hot-corners"
     ]
   },
   {
@@ -648,7 +656,9 @@
       "case-tencent-price-range-slider",
       "case-microsoft-excel-pivottable-fields",
       "case-airbnb-special-offer",
-      "case-airbnb-cohost-payout"
+      "case-airbnb-cohost-payout",
+      "case-apple-font-book-repertoire",
+      "case-apple-watch-numerals-duo"
     ]
   },
   {

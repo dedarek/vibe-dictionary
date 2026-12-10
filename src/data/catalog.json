@@ -13394,6 +13394,176 @@
         "image-picker"
       ],
       "vibePrompt": "Assign a single product image to each strap variant using a visual media picker with a cancelable selection."
+    },
+    {
+      "id": 821,
+      "slug": "case-apple-maps-route-stops",
+      "name": "Maps · Multistop Directions",
+      "description": "路线图按停靠顺序连接旧金山三个地点，标记随顺序重新编号。",
+      "category": "big-tech-authentic",
+      "interactionHint": "添加 Pier 39，将它提前一站，再移除一个地点。",
+      "brands": [
+        "apple"
+      ],
+      "tags": [
+        "maps",
+        "directions",
+        "waypoints"
+      ],
+      "vibePrompt": "Add, remove and reorder stops in a driving itinerary and redraw the route through the numbered map pins."
+    },
+    {
+      "id": 822,
+      "slug": "case-apple-freeform-board-scenes",
+      "name": "Freeform · Board Scenes",
+      "description": "同一张波尔图摄影白板保留三个取景范围，可从全景切换到场景特写。",
+      "category": "big-tech-authentic",
+      "interactionHint": "从整张白板进入一个场景，逐个翻看，再返回全景。",
+      "brands": [
+        "apple"
+      ],
+      "tags": [
+        "freeform",
+        "canvas",
+        "scenes"
+      ],
+      "vibePrompt": "Navigate named camera views of one Freeform board with location photos and handwritten-style field notes."
+    },
+    {
+      "id": 823,
+      "slug": "case-apple-keynote-light-table",
+      "name": "Keynote · Light Table",
+      "description": "幻灯片以灯箱缩略图并排展示，移动后保留所选页并更新页码。",
+      "category": "big-tech-authentic",
+      "interactionHint": "选中一页，用箭头或拖放调整顺序。",
+      "brands": [
+        "apple"
+      ],
+      "tags": [
+        "keynote",
+        "light-table",
+        "slides"
+      ],
+      "vibePrompt": "Reorder a photographic Keynote deck in Light Table view with drag and drop or move buttons. Keep the selected slide in view."
+    },
+    {
+      "id": 824,
+      "slug": "case-apple-font-book-repertoire",
+      "name": "Font Book · Character Repertoire",
+      "description": "字符网格与大字形预览同步显示所选字体、字符名称及 Unicode 码位。",
+      "category": "big-tech-authentic",
+      "interactionHint": "选中字形查看码位，切换字体对比同一字符。",
+      "brands": [
+        "apple"
+      ],
+      "tags": [
+        "font-book",
+        "typography",
+        "glyphs"
+      ],
+      "vibePrompt": "Inspect a font repertoire by selecting a glyph and switching typefaces while preserving the selection."
+    },
+    {
+      "id": 825,
+      "slug": "case-apple-digital-color-meter-aperture",
+      "name": "Digital Color Meter · Pixel Aperture",
+      "description": "取色孔径可覆盖一个或多个像素，RGB 通道显示采样区的平均值。",
+      "category": "big-tech-authentic",
+      "interactionHint": "移动指针或方向键取色，放大孔径并切换十六进制。",
+      "brands": [
+        "apple"
+      ],
+      "tags": [
+        "color-meter",
+        "aperture",
+        "rgb"
+      ],
+      "vibePrompt": "Sample a pixel landscape, average neighboring sRGB pixels with the aperture slider and switch between decimal and hexadecimal channel values."
+    },
+    {
+      "id": 826,
+      "slug": "case-apple-pages-document-statistics",
+      "name": "Pages · Word Count",
+      "description": "文稿底部的计数器随输入变化，选中文字后只统计选区。",
+      "category": "big-tech-authentic",
+      "interactionHint": "编辑正文，选中一段文字，再切换词数、字符数或段落数。",
+      "brands": [
+        "apple"
+      ],
+      "tags": [
+        "pages",
+        "selection",
+        "word-count"
+      ],
+      "vibePrompt": "Edit journal text and use the Pages counter to inspect word, character and paragraph totals for the document or selection."
+    },
+    {
+      "id": 827,
+      "slug": "case-apple-logic-step-sequencer",
+      "name": "Logic Pro · Step Sequencer",
+      "description": "三条鼓轨共用十六步网格，播放头按工程速度触发合成打击声。",
+      "category": "big-tech-authentic",
+      "interactionHint": "点击步格修改节奏，开启 Pattern Preview 并改变 BPM。",
+      "brands": [
+        "apple"
+      ],
+      "tags": [
+        "logic-pro",
+        "step-sequencer",
+        "audio"
+      ],
+      "vibePrompt": "Program a sixteen-step drum pattern with kick, snare and hi-hat rows and audition it with a synchronized playhead and adjustable tempo."
+    },
+    {
+      "id": 828,
+      "slug": "case-apple-watch-numerals-duo",
+      "name": "Apple Watch · Numerals Duo",
+      "description": "双行大数字分别使用小时色与分钟色，可独立调整色组与描边样式。",
+      "category": "big-tech-authentic",
+      "interactionHint": "选择一组双色，再比较填充、混合和描边三种表盘。",
+      "brands": [
+        "apple"
+      ],
+      "tags": [
+        "watchos",
+        "face-gallery",
+        "numerals"
+      ],
+      "vibePrompt": "Customize a Numerals Duo watch face with paired colors and Filled, Hybrid or Outline numeral styles."
+    },
+    {
+      "id": 829,
+      "slug": "case-apple-mail-smart-mailbox",
+      "name": "Mail · Smart Mailbox",
+      "description": "智能邮箱按发件人、主题及旗标筛选邮件，可设为符合任意或全部条件。",
+      "category": "big-tech-authentic",
+      "interactionHint": "编辑邮箱规则，切换任意匹配或添加条件，保存后核对邮件列表。",
+      "brands": [
+        "apple"
+      ],
+      "tags": [
+        "mail",
+        "smart-mailbox",
+        "conditions"
+      ],
+      "vibePrompt": "Create and edit Smart Mailbox conditions, combine them with any or all, then review matching messages after saving."
+    },
+    {
+      "id": 830,
+      "slug": "case-apple-desktop-hot-corners",
+      "name": "macOS · Hot Corners",
+      "description": "显示器四角分别绑定桌面动作，预览区可调出调度中心、快速备忘录或通知中心。",
+      "category": "big-tech-authentic",
+      "interactionHint": "为一个角指定动作并保存，再将指针移入该角或用键盘激活。",
+      "brands": [
+        "apple"
+      ],
+      "tags": [
+        "macos",
+        "hot-corners",
+        "desktop"
+      ],
+      "vibePrompt": "Assign desktop actions to four Hot Corners, commit or cancel the configuration and activate the corners in a local desktop preview."
     }
   ]
 }

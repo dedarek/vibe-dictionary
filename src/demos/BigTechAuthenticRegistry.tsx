@@ -2,6 +2,7 @@ import type { BIGTECH_AUTHENTIC_EFFECTS } from '../data/bigTechAuthenticPack'
 import { demoPack, type DemoEntry } from './demoPack'
 
 const apple = demoPack(() => import('./BigTechAuthenticCasesDemos'))
+const appleBatch4 = demoPack(() => import('./authentic/AppleBatch4'))
 const appleBatch3 = demoPack(() => import('./authentic/AppleBatch3'))
 const appleBatch2 = demoPack(() => import('./authentic/AppleBatch2'))
 const google = demoPack(() => import('./authentic/Google'))
@@ -478,6 +479,16 @@ const demos = {
   'case-shopify-translate-adapt-product': shopifyBatch3(m => m.TranslateProduct),
   'case-shopify-local-delivery-radius': shopifyBatch3(m => m.LocalDeliveryZone),
   'case-shopify-variant-media-picker': shopifyBatch3(m => m.VariantImage),
+  'case-apple-maps-route-stops': appleBatch4(m => m.MapStops),
+  'case-apple-freeform-board-scenes': appleBatch4(m => m.BoardScenes),
+  'case-apple-keynote-light-table': appleBatch4(m => m.LightTable),
+  'case-apple-font-book-repertoire': appleBatch4(m => m.FontRepertoire),
+  'case-apple-digital-color-meter-aperture': appleBatch4(m => m.PixelMeter),
+  'case-apple-pages-document-statistics': appleBatch4(m => m.PagesWordCount),
+  'case-apple-logic-step-sequencer': appleBatch4(m => m.DrumSequencer),
+  'case-apple-watch-numerals-duo': appleBatch4(m => m.NumeralsDuo),
+  'case-apple-mail-smart-mailbox': appleBatch4(m => m.SmartMailbox),
+  'case-apple-desktop-hot-corners': appleBatch4(m => m.HotCorners),
 } satisfies Record<CaseSlug, DemoEntry>
 
 export const BIGTECH_AUTHENTIC_DEMO_MAP: Record<string, DemoEntry> = demos

@@ -765,5 +765,15 @@
   "public/snippets/case-shopify-b2b-volume-pricing.json": "eb11b94c777e8b470090f2fe3f5c9f14bd25310e32e1f13719b377cbf9ad421a",
   "public/snippets/case-shopify-translate-adapt-product.json": "657d006e19a898140db2086314470c3f958f8c891f66011dd9be31bde4d8027c",
   "public/snippets/case-shopify-local-delivery-radius.json": "8ef6896356937146042d862584356402287df6aebafbdb1624abd0058b7942a8",
-  "public/snippets/case-shopify-variant-media-picker.json": "8b384c720b085b0a0bf698d9dbfb482f605e65f22801343f114f0c204a844006"
+  "public/snippets/case-shopify-variant-media-picker.json": "8b384c720b085b0a0bf698d9dbfb482f605e65f22801343f114f0c204a844006",
+  "public/snippets/case-apple-maps-route-stops.json": "7995a95d153c7ec5a00e17828b384ebcf811f6bc690601a62a72fa113df47094",
+  "public/snippets/case-apple-freeform-board-scenes.json": "60adb529926ff98838cb4bcd9e65da4dc85eca99ec038748f796830220edbc5e",
+  "public/snippets/case-apple-keynote-light-table.json": "78bba3dd44cf56660bde975f8679a9213f7f7d638faa9a76e45abe4c01e6c209",
+  "public/snippets/case-apple-font-book-repertoire.json": "ea7605f4eb1a80d1b79ee175450cf2bfd11e420b084a56635ee64be3f8ecee40",
+  "public/snippets/case-apple-digital-color-meter-aperture.json": "7e197091e89e55d22381a4196623b17677055ddeeb3ee966f2db1ce49f2a295e",
+  "public/snippets/case-apple-pages-document-statistics.json": "72cfe9186ffb5d8eb6731e8ecd4cff96f8c164eaa4f8883e18b2411e778f71c5",
+  "public/snippets/case-apple-logic-step-sequencer.json": "5e9c6cacb4208a9ae61aed9638f40a70e2d0912c1c5dd3f8907cb3f9f017f109",
+  "public/snippets/case-apple-watch-numerals-duo.json": "13cf519c41f901ac93403eb7218c8ecc21c9c2c70068c9402d97aefc0ce9032d",
+  "public/snippets/case-apple-mail-smart-mailbox.json": "0454ca7ea83d2d209bd60f6139579f0692e68f4b600e27d827266e819d22722d",
+  "public/snippets/case-apple-desktop-hot-corners.json": "447c6fd896ce8bf9d0450dcf048d955b8bb19ae5abf61ae97ad6ea697919d241"
 }
