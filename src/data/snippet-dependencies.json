@@ -223,7 +223,17 @@
       "case-figma-comment-pins",
       "case-figma-version-history",
       "case-figma-dev-mode-inspect",
-      "case-figma-figjam-stamp-wheel"
+      "case-figma-figjam-stamp-wheel",
+      "case-notion-page-cover-icon",
+      "case-notion-chapter-rollup",
+      "case-notion-gallery-card-preview",
+      "case-notion-database-templates",
+      "case-notion-simple-table",
+      "case-notion-form-responses",
+      "case-notion-button-insert-blocks",
+      "case-notion-multi-select-options",
+      "case-notion-donut-drilldown",
+      "case-notion-page-backlinks"
     ]
   },
   {

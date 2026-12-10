@@ -515,5 +515,15 @@
   "public/snippets/case-figma-comment-pins.json": "c54be149376d0d87df016505b3c53723a4b5a6b5af1437ed5a939241d85a90fc",
   "public/snippets/case-figma-version-history.json": "c13fb3eb785a74c7af29e92da7885c87d9ff475e4e72ad74c2bcc039e1490cf1",
   "public/snippets/case-figma-dev-mode-inspect.json": "4b27425d964cd2c1526e6f4ac8e96adadf9f00d7125f300cb9d66511acc83533",
-  "public/snippets/case-figma-figjam-stamp-wheel.json": "78c71eac05ee4482aa4f15d7987f8321613d1a2ad1906463d9e566e1399cb65c"
+  "public/snippets/case-figma-figjam-stamp-wheel.json": "78c71eac05ee4482aa4f15d7987f8321613d1a2ad1906463d9e566e1399cb65c",
+  "public/snippets/case-notion-page-cover-icon.json": "adbf82d70245eba313e50d2c514762aa96276384f68bfe5b639d05234fd339ba",
+  "public/snippets/case-notion-chapter-rollup.json": "66e9a7356684d38ddbd10f2167c47102a5f6b655d04e6a4acb38b055ffd81d11",
+  "public/snippets/case-notion-gallery-card-preview.json": "63765a59c21892dcb95a14f9453e2f18c38bbd875bcfeaaeba08894f6fa1869e",
+  "public/snippets/case-notion-database-templates.json": "a53d6ec7e282a90be1f9cce720f01137ea4c60c02a78b6b0b6fa4673c1559cf1",
+  "public/snippets/case-notion-simple-table.json": "c7c2e93295686c85c2cc55b8394992372f1a81a8f92c81686b24336a11ed9033",
+  "public/snippets/case-notion-form-responses.json": "63a3ae8ab0598ae1d65d7cc7df47c342c3ca18d94a9b89b6925fdd7d48d059a7",
+  "public/snippets/case-notion-button-insert-blocks.json": "7bf9cc93c943e3b432f9b5af34991df9cc570321ce3a711c1a7674f7d3aca937",
+  "public/snippets/case-notion-multi-select-options.json": "b98a3ab133a485819ba06506bbcd74e0c97aa275bf135e6a816b064331a2004e",
+  "public/snippets/case-notion-donut-drilldown.json": "d405e26a0e433c941debe7de6bd9cb788812350e43a94821e9aa0db241c66e99",
+  "public/snippets/case-notion-page-backlinks.json": "80f5db40c273df2644de9c48b0611cdb2cec37540e864f9e609cfb4e63cd428c"
 }

@@ -9134,6 +9134,176 @@
         "whiteboard"
       ],
       "vibePrompt": "Choose a stamp from a FigJam wheel and place it on a sticky note at the pointer position. Support keyboard placement, undo and redo."
+    },
+    {
+      "id": 571,
+      "slug": "case-notion-page-cover-icon",
+      "name": "Notion Page Cover & Icon",
+      "description": "实地手记用全宽封面和跨在页眉上的图标标识页面。",
+      "category": "big-tech-authentic",
+      "interactionHint": "在 Change cover 中选 Dusk，再把笔记本图标换成指南针。",
+      "brands": [
+        "notion"
+      ],
+      "tags": [
+        "page",
+        "cover",
+        "emoji"
+      ],
+      "vibePrompt": "Change a journal cover using a local photograph or a color swatch and choose a page emoji independently."
+    },
+    {
+      "id": 572,
+      "slug": "case-notion-chapter-rollup",
+      "name": "Notion Relations & Rollups",
+      "description": "关联章节后，页数汇总随已选页面与计算方式更新。",
+      "category": "big-tech-authentic",
+      "interactionHint": "关联 Photo essay，核对总页数 24，再选 Average 查看平均页数。",
+      "brands": [
+        "notion"
+      ],
+      "tags": [
+        "database",
+        "relation",
+        "rollup"
+      ],
+      "vibePrompt": "Link chapter pages to a publication and calculate the sum or average of their page counts as the selection changes."
+    },
+    {
+      "id": 573,
+      "slug": "case-notion-gallery-card-preview",
+      "name": "Notion Gallery Card Preview",
+      "description": "图库可用页面封面或正文节选预览同一组勘景记录。",
+      "category": "big-tech-authentic",
+      "interactionHint": "将 Card preview 改为 Page content，打开 Ribeira，再返回图库。",
+      "brands": [
+        "notion"
+      ],
+      "tags": [
+        "gallery",
+        "layout",
+        "preview"
+      ],
+      "vibePrompt": "Switch gallery cards between illustrated or photographic covers, page content and title only. Open a location and return to the current layout."
+    },
+    {
+      "id": 574,
+      "slug": "case-notion-database-templates",
+      "name": "Notion Database Templates",
+      "description": "从数据库模板新建走访或采访记录，保留各自的标题和正文。",
+      "category": "big-tech-authentic",
+      "interactionHint": "在 New 中选择 Interview，编辑标题和 Follow-up，再回列表重新打开。",
+      "brands": [
+        "notion"
+      ],
+      "tags": [
+        "database",
+        "templates",
+        "pages"
+      ],
+      "vibePrompt": "Create field notes from interview or site visit templates. Edit each generated page independently and reopen it from the list."
+    },
+    {
+      "id": 575,
+      "slug": "case-notion-simple-table",
+      "name": "Notion Simple Table Block",
+      "description": "轻量表格把增列和增行手柄分别放在右侧和底边。",
+      "category": "big-tech-authentic",
+      "interactionHint": "点击底边加一站，填写地标，再切换 Header row。",
+      "brands": [
+        "notion"
+      ],
+      "tags": [
+        "blocks",
+        "table",
+        "editing"
+      ],
+      "vibePrompt": "Build an editable simple table with right and bottom controls for adding columns and rows and a shaded header row toggle."
+    },
+    {
+      "id": 576,
+      "slug": "case-notion-form-responses",
+      "name": "Notion Form & Responses",
+      "description": "读者提交的选题建议作为数据库记录出现在 Responses 视图中。",
+      "category": "big-tech-authentic",
+      "interactionHint": "填写建议并选 Interview，提交后在 Responses 查看新记录。",
+      "brands": [
+        "notion"
+      ],
+      "tags": [
+        "forms",
+        "database",
+        "responses"
+      ],
+      "vibePrompt": "Submit a required suggestion and its type through a form view. Show the entry in the response database and support another submission."
+    },
+    {
+      "id": 577,
+      "slug": "case-notion-button-insert-blocks",
+      "name": "Notion Insert Blocks Button",
+      "description": "按钮按配置插入待办块，已生成的任务可以独立勾选。",
+      "category": "big-tech-authentic",
+      "interactionHint": "编辑按钮动作与插入位置，运行两次，再完成其中一项。",
+      "brands": [
+        "notion"
+      ],
+      "tags": [
+        "buttons",
+        "automation",
+        "blocks"
+      ],
+      "vibePrompt": "Configure the to-do text and placement in an Insert blocks button action. Each run inserts an independent checklist block."
+    },
+    {
+      "id": 578,
+      "slug": "case-notion-multi-select-options",
+      "name": "Notion Multi-select Property",
+      "description": "多选属性在资料之间共享选项，各行分别保存所选标签。",
+      "category": "big-tech-authentic",
+      "interactionHint": "在 Tile archive 中创建新主题，再到 Market notes 中选择同一主题。",
+      "brands": [
+        "notion"
+      ],
+      "tags": [
+        "properties",
+        "multi-select",
+        "tags"
+      ],
+      "vibePrompt": "Edit multi-select tags inline, search and create colored options and reuse them on other database pages."
+    },
+    {
+      "id": 579,
+      "slug": "case-notion-donut-drilldown",
+      "name": "Notion Donut Chart Drilldown",
+      "description": "环形图按栏目或进度统计稿件，选中扇区可查看对应页面。",
+      "category": "big-tech-authentic",
+      "interactionHint": "选择 Features 查看三篇稿件，再按 Status 分组并打开 Ready。",
+      "brands": [
+        "notion"
+      ],
+      "tags": [
+        "charts",
+        "donut",
+        "drilldown"
+      ],
+      "vibePrompt": "Group an issue database by desk or status, derive the donut segments from page counts and drill into the underlying pages."
+    },
+    {
+      "id": 580,
+      "slug": "case-notion-page-backlinks",
+      "name": "Notion Page Backlinks",
+      "description": "页面标题下列出引用它的来源，正文中可继续沿着页面提及阅读。",
+      "category": "big-tech-authentic",
+      "interactionHint": "展开 River crossings 的反向链接，进入 Photo briefing，再用正文链接返回。",
+      "brands": [
+        "notion"
+      ],
+      "tags": [
+        "pages",
+        "backlinks",
+        "mentions"
+      ],
+      "vibePrompt": "Navigate a wiki through page mentions and backlinks derived from the same links, and retrace the visited pages."
     }
   ]
 }

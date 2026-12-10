@@ -17,6 +17,7 @@ const linear = demoPack(() => import('./authentic/LinearVercel'))
 const figma = demoPack(() => import('./authentic/Figma'))
 const figmaBatch2 = demoPack(() => import('./authentic/FigmaBatch2'))
 const notion = demoPack(() => import('./authentic/Notion'))
+const notionBatch2 = demoPack(() => import('./authentic/NotionBatch2'))
 const stripe = demoPack(() => import('./authentic/Stripe'))
 
 const microsoft = demoPack(() => import('./authentic/VSCode'))
@@ -203,6 +204,16 @@ const demos = {
   'case-figma-version-history': figmaBatch2(m => m.FigmaVersionHistory),
   'case-figma-dev-mode-inspect': figmaBatch2(m => m.FigmaDevInspect),
   'case-figma-figjam-stamp-wheel': figmaBatch2(m => m.FigJamStampWheel),
+  'case-notion-page-cover-icon': notionBatch2(m => m.NotionPageCover),
+  'case-notion-chapter-rollup': notionBatch2(m => m.NotionRelationRollup),
+  'case-notion-gallery-card-preview': notionBatch2(m => m.NotionGalleryPreview),
+  'case-notion-database-templates': notionBatch2(m => m.NotionDatabaseTemplates),
+  'case-notion-simple-table': notionBatch2(m => m.NotionSimpleTable),
+  'case-notion-form-responses': notionBatch2(m => m.NotionFormResponses),
+  'case-notion-button-insert-blocks': notionBatch2(m => m.NotionButtonBlocks),
+  'case-notion-multi-select-options': notionBatch2(m => m.NotionMultiSelect),
+  'case-notion-donut-drilldown': notionBatch2(m => m.NotionDonutChart),
+  'case-notion-page-backlinks': notionBatch2(m => m.NotionBacklinks),
 } satisfies Record<CaseSlug, DemoEntry>
 
 export const BIGTECH_AUTHENTIC_DEMO_MAP: Record<string, DemoEntry> = demos
