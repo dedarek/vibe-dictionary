@@ -775,5 +775,15 @@
   "public/snippets/case-apple-logic-step-sequencer.json": "5e9c6cacb4208a9ae61aed9638f40a70e2d0912c1c5dd3f8907cb3f9f017f109",
   "public/snippets/case-apple-watch-numerals-duo.json": "13cf519c41f901ac93403eb7218c8ecc21c9c2c70068c9402d97aefc0ce9032d",
   "public/snippets/case-apple-mail-smart-mailbox.json": "0454ca7ea83d2d209bd60f6139579f0692e68f4b600e27d827266e819d22722d",
-  "public/snippets/case-apple-desktop-hot-corners.json": "447c6fd896ce8bf9d0450dcf048d955b8bb19ae5abf61ae97ad6ea697919d241"
+  "public/snippets/case-apple-desktop-hot-corners.json": "447c6fd896ce8bf9d0450dcf048d955b8bb19ae5abf61ae97ad6ea697919d241",
+  "public/snippets/case-google-trends-interest-comparison.json": "69dc53afdfaad5e41013a0cd10e871545b222552a81073d49821416d4e9fe15e",
+  "public/snippets/case-google-search-cylinder-calculator.json": "60cb200d69097329a958a51447720768bf838cf5ab271adb0f76fae085e84c02",
+  "public/snippets/case-google-devtools-easing-editor.json": "c426efbf74cb0b5dfb3a9a1e6d0b9716b0437a3a446fa59632ddfb5575320b4a",
+  "public/snippets/case-google-music-lab-chords.json": "bf7a029d68051fcf068da1d70b4a4dc33bccb80fdaaf21aa2515065180609cc1",
+  "public/snippets/case-google-slides-arrange-order.json": "7988b84bc7683a803826c4135fd966981c897eb5630d1aa0b40644d4d5152950",
+  "public/snippets/case-google-docs-column-options.json": "879482c855393f0cb0ba68719e79fb531948fb69f0351c50f441a0ef89311734",
+  "public/snippets/case-google-gmail-conversation-labels.json": "a054d8084dea378657f9a18188a5c24d9ecd2391b3f82b8fb3d96d7482efe43e",
+  "public/snippets/case-google-calendar-world-clock.json": "424f0332c5c0bb914b125024c875350ac8128986f15f06dd08954ab105476d72",
+  "public/snippets/case-google-sheets-market-slicer.json": "ad2f227fd47c9181f5fe75a0b302345416d00b6111d814c8630e67a22d9fd5dd",
+  "public/snippets/case-google-photos-collage-editor.json": "0fd77bf21e0787620895985500da3b7c8f43106a0a4333837f454863818af7e4"
 }

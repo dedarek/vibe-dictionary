@@ -461,7 +461,17 @@
       "case-apple-pages-document-statistics",
       "case-apple-logic-step-sequencer",
       "case-apple-mail-smart-mailbox",
-      "case-apple-desktop-hot-corners"
+      "case-apple-desktop-hot-corners",
+      "case-google-trends-interest-comparison",
+      "case-google-search-cylinder-calculator",
+      "case-google-devtools-easing-editor",
+      "case-google-music-lab-chords",
+      "case-google-slides-arrange-order",
+      "case-google-docs-column-options",
+      "case-google-gmail-conversation-labels",
+      "case-google-calendar-world-clock",
+      "case-google-sheets-market-slicer",
+      "case-google-photos-collage-editor"
     ]
   },
   {

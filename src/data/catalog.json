@@ -13564,6 +13564,176 @@
         "desktop"
       ],
       "vibePrompt": "Assign desktop actions to four Hot Corners, commit or cancel the configuration and activate the corners in a local desktop preview."
+    },
+    {
+      "id": 831,
+      "slug": "case-google-trends-interest-comparison",
+      "name": "Google Trends · Interest over time",
+      "description": "比较两组搜索词的月度热度，曲线以当前所选词的最高值为 100。",
+      "category": "big-tech-authentic",
+      "interactionHint": "更换对比词，沿曲线移动或拖动月份滑杆查看样例指数。",
+      "brands": [
+        "google"
+      ],
+      "tags": [
+        "trends",
+        "comparison",
+        "timeline"
+      ],
+      "vibePrompt": "Compare sample monthly search interest, normalize the selected series together and inspect a month using the chart cursor or slider."
+    },
+    {
+      "id": 832,
+      "slug": "case-google-search-cylinder-calculator",
+      "name": "Google Search · Cylinder calculator",
+      "description": "圆柱示意图配合半径、高和体积公式，可切换待求量。",
+      "category": "big-tech-authentic",
+      "interactionHint": "调整尺寸，改求半径或高度，核对公式和单位。",
+      "brands": [
+        "google"
+      ],
+      "tags": [
+        "geometry",
+        "calculator",
+        "formula"
+      ],
+      "vibePrompt": "Solve a cylinder for volume, radius or height with unit-aware inputs and a labeled geometric diagram."
+    },
+    {
+      "id": 833,
+      "slug": "case-google-devtools-easing-editor",
+      "name": "Chrome DevTools · Easing editor",
+      "description": "贝塞尔控制点、CSS 曲线表达式与运动预览同步更新。",
+      "category": "big-tech-authentic",
+      "interactionHint": "拖动控制点或用方向键微调，选择预设并重播。",
+      "brands": [
+        "google"
+      ],
+      "tags": [
+        "devtools",
+        "cubic-bezier",
+        "motion"
+      ],
+      "vibePrompt": "Edit both control points of a CSS easing curve, switch timing presets and replay the dot using the resulting cubic-bezier value."
+    },
+    {
+      "id": 834,
+      "slug": "case-google-music-lab-chords",
+      "name": "Chrome Music Lab · Chords",
+      "description": "钢琴上以三种颜色标出三和弦的根音、三音与五音。",
+      "category": "big-tech-authentic",
+      "interactionHint": "点击琴键，再切换大调和弦与小调和弦，听辨三音的变化。",
+      "brands": [
+        "google"
+      ],
+      "tags": [
+        "music-lab",
+        "keyboard",
+        "audio"
+      ],
+      "vibePrompt": "Sound a major or minor triad from any chromatic root and highlight its three pitches on the piano keyboard."
+    },
+    {
+      "id": 835,
+      "slug": "case-google-slides-arrange-order",
+      "name": "Google Slides · Arrange objects",
+      "description": "幻灯片上的太阳、山峰与湖泊互相遮挡，蓝色边框标示选区。",
+      "category": "big-tech-authentic",
+      "interactionHint": "选择图形，将它上移或下移一层，检查遮挡关系。",
+      "brands": [
+        "google"
+      ],
+      "tags": [
+        "slides",
+        "arrange",
+        "stacking"
+      ],
+      "vibePrompt": "Select overlapping shapes in a landscape slide and move each forward or backward in its stacking order."
+    },
+    {
+      "id": 836,
+      "slug": "case-google-docs-column-options",
+      "name": "Google Docs · Column options",
+      "description": "双栏游记支持预览栏数、间距及栏间分隔线。",
+      "category": "big-tech-authentic",
+      "interactionHint": "打开分栏设置，预览三栏与分隔线，应用或取消改动。",
+      "brands": [
+        "google"
+      ],
+      "tags": [
+        "docs",
+        "columns",
+        "typesetting"
+      ],
+      "vibePrompt": "Format a journal passage with one to three balanced columns, spacing and a divider, then apply or discard the preview."
+    },
+    {
+      "id": 837,
+      "slug": "case-google-gmail-conversation-labels",
+      "name": "Gmail · Label as",
+      "description": "收件箱支持批量标签，混合勾选态表示只有部分邮件带有某一标签。",
+      "category": "big-tech-authentic",
+      "interactionHint": "选中多封邮件，应用标签，再按标签筛选会话。",
+      "brands": [
+        "google"
+      ],
+      "tags": [
+        "gmail",
+        "bulk-edit",
+        "labels"
+      ],
+      "vibePrompt": "Apply or remove labels across selected conversations using mixed-state checkboxes and browse the resulting label folders."
+    },
+    {
+      "id": 838,
+      "slug": "case-google-calendar-world-clock",
+      "name": "Google Calendar · World clock",
+      "description": "同一日程在多个城市显示当地时间与日期，保留跨日和半小时时差。",
+      "category": "big-tech-authentic",
+      "interactionHint": "切换日程，加入新德里，再移除一个时区。",
+      "brands": [
+        "google"
+      ],
+      "tags": [
+        "calendar",
+        "time-zones",
+        "world-clock"
+      ],
+      "vibePrompt": "Compare the date and local time of two calendar events across a customizable list of IANA time zones."
+    },
+    {
+      "id": 839,
+      "slug": "case-google-sheets-market-slicer",
+      "name": "Google Sheets · Filter by values",
+      "description": "市场切片器同时筛选印刷品销量图和汇总表。",
+      "category": "big-tech-authentic",
+      "interactionHint": "展开切片器，取消部分市场后应用，再清空选择核对总数。",
+      "brands": [
+        "google"
+      ],
+      "tags": [
+        "sheets",
+        "slicer",
+        "pivot-table"
+      ],
+      "vibePrompt": "Filter markets with a Sheets slicer and recompute the edition bar chart, market totals and grand total from the same data."
+    },
+    {
+      "id": 840,
+      "slug": "case-google-photos-collage-editor",
+      "name": "Google Photos · Collage editor",
+      "description": "三张波尔图照片可在拼贴模板中换位，保存后查看完整构图。",
+      "category": "big-tech-authentic",
+      "interactionHint": "切换布局，拖放照片或用选择器交换位置，再保存拼贴。",
+      "brands": [
+        "google"
+      ],
+      "tags": [
+        "photos",
+        "collage",
+        "layout"
+      ],
+      "vibePrompt": "Arrange three local photos in a collage, swap slots with drag or keyboard controls, and save the composition for review."
     }
   ]
 }

@@ -6,6 +6,7 @@ const appleBatch4 = demoPack(() => import('./authentic/AppleBatch4'))
 const appleBatch3 = demoPack(() => import('./authentic/AppleBatch3'))
 const appleBatch2 = demoPack(() => import('./authentic/AppleBatch2'))
 const google = demoPack(() => import('./authentic/Google'))
+const googleBatch4 = demoPack(() => import('./authentic/GoogleBatch4'))
 const googleBatch3 = demoPack(() => import('./authentic/GoogleBatch3'))
 const googleBatch2 = demoPack(() => import('./authentic/GoogleBatch2'))
 const openai = demoPack(() => import('./authentic/OpenAI'))
@@ -489,6 +490,16 @@ const demos = {
   'case-apple-watch-numerals-duo': appleBatch4(m => m.NumeralsDuo),
   'case-apple-mail-smart-mailbox': appleBatch4(m => m.SmartMailbox),
   'case-apple-desktop-hot-corners': appleBatch4(m => m.HotCorners),
+  'case-google-trends-interest-comparison': googleBatch4(m => m.TrendsCompare),
+  'case-google-search-cylinder-calculator': googleBatch4(m => m.CylinderCalculator),
+  'case-google-devtools-easing-editor': googleBatch4(m => m.EasingEditor),
+  'case-google-music-lab-chords': googleBatch4(m => m.MusicLabChords),
+  'case-google-slides-arrange-order': googleBatch4(m => m.SlideOrder),
+  'case-google-docs-column-options': googleBatch4(m => m.DocsColumns),
+  'case-google-gmail-conversation-labels': googleBatch4(m => m.GmailLabels),
+  'case-google-calendar-world-clock': googleBatch4(m => m.CalendarWorldClock),
+  'case-google-sheets-market-slicer': googleBatch4(m => m.SheetsSlicer),
+  'case-google-photos-collage-editor': googleBatch4(m => m.PhotosCollage),
 } satisfies Record<CaseSlug, DemoEntry>
 
 export const BIGTECH_AUTHENTIC_DEMO_MAP: Record<string, DemoEntry> = demos
