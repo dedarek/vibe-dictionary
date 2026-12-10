@@ -376,7 +376,17 @@
       "case-notion-unique-id-property",
       "case-notion-number-progress",
       "case-notion-inbox-archive",
-      "case-notion-weekly-calendar"
+      "case-notion-weekly-calendar",
+      "case-stripe-quote-conversion",
+      "case-stripe-invoice-credit-note",
+      "case-stripe-portal-cancellation",
+      "case-stripe-price-tax-behavior",
+      "case-stripe-financial-connections-accounts",
+      "case-stripe-custom-retry-schedule",
+      "case-stripe-dashboard-object-search",
+      "case-stripe-network-authorization",
+      "case-stripe-connect-payout-schedule",
+      "case-stripe-checkout-shipping-method"
     ]
   },
   {

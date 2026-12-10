@@ -685,5 +685,15 @@
   "public/snippets/case-notion-unique-id-property.json": "8f57366b69904a52dc556de9343ea05c85be96e69bfa8685bd611f56beed423b",
   "public/snippets/case-notion-number-progress.json": "79bfdbaab7e250846b8f4dd32e28da96e7ffbc19277ff957915715946dac8769",
   "public/snippets/case-notion-inbox-archive.json": "f0634b2b7dcb11ef092e4471a84356b0dfa6b20898d8abed71ecd323439d1e1f",
-  "public/snippets/case-notion-weekly-calendar.json": "45da6f7a978b2284fa80c96a2f0ef3334ac059231be1db74186b7fdcc7ae2387"
+  "public/snippets/case-notion-weekly-calendar.json": "45da6f7a978b2284fa80c96a2f0ef3334ac059231be1db74186b7fdcc7ae2387",
+  "public/snippets/case-stripe-quote-conversion.json": "47c5549b7fbdcdc778863f1b2e82ac1f6b43da2d4630f5eb4c9fb3be0e77c11f",
+  "public/snippets/case-stripe-invoice-credit-note.json": "64be245e32f8686ae6a89da78fae668b58e00c9af6f05f3245d938b9206cdb4e",
+  "public/snippets/case-stripe-portal-cancellation.json": "7a3e61e6119185f3f67cad3502388e165d20985d261baddbe757e37f6f542d3e",
+  "public/snippets/case-stripe-price-tax-behavior.json": "d72b62c498d920ee3d6e38f62e7e75fd6eccaeccc273d95f712f6684adea13ec",
+  "public/snippets/case-stripe-financial-connections-accounts.json": "ed8eeba1682c49dd7b0f931dde52112e0c18ea4b1a88fcb1a947ed7e8679059b",
+  "public/snippets/case-stripe-custom-retry-schedule.json": "736ef95efbac66735a47310ce4fc20b7b2e7fd25cb332086193b1e7d92650a8d",
+  "public/snippets/case-stripe-dashboard-object-search.json": "18ae59040902d341d466dafcf2a1e30cd2a4cf4c94de1e396bd53650d159d993",
+  "public/snippets/case-stripe-network-authorization.json": "d05606f3abe814c1d3799344da933a3861c90ca934e0ad22521b125cb930839f",
+  "public/snippets/case-stripe-connect-payout-schedule.json": "10d4cdea762c9c5c52f70413da2441c43f2dd959a5075aa5b145735767d3451b",
+  "public/snippets/case-stripe-checkout-shipping-method.json": "fa12de9754d61e76fc572728507711eac2ce97b5c34b9d96dccbdd7601eed869"
 }

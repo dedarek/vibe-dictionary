@@ -28,6 +28,7 @@ const notionBatch3 = demoPack(() => import('./authentic/NotionBatch3'))
 const notionBatch2 = demoPack(() => import('./authentic/NotionBatch2'))
 const stripe = demoPack(() => import('./authentic/Stripe'))
 const stripeBatch2 = demoPack(() => import('./authentic/StripeBatch2'))
+const stripeBatch3 = demoPack(() => import('./authentic/StripeBatch3'))
 
 const microsoft = demoPack(() => import('./authentic/VSCode'))
 const microsoftBatch2 = demoPack(() => import('./authentic/MicrosoftBatch2'))
@@ -390,6 +391,16 @@ const demos = {
   'case-notion-number-progress': notionBatch3(m => m.NumberProgress),
   'case-notion-inbox-archive': notionBatch3(m => m.StudioInbox),
   'case-notion-weekly-calendar': notionBatch3(m => m.EditorialCalendar),
+  'case-stripe-quote-conversion': stripeBatch3(m => m.QuoteConversion),
+  'case-stripe-invoice-credit-note': stripeBatch3(m => m.CreditNote),
+  'case-stripe-portal-cancellation': stripeBatch3(m => m.PortalCancellation),
+  'case-stripe-price-tax-behavior': stripeBatch3(m => m.PriceTaxBehavior),
+  'case-stripe-financial-connections-accounts': stripeBatch3(m => m.FinancialConnections),
+  'case-stripe-custom-retry-schedule': stripeBatch3(m => m.RetrySchedule),
+  'case-stripe-dashboard-object-search': stripeBatch3(m => m.DashboardSearch),
+  'case-stripe-network-authorization': stripeBatch3(m => m.AcceptanceAnalytics),
+  'case-stripe-connect-payout-schedule': stripeBatch3(m => m.ConnectSchedule),
+  'case-stripe-checkout-shipping-method': stripeBatch3(m => m.CheckoutShipping),
 } satisfies Record<CaseSlug, DemoEntry>
 
 export const BIGTECH_AUTHENTIC_DEMO_MAP: Record<string, DemoEntry> = demos

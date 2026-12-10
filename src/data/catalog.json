@@ -12034,6 +12034,176 @@
         "date"
       ],
       "vibePrompt": "Reschedule database pages by dragging between days or editing a date property and navigate the calendar by week."
+    },
+    {
+      "id": 741,
+      "slug": "case-stripe-quote-conversion",
+      "name": "Stripe Quote to Invoice",
+      "description": "报价草稿可修改印数，定稿后分配报价编号，客户接受后生成草稿发票。",
+      "category": "big-tech-authentic",
+      "interactionHint": "修改 Qty，点击 Finalize quote，再用 Convert to invoice 核对发票金额。",
+      "brands": [
+        "stripe"
+      ],
+      "tags": [
+        "quotes",
+        "billing",
+        "invoice"
+      ],
+      "vibePrompt": "Edit a one-time quote, finalize its quantities and convert the accepted quote into a draft invoice."
+    },
+    {
+      "id": 742,
+      "slug": "case-stripe-invoice-credit-note",
+      "name": "Stripe Invoice Credit Note",
+      "description": "按册数开具贷项通知单，从未付发票中扣减相应金额。",
+      "category": "big-tech-authentic",
+      "interactionHint": "选择退订的册数，核对余额，再签发贷项通知单。",
+      "brands": [
+        "stripe"
+      ],
+      "tags": [
+        "credit-note",
+        "invoicing",
+        "line-item"
+      ],
+      "vibePrompt": "Issue a quantity-based credit note against an open invoice and reconcile the remaining amount."
+    },
+    {
+      "id": 743,
+      "slug": "case-stripe-portal-cancellation",
+      "name": "Stripe Customer Portal Cancellation",
+      "description": "客户门户预览会员到期日，确认期末取消后仍可恢复续订。",
+      "category": "big-tech-authentic",
+      "interactionHint": "打开取消流程，选择原因并确认，再用 Renew subscription 恢复。",
+      "brands": [
+        "stripe"
+      ],
+      "tags": [
+        "customer-portal",
+        "subscription",
+        "cancellation"
+      ],
+      "vibePrompt": "Let a customer review access through period end, schedule cancellation and renew before the end date."
+    },
+    {
+      "id": 744,
+      "slug": "case-stripe-price-tax-behavior",
+      "name": "Stripe Price Tax Behavior",
+      "description": "产品价格的含税设置决定税款包含在单价内还是在结算时另加。",
+      "category": "big-tech-authentic",
+      "interactionHint": "输入单价并切换 Inclusive 或 Exclusive，对照预览中的净额、税额和应付总额。",
+      "brands": [
+        "stripe"
+      ],
+      "tags": [
+        "tax",
+        "price",
+        "invoice-preview"
+      ],
+      "vibePrompt": "Compare inclusive and exclusive prices using the same sample tax rate with cent-rounded invoice totals."
+    },
+    {
+      "id": 745,
+      "slug": "case-stripe-financial-connections-accounts",
+      "name": "Stripe Financial Connections Account Selection",
+      "description": "账户授权页列出测试银行的支票和储蓄账户，只共享选中账户的余额。",
+      "category": "big-tech-authentic",
+      "interactionHint": "勾选一个或两个账户并连接，查看授权结果，再断开连接。",
+      "brands": [
+        "stripe"
+      ],
+      "tags": [
+        "financial-connections",
+        "consent",
+        "bank-accounts"
+      ],
+      "vibePrompt": "Select test bank accounts for balance sharing, review the linked accounts and disconnect them."
+    },
+    {
+      "id": 746,
+      "slug": "case-stripe-custom-retry-schedule",
+      "name": "Stripe Custom Retry Schedule",
+      "description": "扣款失败后，各次重试按距上次尝试的天数排期。",
+      "category": "big-tech-authentic",
+      "interactionHint": "增加一次重试，调整首次间隔，核对后续日期并保存。",
+      "brands": [
+        "stripe"
+      ],
+      "tags": [
+        "revenue-recovery",
+        "custom-retries",
+        "timeline"
+      ],
+      "vibePrompt": "Edit up to three retry intervals, preview the cumulative dates from a failed charge and save the schedule."
+    },
+    {
+      "id": 747,
+      "slug": "case-stripe-dashboard-object-search",
+      "name": "Stripe Dashboard Search",
+      "description": "统一搜索按付款和发票分组，支持姓名、尾号、对象 ID、状态和金额。",
+      "category": "big-tech-authentic",
+      "interactionHint": "搜索 Finch 或组合 amount:48 与 status:paid，打开详情后返回结果。",
+      "brands": [
+        "stripe"
+      ],
+      "tags": [
+        "dashboard-search",
+        "operators",
+        "payments"
+      ],
+      "vibePrompt": "Search payments and invoices by free text or combined amount and status filters, then inspect a matching object."
+    },
+    {
+      "id": 748,
+      "slug": "case-stripe-network-authorization",
+      "name": "Stripe Network Authorization Analytics",
+      "description": "按卡组织筛选周授权率，点选柱条可核查单日成功数及分母。",
+      "category": "big-tech-authentic",
+      "interactionHint": "选择 Mastercard，比较各日授权笔数和授权率。",
+      "brands": [
+        "stripe"
+      ],
+      "tags": [
+        "acceptance",
+        "card-network",
+        "analytics"
+      ],
+      "vibePrompt": "Filter card-network attempts and authorized counts, calculate the weighted weekly rate and inspect individual days."
+    },
+    {
+      "id": 749,
+      "slug": "case-stripe-connect-payout-schedule",
+      "name": "Stripe Connect Payout Schedule",
+      "description": "关联账户可设为手动、每日或每周打款，周历展示所选规则。",
+      "category": "big-tech-authentic",
+      "interactionHint": "更改打款周期，选择工作日，核对周历并保存到账户。",
+      "brands": [
+        "stripe"
+      ],
+      "tags": [
+        "connect",
+        "payout-schedule",
+        "calendar"
+      ],
+      "vibePrompt": "Preview manual, daily and weekly payout schedules on a US business-week calendar and apply changes to a connected account."
+    },
+    {
+      "id": 750,
+      "slug": "case-stripe-checkout-shipping-method",
+      "name": "Stripe Checkout Shipping Options",
+      "description": "Checkout 按目的地更新送货方式、预计时效及含运费总额。",
+      "category": "big-tech-authentic",
+      "interactionHint": "选择 Canada，再选优先配送，核对运费计入后的金额。",
+      "brands": [
+        "stripe"
+      ],
+      "tags": [
+        "checkout",
+        "shipping-rates",
+        "delivery-estimate"
+      ],
+      "vibePrompt": "Choose a destination and delivery speed in Checkout, refreshing eligible shipping rates and the order total."
     }
   ]
 }
