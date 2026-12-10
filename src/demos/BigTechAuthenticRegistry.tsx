@@ -4,6 +4,7 @@ import { demoPack, type DemoEntry } from './demoPack'
 const apple = demoPack(() => import('./BigTechAuthenticCasesDemos'))
 const appleBatch2 = demoPack(() => import('./authentic/AppleBatch2'))
 const google = demoPack(() => import('./authentic/Google'))
+const googleBatch2 = demoPack(() => import('./authentic/GoogleBatch2'))
 const openai = demoPack(() => import('./authentic/OpenAI'))
 const aws = demoPack(() => import('./authentic/AWS'))
 const tencent = demoPack(() => import('./authentic/Tencent'))
@@ -137,6 +138,16 @@ const demos = {
   'case-apple-safari-tab-groups': appleBatch2(m => m.AppleSafariTabGroups),
   'case-apple-health-sleep-stages': appleBatch2(m => m.AppleSleepStages),
   'case-apple-time-machine-restore': appleBatch2(m => m.AppleTimeMachine),
+  'case-google-gmail-snooze': googleBatch2(m => m.GoogleGmailSnooze),
+  'case-google-docs-suggested-edits': googleBatch2(m => m.GoogleDocsSuggestions),
+  'case-google-calendar-invitation': googleBatch2(m => m.GoogleCalendarInvite),
+  'case-google-sheets-dropdown-chips': googleBatch2(m => m.GoogleSheetsDropdown),
+  'case-google-keep-checklist': googleBatch2(m => m.GoogleKeepChecklist),
+  'case-google-m3-time-dial': googleBatch2(m => m.GoogleTimeDial),
+  'case-google-drive-storage': googleBatch2(m => m.GoogleDriveStorage),
+  'case-google-photos-album': googleBatch2(m => m.GooglePhotosAlbum),
+  'case-google-chrome-tab-group': googleBatch2(m => m.GoogleChromeTabGroup),
+  'case-google-studio-realtime': googleBatch2(m => m.GoogleStudioRealtime),
 } satisfies Record<CaseSlug, DemoEntry>
 
 export const BIGTECH_AUTHENTIC_DEMO_MAP: Record<string, DemoEntry> = demos

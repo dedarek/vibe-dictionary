@@ -167,7 +167,16 @@
       "case-apple-notes-pinned-folder",
       "case-apple-safari-tab-groups",
       "case-apple-health-sleep-stages",
-      "case-apple-time-machine-restore"
+      "case-apple-time-machine-restore",
+      "case-google-gmail-snooze",
+      "case-google-docs-suggested-edits",
+      "case-google-calendar-invitation",
+      "case-google-sheets-dropdown-chips",
+      "case-google-keep-checklist",
+      "case-google-m3-time-dial",
+      "case-google-drive-storage",
+      "case-google-photos-album",
+      "case-google-chrome-tab-group"
     ]
   },
   {
@@ -338,7 +347,8 @@
       "case-figma-constraints",
       "case-stripe-event-deliveries",
       "case-apple-photos-filters",
-      "case-apple-clock-stopwatch"
+      "case-apple-clock-stopwatch",
+      "case-google-studio-realtime"
     ]
   },
   {

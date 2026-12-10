@@ -455,5 +455,15 @@
   "public/snippets/case-apple-notes-pinned-folder.json": "43423a9b9491b571dbbebf2d35cc17d43fba810704160475ce6fa29f5634aa21",
   "public/snippets/case-apple-safari-tab-groups.json": "983a91a86d500b46bd60aa0a7c7888efe407a684df6e9cbea086a97474ed3975",
   "public/snippets/case-apple-health-sleep-stages.json": "6509707e662230a6bcab13c13c4f7407485be13dbe94548aa267e656b3c01bdd",
-  "public/snippets/case-apple-time-machine-restore.json": "f29511463e7b1b856364cf9ed97c13dff2b2770d98e6421ecb25fa1d5f8e9883"
+  "public/snippets/case-apple-time-machine-restore.json": "f29511463e7b1b856364cf9ed97c13dff2b2770d98e6421ecb25fa1d5f8e9883",
+  "public/snippets/case-google-gmail-snooze.json": "867de9b00e1c32c896a8823d1722fb616c6d47ba7c09292004f58ac8c11864e7",
+  "public/snippets/case-google-docs-suggested-edits.json": "82feeaa72d70da3e24d8eabdcafdd33578c3da4397d9b3195b826dc6fb7df39d",
+  "public/snippets/case-google-calendar-invitation.json": "8a81f779ccae21d8970bfb6af0f8e0803f54ddfeba24f81a4eaff9bdb1e13925",
+  "public/snippets/case-google-sheets-dropdown-chips.json": "bc50f2e5233d2895239ed99acce22a92c4ffc8cdf08f50f0114e712ac0ed772c",
+  "public/snippets/case-google-keep-checklist.json": "095486001bdc043556c83a707c7fcf41ace6419ae7ad996077b29f15ad5d1586",
+  "public/snippets/case-google-m3-time-dial.json": "d39753c9f7ac10ab3ad94a4edddb3e010a19f533f5de897da53d60a46d877ad2",
+  "public/snippets/case-google-drive-storage.json": "1005425727531458277f743d5c4e5cc8c0f63c4e9f3443216df5d24825054ae3",
+  "public/snippets/case-google-photos-album.json": "f24c53a32b7cdc2c5f41ba3f1b5fffa04631ed0ae04ead32469d44dfaf1390b8",
+  "public/snippets/case-google-chrome-tab-group.json": "765a59c3e2780806a4784aba5cdd9890d6b786eadd1f2a54d4451ae2feaac0aa",
+  "public/snippets/case-google-studio-realtime.json": "4761afc336a0834e4109a845e1f977e30b6bd94b0a033f68d49c295bec102fc5"
 }

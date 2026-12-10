@@ -8114,6 +8114,176 @@
         "restore"
       ],
       "vibePrompt": "Browse dated Time Machine snapshots, select a missing file and restore it into the current Documents folder while preserving historical snapshots."
+    },
+    {
+      "id": 511,
+      "slug": "case-google-gmail-snooze",
+      "name": "Gmail Snooze Menu",
+      "description": "把邮件从收件箱移到稍后提醒，保留选定的提醒时间。",
+      "category": "big-tech-authentic",
+      "interactionHint": "点邮件旁的时钟选择 Tomorrow，在 Snoozed 中查看并移回收件箱。",
+      "brands": [
+        "google"
+      ],
+      "tags": [
+        "gmail",
+        "snooze",
+        "inbox"
+      ],
+      "vibePrompt": "Build a Gmail inbox with a per-message snooze menu. Move scheduled messages to Snoozed, show their wake time and let the reader return them to the inbox."
+    },
+    {
+      "id": 512,
+      "slug": "case-google-docs-suggested-edits",
+      "name": "Google Docs Suggested Edits",
+      "description": "文档正文标出替换前后的词，审阅卡逐条呈现修改建议。",
+      "category": "big-tech-authentic",
+      "interactionHint": "接受第一处修改、拒绝第二处，再点 Undo 核对正文。",
+      "brands": [
+        "google"
+      ],
+      "tags": [
+        "docs",
+        "suggestions",
+        "review"
+      ],
+      "vibePrompt": "Mark suggested replacements inline in green and review them in an author card. Apply or reject one edit at a time and undo decisions in reverse order."
+    },
+    {
+      "id": 513,
+      "slug": "case-google-calendar-invitation",
+      "name": "Google Calendar Event Invitation",
+      "description": "日程浮层汇集地点、邀请人数和出席回复。",
+      "category": "big-tech-authentic",
+      "interactionHint": "选择 Yes 并改为线上参加，再选 Maybe 查看人数变化。",
+      "brands": [
+        "google"
+      ],
+      "tags": [
+        "calendar",
+        "rsvp",
+        "guests"
+      ],
+      "vibePrompt": "Create a Calendar invitation popover with an event-color marker, meeting details and a guest tally. Update attendance and reveal the joining method for a Yes reply."
+    },
+    {
+      "id": 514,
+      "slug": "case-google-sheets-dropdown-chips",
+      "name": "Google Sheets In-cell Dropdowns",
+      "description": "工作表用彩色下拉项记录进度，名称框和公式栏跟随选中的单元格。",
+      "category": "big-tech-authentic",
+      "interactionHint": "修改一项交付物的状态，再查看另一行的坐标和值。",
+      "brands": [
+        "google"
+      ],
+      "tags": [
+        "sheets",
+        "dropdown",
+        "spreadsheet"
+      ],
+      "vibePrompt": "Build a Sheets grid with column letters, numbered rows and colored dropdown chips. Keep the address box and formula bar in sync with the focused status cell."
+    },
+    {
+      "id": 515,
+      "slug": "case-google-keep-checklist",
+      "name": "Google Keep Checklist Note",
+      "description": "浅黄色便签把勾选项目归入可折叠的已完成区。",
+      "category": "big-tech-authentic",
+      "interactionHint": "添加清单项并勾选，展开已完成区取消勾选。",
+      "brands": [
+        "google"
+      ],
+      "tags": [
+        "keep",
+        "checklist",
+        "notes"
+      ],
+      "vibePrompt": "Create a Keep list note in a warm tonal surface. Add items with Enter, move checked rows below the list and restore items by unchecking them."
+    },
+    {
+      "id": 516,
+      "slug": "case-google-m3-time-dial",
+      "name": "Material 3 Time Picker",
+      "description": "双段时间读数与时钟指针联动，可切换到键盘输入精确分钟。",
+      "category": "big-tech-authentic",
+      "interactionHint": "点选小时、分钟与 AM/PM，按 OK 保存；重新打开后可切换键盘输入。",
+      "brands": [
+        "google"
+      ],
+      "tags": [
+        "material-3",
+        "time-picker",
+        "dial"
+      ],
+      "vibePrompt": "Pair a Material clock dial with active hour and minute fields and a period selector. Advance to minutes after an hour selection, allow precise keyboard input and commit only on OK."
+    },
+    {
+      "id": 517,
+      "slug": "case-google-drive-storage",
+      "name": "Google Drive Storage View",
+      "description": "分段容量条显示 Drive、Gmail 和 Photos 用量，下方列出占用空间的文件。",
+      "category": "big-tech-authentic",
+      "interactionHint": "按 Storage used 反转大小排序，点开文件查看类型、位置和修改日期。",
+      "brands": [
+        "google"
+      ],
+      "tags": [
+        "drive",
+        "storage",
+        "sorting"
+      ],
+      "vibePrompt": "Render a proportional Google account storage bar and a Drive file list. Sort by numeric storage used and expand a file to inspect its location and modification date."
+    },
+    {
+      "id": 518,
+      "slug": "case-google-photos-album",
+      "name": "Google Photos Album Picker",
+      "description": "相册以封面和日期组织照片，添加时显示已有照片和待加入的选择。",
+      "category": "big-tech-authentic",
+      "interactionHint": "点 Add photos 多选照片，取消或确认后核对相册和张数。",
+      "brands": [
+        "google"
+      ],
+      "tags": [
+        "photos",
+        "album",
+        "multi-select"
+      ],
+      "vibePrompt": "Create a Photos album with a cover and dated grid. Stage multiple additions in the photo picker, distinguish existing members, and update the album only on confirmation."
+    },
+    {
+      "id": 519,
+      "slug": "case-google-chrome-tab-group",
+      "name": "Chrome Tab Group Editor",
+      "description": "用标签组色块和页签底线标记分组，编辑器同步更新名称和颜色。",
+      "category": "big-tech-authentic",
+      "interactionHint": "重命名、换颜色，收起分组，再展开切换页签。",
+      "brands": [
+        "google"
+      ],
+      "tags": [
+        "chrome",
+        "tab-groups",
+        "color"
+      ],
+      "vibePrompt": "Link the name and swatches of a Chrome tab group editor to the header and tab-strip underline. Collapse the group, reopen it and switch between its tabs."
+    },
+    {
+      "id": 520,
+      "slug": "case-google-studio-realtime",
+      "name": "YouTube Studio Realtime Analytics",
+      "description": "实时报告按小时或分钟组织播放样本，热门视频可单独查看。",
+      "category": "big-tech-authentic",
+      "interactionHint": "切换 Last 60 minutes，选择视频核对柱形图和观看次数。",
+      "brands": [
+        "google"
+      ],
+      "tags": [
+        "youtube-studio",
+        "realtime",
+        "analytics"
+      ],
+      "vibePrompt": "Build a Studio realtime report from local sample counts. Switch between 48 hourly and 60 minute bins and filter by video, deriving the chart, totals and rankings from the same series."
     }
   ]
 }

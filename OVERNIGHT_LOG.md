@@ -304,3 +304,6 @@ TypeScript, production build, all 444 snippets and the full verification suite p
 Iteration 104 — Added 10 lazy-loaded Apple cases (IDs 501–510). Apple reached 15/50 and the authentic catalog grew from 100 to 110.
 Ego Lite exercised all ten exported workflows and checked 1024px light and 375px dark layouts. All images loaded locally, with no horizontal overflow.
 TypeScript, production build, all 454 snippets, full verification and lazy-pack checks passed. Stats: 454 allowed, 0 favorites, 0 banned.
+Iteration 105 — Added 10 lazy-loaded Google cases (IDs 511–520). Google reached 15/50 and the authentic catalog grew from 110 to 120.
+Ego Lite exercised all ten exported workflows and checked 1024px light and 375px dark layouts with local media and no horizontal overflow.
+TypeScript, production build, all 464 snippets, full verification and lazy-pack checks passed. Stats: 464 allowed, 0 favorites, 0 banned.
