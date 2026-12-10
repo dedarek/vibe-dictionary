@@ -8,6 +8,7 @@ const googleBatch2 = demoPack(() => import('./authentic/GoogleBatch2'))
 const openai = demoPack(() => import('./authentic/OpenAI'))
 const openaiBatch2 = demoPack(() => import('./authentic/OpenAIBatch2'))
 const aws = demoPack(() => import('./authentic/AWS'))
+const awsBatch2 = demoPack(() => import('./authentic/AWSBatch2'))
 const tencent = demoPack(() => import('./authentic/Tencent'))
 const linear = demoPack(() => import('./authentic/LinearVercel'))
 
@@ -159,6 +160,16 @@ const demos = {
   'case-openai-batch-job-monitor': openaiBatch2(m => m.OpenAIBatches),
   'case-openai-structured-output-schema': openaiBatch2(m => m.OpenAIStructuredOutput),
   'case-openai-data-analysis-chart': openaiBatch2(m => m.OpenAIDataAnalysis),
+  'case-aws-s3-object-versions': awsBatch2(m => m.AwsObjectVersions),
+  'case-aws-lambda-test-event': awsBatch2(m => m.AwsLambdaTest),
+  'case-aws-cloudformation-stack-events': awsBatch2(m => m.AwsStackEvents),
+  'case-aws-dynamodb-explore-items': awsBatch2(m => m.AwsDynamoExplorer),
+  'case-aws-cost-explorer-daily': awsBatch2(m => m.AwsCostExplorer),
+  'case-aws-cloudwatch-metric-alarm': awsBatch2(m => m.AwsMetricAlarm),
+  'case-aws-step-functions-execution': awsBatch2(m => m.AwsExecutionGraph),
+  'case-aws-ecs-task-revisions': awsBatch2(m => m.AwsTaskDefinition),
+  'case-aws-ebs-modify-volume': awsBatch2(m => m.AwsVolumeSize),
+  'case-aws-autoscaling-group-size': awsBatch2(m => m.AwsGroupCapacity),
 } satisfies Record<CaseSlug, DemoEntry>
 
 export const BIGTECH_AUTHENTIC_DEMO_MAP: Record<string, DemoEntry> = demos

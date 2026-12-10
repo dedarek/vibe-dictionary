@@ -8454,6 +8454,176 @@
         "table"
       ],
       "vibePrompt": "Recreate a ChatGPT analysis result with an accessible interactive column chart and a table view. Keep the selected observation and numeric readout synchronized."
+    },
+    {
+      "id": 531,
+      "slug": "case-aws-s3-object-versions",
+      "name": "Amazon S3 Object Versions",
+      "description": "按修改时间列出同一对象的版本，选择版本即可预览并下载对应内容。",
+      "category": "big-tech-authentic",
+      "interactionHint": "选中上午的版本，比较清单中的配色并下载该版本。",
+      "brands": [
+        "aws"
+      ],
+      "tags": [
+        "s3",
+        "versioning",
+        "download"
+      ],
+      "vibePrompt": "Build the S3 object versions view with a current version marker and a single selection. Preview and download the exact bytes of the selected local object version."
+    },
+    {
+      "id": 532,
+      "slug": "case-aws-lambda-test-event",
+      "name": "AWS Lambda Test Event",
+      "description": "在函数测试页编辑事件 JSON，运行本地像素计算函数并查看返回值。",
+      "category": "big-tech-authentic",
+      "interactionHint": "修改宽度再点 Test，随后输入无效 JSON 查看错误。",
+      "brands": [
+        "aws"
+      ],
+      "tags": [
+        "lambda",
+        "json",
+        "test-event"
+      ],
+      "vibePrompt": "Recreate a Lambda test event editor. Invoke a local image dimension handler, show its response and surface malformed JSON or invalid dimensions in the execution result."
+    },
+    {
+      "id": 533,
+      "slug": "case-aws-cloudformation-stack-events",
+      "name": "CloudFormation Stack Events",
+      "description": "堆栈事件按时间倒序排列，资源状态与回滚原因逐项对应。",
+      "category": "big-tech-authentic",
+      "interactionHint": "只显示失败事件，展开 PublishRole 查看失败原因。",
+      "brands": [
+        "aws"
+      ],
+      "tags": [
+        "cloudformation",
+        "stack",
+        "rollback"
+      ],
+      "vibePrompt": "Show a CloudFormation event stream for a rolled-back stack with timestamps and status indicators. Filter to failed events and expand a logical resource to inspect its status reason."
+    },
+    {
+      "id": 534,
+      "slug": "case-aws-dynamodb-explore-items",
+      "name": "DynamoDB Explore Table Items",
+      "description": "切换扫描与查询，按分区键和排序键前缀检索本地条目。",
+      "category": "big-tech-authentic",
+      "interactionHint": "切到 Query 并运行，打开一条结果查看带类型的 DynamoDB JSON。",
+      "brands": [
+        "aws"
+      ],
+      "tags": [
+        "dynamodb",
+        "query",
+        "partition-key"
+      ],
+      "vibePrompt": "Recreate the DynamoDB item explorer with Scan and Query operations. Apply an exact partition key and optional sort key prefix on Run, then inspect a returned item in typed DynamoDB JSON."
+    },
+    {
+      "id": 535,
+      "slug": "case-aws-cost-explorer-daily",
+      "name": "AWS Cost Explorer Daily Costs",
+      "description": "按服务堆叠每日费用，区间合计和选中日期的明细取自同一组账单。",
+      "category": "big-tech-authentic",
+      "interactionHint": "切换服务筛选，再选日期柱核对当日金额。",
+      "brands": [
+        "aws"
+      ],
+      "tags": [
+        "cost-explorer",
+        "billing",
+        "stacked-chart"
+      ],
+      "vibePrompt": "Build a daily Cost Explorer report with stacked service costs. Filter the series and select a day to reconcile the breakdown with its bar and the seven-day total."
+    },
+    {
+      "id": 536,
+      "slug": "case-aws-cloudwatch-metric-alarm",
+      "name": "CloudWatch Static Threshold Alarm",
+      "description": "阈值线与 CPU 曲线叠放，最近三个周期的越线点决定告警状态。",
+      "category": "big-tech-authentic",
+      "interactionHint": "拖动阈值，修改 Datapoints to alarm 并观察状态。",
+      "brands": [
+        "aws"
+      ],
+      "tags": [
+        "cloudwatch",
+        "threshold",
+        "metric-alarm"
+      ],
+      "vibePrompt": "Plot local CPU samples against an adjustable static threshold. Highlight the latest three evaluation periods and compute alarm state from the required count of breaching datapoints."
+    },
+    {
+      "id": 537,
+      "slug": "case-aws-step-functions-execution",
+      "name": "Step Functions Execution Graph",
+      "description": "从执行图选择工作流步骤，检查该步的耗时、输入与输出。",
+      "category": "big-tech-authentic",
+      "interactionHint": "点 Reserve stock 比较 Input 与 Output，再查看下一步的输入。",
+      "brands": [
+        "aws"
+      ],
+      "tags": [
+        "step-functions",
+        "graph",
+        "state-machine"
+      ],
+      "vibePrompt": "Recreate the Step Functions execution graph with linked state nodes and a separate details pane. Selecting a state reveals its duration and its actual input and output in a completed local execution."
+    },
+    {
+      "id": 538,
+      "slug": "case-aws-ecs-task-revisions",
+      "name": "Amazon ECS Task Definition Revisions",
+      "description": "按修订号查看 Fargate 任务的容器镜像、CPU、内存与 JSON 定义。",
+      "category": "big-tech-authentic",
+      "interactionHint": "换到 Revision 7，对照 Containers 和 JSON 中的资源配置。",
+      "brands": [
+        "aws"
+      ],
+      "tags": [
+        "ecs",
+        "fargate",
+        "revision"
+      ],
+      "vibePrompt": "Create an ECS task definition family view. Switch revisions and inspect the selected container image and task resources in both container details and the corresponding task definition JSON."
+    },
+    {
+      "id": 539,
+      "slug": "case-aws-ebs-modify-volume",
+      "name": "Amazon EBS Volume Modification",
+      "description": "为 gp3 示例卷选择扩容大小，核对变更前后的 GiB 数再确认。",
+      "category": "big-tech-authentic",
+      "interactionHint": "先填写较小容量查看校验，再扩容到 120 GiB 并确认。",
+      "brands": [
+        "aws"
+      ],
+      "tags": [
+        "ebs",
+        "volume",
+        "gp3"
+      ],
+      "vibePrompt": "Stage a size increase for a local gp3 volume. Validate the requested GiB, review the old and new sizes, then commit or cancel before updating the displayed capacity."
+    },
+    {
+      "id": 540,
+      "slug": "case-aws-autoscaling-group-size",
+      "name": "EC2 Auto Scaling Group Size",
+      "description": "容量概览显示实例目标数和伸缩上下限，编辑器验证三者约束。",
+      "category": "big-tech-authentic",
+      "interactionHint": "编辑 Desired capacity，试填超过上限的值，再改为 6 并更新。",
+      "brands": [
+        "aws"
+      ],
+      "tags": [
+        "auto-scaling",
+        "capacity",
+        "ec2"
+      ],
+      "vibePrompt": "Build a group size editor with minimum, desired and maximum capacities. Validate the ordered limits, discard canceled drafts and update the capacity meter only when the changes are committed."
     }
   ]
 }

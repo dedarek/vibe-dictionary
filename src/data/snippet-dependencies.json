@@ -185,7 +185,17 @@
       "case-openai-branch-conversation",
       "case-openai-project-chat-move",
       "case-openai-structured-output-schema",
-      "case-openai-data-analysis-chart"
+      "case-openai-data-analysis-chart",
+      "case-aws-s3-object-versions",
+      "case-aws-lambda-test-event",
+      "case-aws-cloudformation-stack-events",
+      "case-aws-dynamodb-explore-items",
+      "case-aws-cost-explorer-daily",
+      "case-aws-cloudwatch-metric-alarm",
+      "case-aws-step-functions-execution",
+      "case-aws-ecs-task-revisions",
+      "case-aws-ebs-modify-volume",
+      "case-aws-autoscaling-group-size"
     ]
   },
   {

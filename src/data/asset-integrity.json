@@ -475,5 +475,15 @@
   "public/snippets/case-openai-project-chat-move.json": "19103402af52632e8cf3cc229bb02264a77a54a55056271c7d45b1ceccf8a666",
   "public/snippets/case-openai-batch-job-monitor.json": "56290d8e7ff434b27ace5c5bc65552611d18329f6e69847b4714a1bb355e9e1a",
   "public/snippets/case-openai-structured-output-schema.json": "b080d1d762d08adac0ec4303e3b6fceaa70f4c05a2581f8081adfbdcb0cbf724",
-  "public/snippets/case-openai-data-analysis-chart.json": "a10bd44967809b1bcd705003e5fa7b8c1d5c78e34236a60eafa11f36fefa7a80"
+  "public/snippets/case-openai-data-analysis-chart.json": "a10bd44967809b1bcd705003e5fa7b8c1d5c78e34236a60eafa11f36fefa7a80",
+  "public/snippets/case-aws-s3-object-versions.json": "597bac46ef1bd29cc4d767c49ac88d9731c18675e93dcd1690ca77dfe354d177",
+  "public/snippets/case-aws-lambda-test-event.json": "1644621a738b0fcb5c9d818a416889d67220069c93a0d2ba3f425fb5e93cb514",
+  "public/snippets/case-aws-cloudformation-stack-events.json": "4c6a3735048cea89d611c8e0687d2dbc5be97dd126b718a9ca039c5bf113e459",
+  "public/snippets/case-aws-dynamodb-explore-items.json": "c02808d538cf2cfb007046aa6a7b6c1fcf1ad18db678eb343431a04aea99b0ae",
+  "public/snippets/case-aws-cost-explorer-daily.json": "a80232b07e007e55d04db6adf36ea220216b6aa3a960b83e40a3c35509506e85",
+  "public/snippets/case-aws-cloudwatch-metric-alarm.json": "5d56397d08fdc5f2d14ffaf01e7eed7ff5b6c0816413f17f0d1c96002530057e",
+  "public/snippets/case-aws-step-functions-execution.json": "ef82c15dcc24b483856c528de1ecff4ec7d9e55c84ef244e5e525916714e1066",
+  "public/snippets/case-aws-ecs-task-revisions.json": "5ce4c1e25e757c59e17074514f88e875738bf30ff757c0f55938a64ff4cbdf81",
+  "public/snippets/case-aws-ebs-modify-volume.json": "bcfdb4b297d69d5c89bbbaeeb2bd352a6019d150dea2c437396871caa9fc83cf",
+  "public/snippets/case-aws-autoscaling-group-size.json": "201cb35c462994ec648703929a3ad684bf9c2e86c885a6067d8b3a8ae68ee4bd"
 }
