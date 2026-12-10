@@ -11864,6 +11864,176 @@
         "workshop"
       ],
       "vibePrompt": "Set a workshop countdown in minutes and seconds, minimize it to a live toolbar timer and pause, resume or reset it."
+    },
+    {
+      "id": 731,
+      "slug": "case-notion-nested-sub-items",
+      "name": "Notion Nested Sub-items",
+      "description": "印刷任务的子项目缩进在父行下，复选框与父行的完成数联动。",
+      "category": "big-tech-authentic",
+      "interactionHint": "展开 First edition，添加子项目并勾选完成，再收起父行。",
+      "brands": [
+        "notion"
+      ],
+      "tags": [
+        "sub-items",
+        "table",
+        "tasks"
+      ],
+      "vibePrompt": "Build a Notion task table with a collapsible parent, editable completion checkboxes and an inline sub-item creator."
+    },
+    {
+      "id": 732,
+      "slug": "case-notion-production-timeline",
+      "name": "Notion Database Timeline",
+      "description": "周时间线按日期跨度排列排版、校样和装订工序。",
+      "category": "big-tech-authentic",
+      "interactionHint": "选中 Proof，调整起止日期，观察条带两端与日期列对齐。",
+      "brands": [
+        "notion"
+      ],
+      "tags": [
+        "timeline",
+        "date-range",
+        "database"
+      ],
+      "vibePrompt": "Lay out print stages across seven day columns. Select a bar to edit its inclusive start and end dates."
+    },
+    {
+      "id": 733,
+      "slug": "case-notion-wiki-verification",
+      "name": "Notion Wiki Page Verification",
+      "description": "手册页展示负责人、蓝色认证标记和到期日期。",
+      "category": "big-tech-authentic",
+      "interactionHint": "点击 Verify page，选择认证期限，再重新打开菜单修改或移除认证。",
+      "brands": [
+        "notion"
+      ],
+      "tags": [
+        "wiki",
+        "verification",
+        "owner"
+      ],
+      "vibePrompt": "Verify a handbook page for a fixed period or indefinitely, then edit or remove its verification."
+    },
+    {
+      "id": 734,
+      "slug": "case-notion-inline-discussion",
+      "name": "Notion Inline Discussion",
+      "description": "文中的批注高亮连接到一条可回复、解决与重开的讨论。",
+      "category": "big-tech-authentic",
+      "interactionHint": "写下回复并解决讨论，再从 Resolved discussions 重开原线程。",
+      "brands": [
+        "notion"
+      ],
+      "tags": [
+        "comments",
+        "discussion",
+        "resolve"
+      ],
+      "vibePrompt": "Anchor a conversation to highlighted text, preserve replies when resolving it and reopen the same thread."
+    },
+    {
+      "id": 735,
+      "slug": "case-notion-page-typography",
+      "name": "Notion Page Typography",
+      "description": "页面样式菜单用 Ag 字样预览三套字体，正文同步呈现字形与字号。",
+      "category": "big-tech-authentic",
+      "interactionHint": "选 Mono 或 Default，再切换 Small text，收起菜单阅读样张。",
+      "brands": [
+        "notion"
+      ],
+      "tags": [
+        "page-style",
+        "typography",
+        "small-text"
+      ],
+      "vibePrompt": "Offer the three Notion page typefaces with live samples, a small-text switch and a folding page options menu."
+    },
+    {
+      "id": 736,
+      "slug": "case-notion-code-block",
+      "name": "Notion Code Block",
+      "description": "代码块用语法着色显示排版规则，长行可折行，题注直接写在块下。",
+      "category": "big-tech-authentic",
+      "interactionHint": "切换 Plain text，打开 Wrap code，写入 Caption 后按回车。",
+      "brands": [
+        "notion"
+      ],
+      "tags": [
+        "code-block",
+        "syntax",
+        "caption"
+      ],
+      "vibePrompt": "Render a CSS example with toggleable syntax coloring, line wrapping and an editable caption."
+    },
+    {
+      "id": 737,
+      "slug": "case-notion-unique-id-property",
+      "name": "Notion Unique ID Property",
+      "description": "校样记录使用共享前缀与固定序号，新建记录获得连续编号。",
+      "category": "big-tech-authentic",
+      "interactionHint": "打开 ID 列修改 Prefix，再添加一条校样记录并核对编号。",
+      "brands": [
+        "notion"
+      ],
+      "tags": [
+        "unique-id",
+        "property",
+        "database"
+      ],
+      "vibePrompt": "Edit the prefix for an issue database and assign the next sequential ID to each new page."
+    },
+    {
+      "id": 738,
+      "slug": "case-notion-number-progress",
+      "name": "Notion Number Property Progress",
+      "description": "数字属性可按目标页数显示为数值、条形或环形进度。",
+      "category": "big-tech-authentic",
+      "interactionHint": "切换 Ring，修改某节的校对页数，再调整 Divide by 比较进度。",
+      "brands": [
+        "notion"
+      ],
+      "tags": [
+        "number",
+        "progress",
+        "property"
+      ],
+      "vibePrompt": "Represent the same editable page counts as numbers, bars or rings with a shared configurable denominator."
+    },
+    {
+      "id": 739,
+      "slug": "case-notion-inbox-archive",
+      "name": "Notion Inbox & Archive",
+      "description": "收件箱按页面汇集提及、回复与任务，可一次归档已读通知。",
+      "category": "big-tech-authentic",
+      "interactionHint": "标记一条通知为已读，点击 Archive read，再从 Archived 恢复。",
+      "brands": [
+        "notion"
+      ],
+      "tags": [
+        "inbox",
+        "archive",
+        "notifications"
+      ],
+      "vibePrompt": "Manage workspace notifications with individual read states, bulk archive for read items and restoration from the archive."
+    },
+    {
+      "id": 740,
+      "slug": "case-notion-weekly-calendar",
+      "name": "Notion Database Calendar",
+      "description": "周视图按日期放置数据库页面，拖放与日期属性共用同一排期。",
+      "category": "big-tech-authentic",
+      "interactionHint": "拖动 Proof 到另一日，或打开卡片修改 Date，切周检查安排。",
+      "brands": [
+        "notion"
+      ],
+      "tags": [
+        "calendar",
+        "drag-and-drop",
+        "date"
+      ],
+      "vibePrompt": "Reschedule database pages by dragging between days or editing a date property and navigate the calendar by week."
     }
   ]
 }

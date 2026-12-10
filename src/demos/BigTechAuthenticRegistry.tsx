@@ -24,6 +24,7 @@ const figma = demoPack(() => import('./authentic/Figma'))
 const figmaBatch3 = demoPack(() => import('./authentic/FigmaBatch3'))
 const figmaBatch2 = demoPack(() => import('./authentic/FigmaBatch2'))
 const notion = demoPack(() => import('./authentic/Notion'))
+const notionBatch3 = demoPack(() => import('./authentic/NotionBatch3'))
 const notionBatch2 = demoPack(() => import('./authentic/NotionBatch2'))
 const stripe = demoPack(() => import('./authentic/Stripe'))
 const stripeBatch2 = demoPack(() => import('./authentic/StripeBatch2'))
@@ -379,6 +380,16 @@ const demos = {
   'case-figma-figjam-connectors': figmaBatch3(m => m.FigJamConnectors),
   'case-figma-figjam-voting': figmaBatch3(m => m.FigJamVoting),
   'case-figma-figjam-timer': figmaBatch3(m => m.FigJamTimer),
+  'case-notion-nested-sub-items': notionBatch3(m => m.SubItemTable),
+  'case-notion-production-timeline': notionBatch3(m => m.ProductionTimeline),
+  'case-notion-wiki-verification': notionBatch3(m => m.WikiVerification),
+  'case-notion-inline-discussion': notionBatch3(m => m.InlineDiscussion),
+  'case-notion-page-typography': notionBatch3(m => m.PageTypography),
+  'case-notion-code-block': notionBatch3(m => m.CodeBlock),
+  'case-notion-unique-id-property': notionBatch3(m => m.IssueIdentifiers),
+  'case-notion-number-progress': notionBatch3(m => m.NumberProgress),
+  'case-notion-inbox-archive': notionBatch3(m => m.StudioInbox),
+  'case-notion-weekly-calendar': notionBatch3(m => m.EditorialCalendar),
 } satisfies Record<CaseSlug, DemoEntry>
 
 export const BIGTECH_AUTHENTIC_DEMO_MAP: Record<string, DemoEntry> = demos

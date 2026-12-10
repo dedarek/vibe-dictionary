@@ -366,7 +366,17 @@
       "case-figma-rename-layers",
       "case-figma-figjam-connectors",
       "case-figma-figjam-voting",
-      "case-figma-figjam-timer"
+      "case-figma-figjam-timer",
+      "case-notion-nested-sub-items",
+      "case-notion-production-timeline",
+      "case-notion-wiki-verification",
+      "case-notion-inline-discussion",
+      "case-notion-page-typography",
+      "case-notion-code-block",
+      "case-notion-unique-id-property",
+      "case-notion-number-progress",
+      "case-notion-inbox-archive",
+      "case-notion-weekly-calendar"
     ]
   },
   {
