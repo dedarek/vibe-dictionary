@@ -745,5 +745,15 @@
   "public/snippets/case-bytedance-semi-transfer.json": "7e3a880158f7307e451c03dda50c94e42b31f19a5e202979b108e5d277735531",
   "public/snippets/case-bytedance-semi-highlight.json": "cc0e9ed2fd07edcdec55be46b732082f459f26418b93ac46d676cab5bedb0c91",
   "public/snippets/case-bytedance-semi-dsm-tokens.json": "f86ac7f752315ecd89b031c5dbe75685546054e12b70f3107976edbec9a726f9",
-  "public/snippets/case-bytedance-semi-user-guide.json": "191b1256009175c248355bd6240913b67da52a1e1d360fb9e5823fe9ce966986"
+  "public/snippets/case-bytedance-semi-user-guide.json": "191b1256009175c248355bd6240913b67da52a1e1d360fb9e5823fe9ce966986",
+  "public/snippets/case-airbnb-trip-itinerary.json": "3d3e1f7bc960790c17edd83e05b706802aad3c54a2f4af61e74030ab3a566b1d",
+  "public/snippets/case-airbnb-trip-postcard.json": "561e88865dfcec0ec08a5409026bc2a5c9fb53c0e88adb7ed4a6d63d130962d8",
+  "public/snippets/case-airbnb-photography-service.json": "941c2efbef12e0b4bbd3b7c357ab4c862f9ddea80dcbed7fab94ef2f5217799b",
+  "public/snippets/case-airbnb-experience-sessions.json": "c058c99f8239bc4bcd95c2e9b1e355212c57731359c0f943bc8e823d5c84b93a",
+  "public/snippets/case-airbnb-travel-stamps.json": "9ddf739a1c2673f93eac0e1a57efa696a3617318d08649ee191d84f267ee79a5",
+  "public/snippets/case-airbnb-group-messages.json": "907c4c31d69717dabdb1543bb0845700b206988365b59e62fecf63ac434ad0ee",
+  "public/snippets/case-airbnb-special-offer.json": "9c5ae73e77cc9f243592c10c231c41c6874ac7f4372ac32f13b7924345339a14",
+  "public/snippets/case-airbnb-cohost-payout.json": "e1c75048eea8b62bc4baaca5ad0f981d6f26b6ca8472b8a07a936f49edce84ca",
+  "public/snippets/case-airbnb-listing-amenities.json": "3c4d817d89ee6ffbaec7f43a299b3fe0ce9bd37baafdeca801d588dc38aa708c",
+  "public/snippets/case-airbnb-property-setup.json": "03bcf21aa4ccbc34134b1790f42256dc56943a53446cc34944bbaf5f52c5e729"
 }

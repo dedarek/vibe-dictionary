@@ -47,6 +47,7 @@ const anthropicBatch2 = demoPack(() => import('./authentic/AnthropicBatch2'))
 const anthropicBatch3 = demoPack(() => import('./authentic/AnthropicBatch3'))
 const anthropic = demoPack(() => import('./authentic/Anthropic'))
 
+const airbnbBatch3 = demoPack(() => import('./authentic/AirbnbBatch3'))
 const airbnbBatch2 = demoPack(() => import('./authentic/AirbnbBatch2'))
 const airbnb = demoPack(() => import('./authentic/Airbnb'))
 
@@ -456,6 +457,16 @@ const demos = {
   'case-bytedance-semi-highlight': bytedanceBatch3(m => m.TranscriptHighlight),
   'case-bytedance-semi-dsm-tokens': bytedanceBatch3(m => m.ThemeWorkbench),
   'case-bytedance-semi-user-guide': bytedanceBatch3(m => m.StudioGuide),
+  'case-airbnb-trip-itinerary': airbnbBatch3(m => m.TripItinerary),
+  'case-airbnb-trip-postcard': airbnbBatch3(m => m.TripPostcard),
+  'case-airbnb-photography-service': airbnbBatch3(m => m.PhotographyService),
+  'case-airbnb-experience-sessions': airbnbBatch3(m => m.ExperienceSessions),
+  'case-airbnb-travel-stamps': airbnbBatch3(m => m.TravelStamps),
+  'case-airbnb-group-messages': airbnbBatch3(m => m.GroupMessages),
+  'case-airbnb-special-offer': airbnbBatch3(m => m.SpecialOffer),
+  'case-airbnb-cohost-payout': airbnbBatch3(m => m.CohostPayout),
+  'case-airbnb-listing-amenities': airbnbBatch3(m => m.ListingAmenities),
+  'case-airbnb-property-setup': airbnbBatch3(m => m.PropertySetup),
 } satisfies Record<CaseSlug, DemoEntry>
 
 export const BIGTECH_AUTHENTIC_DEMO_MAP: Record<string, DemoEntry> = demos

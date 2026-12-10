@@ -435,7 +435,15 @@
       "case-bytedance-semi-transfer",
       "case-bytedance-semi-highlight",
       "case-bytedance-semi-dsm-tokens",
-      "case-bytedance-semi-user-guide"
+      "case-bytedance-semi-user-guide",
+      "case-airbnb-trip-itinerary",
+      "case-airbnb-trip-postcard",
+      "case-airbnb-photography-service",
+      "case-airbnb-experience-sessions",
+      "case-airbnb-travel-stamps",
+      "case-airbnb-group-messages",
+      "case-airbnb-listing-amenities",
+      "case-airbnb-property-setup"
     ]
   },
   {
@@ -628,7 +636,9 @@
       "case-apple-preview-adjust-size",
       "case-apple-messages-tapback",
       "case-tencent-price-range-slider",
-      "case-microsoft-excel-pivottable-fields"
+      "case-microsoft-excel-pivottable-fields",
+      "case-airbnb-special-offer",
+      "case-airbnb-cohost-payout"
     ]
   },
   {

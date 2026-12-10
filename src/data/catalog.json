@@ -13054,6 +13054,176 @@
         "onboarding"
       ],
       "vibePrompt": "Follow anchored guidance through three workspace destinations, step back, finish or dismiss and use the workspace navigation."
+    },
+    {
+      "id": 801,
+      "slug": "case-airbnb-trip-itinerary",
+      "name": "Airbnb Trips Itinerary",
+      "description": "按日期将住宿、体验和摄影预约放在同一条时间线上。",
+      "category": "big-tech-authentic",
+      "interactionHint": "选择周六，展开摄影预约查看集合地点，再切换退房日。",
+      "brands": [
+        "airbnb"
+      ],
+      "tags": [
+        "trips",
+        "itinerary",
+        "reservation"
+      ],
+      "vibePrompt": "Select a day in the Trips itinerary and expand a reservation to reveal its meeting point or arrival details."
+    },
+    {
+      "id": 802,
+      "slug": "case-airbnb-trip-postcard",
+      "name": "Airbnb Trip Invitation Postcard",
+      "description": "波尔图明信片把同行邀请、房源信息和加入后的行程联系在一起。",
+      "category": "big-tech-authentic",
+      "interactionHint": "打开明信片，核对住宿和日期，再加入同行名单。",
+      "brands": [
+        "airbnb"
+      ],
+      "tags": [
+        "postcard",
+        "invitation",
+        "group-trip"
+      ],
+      "vibePrompt": "Illustrate a Porto destination postcard and let the recipient review the booked home and join the trip."
+    },
+    {
+      "id": 803,
+      "slug": "case-airbnb-photography-service",
+      "name": "Airbnb Services · Photographer Offerings",
+      "description": "摄影服务按套餐列出团体价、时长、交付张数和可约时段。",
+      "category": "big-tech-authentic",
+      "interactionHint": "挑选摄影套餐和时间，预览订单后返回更换套餐。",
+      "brands": [
+        "airbnb"
+      ],
+      "tags": [
+        "services",
+        "photography",
+        "offerings"
+      ],
+      "vibePrompt": "Choose a photography package and a compatible appointment time, then review the duration, deliverables and group price."
+    },
+    {
+      "id": 804,
+      "slug": "case-airbnb-experience-sessions",
+      "name": "Airbnb Experiences · Session Availability",
+      "description": "体验场次随同行人数开放，显示剩余名额及按人计算的总价。",
+      "category": "big-tech-authentic",
+      "interactionHint": "选择上午场并增加人数，查看容量限制，再选择可容纳全组的场次。",
+      "brands": [
+        "airbnb"
+      ],
+      "tags": [
+        "experiences",
+        "capacity",
+        "availability"
+      ],
+      "vibePrompt": "Pair party size with time-slot capacity and per-person pricing for a tile painting experience."
+    },
+    {
+      "id": 805,
+      "slug": "case-airbnb-travel-stamps",
+      "name": "Airbnb Profile Travel Stamps",
+      "description": "目的地印章记录旅行月份或重访次数，旅客能选择要公开的目的地。",
+      "category": "big-tech-authentic",
+      "interactionHint": "编辑印章，隐藏一个目的地，保存后检查个人资料。",
+      "brands": [
+        "airbnb"
+      ],
+      "tags": [
+        "profile",
+        "travel-stamps",
+        "visibility"
+      ],
+      "vibePrompt": "Design destination-specific passport stamps and edit which stamps appear on the guest profile with save and cancel."
+    },
+    {
+      "id": 806,
+      "slug": "case-airbnb-group-messages",
+      "name": "Airbnb Group Trip Messages",
+      "description": "同一条预订会话容纳房东留言、同行回复和可撤回的表情回应。",
+      "category": "big-tech-authentic",
+      "interactionHint": "给房东的留言添加表情，再输入并发送一条同行回复。",
+      "brands": [
+        "airbnb"
+      ],
+      "tags": [
+        "messages",
+        "reactions",
+        "group-trip"
+      ],
+      "vibePrompt": "React to a host message, change or remove the reaction and send a reply in the trip conversation."
+    },
+    {
+      "id": 807,
+      "slug": "case-airbnb-special-offer",
+      "name": "Airbnb Host Special Offer",
+      "description": "房东针对咨询提交整段住宿的报价，可在客人接受前撤回。",
+      "category": "big-tech-authentic",
+      "interactionHint": "编辑两晚小计，发送报价，查看接受期限并确认撤回。",
+      "brands": [
+        "airbnb"
+      ],
+      "tags": [
+        "special-offer",
+        "inquiry",
+        "subtotal"
+      ],
+      "vibePrompt": "Compose a whole-stay special offer from a guest inquiry and review or withdraw the pending offer."
+    },
+    {
+      "id": 808,
+      "slug": "case-airbnb-cohost-payout",
+      "name": "Airbnb Co-host Payout Proposal",
+      "description": "以一笔预订的净收入演示清洁费、比例和固定金额的分账方式。",
+      "category": "big-tech-authentic",
+      "interactionHint": "切换分账方式，调整金额，核对双方所得后提交待确认方案。",
+      "brands": [
+        "airbnb"
+      ],
+      "tags": [
+        "co-host",
+        "payout",
+        "cleaning-fee"
+      ],
+      "vibePrompt": "Split example booking earnings using all four co-host payout methods and submit or cancel a proposal."
+    },
+    {
+      "id": 809,
+      "slug": "case-airbnb-listing-amenities",
+      "name": "Airbnb Listing Editor · Amenities",
+      "description": "设施编辑器支持按名称检索并预览客人在房源中看到的设施清单。",
+      "category": "big-tech-authentic",
+      "interactionHint": "搜索咖啡机并添加，保存后查看房源设施，再编辑移除。",
+      "brands": [
+        "airbnb"
+      ],
+      "tags": [
+        "listing-editor",
+        "amenities",
+        "search"
+      ],
+      "vibePrompt": "Search an amenity inventory, add or remove features in a draft and preview the saved guest-facing list."
+    },
+    {
+      "id": 810,
+      "slug": "case-airbnb-property-setup",
+      "name": "Airbnb Setup · Property and Privacy",
+      "description": "房源创建流程分别选择建筑类型和可使用空间，并预览各房间的共享状态。",
+      "category": "big-tech-authentic",
+      "interactionHint": "选择公寓和独立房间，检查预览平面图，再返回调整。",
+      "brands": [
+        "airbnb"
+      ],
+      "tags": [
+        "onboarding",
+        "property-type",
+        "room-access"
+      ],
+      "vibePrompt": "Choose the physical property and guest access type in a stepped setup flow, then preview the listing title and room access plan."
     }
   ]
 }
