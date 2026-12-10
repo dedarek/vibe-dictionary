@@ -364,3 +364,6 @@ TypeScript, production build, 644 snippets, independent lazy-pack checks and ful
 Iteration 124 — Added 10 lazy-loaded Tencent TDesign desktop and mobile cases (IDs 701–710). Tencent reached 25/50 and the authentic catalog reached 310.
 Ego Lite failed to start for local QA. WebKit exercised all ten workflows at 1024px light and 375px dark with zero script errors, external requests or horizontal overflow.
 TypeScript, production build, all 654 snippets, independent lazy loading and full verification passed. Stats: 654 allowed, 0 favorites, 0 banned.
+Iteration 125 — Added 10 lazy-loaded Linear cases (IDs 711–720). Linear reached 25/50 and the authentic catalog reached 320.
+Ego Lite failed to start for local QA. WebKit exercised all ten workflows at 1024px light and 375px dark, including swimlane drag-and-drop and document restoration, with zero script errors, external requests or horizontal overflow.
+TypeScript, production build, all 664 snippets, independent lazy loading and full verification passed. Stats: 664 allowed, 0 favorites, 0 banned.

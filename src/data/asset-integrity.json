@@ -655,5 +655,15 @@
   "public/snippets/case-tencent-mobile-inbox-swipe.json": "abf62c666f510dfdaa3dbf250e53f8727730fac61a5bb404013eb524e9fe2d46",
   "public/snippets/case-tencent-mobile-order-stepper.json": "3ee1a5142e236ff8833589ca384c83b27250ffa8b5e375e84f92897ed991d56f",
   "public/snippets/case-tencent-mobile-half-star-rate.json": "1a58faaccbe77fb4003d8dd9bb3849972e2d6e071a7c9802fab30e0b4f50e7c7",
-  "public/snippets/case-tencent-mobile-travel-swiper.json": "f49d27a274141723f32dee9a3d4e3b051edad50ae3e3a33aa34034f246a12eeb"
+  "public/snippets/case-tencent-mobile-travel-swiper.json": "f49d27a274141723f32dee9a3d4e3b051edad50ae3e3a33aa34034f246a12eeb",
+  "public/snippets/case-linear-team-estimate-scale.json": "b1d65b878c92ba943e38098993d3b7f1cfd8f7821f3e2332972f73483fbb79e7",
+  "public/snippets/case-linear-recurring-issue-schedule.json": "47cccdcb9c05d2ed1e48d1d316bba8987730a07361413a21c4c805abc43a1425",
+  "public/snippets/case-linear-issue-label-groups.json": "61239ca6c6465f8c8fb8d4358d41d5442561815c3a52dfe5bc4b38242cf88efb",
+  "public/snippets/case-linear-assignee-swimlanes.json": "c4313f5fe886c71cd9efba4ad9f8fd2957da3a986139a29a58ba791f655b97f5",
+  "public/snippets/case-linear-insights-measure-slice.json": "ab558581f4900be922d74f302c2622e7b383bf75ca63f43bc76a6e90146f44f9",
+  "public/snippets/case-linear-customer-request-feedback.json": "918258a21d621e50ac1fbb1228119cecce11528d29eab19e7692feff534fbeb6",
+  "public/snippets/case-linear-comment-thread-resolution.json": "2716d6894406fd50b52e76cf0c0dad849c1938658109d52ca7eaf04307c9b156",
+  "public/snippets/case-linear-initiative-projects.json": "9a5980c63467941dc440bf64f335659c48cb83c62c10621bb9d12d1207d16976",
+  "public/snippets/case-linear-pulse-feed.json": "b41a65b6e067e3b4992711e873b2c96ab99528a74048b416d6855b056cc3d453",
+  "public/snippets/case-linear-document-version-history.json": "16284b55aeedb91386770e8a2be88b13abb725c0a6cb09b478c49504920f8667"
 }

@@ -16,6 +16,7 @@ const awsBatch2 = demoPack(() => import('./authentic/AWSBatch2'))
 const tencent = demoPack(() => import('./authentic/Tencent'))
 const tencentBatch3 = demoPack(() => import('./authentic/TencentBatch3'))
 const tencentBatch2 = demoPack(() => import('./authentic/TencentBatch2'))
+const linearBatch3 = demoPack(() => import('./authentic/LinearBatch3'))
 const linearBatch2 = demoPack(() => import('./authentic/LinearBatch2'))
 const linear = demoPack(() => import('./authentic/LinearVercel'))
 
@@ -357,6 +358,16 @@ const demos = {
   'case-tencent-mobile-order-stepper': tencentBatch3(m => m.OrderStepper),
   'case-tencent-mobile-half-star-rate': tencentBatch3(m => m.ServiceRating),
   'case-tencent-mobile-travel-swiper': tencentBatch3(m => m.TravelSwiper),
+  'case-linear-team-estimate-scale': linearBatch3(m => m.TeamEstimates),
+  'case-linear-recurring-issue-schedule': linearBatch3(m => m.RecurringIssue),
+  'case-linear-issue-label-groups': linearBatch3(m => m.IssueLabelGroups),
+  'case-linear-assignee-swimlanes': linearBatch3(m => m.BoardSwimlanes),
+  'case-linear-insights-measure-slice': linearBatch3(m => m.IssueInsights),
+  'case-linear-customer-request-feedback': linearBatch3(m => m.CustomerRequests),
+  'case-linear-comment-thread-resolution': linearBatch3(m => m.ResolutionThread),
+  'case-linear-initiative-projects': linearBatch3(m => m.InitiativeProjects),
+  'case-linear-pulse-feed': linearBatch3(m => m.PulseFeed),
+  'case-linear-document-version-history': linearBatch3(m => m.DocumentHistory),
 } satisfies Record<CaseSlug, DemoEntry>
 
 export const BIGTECH_AUTHENTIC_DEMO_MAP: Record<string, DemoEntry> = demos

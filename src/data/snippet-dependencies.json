@@ -346,7 +346,17 @@
       "case-tencent-mobile-inbox-swipe",
       "case-tencent-mobile-order-stepper",
       "case-tencent-mobile-half-star-rate",
-      "case-tencent-mobile-travel-swiper"
+      "case-tencent-mobile-travel-swiper",
+      "case-linear-team-estimate-scale",
+      "case-linear-recurring-issue-schedule",
+      "case-linear-issue-label-groups",
+      "case-linear-assignee-swimlanes",
+      "case-linear-insights-measure-slice",
+      "case-linear-customer-request-feedback",
+      "case-linear-comment-thread-resolution",
+      "case-linear-initiative-projects",
+      "case-linear-pulse-feed",
+      "case-linear-document-version-history"
     ]
   },
   {

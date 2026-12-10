@@ -11524,6 +11524,176 @@
         "pagination"
       ],
       "vibePrompt": "Swipe through three local travel photographs, jump via pill indicators and wrap with previous and next controls."
+    },
+    {
+      "id": 711,
+      "slug": "case-linear-team-estimate-scale",
+      "name": "Linear Team Estimate Scales",
+      "description": "团队估算设置用同一条事项预览四种尺度与扩展档位。",
+      "category": "big-tech-authentic",
+      "interactionHint": "切到 T-Shirt，开启扩展档位并选 XXL，查看对应的 13 点工作量。",
+      "brands": [
+        "linear"
+      ],
+      "tags": [
+        "estimates",
+        "fibonacci",
+        "team-settings"
+      ],
+      "vibePrompt": "Preview four team estimate scales, enable extended sizes and convert the selected T-shirt size into effort points."
+    },
+    {
+      "id": 712,
+      "slug": "case-linear-recurring-issue-schedule",
+      "name": "Linear Recurring Issue Schedule",
+      "description": "重复事项按首次截止日和周期间隔排出接下来的截止日期。",
+      "category": "big-tech-authentic",
+      "interactionHint": "改成每两周一次并保存，再编辑首次截止日后取消，核对已存日程。",
+      "brands": [
+        "linear"
+      ],
+      "tags": [
+        "recurring-issues",
+        "schedule",
+        "due-date"
+      ],
+      "vibePrompt": "Edit a recurring issue cadence, preview three due dates and save or discard a schedule change."
+    },
+    {
+      "id": 713,
+      "slug": "case-linear-issue-label-groups",
+      "name": "Linear Issue Label Groups",
+      "description": "事项属性按组选择标签，类型组单选，平台组可多选。",
+      "category": "big-tech-authentic",
+      "interactionHint": "把 Bug 换为 Improvement，再勾选 iOS；收起选择器核对标签。",
+      "brands": [
+        "linear"
+      ],
+      "tags": [
+        "labels",
+        "single-select",
+        "multi-select"
+      ],
+      "vibePrompt": "Apply exclusive type labels and multiple platform labels to an issue, keeping the visible properties in sync."
+    },
+    {
+      "id": 714,
+      "slug": "case-linear-assignee-swimlanes",
+      "name": "Linear Assignee Swimlanes",
+      "description": "事项看板按负责人分泳道、按状态分列，支持拖动和键盘改派。",
+      "category": "big-tech-authentic",
+      "interactionHint": "把 ENG-254 从 Mira 的 Todo 拖到 Leon 的 In progress，或点卡片调整这两项属性。",
+      "brands": [
+        "linear"
+      ],
+      "tags": [
+        "board",
+        "swimlanes",
+        "drag-and-drop"
+      ],
+      "vibePrompt": "Move issue cards between assignee rows and status columns by drop or editable properties, and collapse individual swimlanes."
+    },
+    {
+      "id": 715,
+      "slug": "case-linear-insights-measure-slice",
+      "name": "Linear Insights Measure & Slice",
+      "description": "洞察视图按团队或标签切分事项数与估算点数，柱形可筛到明细。",
+      "category": "big-tech-authentic",
+      "interactionHint": "选择 Effort 并按 Label 切分，点击 Feature 柱，再清除筛选。",
+      "brands": [
+        "linear"
+      ],
+      "tags": [
+        "insights",
+        "effort",
+        "drill-down"
+      ],
+      "vibePrompt": "Aggregate issue count or effort by team or label, then select a bar to inspect its contributing issues."
+    },
+    {
+      "id": 716,
+      "slug": "case-linear-customer-request-feedback",
+      "name": "Linear Customer Requests",
+      "description": "事项汇集客户反馈、来源及重要标记，分别统计客户数和重要请求数。",
+      "category": "big-tech-authentic",
+      "interactionHint": "为 Northline 添加一条反馈，再点击三角标记为重要，核对两个计数。",
+      "brands": [
+        "linear"
+      ],
+      "tags": [
+        "customer-requests",
+        "feedback",
+        "importance"
+      ],
+      "vibePrompt": "Attach customer feedback to an issue and flag individual requests as important while counting distinct customers."
+    },
+    {
+      "id": 717,
+      "slug": "case-linear-comment-thread-resolution",
+      "name": "Linear Thread Resolution",
+      "description": "事项讨论可指定一条回复作为解决方案，并在折叠后保留该回复。",
+      "category": "big-tech-authentic",
+      "interactionHint": "提交一条回复，用它解决讨论，再展开或重新打开线程。",
+      "brands": [
+        "linear"
+      ],
+      "tags": [
+        "comments",
+        "threads",
+        "resolution"
+      ],
+      "vibePrompt": "Post a threaded reply, resolve with that specific reply and reopen the discussion without losing earlier messages."
+    },
+    {
+      "id": 718,
+      "slug": "case-linear-initiative-projects",
+      "name": "Linear Initiative Projects",
+      "description": "计划概览关联多个项目，展开项目即可查看健康度与完成比例。",
+      "category": "big-tech-authentic",
+      "interactionHint": "把 Quiet sync 加入计划，展开查看进度，再解除关联。",
+      "brands": [
+        "linear"
+      ],
+      "tags": [
+        "initiative",
+        "projects",
+        "health"
+      ],
+      "vibePrompt": "Link existing projects to an initiative, inspect health and progress, and unlink a project from the initiative."
+    },
+    {
+      "id": 719,
+      "slug": "case-linear-pulse-feed",
+      "name": "Linear Pulse Feed",
+      "description": "Pulse 按成员关系、互动热度或时间排列项目更新，可设置订阅频率。",
+      "category": "big-tech-authentic",
+      "interactionHint": "切换 Popular 与 Recent，给项目更新鼓掌，再调整 Inbox 摘要频率。",
+      "brands": [
+        "linear"
+      ],
+      "tags": [
+        "pulse",
+        "updates",
+        "subscriptions"
+      ],
+      "vibePrompt": "Read personal, popular and recent project updates, toggle applause and configure the inbox summary cadence."
+    },
+    {
+      "id": 720,
+      "slug": "case-linear-document-version-history",
+      "name": "Linear Document Version History",
+      "description": "项目文档按作者和时间保存版本，选中历史条目可预览并恢复。",
+      "category": "big-tech-authentic",
+      "interactionHint": "打开 Yesterday 的版本并恢复，查看新生成的当前版本，再回看原稿。",
+      "brands": [
+        "linear"
+      ],
+      "tags": [
+        "documents",
+        "version-history",
+        "restore"
+      ],
+      "vibePrompt": "Inspect document snapshots by author and time, restore the selected text and retain the previous revision history."
     }
   ]
 }
