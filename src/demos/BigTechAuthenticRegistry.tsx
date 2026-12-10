@@ -24,6 +24,8 @@ const stripeBatch2 = demoPack(() => import('./authentic/StripeBatch2'))
 const microsoft = demoPack(() => import('./authentic/VSCode'))
 const microsoftBatch2 = demoPack(() => import('./authentic/MicrosoftBatch2'))
 const alibaba = demoPack(() => import('./authentic/AntDesign'))
+const alibabaBatch2 = demoPack(() => import('./authentic/AlibabaBatch2'))
+const githubBatch2 = demoPack(() => import('./authentic/GitHubBatch2'))
 const github = demoPack(() => import('./authentic/GitHub'))
 
 const bytedance = demoPack(() => import('./authentic/ByteDance'))
@@ -236,6 +238,26 @@ const demos = {
   'case-microsoft-onenote-notebook-pages': microsoftBatch2(m => m.OneNoteNotebook),
   'case-microsoft-todo-my-day': microsoftBatch2(m => m.MyDay),
   'case-microsoft-teams-breakout-rooms': microsoftBatch2(m => m.TeamsBreakouts),
+  'case-alibaba-pro-query-filter': alibabaBatch2(m => m.ProQueryFilter),
+  'case-alibaba-pro-column-settings': alibabaBatch2(m => m.ProColumnSettings),
+  'case-alibaba-form-list': alibabaBatch2(m => m.DynamicFormList),
+  'case-alibaba-token-color-picker': alibabaBatch2(m => m.TokenColorPicker),
+  'case-alibaba-report-range-picker': alibabaBatch2(m => m.ReportRangePicker),
+  'case-alibaba-upload-dragger': alibabaBatch2(m => m.UploadDragger),
+  'case-alibaba-quota-dashboard': alibabaBatch2(m => m.QuotaDashboard),
+  'case-alibaba-ecs-snapshot-policy': alibabaBatch2(m => m.SnapshotPolicy),
+  'case-alibaba-oss-object-browser': alibabaBatch2(m => m.ObjectBrowser),
+  'case-alibaba-arms-trace-waterfall': alibabaBatch2(m => m.TraceWaterfall),
+  'case-github-ref-switcher': githubBatch2(m => m.RefSwitcher),
+  'case-github-blame-history': githubBatch2(m => m.BlameHistory),
+  'case-github-review-timeline': githubBatch2(m => m.PullRequestReview),
+  'case-github-actions-run-graph': githubBatch2(m => m.WorkflowGraph),
+  'case-github-release-draft': githubBatch2(m => m.ReleaseDraft),
+  'case-github-project-status-board': githubBatch2(m => m.ProjectBoard),
+  'case-github-discussion-answer': githubBatch2(m => m.DiscussionAnswer),
+  'case-github-notification-inbox': githubBatch2(m => m.NotificationInbox),
+  'case-github-wiki-revisions': githubBatch2(m => m.WikiRevisions),
+  'case-github-profile-pins': githubBatch2(m => m.ProfilePins),
 } satisfies Record<CaseSlug, DemoEntry>
 
 export const BIGTECH_AUTHENTIC_DEMO_MAP: Record<string, DemoEntry> = demos

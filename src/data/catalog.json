@@ -9644,6 +9644,346 @@
         "breakout-rooms"
       ],
       "vibePrompt": "Assign participants to breakout rooms with save and cancel, then open and close the rooms."
+    },
+    {
+      "id": 601,
+      "slug": "case-alibaba-pro-query-filter",
+      "name": "Ant Design ProTable Query Filter",
+      "description": "查询表单在提交时组合服务名称、状态与地域，表格保留上一次查询结果。",
+      "category": "big-tech-authentic",
+      "interactionHint": "展开地域并选择杭州，选择已停止，再点查询找到 media-worker。",
+      "brands": [
+        "alibaba"
+      ],
+      "tags": [
+        "pro-table",
+        "query-filter",
+        "search"
+      ],
+      "vibePrompt": "Filter services by name, status and region. Keep the current result until the query is submitted and reset both the form and table together."
+    },
+    {
+      "id": 602,
+      "slug": "case-alibaba-pro-column-settings",
+      "name": "Ant Design ProTable Column Settings",
+      "description": "列设置与密度控制直接作用于应用发布清单。",
+      "category": "big-tech-authentic",
+      "interactionHint": "打开列设置，隐藏版本并切换紧凑密度，再重置列展示。",
+      "brands": [
+        "alibaba"
+      ],
+      "tags": [
+        "pro-table",
+        "columns",
+        "density"
+      ],
+      "vibePrompt": "Toggle optional columns and adjust row density in a release table while preserving the application name and column order."
+    },
+    {
+      "id": 603,
+      "slug": "case-alibaba-form-list",
+      "name": "Ant Design Dynamic Form.List",
+      "description": "动态表单逐行编辑通知组，校验空值和重名后保存。",
+      "category": "big-tech-authentic",
+      "interactionHint": "添加 frontend 通知组并保存，再尝试输入一个重复名称。",
+      "brands": [
+        "alibaba"
+      ],
+      "tags": [
+        "form-list",
+        "validation",
+        "dynamic-fields"
+      ],
+      "vibePrompt": "Add and remove notification groups, reject empty or duplicate names and commit the valid list."
+    },
+    {
+      "id": 604,
+      "slug": "case-alibaba-token-color-picker",
+      "name": "Ant Design ColorPicker Presets",
+      "description": "预设色与透明度同步更新棋盘格色样、HEX 和 RGB 数值。",
+      "category": "big-tech-authentic",
+      "interactionHint": "选择紫色，将不透明度调到 50%，再切换 RGB。",
+      "brands": [
+        "alibaba"
+      ],
+      "tags": [
+        "color-picker",
+        "tokens",
+        "alpha"
+      ],
+      "vibePrompt": "Choose preset or custom colors, adjust opacity and inspect the same swatch as hexadecimal or RGBA."
+    },
+    {
+      "id": 605,
+      "slug": "case-alibaba-report-range-picker",
+      "name": "Ant Design Report RangePicker",
+      "description": "日历通过两次点选标记报表区间，支持跨月和反向选择。",
+      "category": "big-tech-authentic",
+      "interactionHint": "选 12 月 29 日，翻到次月选 1 月 3 日，再打开日历核对区间。",
+      "brands": [
+        "alibaba"
+      ],
+      "tags": [
+        "range-picker",
+        "calendar",
+        "dates"
+      ],
+      "vibePrompt": "Pick a reporting interval across months, highlight its endpoints and sort reversed selections."
+    },
+    {
+      "id": 606,
+      "slug": "case-alibaba-upload-dragger",
+      "name": "Ant Design Upload.Dragger",
+      "description": "拖拽区接收本地文件，逐项显示文件名与字节数，并汇总待上传队列。",
+      "category": "big-tech-authentic",
+      "interactionHint": "拖入两个文件，移除其中一个，核对剩余大小。",
+      "brands": [
+        "alibaba"
+      ],
+      "tags": [
+        "upload",
+        "drag-drop",
+        "file-list"
+      ],
+      "vibePrompt": "Stage local files by drop or file picker, deduplicate repeated selections and remove individual files from the queue."
+    },
+    {
+      "id": 607,
+      "slug": "case-alibaba-quota-dashboard",
+      "name": "Ant Design Dashboard Progress",
+      "description": "仪表盘将空间已用容量换算为占用比例，并保留各空间独立的容量设置。",
+      "category": "big-tech-authentic",
+      "interactionHint": "将生产空间上限调到 144 GiB，核对 50%，再切换测试空间。",
+      "brands": [
+        "alibaba"
+      ],
+      "tags": [
+        "progress",
+        "dashboard",
+        "quota"
+      ],
+      "vibePrompt": "Adjust capacity for each storage pool and see the dashboard arc, utilization and available space update together."
+    },
+    {
+      "id": 608,
+      "slug": "case-alibaba-ecs-snapshot-policy",
+      "name": "Alibaba Cloud ECS Automatic Snapshot Policy",
+      "description": "快照策略支持按周多选执行日、整点执行时间与保留天数。",
+      "category": "big-tech-authentic",
+      "interactionHint": "修改 weekly-backup，加上周五，改为保留 14 天并保存。",
+      "brands": [
+        "alibaba"
+      ],
+      "tags": [
+        "ecs",
+        "snapshots",
+        "schedule"
+      ],
+      "vibePrompt": "Edit a local ECS snapshot policy, select weekdays, choose the execution hour in UTC+8 and save or discard retention changes."
+    },
+    {
+      "id": 609,
+      "slug": "case-alibaba-oss-object-browser",
+      "name": "Alibaba Cloud OSS Object Browser",
+      "description": "按对象键前缀生成目录层级，面包屑支持回退并查看各对象的存储类型。",
+      "category": "big-tech-authentic",
+      "interactionHint": "进入 exports / november，点 orders.csv 查看低频访问存储类型。",
+      "brands": [
+        "alibaba"
+      ],
+      "tags": [
+        "oss",
+        "object-storage",
+        "prefixes"
+      ],
+      "vibePrompt": "Browse an OSS bucket by key prefix, inspect object size and storage class and return through its breadcrumb."
+    },
+    {
+      "id": 610,
+      "slug": "case-alibaba-arms-trace-waterfall",
+      "name": "Alibaba Cloud ARMS Trace Waterfall",
+      "description": "调用条按起始偏移与耗时对齐，聚焦后重新缩放当前调用及其子调用。",
+      "category": "big-tech-authentic",
+      "interactionHint": "聚焦 listOrders，选中 SELECT orders 查看 104 ms，再回到完整链路。",
+      "brands": [
+        "alibaba"
+      ],
+      "tags": [
+        "arms",
+        "tracing",
+        "waterfall"
+      ],
+      "vibePrompt": "Inspect span timings, focus a subtree on its own time scale and restore the complete request waterfall."
+    },
+    {
+      "id": 611,
+      "slug": "case-github-ref-switcher",
+      "name": "GitHub Branch and Tag Switcher",
+      "description": "分支与标签选择器显示当前引用对应的提交与文件。",
+      "category": "big-tech-authentic",
+      "interactionHint": "打开 main，搜索 docs 分支，再切换到 Tags 查看 v1.9.0 的文件。",
+      "brands": [
+        "github"
+      ],
+      "tags": [
+        "branches",
+        "tags",
+        "repository"
+      ],
+      "vibePrompt": "Switch between branch and tag lists, filter refs and show the chosen revision’s file listing and latest commit."
+    },
+    {
+      "id": 612,
+      "slug": "case-github-blame-history",
+      "name": "GitHub Line Blame History",
+      "description": "代码行按最后一次修改它们的提交分组，可回看修改前的归属与内容。",
+      "category": "big-tech-authentic",
+      "interactionHint": "在 width 所在行点 Prior blame，对比数值和作者，再返回 main。",
+      "brands": [
+        "github"
+      ],
+      "tags": [
+        "blame",
+        "attribution",
+        "history"
+      ],
+      "vibePrompt": "Group adjacent lines by commit, inspect the parent of a modified line and return to the current file."
+    },
+    {
+      "id": 613,
+      "slug": "case-github-review-timeline",
+      "name": "GitHub Pull Request Review Timeline",
+      "description": "提交审查时选择反馈类型，评语和决定随后进入拉取请求时间线。",
+      "category": "big-tech-authentic",
+      "interactionHint": "打开 Review changes，填写修改建议，选择 Request changes 并提交。",
+      "brands": [
+        "github"
+      ],
+      "tags": [
+        "pull-request",
+        "review",
+        "timeline"
+      ],
+      "vibePrompt": "Submit a comment, approval or change request and add the reviewer’s decision and summary to the pull request timeline."
+    },
+    {
+      "id": 614,
+      "slug": "case-github-actions-run-graph",
+      "name": "GitHub Actions Workflow Run Graph",
+      "description": "依赖线连接测试与打包任务，运行记录保留每次尝试的结果和步骤日志。",
+      "category": "big-tech-authentic",
+      "interactionHint": "切到 Attempt #1，查看 test 的失败日志和 package 跳过的原因，再查看第二次运行。",
+      "brands": [
+        "github"
+      ],
+      "tags": [
+        "actions",
+        "dependency-graph",
+        "logs"
+      ],
+      "vibePrompt": "Switch between two attempts of the same workflow, select a dependent job and expand its recorded step logs."
+    },
+    {
+      "id": 615,
+      "slug": "case-github-release-draft",
+      "name": "GitHub Generated Release Notes",
+      "description": "发行草稿按上一个标签选出已合并的拉取请求，生成可编辑的发行说明。",
+      "category": "big-tech-authentic",
+      "interactionHint": "将 Previous tag 改为 v1.8.0，生成说明，补充一行后保存草稿。",
+      "brands": [
+        "github"
+      ],
+      "tags": [
+        "releases",
+        "changelog",
+        "draft"
+      ],
+      "vibePrompt": "Generate local release notes from merged pull requests since a selected tag, edit the notes and reopen a saved draft."
+    },
+    {
+      "id": 616,
+      "slug": "case-github-project-status-board",
+      "name": "GitHub Projects Status Board",
+      "description": "按 Status 分组的看板把议题卡片与各列的数量保持同步。",
+      "category": "big-tech-authentic",
+      "interactionHint": "将 Document shortcut keys 从 Todo 拖到 In progress，或用卡片上的状态选择器移动。",
+      "brands": [
+        "github"
+      ],
+      "tags": [
+        "projects",
+        "board",
+        "drag-drop"
+      ],
+      "vibePrompt": "Group project issues by status. Support drag and drop and a keyboard-accessible status selector with live column counts."
+    },
+    {
+      "id": 617,
+      "slug": "case-github-discussion-answer",
+      "name": "GitHub Discussions Accepted Answer",
+      "description": "问答讨论把选定的回复标为答案，并在问题标题下显示答主。",
+      "category": "big-tech-authentic",
+      "interactionHint": "将 mira 的回复标为答案，撤销后再选 jo 的回复。",
+      "brands": [
+        "github"
+      ],
+      "tags": [
+        "discussions",
+        "answer",
+        "community"
+      ],
+      "vibePrompt": "Mark one discussion reply as the accepted answer, highlight its author and unmark it to select a different reply."
+    },
+    {
+      "id": 618,
+      "slug": "case-github-notification-inbox",
+      "name": "GitHub Notifications Inbox",
+      "description": "收件箱按对话管理通知，收藏与完成状态分别保留。",
+      "category": "big-tech-authentic",
+      "interactionHint": "收藏 #128 后将它标为完成，在 Saved 找到它，再从 Done 移回收件箱。",
+      "brands": [
+        "github"
+      ],
+      "tags": [
+        "notifications",
+        "saved",
+        "inbox"
+      ],
+      "vibePrompt": "Save a thread, mark it done and restore it to the inbox while keeping its saved flag independent."
+    },
+    {
+      "id": 619,
+      "slug": "case-github-wiki-revisions",
+      "name": "GitHub Wiki Revision Comparison",
+      "description": "勾选两个 Wiki 修订版本，按时间顺序生成逐行差异。",
+      "category": "big-tech-authentic",
+      "interactionHint": "取消中间版本，勾选最早版本，点 Compare revisions 对比首尾版本。",
+      "brands": [
+        "github"
+      ],
+      "tags": [
+        "wiki",
+        "revisions",
+        "diff"
+      ],
+      "vibePrompt": "Compare any pair of wiki revisions and show their changed and unchanged lines in chronological order."
+    },
+    {
+      "id": 620,
+      "slug": "case-github-profile-pins",
+      "name": "GitHub Profile Pinned Repositories",
+      "description": "个人主页以语言、星标和简介展示置顶仓库，最多可选六项。",
+      "category": "big-tech-authentic",
+      "interactionHint": "打开 Customize your pins，搜索 wayfinder 并勾选，保存后查看主页卡片。",
+      "brands": [
+        "github"
+      ],
+      "tags": [
+        "profile",
+        "pins",
+        "repositories"
+      ],
+      "vibePrompt": "Filter repositories, select up to six profile pins and save or discard the selection."
     }
   ]
 }

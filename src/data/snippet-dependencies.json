@@ -251,7 +251,24 @@
       "case-microsoft-powerpoint-slide-sorter",
       "case-microsoft-onenote-notebook-pages",
       "case-microsoft-todo-my-day",
-      "case-microsoft-teams-breakout-rooms"
+      "case-microsoft-teams-breakout-rooms",
+      "case-alibaba-pro-query-filter",
+      "case-alibaba-pro-column-settings",
+      "case-alibaba-form-list",
+      "case-alibaba-token-color-picker",
+      "case-alibaba-report-range-picker",
+      "case-alibaba-upload-dragger",
+      "case-alibaba-oss-object-browser",
+      "case-github-ref-switcher",
+      "case-github-blame-history",
+      "case-github-review-timeline",
+      "case-github-actions-run-graph",
+      "case-github-release-draft",
+      "case-github-project-status-board",
+      "case-github-discussion-answer",
+      "case-github-notification-inbox",
+      "case-github-wiki-revisions",
+      "case-github-profile-pins"
     ]
   },
   {
@@ -428,7 +445,10 @@
       "case-tencent-wechat-chat-text-size",
       "case-tencent-tdesign-color-panel",
       "case-microsoft-excel-conditional-data-bars",
-      "case-microsoft-outlook-scheduling-assistant"
+      "case-microsoft-outlook-scheduling-assistant",
+      "case-alibaba-quota-dashboard",
+      "case-alibaba-ecs-snapshot-policy",
+      "case-alibaba-arms-trace-waterfall"
     ]
   },
   {

@@ -331,3 +331,9 @@ TypeScript, production build, all 534 standalone exports and lazy-pack checks pa
 Iteration 113 — Added 10 lazy-loaded Microsoft cases (IDs 591–600). Microsoft reached 15/50 and the authentic catalog grew from 190 to 200.
 Ego Lite could not launch in the sandbox. WebKit exercised all ten exported workflows at 1024px light and 375px dark with zero script errors, external requests or horizontal overflow.
 TypeScript, production build, 544 snippets and lazy-pack checks passed. Full verification passed on retry after an offline npm install timeout. Stats: 544 allowed, 0 favorites, 0 banned.
+Iteration 114 — Added 10 lazy-loaded Alibaba cases (IDs 601–610): seven Ant Design workflows and three Alibaba Cloud consoles. Alibaba reached 15/50 and the authentic catalog reached 210.
+Ego Lite failed to launch in the sandbox. WebKit exercised all ten standalone workflows at 1024px light and 375px dark with zero script errors, external requests or horizontal overflow.
+TypeScript, production build, all 554 snippets, full verification and lazy-pack checks passed. Stats: 554 allowed, 0 favorites, 0 banned.
+Iteration 115 — Added 10 lazy-loaded GitHub Primer cases (IDs 611–620). GitHub reached 15/50 and the authentic catalog reached 220.
+Ego Lite exercised all ten standalone workflows at 1024px light and 375px dark with zero external requests or horizontal overflow.
+TypeScript, production build, all 564 snippets, full verification and lazy-pack checks passed. Stats: 564 allowed, 0 favorites, 0 banned.
