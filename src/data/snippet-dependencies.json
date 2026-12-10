@@ -213,7 +213,17 @@
       "case-linear-sub-issue-progress",
       "case-linear-issue-relations",
       "case-linear-priority-inbox",
-      "case-linear-sidebar-favorites"
+      "case-linear-sidebar-favorites",
+      "case-figma-boolean-group",
+      "case-figma-ellipse-arc",
+      "case-figma-layout-guides",
+      "case-figma-variable-modes",
+      "case-figma-text-style-picker",
+      "case-figma-prototype-connection",
+      "case-figma-comment-pins",
+      "case-figma-version-history",
+      "case-figma-dev-mode-inspect",
+      "case-figma-figjam-stamp-wheel"
     ]
   },
   {

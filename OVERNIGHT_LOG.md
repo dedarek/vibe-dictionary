@@ -319,3 +319,6 @@ TypeScript, production build, all 494 snippets, full verification and lazy-pack 
 Iteration 109 — Added 10 lazy-loaded Linear cases (IDs 551–560). Linear reached 15/50 and the authentic catalog grew from 150 to 160.
 Ego Lite exercised all ten exported workflows and checked 1024px light and 375px dark layouts with zero external requests or horizontal overflow.
 TypeScript, production build, all 504 snippets, full verification and lazy-pack checks passed. Stats: 504 allowed, 0 favorites, 0 banned.
+Iteration 110 — Added 10 lazy-loaded Figma and FigJam cases (IDs 561–570). Figma reached 15/50 and the authentic catalog grew from 160 to 170.
+Ego Lite exercised all ten exported workflows, including prototype rewiring and stamp undo/redo. The 1024px light and 375px dark layouts had zero external requests or horizontal overflow.
+TypeScript, production build, all 514 snippets, full verification and lazy-pack checks passed. Stats: 514 allowed, 0 favorites, 0 banned.

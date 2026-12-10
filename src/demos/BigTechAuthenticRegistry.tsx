@@ -15,6 +15,7 @@ const linearBatch2 = demoPack(() => import('./authentic/LinearBatch2'))
 const linear = demoPack(() => import('./authentic/LinearVercel'))
 
 const figma = demoPack(() => import('./authentic/Figma'))
+const figmaBatch2 = demoPack(() => import('./authentic/FigmaBatch2'))
 const notion = demoPack(() => import('./authentic/Notion'))
 const stripe = demoPack(() => import('./authentic/Stripe'))
 
@@ -192,6 +193,16 @@ const demos = {
   'case-linear-issue-relations': linearBatch2(m => m.LinearIssueRelations),
   'case-linear-priority-inbox': linearBatch2(m => m.LinearInbox),
   'case-linear-sidebar-favorites': linearBatch2(m => m.LinearFavorites),
+  'case-figma-boolean-group': figmaBatch2(m => m.FigmaBooleanGroup),
+  'case-figma-ellipse-arc': figmaBatch2(m => m.FigmaArcTool),
+  'case-figma-layout-guides': figmaBatch2(m => m.FigmaLayoutGuides),
+  'case-figma-variable-modes': figmaBatch2(m => m.FigmaVariableModes),
+  'case-figma-text-style-picker': figmaBatch2(m => m.FigmaTextStyles),
+  'case-figma-prototype-connection': figmaBatch2(m => m.FigmaPrototypeFlow),
+  'case-figma-comment-pins': figmaBatch2(m => m.FigmaCommentPins),
+  'case-figma-version-history': figmaBatch2(m => m.FigmaVersionHistory),
+  'case-figma-dev-mode-inspect': figmaBatch2(m => m.FigmaDevInspect),
+  'case-figma-figjam-stamp-wheel': figmaBatch2(m => m.FigJamStampWheel),
 } satisfies Record<CaseSlug, DemoEntry>
 
 export const BIGTECH_AUTHENTIC_DEMO_MAP: Record<string, DemoEntry> = demos

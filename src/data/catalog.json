@@ -8964,6 +8964,176 @@
         "workspace"
       ],
       "vibePrompt": "Build a Linear favorites sidebar for projects, initiatives and documents. Star the current resource, navigate through the folder and remove a favorite without closing the resource."
+    },
+    {
+      "id": 561,
+      "slug": "case-figma-boolean-group",
+      "name": "Figma Boolean Group",
+      "description": "四种布尔运算共享同一组可移动的源形状。",
+      "category": "big-tech-authentic",
+      "interactionHint": "选择 Exclude，再移动椭圆，观察重叠区域如何挖空。",
+      "brands": [
+        "figma"
+      ],
+      "tags": [
+        "vector",
+        "boolean",
+        "geometry"
+      ],
+      "vibePrompt": "Combine a rounded rectangle and an editable ellipse using union, subtract, intersect and exclude. Keep their outlines visible as the ellipse moves."
+    },
+    {
+      "id": 562,
+      "slug": "case-figma-ellipse-arc",
+      "name": "Figma Ellipse Arc Tool",
+      "description": "椭圆的扫过比例和内径共同决定扇形、圆环与缺口。",
+      "category": "big-tech-authentic",
+      "interactionHint": "将 Sweep 调至 100%，再将 Inner radius 降至零，看圆环变成实心圆。",
+      "brands": [
+        "figma"
+      ],
+      "tags": [
+        "ellipse",
+        "arc",
+        "vector"
+      ],
+      "vibePrompt": "Edit the sweep and inner radius of an ellipse. Show its original outline and handles as the segment changes from a wedge into a ring."
+    },
+    {
+      "id": 563,
+      "slug": "case-figma-layout-guides",
+      "name": "Figma Column Layout Guides",
+      "description": "半透明列参考线叠在印刷画板上，随列数与栏距重新排布。",
+      "category": "big-tech-authentic",
+      "interactionHint": "选 6 列并调整 Gutter，隐藏并重新显示参考线。",
+      "brands": [
+        "figma"
+      ],
+      "tags": [
+        "guides",
+        "columns",
+        "gutter"
+      ],
+      "vibePrompt": "Overlay stretch columns on a publication frame. Change the count and gutter, and toggle their visibility while retaining the guide settings."
+    },
+    {
+      "id": 564,
+      "slug": "case-figma-variable-modes",
+      "name": "Figma Collection Modes",
+      "description": "变量表按模式存储纸色和字色，画板从当前模式取值。",
+      "category": "big-tech-authentic",
+      "interactionHint": "修改 Night 的 paper 色值，再切换画板的 Day 和 Night 模式。",
+      "brands": [
+        "figma"
+      ],
+      "tags": [
+        "variables",
+        "modes",
+        "tokens"
+      ],
+      "vibePrompt": "Bind a cover to paper and ink color variables. Edit values independently in two mode columns and switch the frame mode to preview the active values."
+    },
+    {
+      "id": 565,
+      "slug": "case-figma-text-style-picker",
+      "name": "Figma Text Style Picker",
+      "description": "样式选择器把字体、字重和字号一起应用到选中的标题。",
+      "category": "big-tech-authentic",
+      "interactionHint": "打开 Editorial / Display，搜索 Caption，应用后核对画板标题。",
+      "brands": [
+        "figma"
+      ],
+      "tags": [
+        "typography",
+        "styles",
+        "library"
+      ],
+      "vibePrompt": "Filter the local text style picker and apply a display, heading or caption style to the same selected text layer."
+    },
+    {
+      "id": 566,
+      "slug": "case-figma-prototype-connection",
+      "name": "Figma Prototype Connection",
+      "description": "蓝色原型连线把封面的点击热点接到目的画板，演示模式沿该连接跳转。",
+      "category": "big-tech-authentic",
+      "interactionHint": "将目的地改为 Map，点 Present，再点 Explore 进入地图。",
+      "brands": [
+        "figma"
+      ],
+      "tags": [
+        "prototype",
+        "connection",
+        "present"
+      ],
+      "vibePrompt": "Route an On click interaction from a cover hotspot to either of two frames. Show the live connection and follow it in presentation mode."
+    },
+    {
+      "id": 567,
+      "slug": "case-figma-comment-pins",
+      "name": "Figma Pinned Comment Threads",
+      "description": "画布上的评论定位到同一张照片的不同区域，每条讨论独立保留回复。",
+      "category": "big-tech-authentic",
+      "interactionHint": "选择第二个定位点，回复并解决，再显示已解决的评论并重新打开。",
+      "brands": [
+        "figma"
+      ],
+      "tags": [
+        "comments",
+        "pins",
+        "collaboration"
+      ],
+      "vibePrompt": "Pin separate comment threads to a local waterfront photo. Reply, resolve and reopen each thread while preserving its replies and draft."
+    },
+    {
+      "id": 568,
+      "slug": "case-figma-version-history",
+      "name": "Figma File Version History",
+      "description": "选择历史节点可预览封面旧稿，恢复后旧稿成为新的当前版本。",
+      "category": "big-tech-authentic",
+      "interactionHint": "预览 Color study 并恢复，再选 Print proof 核对原稿仍然可见。",
+      "brands": [
+        "figma"
+      ],
+      "tags": [
+        "history",
+        "versions",
+        "restore"
+      ],
+      "vibePrompt": "Preview named revisions of a print cover and restore an earlier composition as the new current version while retaining the original history."
+    },
+    {
+      "id": 569,
+      "slug": "case-figma-dev-mode-inspect",
+      "name": "Figma Dev Mode CSS Inspector",
+      "description": "检查画布图层的尺寸、圆角和填色，并切换 CSS 长度单位。",
+      "category": "big-tech-authentic",
+      "interactionHint": "选中 Badge，把 CSS 单位改为 rem，再切到 Button 比较尺寸。",
+      "brands": [
+        "figma"
+      ],
+      "tags": [
+        "dev-mode",
+        "inspect",
+        "css"
+      ],
+      "vibePrompt": "Inspect a badge or button on canvas and derive CSS from its actual width, height, radius and fill. Switch lengths between pixels and rem units."
+    },
+    {
+      "id": 570,
+      "slug": "case-figma-figjam-stamp-wheel",
+      "name": "FigJam Stamp Wheel",
+      "description": "图章轮盘选取反馈符号，按下便签即可在落点盖章。",
+      "category": "big-tech-authentic",
+      "interactionHint": "从轮盘选 Star，在两张便签上盖章，撤销后再重做。",
+      "brands": [
+        "figma"
+      ],
+      "tags": [
+        "figjam",
+        "stamps",
+        "whiteboard"
+      ],
+      "vibePrompt": "Choose a stamp from a FigJam wheel and place it on a sticky note at the pointer position. Support keyboard placement, undo and redo."
     }
   ]
 }

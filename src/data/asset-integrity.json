@@ -505,5 +505,15 @@
   "public/snippets/case-linear-sub-issue-progress.json": "9bab6e6567e57df72275470f1a01c6a3912dbb77fd8298c4e5e86a06562c38ba",
   "public/snippets/case-linear-issue-relations.json": "654476990275892620cb65f98623f1c338a905f569382e8d2579eee5b1a93335",
   "public/snippets/case-linear-priority-inbox.json": "b7b87564ce3709df5d8920e2628a7dc40d56e777ff8c0ed0b8aaa9a47dcf0a4e",
-  "public/snippets/case-linear-sidebar-favorites.json": "d3cd67e043c19db5b2c51096155457b26e5cdfc467b5c13e7056ab8b4a273ae8"
+  "public/snippets/case-linear-sidebar-favorites.json": "d3cd67e043c19db5b2c51096155457b26e5cdfc467b5c13e7056ab8b4a273ae8",
+  "public/snippets/case-figma-boolean-group.json": "8be379f97d35d08111aa141919b01e2f8cb286ab862a8b66a445bb12464a849d",
+  "public/snippets/case-figma-ellipse-arc.json": "7873bdbc58ce7b9ff98c0437839e072dff37e298c41f321749ed901b00e153d9",
+  "public/snippets/case-figma-layout-guides.json": "2aac3aff4c55b632140301c50b596810c2cf5c3c45b1c39ce0b942c69853f6c6",
+  "public/snippets/case-figma-variable-modes.json": "315f76d181faa6facf5b21783925b635f6fdc3ff63cd8459511b2b68a1f72b49",
+  "public/snippets/case-figma-text-style-picker.json": "f0881a0b95c9d066d249eb63df9ab3372bd60a815a34438e89dcd74360e22899",
+  "public/snippets/case-figma-prototype-connection.json": "48e3e9f777b6cfa40867bb59eb83d70732df89828ac9f2d4eaaba24b2317efc0",
+  "public/snippets/case-figma-comment-pins.json": "c54be149376d0d87df016505b3c53723a4b5a6b5af1437ed5a939241d85a90fc",
+  "public/snippets/case-figma-version-history.json": "c13fb3eb785a74c7af29e92da7885c87d9ff475e4e72ad74c2bcc039e1490cf1",
+  "public/snippets/case-figma-dev-mode-inspect.json": "4b27425d964cd2c1526e6f4ac8e96adadf9f00d7125f300cb9d66511acc83533",
+  "public/snippets/case-figma-figjam-stamp-wheel.json": "78c71eac05ee4482aa4f15d7987f8321613d1a2ad1906463d9e566e1399cb65c"
 }
