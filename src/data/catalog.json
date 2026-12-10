@@ -9984,6 +9984,176 @@
         "repositories"
       ],
       "vibePrompt": "Filter repositories, select up to six profile pins and save or discard the selection."
+    },
+    {
+      "id": 621,
+      "slug": "case-anthropic-search-chats",
+      "name": "Claude Chat History Search",
+      "description": "搜索标题或对话内容，打开结果后可返回原来的查询。",
+      "category": "big-tech-authentic",
+      "interactionHint": "搜索 foldout，打开 Binding options，再返回结果。",
+      "brands": [
+        "anthropic"
+      ],
+      "tags": [
+        "search",
+        "history",
+        "conversation"
+      ],
+      "vibePrompt": "Filter recorded conversations by title or message content and reopen a matching thread without losing the query."
+    },
+    {
+      "id": 622,
+      "slug": "case-anthropic-share-snapshot",
+      "name": "Claude Shared Chat Snapshot",
+      "description": "分享面板保存当时的消息，后续对话保留在原聊天中。",
+      "category": "big-tech-authentic",
+      "interactionHint": "生成快照，返回聊天追加消息，再对比快照、撤销并重新分享。",
+      "brands": [
+        "anthropic"
+      ],
+      "tags": [
+        "sharing",
+        "snapshot",
+        "privacy"
+      ],
+      "vibePrompt": "Freeze a local snapshot at share time, append private follow-ups and unshare or reshare the conversation."
+    },
+    {
+      "id": 623,
+      "slug": "case-anthropic-extended-thinking",
+      "name": "Claude Extended Thinking Block",
+      "description": "在正式答复上方展开或收起带耗时的思考摘要。",
+      "category": "big-tech-authentic",
+      "interactionHint": "展开 Thought for 8s 查看折页计数，再收起摘要阅读答复。",
+      "brands": [
+        "anthropic"
+      ],
+      "tags": [
+        "thinking",
+        "disclosure",
+        "typography"
+      ],
+      "vibePrompt": "Keep the answer visible while a timed disclosure opens a short public summary above the response."
+    },
+    {
+      "id": 624,
+      "slug": "case-anthropic-workbench-variables",
+      "name": "Claude Workbench Prompt Variables",
+      "description": "双花括号定义变量，重复引用共用一个值。",
+      "category": "big-tech-authentic",
+      "interactionHint": "新增 {{tone}}，填写 tone 并预览替换后的提示词。",
+      "brands": [
+        "anthropic"
+      ],
+      "tags": [
+        "workbench",
+        "template",
+        "variables"
+      ],
+      "vibePrompt": "Derive named fields from the editable prompt template and substitute every occurrence into the preview."
+    },
+    {
+      "id": 625,
+      "slug": "case-anthropic-evaluate-compare",
+      "name": "Claude Console Evaluation Comparison",
+      "description": "并排查看两个提示词版本的输出，按测试用例分别评分。",
+      "category": "big-tech-authentic",
+      "interactionHint": "给两个版本打分，切换测试用例，再回来查看已存分数。",
+      "brands": [
+        "anthropic"
+      ],
+      "tags": [
+        "evaluation",
+        "comparison",
+        "grading"
+      ],
+      "vibePrompt": "Compare recorded outputs side by side and retain a separate grade for every prompt version and test case."
+    },
+    {
+      "id": 626,
+      "slug": "case-anthropic-console-usage",
+      "name": "Claude Console Token Usage",
+      "description": "每日堆叠柱显示输入与输出词元，选择日期可下钻到小时。",
+      "category": "big-tech-authentic",
+      "interactionHint": "选择 Haiku，点某一天查看分时用量，再返回周视图。",
+      "brands": [
+        "anthropic"
+      ],
+      "tags": [
+        "usage",
+        "tokens",
+        "drilldown"
+      ],
+      "vibePrompt": "Stack input and output token counts, filter by model and drill from daily bars into hourly traffic."
+    },
+    {
+      "id": 627,
+      "slug": "case-anthropic-code-context",
+      "name": "Claude Code Context Grid",
+      "description": "用色块显示上下文占用，压缩对话后重新计算消息占比。",
+      "category": "big-tech-authentic",
+      "interactionHint": "展开 Token breakdown，运行 /compact，对比 Messages 与剩余容量。",
+      "brands": [
+        "anthropic"
+      ],
+      "tags": [
+        "context",
+        "compaction",
+        "token-grid"
+      ],
+      "vibePrompt": "Visualize a recorded context window as 100 cells, inspect the category totals and compact the message history."
+    },
+    {
+      "id": 628,
+      "slug": "case-anthropic-code-resume",
+      "name": "Claude Code Session Picker",
+      "description": "从终端历史中选择会话，预览最后一轮问答再恢复现场。",
+      "category": "big-tech-authentic",
+      "interactionHint": "选中 legend-layout，打开 Preview，然后恢复会话。",
+      "brands": [
+        "anthropic"
+      ],
+      "tags": [
+        "terminal",
+        "session",
+        "resume"
+      ],
+      "vibePrompt": "Browse named sessions with arrow keys, preview the transcript and reopen the selected branch and conversation."
+    },
+    {
+      "id": 629,
+      "slug": "case-anthropic-code-effort",
+      "name": "Claude Code Reasoning Effort Slider",
+      "description": "终端滑杆选择推理强度，确认后应用到当前会话。",
+      "category": "big-tech-authentic",
+      "interactionHint": "用方向键选择 High 并按 Enter，再改选 Low 并取消。",
+      "brands": [
+        "anthropic"
+      ],
+      "tags": [
+        "effort",
+        "slider",
+        "terminal"
+      ],
+      "vibePrompt": "Preview Sonnet effort levels with a three-stop slider and explicitly apply or discard a change."
+    },
+    {
+      "id": 630,
+      "slug": "case-anthropic-code-turn-diff",
+      "name": "Claude Code Per-Turn Diff Viewer",
+      "description": "在工作树与单轮改动之间切换，按文件查看具体增删行。",
+      "category": "big-tech-authentic",
+      "interactionHint": "选中 src/pdf.ts，再切换 Turn 1 和 Turn 2 比较改动范围。",
+      "brands": [
+        "anthropic"
+      ],
+      "tags": [
+        "diff",
+        "turns",
+        "navigation"
+      ],
+      "vibePrompt": "Navigate between working-tree and per-turn diffs, select a changed file and inspect its patch using buttons or arrow keys."
     }
   ]
 }

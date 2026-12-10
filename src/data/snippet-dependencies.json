@@ -268,7 +268,17 @@
       "case-github-discussion-answer",
       "case-github-notification-inbox",
       "case-github-wiki-revisions",
-      "case-github-profile-pins"
+      "case-github-profile-pins",
+      "case-anthropic-search-chats",
+      "case-anthropic-share-snapshot",
+      "case-anthropic-extended-thinking",
+      "case-anthropic-workbench-variables",
+      "case-anthropic-evaluate-compare",
+      "case-anthropic-console-usage",
+      "case-anthropic-code-context",
+      "case-anthropic-code-resume",
+      "case-anthropic-code-effort",
+      "case-anthropic-code-turn-diff"
     ]
   },
   {

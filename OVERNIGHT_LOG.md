@@ -337,3 +337,6 @@ TypeScript, production build, all 554 snippets, full verification and lazy-pack 
 Iteration 115 — Added 10 lazy-loaded GitHub Primer cases (IDs 611–620). GitHub reached 15/50 and the authentic catalog reached 220.
 Ego Lite exercised all ten standalone workflows at 1024px light and 375px dark with zero external requests or horizontal overflow.
 TypeScript, production build, all 564 snippets, full verification and lazy-pack checks passed. Stats: 564 allowed, 0 favorites, 0 banned.
+Iteration 116 — Added 10 lazy-loaded Anthropic cases (IDs 621–630) across Claude chat, Console and Claude Code. Anthropic reached 20/50 and the authentic catalog reached 230.
+Ego Lite exercised all ten standalone workflows at 1024px light and 375px dark, including keyboard selection, with zero script errors, external requests or horizontal overflow.
+TypeScript, production build, all 574 snippets, full verification and lazy-pack checks passed. Stats: 574 allowed, 0 favorites, 0 banned.

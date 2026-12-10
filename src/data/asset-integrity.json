@@ -565,5 +565,15 @@
   "public/snippets/case-github-discussion-answer.json": "56ddc601d140b361feebea3a0885c6697ecd0b373f4d9c1f9f001944b8372674",
   "public/snippets/case-github-notification-inbox.json": "c627ff06375ac37856064f2948dc78772bb89d7573d1029aec2f240b9df9025d",
   "public/snippets/case-github-wiki-revisions.json": "95651cdc7d52d6ff896533a90d1dcdc50ab70389b858ec0043d840b0fd662121",
-  "public/snippets/case-github-profile-pins.json": "43f8ea80dbc7774cd95ed421ff818d4f744ea04d011dc42620337d7c2424e0ee"
+  "public/snippets/case-github-profile-pins.json": "43f8ea80dbc7774cd95ed421ff818d4f744ea04d011dc42620337d7c2424e0ee",
+  "public/snippets/case-anthropic-search-chats.json": "20697cc24884e80e5b0c595118551e3fe9c4dcec22d2be24d0a1e481ccc47778",
+  "public/snippets/case-anthropic-share-snapshot.json": "9bdfeb90679f0d5897763a91ef06cc86319479172bdee4fc934c1237ad8d3ef6",
+  "public/snippets/case-anthropic-extended-thinking.json": "b14d8d7cdf0f2a58b36474117fef5e77bfddd0df929c9cd44bb9531185100123",
+  "public/snippets/case-anthropic-workbench-variables.json": "17bd939726377f80b29f4279b5db36d943c3596423846f84264201320a01b69a",
+  "public/snippets/case-anthropic-evaluate-compare.json": "3293896adc17e874f2c9bd6c00845ce0bad293d538d62d85591a7e621a291eb5",
+  "public/snippets/case-anthropic-console-usage.json": "c2d7d01cf8c52939731db650fabef71edcd235ef6df176af9df1db9743998bd5",
+  "public/snippets/case-anthropic-code-context.json": "d7d0f3ebe7b2806d2ebc549373bdc179a3f602148a67c8d1477c69d8f3161826",
+  "public/snippets/case-anthropic-code-resume.json": "a5f37e9f15badd6c99d4a0825fc914d2308701e63f2d481360a4c7a429778420",
+  "public/snippets/case-anthropic-code-effort.json": "ec57e470aea302164c659bc1011e21fa2482fa970e4e9eba8e578d17beac2d87",
+  "public/snippets/case-anthropic-code-turn-diff.json": "d1c5246e6e8c225520ef954017a68f82dd3964bbb2a2fda8140fa8f9f96312dc"
 }

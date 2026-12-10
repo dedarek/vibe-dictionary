@@ -29,6 +29,7 @@ const githubBatch2 = demoPack(() => import('./authentic/GitHubBatch2'))
 const github = demoPack(() => import('./authentic/GitHub'))
 
 const bytedance = demoPack(() => import('./authentic/ByteDance'))
+const anthropicBatch2 = demoPack(() => import('./authentic/AnthropicBatch2'))
 const anthropic = demoPack(() => import('./authentic/Anthropic'))
 
 const airbnb = demoPack(() => import('./authentic/Airbnb'))
@@ -258,6 +259,16 @@ const demos = {
   'case-github-notification-inbox': githubBatch2(m => m.NotificationInbox),
   'case-github-wiki-revisions': githubBatch2(m => m.WikiRevisions),
   'case-github-profile-pins': githubBatch2(m => m.ProfilePins),
+  'case-anthropic-search-chats': anthropicBatch2(m => m.SearchChats),
+  'case-anthropic-share-snapshot': anthropicBatch2(m => m.ShareSnapshot),
+  'case-anthropic-extended-thinking': anthropicBatch2(m => m.ExtendedThinking),
+  'case-anthropic-workbench-variables': anthropicBatch2(m => m.WorkbenchVariables),
+  'case-anthropic-evaluate-compare': anthropicBatch2(m => m.EvaluatePrompts),
+  'case-anthropic-console-usage': anthropicBatch2(m => m.ConsoleUsage),
+  'case-anthropic-code-context': anthropicBatch2(m => m.ContextWindow),
+  'case-anthropic-code-resume': anthropicBatch2(m => m.ResumeSession),
+  'case-anthropic-code-effort': anthropicBatch2(m => m.EffortPicker),
+  'case-anthropic-code-turn-diff': anthropicBatch2(m => m.TurnDiff),
 } satisfies Record<CaseSlug, DemoEntry>
 
 export const BIGTECH_AUTHENTIC_DEMO_MAP: Record<string, DemoEntry> = demos
