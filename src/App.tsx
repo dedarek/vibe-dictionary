@@ -30,6 +30,7 @@ type FilterKey =
   | 'brand:stripe'
   | 'brand:microsoft'
   | 'brand:alibaba'
+  | 'brand:anthropic'
   | 'brand:github'
   | 'base:form'
   | 'base:nav'
@@ -52,6 +53,7 @@ const BRAND_SECTIONS: Array<{ key: FilterKey; brand: string; label: string; subt
   { key: 'brand:apple', brand: 'apple', label: 'Apple · 苹果风格', subtitle: 'Apple HIG · Liquid Glass & Spring' },
   { key: 'brand:google', brand: 'google', label: 'Google · Material 3', subtitle: 'Material 3 · Gemini & Elevation' },
   { key: 'brand:openai', brand: 'openai', label: 'OpenAI · AI 原生', subtitle: 'ChatGPT · Agents & Composers' },
+  { key: 'brand:anthropic', brand: 'anthropic', label: 'Anthropic · Claude', subtitle: 'Chat, Artifacts & Claude Code' },
   { key: 'brand:aws', brand: 'aws', label: 'AWS · 云控制台', subtitle: 'Cloudscape · Tables & Reliability' },
   { key: 'brand:tencent', brand: 'tencent', label: '腾讯 · TDesign / 微信', subtitle: 'TDesign · Mobile & Enterprise' },
   { key: 'brand:linear', brand: 'linear', label: 'Linear / Vercel · 极简开发', subtitle: 'Linear / Vercel · Command & Speed' },

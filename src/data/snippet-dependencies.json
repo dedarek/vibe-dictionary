@@ -119,7 +119,17 @@
       "case-github-viewed-diff",
       "case-github-issues",
       "case-github-task-list",
-      "case-github-labels"
+      "case-github-labels",
+      "case-anthropic-composer",
+      "case-anthropic-artifacts",
+      "case-anthropic-project-knowledge",
+      "case-anthropic-project-instructions",
+      "case-anthropic-response-styles",
+      "case-anthropic-incognito-chat",
+      "case-anthropic-document-citations",
+      "case-anthropic-connector-permissions",
+      "case-anthropic-code-edit",
+      "case-anthropic-code-rewind"
     ]
   },
   {

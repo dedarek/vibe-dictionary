@@ -16,6 +16,8 @@ const microsoft = demoPack(() => import('./authentic/VSCode'))
 const alibaba = demoPack(() => import('./authentic/AntDesign'))
 const github = demoPack(() => import('./authentic/GitHub'))
 
+const anthropic = demoPack(() => import('./authentic/Anthropic'))
+
 type CaseSlug = (typeof BIGTECH_AUTHENTIC_EFFECTS)[number]['slug']
 
 const demos = {
@@ -79,6 +81,16 @@ const demos = {
   'case-github-issues': github(m => m.GitHubIssueList),
   'case-github-task-list': github(m => m.GitHubTaskList),
   'case-github-labels': github(m => m.GitHubLabels),
+  'case-anthropic-composer': anthropic(m => m.ClaudeComposer),
+  'case-anthropic-artifacts': anthropic(m => m.ClaudeArtifacts),
+  'case-anthropic-project-knowledge': anthropic(m => m.ClaudeProjectKnowledge),
+  'case-anthropic-project-instructions': anthropic(m => m.ClaudeProjectInstructions),
+  'case-anthropic-response-styles': anthropic(m => m.ClaudeResponseStyles),
+  'case-anthropic-incognito-chat': anthropic(m => m.ClaudeIncognito),
+  'case-anthropic-document-citations': anthropic(m => m.ClaudeCitations),
+  'case-anthropic-connector-permissions': anthropic(m => m.ClaudeConnectorPermissions),
+  'case-anthropic-code-edit': anthropic(m => m.ClaudeCodeEdit),
+  'case-anthropic-code-rewind': anthropic(m => m.ClaudeCodeRewind),
 } satisfies Record<CaseSlug, DemoEntry>
 
 export const BIGTECH_AUTHENTIC_DEMO_MAP: Record<string, DemoEntry> = demos

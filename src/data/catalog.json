@@ -7264,6 +7264,176 @@
         "filter"
       ],
       "vibePrompt": "Filter repository labels by name and mirror checked labels as colored tokens on the issue."
+    },
+    {
+      "id": 461,
+      "slug": "case-anthropic-composer",
+      "name": "Claude Classic Composer",
+      "description": "纸白色输入框把附件、模型和发送操作放在同一行。",
+      "category": "big-tech-authentic",
+      "interactionHint": "选模型，附加文件，用 Enter 发送或用 Shift+Enter 换行。",
+      "brands": [
+        "anthropic"
+      ],
+      "tags": [
+        "composer",
+        "attachments",
+        "model-picker"
+      ],
+      "vibePrompt": "Build a parchment chat composer with a clay send button. Keep the chosen model and filenames attached to each submitted turn."
+    },
+    {
+      "id": 462,
+      "slug": "case-anthropic-artifacts",
+      "name": "Claude Artifacts Split View",
+      "description": "对话旁的 Artifact 面板展示两版期刊封面，预览和 SVG 源码共用同一版本。",
+      "category": "big-tech-authentic",
+      "interactionHint": "切到 Version 1，再打开 Code 核对墨色和版次。",
+      "brands": [
+        "anthropic"
+      ],
+      "tags": [
+        "artifacts",
+        "split-view",
+        "version-history"
+      ],
+      "vibePrompt": "Place the conversation beside a versioned SVG artifact. Render both the journal cover and its code from the selected edition."
+    },
+    {
+      "id": 463,
+      "slug": "case-anthropic-project-knowledge",
+      "name": "Claude Project Knowledge",
+      "description": "项目知识面板以文档行为入口，展开即可阅读原文，也可录入新的资料。",
+      "category": "big-tech-authentic",
+      "interactionHint": "点加号填写标题和正文，添加后展开新文档。",
+      "brands": [
+        "anthropic"
+      ],
+      "tags": [
+        "projects",
+        "knowledge",
+        "documents"
+      ],
+      "vibePrompt": "Build the classic project knowledge list with inline document disclosure and a titled text entry form. Open newly added material in place."
+    },
+    {
+      "id": 464,
+      "slug": "case-anthropic-project-instructions",
+      "name": "Claude Project Instructions",
+      "description": "项目级指令在衬线阅读视图和多行编辑器之间切换。",
+      "category": "big-tech-authentic",
+      "interactionHint": "编辑指令，分别试用取消和保存，核对项目正文。",
+      "brands": [
+        "anthropic"
+      ],
+      "tags": [
+        "projects",
+        "instructions",
+        "editor"
+      ],
+      "vibePrompt": "Give project instructions separate saved and draft states. Restore the saved text on cancel and render multiline edits after saving."
+    },
+    {
+      "id": 465,
+      "slug": "case-anthropic-response-styles",
+      "name": "Claude Classic Response Styles",
+      "description": "同一个装订问题展示 Claude 四种经典回答风格。",
+      "category": "big-tech-authentic",
+      "interactionHint": "打开 Use style，选择 Concise 或 Explanatory 对照回答。",
+      "brands": [
+        "anthropic"
+      ],
+      "tags": [
+        "styles",
+        "personalization",
+        "response-preview"
+      ],
+      "vibePrompt": "Pair the classic four-style chooser with authored responses to the same question. Check the active style and show its sample in serif type."
+    },
+    {
+      "id": 466,
+      "slug": "case-anthropic-incognito-chat",
+      "name": "Claude Incognito Chat",
+      "description": "幽灵图标开启临时对话，关闭后返回普通聊天及其最近记录。",
+      "category": "big-tech-authentic",
+      "interactionHint": "分别发送普通消息和隐身消息，关闭会话后对照 Recents。",
+      "brands": [
+        "anthropic"
+      ],
+      "tags": [
+        "incognito",
+        "chat-history",
+        "privacy"
+      ],
+      "vibePrompt": "Distinguish incognito conversations with an ink border and ghost control. Clear the temporary transcript on close and keep ordinary chat titles in Recents."
+    },
+    {
+      "id": 467,
+      "slug": "case-anthropic-document-citations",
+      "name": "Claude Document Citations",
+      "description": "回答中的引用按钮定位到对应 PDF 的页码和原句。",
+      "category": "big-tech-authentic",
+      "interactionHint": "逐个点击两个引用，对照出处后关闭摘录。",
+      "brands": [
+        "anthropic"
+      ],
+      "tags": [
+        "citations",
+        "pdf",
+        "source-excerpt"
+      ],
+      "vibePrompt": "Attach compact source buttons directly to grounded claims. Reveal the matching document, page and exact excerpt for each citation."
+    },
+    {
+      "id": 468,
+      "slug": "case-anthropic-connector-permissions",
+      "name": "Claude Connector Tool Permissions",
+      "description": "日历连接器为读取、创建和删除操作分别设置授权方式。",
+      "category": "big-tech-authentic",
+      "interactionHint": "将 Create events 改为 Blocked，核对其余两项权限。",
+      "brands": [
+        "anthropic"
+      ],
+      "tags": [
+        "connectors",
+        "tool-permissions",
+        "calendar"
+      ],
+      "vibePrompt": "Render independent read, create and delete tool permissions for a calendar connector using the Always allow, Always ask and Blocked choices."
+    },
+    {
+      "id": 469,
+      "slug": "case-anthropic-code-edit",
+      "name": "Claude Code Edit Permission",
+      "description": "终端用增删行展示改动提案，接受或拒绝后显示实际保留的代码。",
+      "category": "big-tech-authentic",
+      "interactionHint": "先拒绝修改，再重新查看提案并接受。",
+      "brands": [
+        "anthropic"
+      ],
+      "tags": [
+        "claude-code",
+        "diff",
+        "permissions"
+      ],
+      "vibePrompt": "Present a one-line file edit in a monospace permission prompt. Apply or decline the proposed change and show the resulting file content."
+    },
+    {
+      "id": 470,
+      "slug": "case-anthropic-code-rewind",
+      "name": "Claude Code Checkpoint Rewind",
+      "description": "回溯菜单按用户消息列出检查点，确认后只还原文件内容。",
+      "category": "big-tech-authentic",
+      "interactionHint": "选择一条历史消息，预览快照，再执行 Restore code only。",
+      "brands": [
+        "anthropic"
+      ],
+      "tags": [
+        "claude-code",
+        "checkpoints",
+        "restore"
+      ],
+      "vibePrompt": "List checkpoints by user prompt and preview the file as it stood before that turn. Require a second action to restore just the code while preserving conversation history."
     }
   ]
 }

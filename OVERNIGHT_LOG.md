@@ -289,3 +289,6 @@ All 404 snippets, offline CLI/MCP regressions, TypeScript, production build and 
 Iteration 98 — CLI curation commands with --print-undo and MCP curate_assets with includeUndo return a plan to restore just the statuses changed by that call.
 A 404-asset batch changed 403 statuses. CLI and MCP applied each other's undo plans, preserved a later favorite and rejected a conflicting undo without changing the preferences file.
 All 404 snippets, offline CLI/MCP regressions, TypeScript, production build and Pages checks passed. Project stats: 404 allowed, 0 favorites, 0 banned.
+Iteration 100 — Added 10 interactive Anthropic cases (IDs 461–470) in a lazy-loaded Claude brand section, bringing the authentic catalog from 60 to 70.
+Ego Lite exercised all ten cases and checked 1024px light and 375px dark layouts, with no horizontal overflow.
+All 414 snippets, TypeScript, production build, verification suite and lazy-pack checks passed. Stats: 414 allowed, 0 favorites, 0 banned.

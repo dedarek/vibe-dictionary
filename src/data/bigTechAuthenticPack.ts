@@ -1,7 +1,7 @@
 import type { EffectCategory, EffectItem } from './effects'
 
 const categoryId = 'big-tech-authentic'
-type Brand = 'apple' | 'google' | 'openai' | 'aws' | 'tencent' | 'linear' | 'figma' | 'notion' | 'stripe' | 'microsoft' | 'alibaba' | 'github'
+type Brand = 'apple' | 'google' | 'openai' | 'aws' | 'tencent' | 'linear' | 'figma' | 'notion' | 'stripe' | 'microsoft' | 'alibaba' | 'github' | 'anthropic'
 type BigTechCategory = Omit<EffectCategory, 'id'> & { id: typeof categoryId }
 type BigTechEffect<Slug extends string> = Omit<EffectItem, 'category' | 'brands' | 'tags' | 'slug'> & {
   category: typeof categoryId
@@ -268,4 +268,44 @@ export const BIGTECH_AUTHENTIC_EFFECTS = [
     '标签选择器支持按名称筛选，多选结果即时显示在议题上。',
     '打开 Edit labels，搜索 bug 并勾选。', ['labels', 'multi-select', 'filter'],
     'Filter repository labels by name and mirror checked labels as colored tokens on the issue.'),
+  effect(461, 'anthropic', 'case-anthropic-composer', 'Claude Classic Composer',
+    '纸白色输入框把附件、模型和发送操作放在同一行。',
+    '选模型，附加文件，用 Enter 发送或用 Shift+Enter 换行。', ['composer', 'attachments', 'model-picker'],
+    'Build a parchment chat composer with a clay send button. Keep the chosen model and filenames attached to each submitted turn.'),
+  effect(462, 'anthropic', 'case-anthropic-artifacts', 'Claude Artifacts Split View',
+    '对话旁的 Artifact 面板展示两版期刊封面，预览和 SVG 源码共用同一版本。',
+    '切到 Version 1，再打开 Code 核对墨色和版次。', ['artifacts', 'split-view', 'version-history'],
+    'Place the conversation beside a versioned SVG artifact. Render both the journal cover and its code from the selected edition.'),
+  effect(463, 'anthropic', 'case-anthropic-project-knowledge', 'Claude Project Knowledge',
+    '项目知识面板以文档行为入口，展开即可阅读原文，也可录入新的资料。',
+    '点加号填写标题和正文，添加后展开新文档。', ['projects', 'knowledge', 'documents'],
+    'Build the classic project knowledge list with inline document disclosure and a titled text entry form. Open newly added material in place.'),
+  effect(464, 'anthropic', 'case-anthropic-project-instructions', 'Claude Project Instructions',
+    '项目级指令在衬线阅读视图和多行编辑器之间切换。',
+    '编辑指令，分别试用取消和保存，核对项目正文。', ['projects', 'instructions', 'editor'],
+    'Give project instructions separate saved and draft states. Restore the saved text on cancel and render multiline edits after saving.'),
+  effect(465, 'anthropic', 'case-anthropic-response-styles', 'Claude Classic Response Styles',
+    '同一个装订问题展示 Claude 四种经典回答风格。',
+    '打开 Use style，选择 Concise 或 Explanatory 对照回答。', ['styles', 'personalization', 'response-preview'],
+    'Pair the classic four-style chooser with authored responses to the same question. Check the active style and show its sample in serif type.'),
+  effect(466, 'anthropic', 'case-anthropic-incognito-chat', 'Claude Incognito Chat',
+    '幽灵图标开启临时对话，关闭后返回普通聊天及其最近记录。',
+    '分别发送普通消息和隐身消息，关闭会话后对照 Recents。', ['incognito', 'chat-history', 'privacy'],
+    'Distinguish incognito conversations with an ink border and ghost control. Clear the temporary transcript on close and keep ordinary chat titles in Recents.'),
+  effect(467, 'anthropic', 'case-anthropic-document-citations', 'Claude Document Citations',
+    '回答中的引用按钮定位到对应 PDF 的页码和原句。',
+    '逐个点击两个引用，对照出处后关闭摘录。', ['citations', 'pdf', 'source-excerpt'],
+    'Attach compact source buttons directly to grounded claims. Reveal the matching document, page and exact excerpt for each citation.'),
+  effect(468, 'anthropic', 'case-anthropic-connector-permissions', 'Claude Connector Tool Permissions',
+    '日历连接器为读取、创建和删除操作分别设置授权方式。',
+    '将 Create events 改为 Blocked，核对其余两项权限。', ['connectors', 'tool-permissions', 'calendar'],
+    'Render independent read, create and delete tool permissions for a calendar connector using the Always allow, Always ask and Blocked choices.'),
+  effect(469, 'anthropic', 'case-anthropic-code-edit', 'Claude Code Edit Permission',
+    '终端用增删行展示改动提案，接受或拒绝后显示实际保留的代码。',
+    '先拒绝修改，再重新查看提案并接受。', ['claude-code', 'diff', 'permissions'],
+    'Present a one-line file edit in a monospace permission prompt. Apply or decline the proposed change and show the resulting file content.'),
+  effect(470, 'anthropic', 'case-anthropic-code-rewind', 'Claude Code Checkpoint Rewind',
+    '回溯菜单按用户消息列出检查点，确认后只还原文件内容。',
+    '选择一条历史消息，预览快照，再执行 Restore code only。', ['claude-code', 'checkpoints', 'restore'],
+    'List checkpoints by user prompt and preview the file as it stood before that turn. Require a second action to restore just the code while preserving conversation history.'),
 ] as const
