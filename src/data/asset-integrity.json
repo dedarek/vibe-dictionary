@@ -805,5 +805,15 @@
   "public/snippets/case-aws-ec2-spot-pricing-history.json": "f92857d6472c064ef8e15f5dd77112b0ab19b96328bc00e6d10a2bac598f273e",
   "public/snippets/case-aws-budgets-alert-threshold.json": "804f170cfb394d6a5ac73bf6ea527c922b36bd70f7eeb58695023669a43d7377",
   "public/snippets/case-aws-quicksight-geography-drilldown.json": "df25ba96030d16fb0ae70ae813bce8cb8e5b011fdfb89da2bce9969019d057be",
-  "public/snippets/case-aws-mediaconvert-input-clips.json": "ccfd4d220b753417a11e5785b3c081db3ba01aca1f76cb4988cd9b30d05de061"
+  "public/snippets/case-aws-mediaconvert-input-clips.json": "ccfd4d220b753417a11e5785b3c081db3ba01aca1f76cb4988cd9b30d05de061",
+  "public/snippets/case-tencent-meeting-breakout-rooms.json": "69e1c35d201f7f10a453e8a540f424f139d98e0236ffdb3a6d60d4742b6fc54b",
+  "public/snippets/case-tencent-meeting-anonymous-poll.json": "d1cf686caba0b1f8f9e8e882576ff9208e31a97617c9e1ccaade73a3bbeb458c",
+  "public/snippets/case-tencent-meeting-speaker-timer.json": "3859d94dbdb4fd05ae2ef427c10ac37455372f16b5e6fcd688e617ccf08371c3",
+  "public/snippets/case-tencent-meeting-whiteboard-annotations.json": "836641b58176e7b100d34ef18ebe2197d943810f17b7bc604b14352af9d5189a",
+  "public/snippets/case-tencent-meeting-waiting-room.json": "a0bf3c11001c07517436674f81160bd904e3053e252957baff837a348d4f9594",
+  "public/snippets/case-tencent-tdesign-document-watermark.json": "e6713d8c5bc1b50c7796a390d048cf08a7061cf856758cce3a61a63a1b4727ec",
+  "public/snippets/case-tencent-tdesign-editable-tree-table.json": "54f8434e7345f0084c9ed0010dd9f9cc9cb88cb24225563bc9c83e190dabbdee",
+  "public/snippets/case-tencent-tdesign-report-guide.json": "648252a4524f621ae96967c636600d42fa444010ae6cc3d0f2e9cec1a50f1663",
+  "public/snippets/case-tencent-tdesign-mobile-calendar-range.json": "bc26a76675ccd0d8d4c853b234b862ab223e63281720b4bbc833a9cde2537393",
+  "public/snippets/case-tencent-tdesign-mobile-pull-refresh.json": "1c8021741c3a38b59553a3bdbae27c6c0d6f03b4ccc3271f4943b58a85e2241b"
 }

@@ -18,6 +18,7 @@ const awsBatch4 = demoPack(() => import('./authentic/AWSBatch4'))
 const awsBatch3 = demoPack(() => import('./authentic/AWSBatch3'))
 const awsBatch2 = demoPack(() => import('./authentic/AWSBatch2'))
 const tencent = demoPack(() => import('./authentic/Tencent'))
+const tencentBatch4 = demoPack(() => import('./authentic/TencentBatch4'))
 const tencentBatch3 = demoPack(() => import('./authentic/TencentBatch3'))
 const tencentBatch2 = demoPack(() => import('./authentic/TencentBatch2'))
 const linearBatch3 = demoPack(() => import('./authentic/LinearBatch3'))
@@ -522,6 +523,16 @@ const demos = {
   'case-aws-budgets-alert-threshold': awsBatch4(m => m.BudgetThreshold),
   'case-aws-quicksight-geography-drilldown': awsBatch4(m => m.QuickSightDrill),
   'case-aws-mediaconvert-input-clips': awsBatch4(m => m.InputClips),
+  'case-tencent-meeting-breakout-rooms': tencentBatch4(m => m.BreakoutRooms),
+  'case-tencent-meeting-anonymous-poll': tencentBatch4(m => m.MeetingPoll),
+  'case-tencent-meeting-speaker-timer': tencentBatch4(m => m.SpeakerTimer),
+  'case-tencent-meeting-whiteboard-annotations': tencentBatch4(m => m.MeetingWhiteboard),
+  'case-tencent-meeting-waiting-room': tencentBatch4(m => m.WaitingRoom),
+  'case-tencent-tdesign-document-watermark': tencentBatch4(m => m.DocumentWatermark),
+  'case-tencent-tdesign-editable-tree-table': tencentBatch4(m => m.EffortTreeTable),
+  'case-tencent-tdesign-report-guide': tencentBatch4(m => m.ReportGuide),
+  'case-tencent-tdesign-mobile-calendar-range': tencentBatch4(m => m.TravelRange),
+  'case-tencent-tdesign-mobile-pull-refresh': tencentBatch4(m => m.RefreshFeed),
 } satisfies Record<CaseSlug, DemoEntry>
 
 export const BIGTECH_AUTHENTIC_DEMO_MAP: Record<string, DemoEntry> = demos

@@ -491,7 +491,17 @@
       "case-aws-ec2-spot-pricing-history",
       "case-aws-budgets-alert-threshold",
       "case-aws-quicksight-geography-drilldown",
-      "case-aws-mediaconvert-input-clips"
+      "case-aws-mediaconvert-input-clips",
+      "case-tencent-meeting-breakout-rooms",
+      "case-tencent-meeting-anonymous-poll",
+      "case-tencent-meeting-speaker-timer",
+      "case-tencent-meeting-whiteboard-annotations",
+      "case-tencent-meeting-waiting-room",
+      "case-tencent-tdesign-document-watermark",
+      "case-tencent-tdesign-editable-tree-table",
+      "case-tencent-tdesign-report-guide",
+      "case-tencent-tdesign-mobile-calendar-range",
+      "case-tencent-tdesign-mobile-pull-refresh"
     ]
   },
   {

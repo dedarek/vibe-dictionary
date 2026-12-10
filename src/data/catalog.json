@@ -14074,6 +14074,176 @@
         "input-clipping"
       ],
       "vibePrompt": "Mark frame-accurate in and out points on a 24 fps timeline, append nonoverlapping clips and inspect their combined duration."
+    },
+    {
+      "id": 861,
+      "slug": "case-tencent-meeting-breakout-rooms",
+      "name": "Tencent Meeting · Self-select breakout rooms",
+      "description": "参会者展开讨论组查看名单，加入后人数随所在分组变化。",
+      "category": "big-tech-authentic",
+      "interactionHint": "加入体验设计组，切换到用户研究组，再返回主会场。",
+      "brands": [
+        "tencent"
+      ],
+      "tags": [
+        "meeting",
+        "breakout-rooms",
+        "participants"
+      ],
+      "vibePrompt": "Inspect room rosters, join a group, switch groups and return to the main session with live participant counts."
+    },
+    {
+      "id": 862,
+      "slug": "case-tencent-meeting-anonymous-poll",
+      "name": "Tencent Meeting · Anonymous poll",
+      "description": "匿名单选投票从发起到公布分为四个阶段，结果按实际选票计算。",
+      "category": "big-tech-authentic",
+      "interactionHint": "发起投票并提交一票，结束后公布各选项的票数和占比。",
+      "brands": [
+        "tencent"
+      ],
+      "tags": [
+        "meeting",
+        "poll",
+        "results"
+      ],
+      "vibePrompt": "Launch an anonymous sample poll, cast one ballot and publish the tally after voting closes."
+    },
+    {
+      "id": 863,
+      "slug": "case-tencent-meeting-speaker-timer",
+      "name": "Tencent Meeting · Speaker timer",
+      "description": "屏幕共享时，主持人使用私有正计时器掌握演讲时长。",
+      "category": "big-tech-authentic",
+      "interactionHint": "开始、暂停并继续计时，点击铃铛模拟给共享者的私密提醒。",
+      "brands": [
+        "tencent"
+      ],
+      "tags": [
+        "meeting",
+        "timer",
+        "screen-sharing"
+      ],
+      "vibePrompt": "Track elapsed speaking time across pauses and privately cue the presenter in a local screen-sharing scenario."
+    },
+    {
+      "id": 864,
+      "slug": "case-tencent-meeting-whiteboard-annotations",
+      "name": "Tencent Meeting · Shared whiteboard annotations",
+      "description": "在共享草图上用画笔和矩形进行批注，撤销和重做逐笔生效。",
+      "category": "big-tech-authentic",
+      "interactionHint": "用蓝笔勾画，切换红色矩形圈选节点，再撤销和重做。",
+      "brands": [
+        "tencent"
+      ],
+      "tags": [
+        "meeting",
+        "whiteboard",
+        "annotation"
+      ],
+      "vibePrompt": "Draw freehand strokes or rectangles over a shared diagram, change ink and undo or redo individual annotations."
+    },
+    {
+      "id": 865,
+      "slug": "case-tencent-meeting-waiting-room",
+      "name": "Tencent Meeting · Waiting room",
+      "description": "主持人从等候室准入成员，会中与等候中名单同步更新。",
+      "category": "big-tech-authentic",
+      "interactionHint": "先准入一人，再全部准入，从会中名单移一人回等候室。",
+      "brands": [
+        "tencent"
+      ],
+      "tags": [
+        "meeting",
+        "waiting-room",
+        "admission"
+      ],
+      "vibePrompt": "Admit waiting participants individually or in bulk and move an attendee back to the waiting room."
+    },
+    {
+      "id": 866,
+      "slug": "case-tencent-tdesign-document-watermark",
+      "name": "TDesign · Document watermark",
+      "description": "在研究简报上预览单枚或平铺的文字水印，可实时改变文字和角度。",
+      "category": "big-tech-authentic",
+      "interactionHint": "输入水印文字，拖动旋转角度，再取消平铺。",
+      "brands": [
+        "tencent"
+      ],
+      "tags": [
+        "tdesign",
+        "watermark",
+        "document"
+      ],
+      "vibePrompt": "Adjust text, rotation and repetition on a live document watermark."
+    },
+    {
+      "id": 867,
+      "slug": "case-tencent-tdesign-editable-tree-table",
+      "name": "TDesign · Editable effort tree table",
+      "description": "树形表格汇总子任务工时，行内编辑同步更新分组小计和总数。",
+      "category": "big-tech-authentic",
+      "interactionHint": "展开开发组，修改一个子任务的工时并保存。",
+      "brands": [
+        "tencent"
+      ],
+      "tags": [
+        "tdesign",
+        "tree-table",
+        "inline-edit"
+      ],
+      "vibePrompt": "Expand work packages and edit leaf estimates inline with validated numeric input and recomputed subtotals."
+    },
+    {
+      "id": 868,
+      "slug": "case-tencent-tdesign-report-guide",
+      "name": "TDesign · Report walkthrough",
+      "description": "分步引导将说明浮层定位在当前问卷指标下，逐项高亮报表。",
+      "category": "big-tech-authentic",
+      "interactionHint": "前进、返回、跳过或完成导览，通过报表导览重新打开。",
+      "brands": [
+        "tencent"
+      ],
+      "tags": [
+        "tdesign",
+        "guide",
+        "walkthrough"
+      ],
+      "vibePrompt": "Walk through three anchored report metrics, step back, skip or finish the tour and reopen it."
+    },
+    {
+      "id": 869,
+      "slug": "case-tencent-tdesign-mobile-calendar-range",
+      "name": "TDesign Mobile · Travel date range",
+      "description": "移动端日历标记起止日与连续区间，可跨月选择并确认出差天数。",
+      "category": "big-tech-authentic",
+      "interactionHint": "选取二月底作为开始日期，翻到三月选择结束日期并确认。",
+      "brands": [
+        "tencent"
+      ],
+      "tags": [
+        "tdesign-mobile",
+        "calendar",
+        "date-range"
+      ],
+      "vibePrompt": "Select travel dates across month boundaries, confirm the inclusive duration and reopen the range for editing."
+    },
+    {
+      "id": 870,
+      "slug": "case-tencent-tdesign-mobile-pull-refresh",
+      "name": "TDesign Mobile · Pull-to-refresh feed",
+      "description": "项目动态根据下拉距离显示刷新状态，达到阈值并松手后加载下一条本地动态。",
+      "category": "big-tech-authentic",
+      "interactionHint": "在列表上向下拖动直至释放刷新，或用刷新按钮更新。",
+      "brands": [
+        "tencent"
+      ],
+      "tags": [
+        "tdesign-mobile",
+        "pull-to-refresh",
+        "activity-feed"
+      ],
+      "vibePrompt": "Pull the feed past its threshold and release to prepend the next local update, with a keyboard-accessible refresh action."
     }
   ]
 }
