@@ -203,7 +203,17 @@
       "case-tencent-tdesign-region-cascader",
       "case-tencent-tdesign-member-transfer",
       "case-tencent-tdesign-image-viewer",
-      "case-tencent-tdesign-project-calendar"
+      "case-tencent-tdesign-project-calendar",
+      "case-linear-triage-inbox",
+      "case-linear-cycle-progress",
+      "case-linear-project-timeline",
+      "case-linear-project-milestones",
+      "case-linear-project-updates",
+      "case-linear-issue-form-template",
+      "case-linear-sub-issue-progress",
+      "case-linear-issue-relations",
+      "case-linear-priority-inbox",
+      "case-linear-sidebar-favorites"
     ]
   },
   {

@@ -11,6 +11,7 @@ const aws = demoPack(() => import('./authentic/AWS'))
 const awsBatch2 = demoPack(() => import('./authentic/AWSBatch2'))
 const tencent = demoPack(() => import('./authentic/Tencent'))
 const tencentBatch2 = demoPack(() => import('./authentic/TencentBatch2'))
+const linearBatch2 = demoPack(() => import('./authentic/LinearBatch2'))
 const linear = demoPack(() => import('./authentic/LinearVercel'))
 
 const figma = demoPack(() => import('./authentic/Figma'))
@@ -181,6 +182,16 @@ const demos = {
   'case-tencent-tdesign-color-panel': tencentBatch2(m => m.TencentColorPanel),
   'case-tencent-tdesign-image-viewer': tencentBatch2(m => m.TencentImageViewer),
   'case-tencent-tdesign-project-calendar': tencentBatch2(m => m.TencentMonthCalendar),
+  'case-linear-triage-inbox': linearBatch2(m => m.LinearTriage),
+  'case-linear-cycle-progress': linearBatch2(m => m.LinearCycleGraph),
+  'case-linear-project-timeline': linearBatch2(m => m.LinearProjectTimeline),
+  'case-linear-project-milestones': linearBatch2(m => m.LinearMilestones),
+  'case-linear-project-updates': linearBatch2(m => m.LinearProjectUpdates),
+  'case-linear-issue-form-template': linearBatch2(m => m.LinearIssueTemplates),
+  'case-linear-sub-issue-progress': linearBatch2(m => m.LinearSubIssues),
+  'case-linear-issue-relations': linearBatch2(m => m.LinearIssueRelations),
+  'case-linear-priority-inbox': linearBatch2(m => m.LinearInbox),
+  'case-linear-sidebar-favorites': linearBatch2(m => m.LinearFavorites),
 } satisfies Record<CaseSlug, DemoEntry>
 
 export const BIGTECH_AUTHENTIC_DEMO_MAP: Record<string, DemoEntry> = demos

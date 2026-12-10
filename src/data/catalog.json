@@ -8794,6 +8794,176 @@
         "agenda"
       ],
       "vibePrompt": "Build a TDesign month panel with Monday-first alignment, selectable day cells and event markers. Navigate across year boundaries and display the selected day agenda."
+    },
+    {
+      "id": 551,
+      "slug": "case-linear-triage-inbox",
+      "name": "Linear Triage Inbox",
+      "description": "在工程团队的收件队列查看反馈来源、复现描述和处理结果。",
+      "category": "big-tech-authentic",
+      "interactionHint": "选择一条反馈，点 Accept 或 Decline，再用 Undo 将它放回队列。",
+      "brands": [
+        "linear"
+      ],
+      "tags": [
+        "triage",
+        "backlog",
+        "intake"
+      ],
+      "vibePrompt": "Build a Linear team triage queue with selectable incoming reports. Accept a report into Backlog or decline it into Canceled, advance the queue and undo the last decision."
+    },
+    {
+      "id": 552,
+      "slug": "case-linear-cycle-progress",
+      "name": "Linear Cycle Progress Graph",
+      "description": "周期图用灰色范围线、黄色已开始线和蓝色完成线对照虚线目标。",
+      "category": "big-tech-authentic",
+      "interactionHint": "移动指针或用方向键调整日期，核对相应日期的四项数值。",
+      "brands": [
+        "linear"
+      ],
+      "tags": [
+        "cycles",
+        "progress",
+        "chart"
+      ],
+      "vibePrompt": "Render a Linear cycle graph with scope, started, completed and dashed target lines. Scrub the day with a pointer or keyboard to compare the four counts."
+    },
+    {
+      "id": 553,
+      "slug": "case-linear-project-timeline",
+      "name": "Linear Project Timeline",
+      "description": "项目按周占据时间线上的连续区间，目标日期决定横条终点。",
+      "category": "big-tech-authentic",
+      "interactionHint": "选择 Offline sync，更改目标日期，再切换项目核对各自的日期。",
+      "brands": [
+        "linear"
+      ],
+      "tags": [
+        "projects",
+        "timeline",
+        "roadmap"
+      ],
+      "vibePrompt": "Build a weekly Linear project timeline. Select a project bar and edit its target week, keep the start fixed and resize only the selected bar."
+    },
+    {
+      "id": 554,
+      "slug": "case-linear-project-milestones",
+      "name": "Linear Project Milestones",
+      "description": "项目里程碑以菱形标记当前阶段，点开后显示关联工作项。",
+      "category": "big-tech-authentic",
+      "interactionHint": "选择 Private beta，完成剩余工作项，查看百分比和黄色焦点的变化。",
+      "brands": [
+        "linear"
+      ],
+      "tags": [
+        "milestones",
+        "projects",
+        "progress"
+      ],
+      "vibePrompt": "Create a Linear milestone detail panel with due dates and linked issues. Recompute completion from issue states and move the focus diamond to the first unfinished milestone."
+    },
+    {
+      "id": 555,
+      "slug": "case-linear-project-updates",
+      "name": "Linear Project Health Updates",
+      "description": "项目动态按时间记录负责人、健康状态和进展正文。",
+      "category": "big-tech-authentic",
+      "interactionHint": "写一条 At risk 动态，发布后核对历史记录与最新状态。",
+      "brands": [
+        "linear"
+      ],
+      "tags": [
+        "projects",
+        "health",
+        "updates"
+      ],
+      "vibePrompt": "Build the Linear project update composer and feed. Choose a health indicator, write a note and publish it above the previous updates with author and time."
+    },
+    {
+      "id": 556,
+      "slug": "case-linear-issue-form-template",
+      "name": "Linear Issue Form Templates",
+      "description": "问题模板切换表单字段，并为新建任务带入优先级和标签。",
+      "category": "big-tech-authentic",
+      "interactionHint": "切换到 Feature request，填写标题与需求，创建任务后核对属性。",
+      "brands": [
+        "linear"
+      ],
+      "tags": [
+        "templates",
+        "issues",
+        "intake"
+      ],
+      "vibePrompt": "Create a Linear issue form with bug and feature templates. Change the labeled fields and default properties with the template, preserve drafts and show the created issue."
+    },
+    {
+      "id": 557,
+      "slug": "case-linear-sub-issue-progress",
+      "name": "Linear Parent and Sub-issues",
+      "description": "父任务列出带独立编号的子任务，并汇总已完成数量。",
+      "category": "big-tech-authentic",
+      "interactionHint": "新增子任务并标记完成，再点一次重新打开，观察父任务进度。",
+      "brands": [
+        "linear"
+      ],
+      "tags": [
+        "sub-issues",
+        "hierarchy",
+        "progress"
+      ],
+      "vibePrompt": "Build a Linear parent issue with an inline sub-issue composer, individual issue identifiers and reversible completion states that drive the parent progress bar."
+    },
+    {
+      "id": 558,
+      "slug": "case-linear-issue-relations",
+      "name": "Linear Issue Relations",
+      "description": "在当前问题下建立阻塞、被阻塞或一般关联，已链接的目标从候选中移除。",
+      "category": "big-tech-authentic",
+      "interactionHint": "选择 Blocks，按 ENG-164 搜索并关联，再移除这条关系。",
+      "brands": [
+        "linear"
+      ],
+      "tags": [
+        "issues",
+        "relations",
+        "dependencies"
+      ],
+      "vibePrompt": "Build a Linear issue relation picker with directional relationships, search by title or identifier, exclude linked targets and allow an individual relation to be removed."
+    },
+    {
+      "id": 559,
+      "slug": "case-linear-priority-inbox",
+      "name": "Linear Priority Inbox",
+      "description": "优先通知与全部通知分别统计未读数量，选中通知可展开原文。",
+      "category": "big-tech-authentic",
+      "interactionHint": "切换 All，打开一条评论，再标记为未读并检查计数。",
+      "brands": [
+        "linear"
+      ],
+      "tags": [
+        "inbox",
+        "notifications",
+        "priority"
+      ],
+      "vibePrompt": "Create a Linear notification inbox with Priority and All views. Open a notification to read its issue context, mark it unread and calculate the count for each view."
+    },
+    {
+      "id": 560,
+      "slug": "case-linear-sidebar-favorites",
+      "name": "Linear Sidebar Favorites",
+      "description": "项目、计划和文档共用收藏入口，星标与侧栏目录同步。",
+      "category": "big-tech-authentic",
+      "interactionHint": "将 Quick find 加入收藏，折叠再展开目录，然后从侧栏打开另一份资源。",
+      "brands": [
+        "linear"
+      ],
+      "tags": [
+        "favorites",
+        "sidebar",
+        "workspace"
+      ],
+      "vibePrompt": "Build a Linear favorites sidebar for projects, initiatives and documents. Star the current resource, navigate through the folder and remove a favorite without closing the resource."
     }
   ]
 }

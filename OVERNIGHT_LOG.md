@@ -316,3 +316,6 @@ TypeScript, production build, all 484 snippets, full verification and lazy-pack 
 Iteration 108 — Added 10 lazy-loaded Tencent cases (IDs 541–550). Tencent reached 15/50 and the authentic catalog grew from 140 to 150.
 Ego Lite exercised all ten exported workflows and checked 1024px light and 375px dark layouts with no missing images, external requests or horizontal overflow.
 TypeScript, production build, all 494 snippets, full verification and lazy-pack checks passed. Stats: 494 allowed, 0 favorites, 0 banned.
+Iteration 109 — Added 10 lazy-loaded Linear cases (IDs 551–560). Linear reached 15/50 and the authentic catalog grew from 150 to 160.
+Ego Lite exercised all ten exported workflows and checked 1024px light and 375px dark layouts with zero external requests or horizontal overflow.
+TypeScript, production build, all 504 snippets, full verification and lazy-pack checks passed. Stats: 504 allowed, 0 favorites, 0 banned.
