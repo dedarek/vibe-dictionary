@@ -337,7 +337,16 @@
       "case-aws-sqs-receive-messages",
       "case-aws-eventbridge-pattern-sandbox",
       "case-aws-route53-test-record",
-      "case-aws-databrew-column-profile"
+      "case-aws-databrew-column-profile",
+      "case-tencent-linked-department-tree",
+      "case-tencent-project-column-settings",
+      "case-tencent-resource-tag-input",
+      "case-tencent-reminder-time-picker",
+      "case-tencent-mobile-contact-index",
+      "case-tencent-mobile-inbox-swipe",
+      "case-tencent-mobile-order-stepper",
+      "case-tencent-mobile-half-star-rate",
+      "case-tencent-mobile-travel-swiper"
     ]
   },
   {
@@ -528,7 +537,8 @@
       "case-apple-compass-bearing",
       "case-apple-calendar-month-list",
       "case-apple-preview-adjust-size",
-      "case-apple-messages-tapback"
+      "case-apple-messages-tapback",
+      "case-tencent-price-range-slider"
     ]
   },
   {

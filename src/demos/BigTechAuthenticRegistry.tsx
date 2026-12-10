@@ -14,6 +14,7 @@ const aws = demoPack(() => import('./authentic/AWS'))
 const awsBatch3 = demoPack(() => import('./authentic/AWSBatch3'))
 const awsBatch2 = demoPack(() => import('./authentic/AWSBatch2'))
 const tencent = demoPack(() => import('./authentic/Tencent'))
+const tencentBatch3 = demoPack(() => import('./authentic/TencentBatch3'))
 const tencentBatch2 = demoPack(() => import('./authentic/TencentBatch2'))
 const linearBatch2 = demoPack(() => import('./authentic/LinearBatch2'))
 const linear = demoPack(() => import('./authentic/LinearVercel'))
@@ -346,6 +347,16 @@ const demos = {
   'case-aws-eventbridge-pattern-sandbox': awsBatch3(m => m.EventPattern),
   'case-aws-route53-test-record': awsBatch3(m => m.Route53Test),
   'case-aws-databrew-column-profile': awsBatch3(m => m.DataBrewProfile),
+  'case-tencent-linked-department-tree': tencentBatch3(m => m.DepartmentTree),
+  'case-tencent-project-column-settings': tencentBatch3(m => m.ColumnSettings),
+  'case-tencent-resource-tag-input': tencentBatch3(m => m.AssetTags),
+  'case-tencent-price-range-slider': tencentBatch3(m => m.PriceRange),
+  'case-tencent-reminder-time-picker': tencentBatch3(m => m.ReminderTime),
+  'case-tencent-mobile-contact-index': tencentBatch3(m => m.ContactIndex),
+  'case-tencent-mobile-inbox-swipe': tencentBatch3(m => m.SwipeInbox),
+  'case-tencent-mobile-order-stepper': tencentBatch3(m => m.OrderStepper),
+  'case-tencent-mobile-half-star-rate': tencentBatch3(m => m.ServiceRating),
+  'case-tencent-mobile-travel-swiper': tencentBatch3(m => m.TravelSwiper),
 } satisfies Record<CaseSlug, DemoEntry>
 
 export const BIGTECH_AUTHENTIC_DEMO_MAP: Record<string, DemoEntry> = demos

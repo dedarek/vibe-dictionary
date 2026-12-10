@@ -11354,6 +11354,176 @@
         "histogram"
       ],
       "vibePrompt": "Switch profiled columns and select histogram bins to inspect their ranges, row counts and missing values."
+    },
+    {
+      "id": 701,
+      "slug": "case-tencent-linked-department-tree",
+      "name": "TDesign Linked Checkbox Tree",
+      "description": "组织树以半选状态显示部分勾选的部门，通知范围同步列出已选小组。",
+      "category": "big-tech-authentic",
+      "interactionHint": "点选整个部门，再取消一个小组，折叠后检查部门的半选状态。",
+      "brands": [
+        "tencent"
+      ],
+      "tags": [
+        "tdesign",
+        "tree",
+        "checkbox"
+      ],
+      "vibePrompt": "Select whole departments or individual teams in a linked checkbox tree and retain partial selections when branches collapse."
+    },
+    {
+      "id": 702,
+      "slug": "case-tencent-project-column-settings",
+      "name": "TDesign Table Column Configuration",
+      "description": "项目表可配置显示列，项目名称始终在首列。",
+      "category": "big-tech-authentic",
+      "interactionHint": "在列配置中把负责人换成版本，确定后检查每行对应的版本号。",
+      "brands": [
+        "tencent"
+      ],
+      "tags": [
+        "tdesign",
+        "table",
+        "column-controller"
+      ],
+      "vibePrompt": "Customize project table columns, keeping the name column fixed and applying or discarding the pending selection."
+    },
+    {
+      "id": 703,
+      "slug": "case-tencent-resource-tag-input",
+      "name": "TDesign Resource Tag Input",
+      "description": "标签输入框支持自由录入、常用标签和逐个移除。",
+      "category": "big-tech-authentic",
+      "interactionHint": "输入新标签并回车，再尝试重复添加；清空输入后按退格移除最后一项。",
+      "brands": [
+        "tencent"
+      ],
+      "tags": [
+        "tdesign",
+        "tag-input",
+        "keyboard"
+      ],
+      "vibePrompt": "Add freeform and suggested tags, reject duplicates and remove tokens with a close button or Backspace."
+    },
+    {
+      "id": 704,
+      "slug": "case-tencent-price-range-slider",
+      "name": "TDesign Price Range Slider",
+      "description": "双滑块控制价格区间，分布图和商品数随上下限同步变化。",
+      "category": "big-tech-authentic",
+      "interactionHint": "分别拖动左右滑块，或聚焦后用方向键调整，比较区间内商品数。",
+      "brands": [
+        "tencent"
+      ],
+      "tags": [
+        "tdesign",
+        "range-slider",
+        "histogram"
+      ],
+      "vibePrompt": "Move two price handles over ten histogram bins and recalculate the matching item count from the selected interval."
+    },
+    {
+      "id": 705,
+      "slug": "case-tencent-reminder-time-picker",
+      "name": "TDesign Stepped Time Picker",
+      "description": "分栏时间面板以十五分钟为间隔，预览与已保存的工作日提醒独立。",
+      "category": "big-tech-authentic",
+      "interactionHint": "调整小时与分钟，取消一次，再确定新时间并核对提醒。",
+      "brands": [
+        "tencent"
+      ],
+      "tags": [
+        "tdesign",
+        "time-picker",
+        "minute-step"
+      ],
+      "vibePrompt": "Pick an hour and a quarter-hour in independently scrollable columns and confirm the weekday reminder time."
+    },
+    {
+      "id": 706,
+      "slug": "case-tencent-mobile-contact-index",
+      "name": "TDesign Mobile Contact Indexes",
+      "description": "姓氏索引定位通讯录分组，滚动时右侧字母随吸顶分组标题更新。",
+      "category": "big-tech-authentic",
+      "interactionHint": "点 Z 跳到末组并选择联系人，滚回列表顶部观察索引高亮。",
+      "brands": [
+        "tencent"
+      ],
+      "tags": [
+        "tdesign-mobile",
+        "indexes",
+        "contacts"
+      ],
+      "vibePrompt": "Jump to a surname group with the alphabet rail and keep the active index synchronized with scrolling."
+    },
+    {
+      "id": 707,
+      "slug": "case-tencent-mobile-inbox-swipe",
+      "name": "TDesign Mobile Inbox SwipeCell",
+      "description": "收件行左滑显示已读与归档操作，归档后可按顺序撤销。",
+      "category": "big-tech-authentic",
+      "interactionHint": "左滑或点省略号标为已读，再归档消息并撤销。",
+      "brands": [
+        "tencent"
+      ],
+      "tags": [
+        "tdesign-mobile",
+        "swipe-cell",
+        "inbox"
+      ],
+      "vibePrompt": "Reveal inbox actions with a horizontal swipe or the menu button, mark messages read and undo an archive."
+    },
+    {
+      "id": 708,
+      "slug": "case-tencent-mobile-order-stepper",
+      "name": "TDesign Mobile Order Stepper",
+      "description": "点单列表用步进器调整杯数，同时更新总件数与合计金额。",
+      "category": "big-tech-authentic",
+      "interactionHint": "增加燕麦拿铁直到库存上限，再把冰美式减到零，核对合计。",
+      "brands": [
+        "tencent"
+      ],
+      "tags": [
+        "tdesign-mobile",
+        "stepper",
+        "cart"
+      ],
+      "vibePrompt": "Adjust drink quantities within stock limits and calculate the combined count and price for the order."
+    },
+    {
+      "id": 709,
+      "slug": "case-tencent-mobile-half-star-rate",
+      "name": "TDesign Mobile Half-Star Rate",
+      "description": "半星评分与文字反馈联动，支持提交后修改星级和评语。",
+      "category": "big-tech-authentic",
+      "interactionHint": "选择三星半，补充评语并提交；进入修改评价后调整星级。",
+      "brands": [
+        "tencent"
+      ],
+      "tags": [
+        "tdesign-mobile",
+        "rate",
+        "half-star"
+      ],
+      "vibePrompt": "Choose a half-star service rating, submit an optional note and reopen the saved review for editing."
+    },
+    {
+      "id": 710,
+      "slug": "case-tencent-mobile-travel-swiper",
+      "name": "TDesign Mobile Travel Swiper",
+      "description": "旅行相册支持滑动翻页，胶囊指示器、标题与页码联动。",
+      "category": "big-tech-authentic",
+      "interactionHint": "向左滑动切换到老城立面，再点第三个指示器，翻过末页回到河畔。",
+      "brands": [
+        "tencent"
+      ],
+      "tags": [
+        "tdesign-mobile",
+        "swiper",
+        "pagination"
+      ],
+      "vibePrompt": "Swipe through three local travel photographs, jump via pill indicators and wrap with previous and next controls."
     }
   ]
 }
