@@ -21,6 +21,7 @@ const linearBatch2 = demoPack(() => import('./authentic/LinearBatch2'))
 const linear = demoPack(() => import('./authentic/LinearVercel'))
 
 const figma = demoPack(() => import('./authentic/Figma'))
+const figmaBatch3 = demoPack(() => import('./authentic/FigmaBatch3'))
 const figmaBatch2 = demoPack(() => import('./authentic/FigmaBatch2'))
 const notion = demoPack(() => import('./authentic/Notion'))
 const notionBatch2 = demoPack(() => import('./authentic/NotionBatch2'))
@@ -368,6 +369,16 @@ const demos = {
   'case-linear-initiative-projects': linearBatch3(m => m.InitiativeProjects),
   'case-linear-pulse-feed': linearBatch3(m => m.PulseFeed),
   'case-linear-document-version-history': linearBatch3(m => m.DocumentHistory),
+  'case-figma-star-geometry': figmaBatch3(m => m.StarGeometry),
+  'case-figma-independent-corners': figmaBatch3(m => m.IndependentCorners),
+  'case-figma-stroke-position': figmaBatch3(m => m.StrokePosition),
+  'case-figma-shadow-effects': figmaBatch3(m => m.ShadowEffect),
+  'case-figma-mask-group': figmaBatch3(m => m.MaskGroup),
+  'case-figma-smart-selection': figmaBatch3(m => m.SmartSelection),
+  'case-figma-rename-layers': figmaBatch3(m => m.RenameLayers),
+  'case-figma-figjam-connectors': figmaBatch3(m => m.FigJamConnectors),
+  'case-figma-figjam-voting': figmaBatch3(m => m.FigJamVoting),
+  'case-figma-figjam-timer': figmaBatch3(m => m.FigJamTimer),
 } satisfies Record<CaseSlug, DemoEntry>
 
 export const BIGTECH_AUTHENTIC_DEMO_MAP: Record<string, DemoEntry> = demos

@@ -665,5 +665,15 @@
   "public/snippets/case-linear-comment-thread-resolution.json": "2716d6894406fd50b52e76cf0c0dad849c1938658109d52ca7eaf04307c9b156",
   "public/snippets/case-linear-initiative-projects.json": "9a5980c63467941dc440bf64f335659c48cb83c62c10621bb9d12d1207d16976",
   "public/snippets/case-linear-pulse-feed.json": "b41a65b6e067e3b4992711e873b2c96ab99528a74048b416d6855b056cc3d453",
-  "public/snippets/case-linear-document-version-history.json": "16284b55aeedb91386770e8a2be88b13abb725c0a6cb09b478c49504920f8667"
+  "public/snippets/case-linear-document-version-history.json": "16284b55aeedb91386770e8a2be88b13abb725c0a6cb09b478c49504920f8667",
+  "public/snippets/case-figma-star-geometry.json": "bb97ee79649e3e83d15f87948c9e5f6030f738dd58cef4d0097e4d708f2eae08",
+  "public/snippets/case-figma-independent-corners.json": "97f1683d691186b2fd3a9a36cb6f7374f96c8bd087f69635f88b6fa58708ec91",
+  "public/snippets/case-figma-stroke-position.json": "c5ed48fe0a3108f9a51cdfc2eab773efe5721bcf752aec8f9a32be28414c088b",
+  "public/snippets/case-figma-shadow-effects.json": "01a4d56e008625b091c9353a342ee600bdcc5963c4c71a3fa9cad39726b77c42",
+  "public/snippets/case-figma-mask-group.json": "fb5766f37282d99ac7849631299146dde06062b93a81b5a098ac505783064e4f",
+  "public/snippets/case-figma-smart-selection.json": "c610bd33e2640323222cbb06e5a2fb496c2c1c268eb3193a581e3c193eebb79f",
+  "public/snippets/case-figma-rename-layers.json": "080d40f063d593466e3daf151b38fc80e82d97b937627a468a1356200981f689",
+  "public/snippets/case-figma-figjam-connectors.json": "51dd9d99fdbe8fc3b48715a7d4b77c74a577c5ce05f658b7989006de3dee0db7",
+  "public/snippets/case-figma-figjam-voting.json": "cc9ae1933605485d3f50d9db5b12c73f09e739712bcf9d236b2d04737b61cb8f",
+  "public/snippets/case-figma-figjam-timer.json": "7b291150c4891cd27c44745251a1d2c46cab1e644a730c8b18da20e76007804d"
 }

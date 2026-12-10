@@ -11694,6 +11694,176 @@
         "restore"
       ],
       "vibePrompt": "Inspect document snapshots by author and time, restore the selected text and retain the previous revision history."
+    },
+    {
+      "id": 721,
+      "slug": "case-figma-star-geometry",
+      "name": "Figma Star Tool",
+      "description": "星形工具在海报画板上调整角数与内外半径比，选框贴合实时轮廓。",
+      "category": "big-tech-authentic",
+      "interactionHint": "拖动 Count 增加星角，再降低 Ratio，让星芒变细。",
+      "brands": [
+        "figma"
+      ],
+      "tags": [
+        "star-tool",
+        "vector",
+        "shape"
+      ],
+      "vibePrompt": "Edit the point count and inner radius ratio of a selected star on a print artboard, keeping its selection bounds aligned."
+    },
+    {
+      "id": 722,
+      "slug": "case-figma-independent-corners",
+      "name": "Figma Independent Corners",
+      "description": "票券矩形的四个角可分别设置半径，也可统一调整。",
+      "category": "big-tech-authentic",
+      "interactionHint": "拉大 Top left，切换到统一半径，再打开独立圆角查看四个值。",
+      "brands": [
+        "figma"
+      ],
+      "tags": [
+        "rectangle",
+        "radius",
+        "independent-corners"
+      ],
+      "vibePrompt": "Shape a ticket with four independent corner radii and switch to a unified radius control."
+    },
+    {
+      "id": 723,
+      "slug": "case-figma-stroke-position",
+      "name": "Figma Stroke Alignment",
+      "description": "同一圆形印章可向内、居中或向外描边，选框标出几何边界。",
+      "category": "big-tech-authentic",
+      "interactionHint": "加粗描边，再切换 Inside 和 Outside，对照蓝色选框。",
+      "brands": [
+        "figma"
+      ],
+      "tags": [
+        "stroke",
+        "alignment",
+        "geometry"
+      ],
+      "vibePrompt": "Compare inside, center and outside strokes around the same circular seal while changing the stroke weight."
+    },
+    {
+      "id": 724,
+      "slug": "case-figma-shadow-effects",
+      "name": "Figma Shadow Effects",
+      "description": "效果面板把投影或内阴影应用到标本封面，偏移与模糊实时生效。",
+      "category": "big-tech-authentic",
+      "interactionHint": "切换 Inner shadow，调整 Y offset 和 Blur，点击眼睛对比效果。",
+      "brands": [
+        "figma"
+      ],
+      "tags": [
+        "effects",
+        "drop-shadow",
+        "inner-shadow"
+      ],
+      "vibePrompt": "Inspect a print cover with editable drop and inner shadows, vertical offset, blur and effect visibility."
+    },
+    {
+      "id": 725,
+      "slug": "case-figma-mask-group",
+      "name": "Figma Mask Group",
+      "description": "圆形蒙版裁切立面照片，Alpha 模式还会采用蒙版图层的不透明度。",
+      "category": "big-tech-authentic",
+      "interactionHint": "降低 Mask opacity 后切到 Vector，再移动蒙版取景。",
+      "brands": [
+        "figma"
+      ],
+      "tags": [
+        "mask",
+        "alpha",
+        "vector"
+      ],
+      "vibePrompt": "Move a circular mask across a local photograph and compare its alpha and vector behavior at different opacity values."
+    },
+    {
+      "id": 726,
+      "slug": "case-figma-smart-selection",
+      "name": "Figma Smart Selection",
+      "description": "整理分散的印刷图层后，粉色智能选择手柄用于重排，间距统一调整。",
+      "category": "big-tech-authentic",
+      "interactionHint": "点击 Tidy up，拖动 Facet 或用箭头移位，再调整水平间距。",
+      "brands": [
+        "figma"
+      ],
+      "tags": [
+        "tidy-up",
+        "smart-selection",
+        "layer-spacing"
+      ],
+      "vibePrompt": "Tidy three unevenly placed layers, reorder them by drag or accessible controls and adjust their shared horizontal gap."
+    },
+    {
+      "id": 727,
+      "slug": "case-figma-rename-layers",
+      "name": "Figma Batch Rename Layers",
+      "description": "多图层重命名预览按图层顺序展开原名和补零编号，提交后更新图层列表。",
+      "category": "big-tech-authentic",
+      "interactionHint": "修改 Rename to，追加倒序编号，核对三个预览后点击 Rename。",
+      "brands": [
+        "figma"
+      ],
+      "tags": [
+        "layers",
+        "batch-rename",
+        "preview"
+      ],
+      "vibePrompt": "Preview a batch rename using current names and ascending or descending number tokens, then apply or cancel it."
+    },
+    {
+      "id": 728,
+      "slug": "case-figma-figjam-connectors",
+      "name": "FigJam Diagram Connectors",
+      "description": "两个流程节点由折线、直线或曲线连接，节点移动时端点随动。",
+      "category": "big-tech-authentic",
+      "interactionHint": "切换 Curved，移动 Refine 节点，再反转箭头。",
+      "brands": [
+        "figma"
+      ],
+      "tags": [
+        "figjam",
+        "connector",
+        "diagram"
+      ],
+      "vibePrompt": "Connect two diagram nodes with straight, curved or elbowed routing and keep the arrow attached when the target moves."
+    },
+    {
+      "id": 729,
+      "slug": "case-figma-figjam-voting",
+      "name": "FigJam Voting Session",
+      "description": "主持人设置每人票数，在便签上投票后结束会话并查看结果。",
+      "category": "big-tech-authentic",
+      "interactionHint": "设置投票额度，给便签投票或撤回最后一票，再结束会话查看票数。",
+      "brands": [
+        "figma"
+      ],
+      "tags": [
+        "figjam",
+        "voting",
+        "sticky-notes"
+      ],
+      "vibePrompt": "Set a per-person allowance, stamp votes onto sticky notes and confirm the end of a session to reveal its tally."
+    },
+    {
+      "id": 730,
+      "slug": "case-figma-figjam-timer",
+      "name": "FigJam Workshop Timer",
+      "description": "工作坊计时器可设置分秒，收起为工具栏倒计时，展开后可暂停或重置。",
+      "category": "big-tech-authentic",
+      "interactionHint": "设定几秒钟并开始计时，收起再展开，暂停后继续至归零。",
+      "brands": [
+        "figma"
+      ],
+      "tags": [
+        "figjam",
+        "timer",
+        "workshop"
+      ],
+      "vibePrompt": "Set a workshop countdown in minutes and seconds, minimize it to a live toolbar timer and pause, resume or reset it."
     }
   ]
 }

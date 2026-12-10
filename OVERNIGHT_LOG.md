@@ -367,3 +367,6 @@ TypeScript, production build, all 654 snippets, independent lazy loading and ful
 Iteration 125 — Added 10 lazy-loaded Linear cases (IDs 711–720). Linear reached 25/50 and the authentic catalog reached 320.
 Ego Lite failed to start for local QA. WebKit exercised all ten workflows at 1024px light and 375px dark, including swimlane drag-and-drop and document restoration, with zero script errors, external requests or horizontal overflow.
 TypeScript, production build, all 664 snippets, independent lazy loading and full verification passed. Stats: 664 allowed, 0 favorites, 0 banned.
+Iteration 126 — Added seven Figma Design and three FigJam cases (IDs 721–730) in one lazy-loaded batch. Figma reached 25/50 and the authentic catalog reached 330.
+WebKit and Ego Lite exercised all ten exported workflows at 1024px light and 375px dark with zero script errors, external requests or horizontal overflow. Ego Lite reconnected on retry.
+TypeScript, production build, all 674 snippets, independent lazy loading and full verification passed. Stats: 674 allowed, 0 favorites, 0 banned.

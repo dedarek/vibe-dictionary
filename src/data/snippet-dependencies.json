@@ -356,7 +356,17 @@
       "case-linear-comment-thread-resolution",
       "case-linear-initiative-projects",
       "case-linear-pulse-feed",
-      "case-linear-document-version-history"
+      "case-linear-document-version-history",
+      "case-figma-star-geometry",
+      "case-figma-independent-corners",
+      "case-figma-stroke-position",
+      "case-figma-shadow-effects",
+      "case-figma-mask-group",
+      "case-figma-smart-selection",
+      "case-figma-rename-layers",
+      "case-figma-figjam-connectors",
+      "case-figma-figjam-voting",
+      "case-figma-figjam-timer"
     ]
   },
   {
