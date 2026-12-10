@@ -10154,6 +10154,186 @@
         "navigation"
       ],
       "vibePrompt": "Navigate between working-tree and per-turn diffs, select a changed file and inspect its patch using buttons or arrow keys."
+    },
+    {
+      "id": 631,
+      "slug": "case-bytedance-arco-image-preview",
+      "name": "Arco Image Preview Group",
+      "description": "在一组照片中缩放、旋转和翻页。",
+      "category": "big-tech-authentic",
+      "interactionHint": "放大河岸照片，旋转后切换到下一张。",
+      "brands": [
+        "bytedance"
+      ],
+      "tags": [
+        "arco",
+        "image",
+        "preview",
+        "zoom"
+      ],
+      "vibePrompt": "Group local photographs in an image preview with rotation, zoom stops and per-image reset."
+    },
+    {
+      "id": 632,
+      "slug": "case-bytedance-arco-resize-split",
+      "name": "Arco ResizeBox Split",
+      "description": "拖动分隔条调整图文版面。",
+      "category": "big-tech-authentic",
+      "interactionHint": "拖动或用左右键微调图片宽度，再还原比例。",
+      "brands": [
+        "bytedance"
+      ],
+      "tags": [
+        "arco",
+        "resize",
+        "split",
+        "keyboard"
+      ],
+      "vibePrompt": "Resize a photo column using a captured pointer or arrow keys while the adjacent text reflows."
+    },
+    {
+      "id": 633,
+      "slug": "case-bytedance-arco-proof-watermark",
+      "name": "Arco Watermark Proof",
+      "description": "将倾斜水印重复铺在校样上。",
+      "category": "big-tech-authentic",
+      "interactionHint": "输入水印文字并调整透明度。",
+      "brands": [
+        "bytedance"
+      ],
+      "tags": [
+        "arco",
+        "watermark",
+        "opacity",
+        "proof"
+      ],
+      "vibePrompt": "Edit a repeated proof watermark and inspect the effect of opacity on the printed text."
+    },
+    {
+      "id": 634,
+      "slug": "case-bytedance-arco-tag-search",
+      "name": "Arco InputTag Asset Filter",
+      "description": "用可移除标签组合筛选素材。",
+      "category": "big-tech-authentic",
+      "interactionHint": "添加校样后移除波尔图，观察匹配文件。",
+      "brands": [
+        "bytedance"
+      ],
+      "tags": [
+        "arco",
+        "input-tag",
+        "filter",
+        "search"
+      ],
+      "vibePrompt": "Add and remove tag chips, showing only assets matching every selected tag."
+    },
+    {
+      "id": 635,
+      "slug": "case-bytedance-arco-month-agenda",
+      "name": "Arco Calendar Agenda",
+      "description": "月历以圆点标出印制排期。",
+      "category": "big-tech-authentic",
+      "interactionHint": "点选 16 日，翻到次年一月查看 5 日排期。",
+      "brands": [
+        "bytedance"
+      ],
+      "tags": [
+        "arco",
+        "calendar",
+        "agenda",
+        "month"
+      ],
+      "vibePrompt": "Navigate a Monday-first month grid with marked deadlines and a selected-day agenda."
+    },
+    {
+      "id": 636,
+      "slug": "case-bytedance-arco-package-tree",
+      "name": "Arco Checkable File Tree",
+      "description": "文件勾选状态联动父目录的半选框。",
+      "category": "big-tech-authentic",
+      "interactionHint": "勾选整个版面目录，再取消其中一份文件。",
+      "brands": [
+        "bytedance"
+      ],
+      "tags": [
+        "arco",
+        "tree",
+        "checkbox",
+        "hierarchy"
+      ],
+      "vibePrompt": "Cascade folder checks to children and preserve partial selections when a branch collapses."
+    },
+    {
+      "id": 637,
+      "slug": "case-bytedance-arco-proof-rating",
+      "name": "Arco Rate Photo Proofs",
+      "description": "为两张印样分别保留星级评价。",
+      "category": "big-tech-authentic",
+      "interactionHint": "给河岸打四星，切到街景评分，再返回查看。",
+      "brands": [
+        "bytedance"
+      ],
+      "tags": [
+        "arco",
+        "rate",
+        "stars",
+        "proof"
+      ],
+      "vibePrompt": "Preview stars on hover and retain an independent clearable score for each print proof."
+    },
+    {
+      "id": 638,
+      "slug": "case-bytedance-arco-press-timeline",
+      "name": "Arco Reversible Timeline",
+      "description": "以纵向时间线记录印制作业。",
+      "category": "big-tech-authentic",
+      "interactionHint": "切换时间顺序，再展开色彩校对记录。",
+      "brands": [
+        "bytedance"
+      ],
+      "tags": [
+        "arco",
+        "timeline",
+        "reverse",
+        "disclosure"
+      ],
+      "vibePrompt": "Reverse a print timeline while keeping the expanded event attached to its timestamp."
+    },
+    {
+      "id": 639,
+      "slug": "case-bytedance-arco-print-steps",
+      "name": "Arco Steps Proof Order",
+      "description": "通过步骤条设置纸张与成品尺寸。",
+      "category": "big-tech-authentic",
+      "interactionHint": "选择尺寸、用纸，核对打样单并提交。",
+      "brands": [
+        "bytedance"
+      ],
+      "tags": [
+        "arco",
+        "steps",
+        "form",
+        "review"
+      ],
+      "vibePrompt": "Carry print specifications through a three-step order, backtrack to edit and confirm the proof."
+    },
+    {
+      "id": 640,
+      "slug": "case-bytedance-arco-edition-table",
+      "name": "Arco Expandable Edition Table",
+      "description": "展开行显示印次编号和装订工艺。",
+      "category": "big-tech-authentic",
+      "interactionHint": "展开墙面图谱，再按印数排序。",
+      "brands": [
+        "bytedance"
+      ],
+      "tags": [
+        "arco",
+        "table",
+        "expansion",
+        "sorting"
+      ],
+      "vibePrompt": "Sort print quantities while keeping expanded binding details attached to each edition."
     }
   ]
 }

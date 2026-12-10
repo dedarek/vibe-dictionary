@@ -340,3 +340,6 @@ TypeScript, production build, all 564 snippets, full verification and lazy-pack 
 Iteration 116 — Added 10 lazy-loaded Anthropic cases (IDs 621–630) across Claude chat, Console and Claude Code. Anthropic reached 20/50 and the authentic catalog reached 230.
 Ego Lite exercised all ten standalone workflows at 1024px light and 375px dark, including keyboard selection, with zero script errors, external requests or horizontal overflow.
 TypeScript, production build, all 574 snippets, full verification and lazy-pack checks passed. Stats: 574 allowed, 0 favorites, 0 banned.
+Iteration 117 — Added 10 lazy-loaded ByteDance Arco Design cases (IDs 631–640). ByteDance reached 20/50 and the authentic catalog reached 240.
+Ego Lite failed to launch for QA. WebKit exercised all ten standalone workflows at 1024px light and 375px dark with zero script errors, external requests or horizontal overflow.
+TypeScript, production build, 584 snippets and lazy-pack checks passed. Full verification passed on retry after offline npm timeouts. Stats: 584 allowed, 0 favorites, 0 banned.

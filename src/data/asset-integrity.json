@@ -575,5 +575,15 @@
   "public/snippets/case-anthropic-code-context.json": "d7d0f3ebe7b2806d2ebc549373bdc179a3f602148a67c8d1477c69d8f3161826",
   "public/snippets/case-anthropic-code-resume.json": "a5f37e9f15badd6c99d4a0825fc914d2308701e63f2d481360a4c7a429778420",
   "public/snippets/case-anthropic-code-effort.json": "ec57e470aea302164c659bc1011e21fa2482fa970e4e9eba8e578d17beac2d87",
-  "public/snippets/case-anthropic-code-turn-diff.json": "d1c5246e6e8c225520ef954017a68f82dd3964bbb2a2fda8140fa8f9f96312dc"
+  "public/snippets/case-anthropic-code-turn-diff.json": "d1c5246e6e8c225520ef954017a68f82dd3964bbb2a2fda8140fa8f9f96312dc",
+  "public/snippets/case-bytedance-arco-image-preview.json": "b78441a8adec52ddbb7ec69b382151a2e262c4ce8327d139403ff236aecbbe94",
+  "public/snippets/case-bytedance-arco-resize-split.json": "ee5a7c8eafb8f5aa65ee9b7e158ddbb151b17b48154d7601093512f16b22d1e1",
+  "public/snippets/case-bytedance-arco-proof-watermark.json": "5f058f4107874e6fc67f4dd7aa7380dc257630df718153c8669f1065e0ead2dc",
+  "public/snippets/case-bytedance-arco-tag-search.json": "2f15711bdc368c97c296719869b5a8976483930573e6ae80b036b30a4e0cdae0",
+  "public/snippets/case-bytedance-arco-month-agenda.json": "635dca38336ec8d8af242f1e2b743acc35f513c9ab9c37de4fd7c29d4436a516",
+  "public/snippets/case-bytedance-arco-package-tree.json": "270c4fa6ed73eb7e3f2dd73edb961d9d4aa1b370c5b82ed36f77513077f46343",
+  "public/snippets/case-bytedance-arco-proof-rating.json": "d05795a788c3ae6816c1498aafea2927bba06f1511a3e15b831bb06445db7146",
+  "public/snippets/case-bytedance-arco-press-timeline.json": "ce1c8b682f4b24b68f401e2f9d3d84f5509cc0cab7d74e1af83435ca256f814a",
+  "public/snippets/case-bytedance-arco-print-steps.json": "012d4550f0fe0e36e6207820121d26cec46210342e926fd20b429ca53c7f81dd",
+  "public/snippets/case-bytedance-arco-edition-table.json": "fe9b0b7840d306cf58b8b65416f01f088e7ad2b7075382a57343111681b6edba"
 }

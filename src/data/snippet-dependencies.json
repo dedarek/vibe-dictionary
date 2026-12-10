@@ -278,7 +278,16 @@
       "case-anthropic-code-context",
       "case-anthropic-code-resume",
       "case-anthropic-code-effort",
-      "case-anthropic-code-turn-diff"
+      "case-anthropic-code-turn-diff",
+      "case-bytedance-arco-image-preview",
+      "case-bytedance-arco-resize-split",
+      "case-bytedance-arco-tag-search",
+      "case-bytedance-arco-month-agenda",
+      "case-bytedance-arco-package-tree",
+      "case-bytedance-arco-proof-rating",
+      "case-bytedance-arco-press-timeline",
+      "case-bytedance-arco-print-steps",
+      "case-bytedance-arco-edition-table"
     ]
   },
   {
@@ -458,7 +467,8 @@
       "case-microsoft-outlook-scheduling-assistant",
       "case-alibaba-quota-dashboard",
       "case-alibaba-ecs-snapshot-policy",
-      "case-alibaba-arms-trace-waterfall"
+      "case-alibaba-arms-trace-waterfall",
+      "case-bytedance-arco-proof-watermark"
     ]
   },
   {

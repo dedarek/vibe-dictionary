@@ -28,6 +28,7 @@ const alibabaBatch2 = demoPack(() => import('./authentic/AlibabaBatch2'))
 const githubBatch2 = demoPack(() => import('./authentic/GitHubBatch2'))
 const github = demoPack(() => import('./authentic/GitHub'))
 
+const bytedanceBatch2 = demoPack(() => import('./authentic/ByteDanceBatch2'))
 const bytedance = demoPack(() => import('./authentic/ByteDance'))
 const anthropicBatch2 = demoPack(() => import('./authentic/AnthropicBatch2'))
 const anthropic = demoPack(() => import('./authentic/Anthropic'))
@@ -269,6 +270,16 @@ const demos = {
   'case-anthropic-code-resume': anthropicBatch2(m => m.ResumeSession),
   'case-anthropic-code-effort': anthropicBatch2(m => m.EffortPicker),
   'case-anthropic-code-turn-diff': anthropicBatch2(m => m.TurnDiff),
+  'case-bytedance-arco-image-preview': bytedanceBatch2(m => m.ImagePreview),
+  'case-bytedance-arco-resize-split': bytedanceBatch2(m => m.ResizeSplit),
+  'case-bytedance-arco-proof-watermark': bytedanceBatch2(m => m.ProofWatermark),
+  'case-bytedance-arco-tag-search': bytedanceBatch2(m => m.TagSearch),
+  'case-bytedance-arco-month-agenda': bytedanceBatch2(m => m.MonthAgenda),
+  'case-bytedance-arco-package-tree': bytedanceBatch2(m => m.PackageTree),
+  'case-bytedance-arco-proof-rating': bytedanceBatch2(m => m.ProofRating),
+  'case-bytedance-arco-press-timeline': bytedanceBatch2(m => m.PressTimeline),
+  'case-bytedance-arco-print-steps': bytedanceBatch2(m => m.PrintSteps),
+  'case-bytedance-arco-edition-table': bytedanceBatch2(m => m.EditionTable),
 } satisfies Record<CaseSlug, DemoEntry>
 
 export const BIGTECH_AUTHENTIC_DEMO_MAP: Record<string, DemoEntry> = demos
