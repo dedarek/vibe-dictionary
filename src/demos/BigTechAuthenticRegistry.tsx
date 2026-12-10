@@ -11,6 +11,7 @@ const openai = demoPack(() => import('./authentic/OpenAI'))
 const openaiBatch3 = demoPack(() => import('./authentic/OpenAIBatch3'))
 const openaiBatch2 = demoPack(() => import('./authentic/OpenAIBatch2'))
 const aws = demoPack(() => import('./authentic/AWS'))
+const awsBatch3 = demoPack(() => import('./authentic/AWSBatch3'))
 const awsBatch2 = demoPack(() => import('./authentic/AWSBatch2'))
 const tencent = demoPack(() => import('./authentic/Tencent'))
 const tencentBatch2 = demoPack(() => import('./authentic/TencentBatch2'))
@@ -335,6 +336,16 @@ const demos = {
   'case-openai-playground-prompt-variables': openaiBatch3(m => m.PromptVariables),
   'case-openai-platform-string-grader': openaiBatch3(m => m.StringGrader),
   'case-openai-codex-agent-internet': openaiBatch3(m => m.CodexInternet),
+  'case-aws-s3-lifecycle-transition': awsBatch3(m => m.S3Lifecycle),
+  'case-aws-lambda-weighted-alias': awsBatch3(m => m.LambdaAlias),
+  'case-aws-vpc-resource-map': awsBatch3(m => m.VpcMap),
+  'case-aws-athena-execution-details': awsBatch3(m => m.AthenaStages),
+  'case-aws-cloudfront-invalidations': awsBatch3(m => m.CloudFrontInvalidations),
+  'case-aws-rds-point-in-time': awsBatch3(m => m.RdsRestore),
+  'case-aws-sqs-receive-messages': awsBatch3(m => m.SqsReceive),
+  'case-aws-eventbridge-pattern-sandbox': awsBatch3(m => m.EventPattern),
+  'case-aws-route53-test-record': awsBatch3(m => m.Route53Test),
+  'case-aws-databrew-column-profile': awsBatch3(m => m.DataBrewProfile),
 } satisfies Record<CaseSlug, DemoEntry>
 
 export const BIGTECH_AUTHENTIC_DEMO_MAP: Record<string, DemoEntry> = demos

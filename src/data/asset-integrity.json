@@ -635,5 +635,15 @@
   "public/snippets/case-openai-study-mode-check.json": "81b2b247ead900eb4c26c07f80676ab360987894fcce1db76909d81cfe8da6da",
   "public/snippets/case-openai-playground-prompt-variables.json": "3fac11ce6c8d3d4bcd7565ca9f6526a6d2fc440abf6608b328d63c7f58c18aa6",
   "public/snippets/case-openai-platform-string-grader.json": "92add6badc1552be744b661ec73a0777b2b4a0de4766d73bb7c40b4e0d60fac1",
-  "public/snippets/case-openai-codex-agent-internet.json": "3038374435cd2dbc5baa7b957d637b3b0f4af1d992082ccaf40e2429fc8e62e1"
+  "public/snippets/case-openai-codex-agent-internet.json": "3038374435cd2dbc5baa7b957d637b3b0f4af1d992082ccaf40e2429fc8e62e1",
+  "public/snippets/case-aws-s3-lifecycle-transition.json": "e938282de7eb5d0f656c522207440b5838a6493864964b3498ac2c49b920693b",
+  "public/snippets/case-aws-lambda-weighted-alias.json": "f49446e5c52b7d51d693cad84af61866838acf4e5fcb12899cd12c8b4044bcb9",
+  "public/snippets/case-aws-vpc-resource-map.json": "4557a4185189ff9b44f5d077fe51c79a972bfb9ed5ff3350c0ad0de33cef460c",
+  "public/snippets/case-aws-athena-execution-details.json": "992a20f519893e47de72b2750ce5e81fc95dfd516ba6e78c92765ae8851a29fc",
+  "public/snippets/case-aws-cloudfront-invalidations.json": "69cc19c4eb678a40c72b0cc45a4d800c8e1fea99601524f8e142f1a38003f5f2",
+  "public/snippets/case-aws-rds-point-in-time.json": "9579c8616f917f6d550f83a303e82fc3f58ab39b4611f0078a68411e3767c108",
+  "public/snippets/case-aws-sqs-receive-messages.json": "feea91714cdb56467a9fb55d0b8c1350cf092f3225aa482d22e5037d458ba037",
+  "public/snippets/case-aws-eventbridge-pattern-sandbox.json": "4180a8299ba9f0445cf1e3d5ca29527dab1ca4a6a8cbd21e1f1308a30aaa7069",
+  "public/snippets/case-aws-route53-test-record.json": "6ba440de626baa4afd58a8c07627eb363ce5e2e55e7424edf35b080b16d49bf6",
+  "public/snippets/case-aws-databrew-column-profile.json": "3450781d2eaeed331899c04db3e917134cf641e839352c53e760ef22895d340d"
 }

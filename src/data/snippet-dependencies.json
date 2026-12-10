@@ -327,7 +327,17 @@
       "case-openai-study-mode-check",
       "case-openai-playground-prompt-variables",
       "case-openai-platform-string-grader",
-      "case-openai-codex-agent-internet"
+      "case-openai-codex-agent-internet",
+      "case-aws-s3-lifecycle-transition",
+      "case-aws-lambda-weighted-alias",
+      "case-aws-vpc-resource-map",
+      "case-aws-athena-execution-details",
+      "case-aws-cloudfront-invalidations",
+      "case-aws-rds-point-in-time",
+      "case-aws-sqs-receive-messages",
+      "case-aws-eventbridge-pattern-sandbox",
+      "case-aws-route53-test-record",
+      "case-aws-databrew-column-profile"
     ]
   },
   {
