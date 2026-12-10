@@ -40,6 +40,7 @@ const githubBatch2 = demoPack(() => import('./authentic/GitHubBatch2'))
 const githubBatch3 = demoPack(() => import('./authentic/GitHubBatch3'))
 const github = demoPack(() => import('./authentic/GitHub'))
 
+const bytedanceBatch3 = demoPack(() => import('./authentic/ByteDanceBatch3'))
 const bytedanceBatch2 = demoPack(() => import('./authentic/ByteDanceBatch2'))
 const bytedance = demoPack(() => import('./authentic/ByteDance'))
 const anthropicBatch2 = demoPack(() => import('./authentic/AnthropicBatch2'))
@@ -445,6 +446,16 @@ const demos = {
   'case-anthropic-code-theme': anthropicBatch3(m => m.TerminalTheme),
   'case-anthropic-code-side-question': anthropicBatch3(m => m.SideQuestion),
   'case-anthropic-code-activity-stats': anthropicBatch3(m => m.ActivityStats),
+  'case-bytedance-semi-cropper': bytedanceBatch3(m => m.CoverCropper),
+  'case-bytedance-semi-color-picker': bytedanceBatch3(m => m.InkPicker),
+  'case-bytedance-semi-json-viewer': bytedanceBatch3(m => m.ManifestViewer),
+  'case-bytedance-semi-pin-code': bytedanceBatch3(m => m.ScreeningCode),
+  'case-bytedance-semi-upload-list': bytedanceBatch3(m => m.PhotoIntake),
+  'case-bytedance-semi-carousel': bytedanceBatch3(m => m.LocationCarousel),
+  'case-bytedance-semi-transfer': bytedanceBatch3(m => m.CreditTransfer),
+  'case-bytedance-semi-highlight': bytedanceBatch3(m => m.TranscriptHighlight),
+  'case-bytedance-semi-dsm-tokens': bytedanceBatch3(m => m.ThemeWorkbench),
+  'case-bytedance-semi-user-guide': bytedanceBatch3(m => m.StudioGuide),
 } satisfies Record<CaseSlug, DemoEntry>
 
 export const BIGTECH_AUTHENTIC_DEMO_MAP: Record<string, DemoEntry> = demos

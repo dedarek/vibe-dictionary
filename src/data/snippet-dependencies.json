@@ -425,7 +425,17 @@
       "case-anthropic-cowork-schedule",
       "case-anthropic-code-theme",
       "case-anthropic-code-side-question",
-      "case-anthropic-code-activity-stats"
+      "case-anthropic-code-activity-stats",
+      "case-bytedance-semi-cropper",
+      "case-bytedance-semi-color-picker",
+      "case-bytedance-semi-json-viewer",
+      "case-bytedance-semi-pin-code",
+      "case-bytedance-semi-upload-list",
+      "case-bytedance-semi-carousel",
+      "case-bytedance-semi-transfer",
+      "case-bytedance-semi-highlight",
+      "case-bytedance-semi-dsm-tokens",
+      "case-bytedance-semi-user-guide"
     ]
   },
   {

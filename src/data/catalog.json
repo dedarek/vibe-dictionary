@@ -12884,6 +12884,176 @@
         "activity"
       ],
       "vibePrompt": "Compare session and message activity over different time windows using a daily heatmap and totals from the same records."
+    },
+    {
+      "id": 791,
+      "slug": "case-bytedance-semi-cropper",
+      "name": "Semi Cropper · Cover Image",
+      "description": "在底片上移动裁剪框，封面缩略图同步显示实际取景。",
+      "category": "big-tech-authentic",
+      "interactionHint": "拖动或用方向键移动裁剪框，切换方形与宽幅取景。",
+      "brands": [
+        "bytedance"
+      ],
+      "tags": [
+        "cropper",
+        "image",
+        "aspect-ratio"
+      ],
+      "vibePrompt": "Move a constrained crop rectangle across a local photograph and reproduce the selected region in a live cover thumbnail."
+    },
+    {
+      "id": 792,
+      "slug": "case-bytedance-semi-color-picker",
+      "name": "Semi ColorPicker · Cover Ink",
+      "description": "在二维色板上选取饱和度和明度，色相与透明度会反映在色样和色值上。",
+      "category": "big-tech-authentic",
+      "interactionHint": "拖动色板，调整色相和透明度，再切换 HEX 与 RGBA 读数。",
+      "brands": [
+        "bytedance"
+      ],
+      "tags": [
+        "color-picker",
+        "hsva",
+        "alpha"
+      ],
+      "vibePrompt": "Pick saturation and value on a keyboard-accessible plane and adjust hue and alpha with live HEX and RGBA readouts."
+    },
+    {
+      "id": 793,
+      "slug": "case-bytedance-semi-json-viewer",
+      "name": "Semi JsonViewer · Asset Manifest",
+      "description": "结构化素材清单支持按层折叠，并显示所选字段的路径和值。",
+      "category": "big-tech-authentic",
+      "interactionHint": "展开 cover 和 sizes，点选一个宽度，核对字段路径。",
+      "brands": [
+        "bytedance"
+      ],
+      "tags": [
+        "json-viewer",
+        "inspector",
+        "tree"
+      ],
+      "vibePrompt": "Expand nested objects and arrays in an asset manifest and inspect the path and typed value of a leaf."
+    },
+    {
+      "id": 794,
+      "slug": "case-bytedance-semi-pin-code",
+      "name": "Semi PinCode · Screening Room",
+      "description": "放映室的六格口令支持连续输入、整串粘贴和逐格回删。",
+      "category": "big-tech-authentic",
+      "interactionHint": "输入场记板上的口令进入放映室，再返回更换输入。",
+      "brands": [
+        "bytedance"
+      ],
+      "tags": [
+        "pin-code",
+        "paste",
+        "screening"
+      ],
+      "vibePrompt": "Handle numeric PIN entry and paste with directional focus, correct an invalid code and unlock a local screening still."
+    },
+    {
+      "id": 795,
+      "slug": "case-bytedance-semi-upload-list",
+      "name": "Semi Upload · Picture Wall",
+      "description": "拖入本地图片即可生成缩略图，待选素材支持预览和移除。",
+      "category": "big-tech-authentic",
+      "interactionHint": "选择或拖入一张图片，打开大图，再从列表移除。",
+      "brands": [
+        "bytedance"
+      ],
+      "tags": [
+        "upload",
+        "dropzone",
+        "picture-list"
+      ],
+      "vibePrompt": "Queue local image files through the picker or drop zone, preview each thumbnail and remove it from the queue."
+    },
+    {
+      "id": 796,
+      "slug": "case-bytedance-semi-carousel",
+      "name": "Semi Carousel · Location Scout",
+      "description": "勘景照片、场景名和取景记录随轮播指示器同步切换。",
+      "category": "big-tech-authentic",
+      "interactionHint": "使用上一张、下一张或页点，在三个取景地间切换。",
+      "brands": [
+        "bytedance"
+      ],
+      "tags": [
+        "carousel",
+        "indicator",
+        "photography"
+      ],
+      "vibePrompt": "Browse three local location photographs with wraparound arrows, direct indicators and synchronized scouting notes."
+    },
+    {
+      "id": 797,
+      "slug": "case-bytedance-semi-transfer",
+      "name": "Semi Transfer · End Credits",
+      "description": "左栏保留完整成员名单，右栏即时汇集已选的片尾署名。",
+      "category": "big-tech-authentic",
+      "interactionHint": "搜索摄影组成员，勾选加入署名，再从右栏逐项移除。",
+      "brands": [
+        "bytedance"
+      ],
+      "tags": [
+        "transfer",
+        "search",
+        "credits"
+      ],
+      "vibePrompt": "Filter a production roster, add people to the credits and remove selected members while retaining the source list."
+    },
+    {
+      "id": 798,
+      "slug": "case-bytedance-semi-highlight",
+      "name": "Semi Highlight · Transcript Search",
+      "description": "逐字稿保留上下文，高亮匹配词并标出当前命中位置。",
+      "category": "big-tech-authentic",
+      "interactionHint": "搜索“渡船”，逐条查看命中，再试一个没有匹配的词。",
+      "brands": [
+        "bytedance"
+      ],
+      "tags": [
+        "highlight",
+        "transcript",
+        "find"
+      ],
+      "vibePrompt": "Search the transcript literally, highlight every occurrence in context and cycle through the timecoded matches."
+    },
+    {
+      "id": 799,
+      "slug": "case-bytedance-semi-dsm-tokens",
+      "name": "Semi DSM · Theme Tokens",
+      "description": "修改主色和圆角后，可在同一组真实控件中检查主题效果。",
+      "category": "big-tech-authentic",
+      "interactionHint": "更换主色与圆角，操作预览里的开关，再还原主题。",
+      "brands": [
+        "bytedance"
+      ],
+      "tags": [
+        "dsm",
+        "design-tokens",
+        "theme"
+      ],
+      "vibePrompt": "Edit the primary color and radius of a Semi theme while inspecting live button and switch controls against the token values."
+    },
+    {
+      "id": 800,
+      "slug": "case-bytedance-semi-user-guide",
+      "name": "Semi UserGuide · Studio Tour",
+      "description": "逐步引导定位到素材、剪辑与封面入口，提示随当前目标移动。",
+      "category": "big-tech-authentic",
+      "interactionHint": "开启导览，前进或后退一步，结束后打开任一工作区。",
+      "brands": [
+        "bytedance"
+      ],
+      "tags": [
+        "user-guide",
+        "spotlight",
+        "onboarding"
+      ],
+      "vibePrompt": "Follow anchored guidance through three workspace destinations, step back, finish or dismiss and use the workspace navigation."
     }
   ]
 }

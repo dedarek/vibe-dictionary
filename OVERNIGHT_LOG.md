@@ -388,3 +388,6 @@ TypeScript, production build, independent lazy loading and full verification pas
 Iteration 132 — Added 10 lazy-loaded Anthropic cases (IDs 781–790), including Claude Design layer properties, Slides presentation and Cowork scheduling. Anthropic reached 30/50 and the authentic catalog reached 390.
 Ego Lite and WebKit exercised all ten workflows at 1024px light and 375px dark after a keyboard-focus fix, with zero script errors, external requests or horizontal overflow.
 TypeScript, production build, independent lazy loading and full verification passed for all 734 assets. Stats: 734 allowed, 0 favorites, 0 banned.
+Iteration 133 — Added 10 lazy-loaded ByteDance Semi Design cases (IDs 791–800), including Cropper, ColorPicker, JsonViewer and DSM theme tokens. ByteDance reached 30/50 and the authentic catalog reached 400.
+Ego Lite and WebKit exercised all ten exported workflows at 1024px light and 375px dark after a PIN focus fix, with zero script errors, external requests or horizontal overflow.
+TypeScript, production build, independent lazy loading and full verification passed for all 744 assets. Stats: 744 allowed, 0 favorites, 0 banned.

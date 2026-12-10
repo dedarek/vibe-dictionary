@@ -735,5 +735,15 @@
   "public/snippets/case-anthropic-cowork-schedule.json": "85b47523a2b6dabcb207ad239d2108128eec2dd3f5846871a2aa24454a6d9288",
   "public/snippets/case-anthropic-code-theme.json": "9111279a123cefdd8f4fd88c0f68d8ab807a2e6b0c112228a8e09cf19d35c29b",
   "public/snippets/case-anthropic-code-side-question.json": "b5c2cbf9f704506467cb5b61340106e3e464c7c9d659528e6718fc058115edcb",
-  "public/snippets/case-anthropic-code-activity-stats.json": "821902ad9322bae42417ec31dc7dcd412605463851fd918606d665b61af197d6"
+  "public/snippets/case-anthropic-code-activity-stats.json": "821902ad9322bae42417ec31dc7dcd412605463851fd918606d665b61af197d6",
+  "public/snippets/case-bytedance-semi-cropper.json": "9a9e2c0261054e99db3ec21de8e1db9919f6939bd1f5f3180d4e037881365f87",
+  "public/snippets/case-bytedance-semi-color-picker.json": "77345a7a8469eeb66ba376b3a9dc6df6943f655c35d4f7ac1d22211b43417944",
+  "public/snippets/case-bytedance-semi-json-viewer.json": "861ac7973fc7a093f904812d7e5f92f6fc5f11bf36a471d653866e6b430b242f",
+  "public/snippets/case-bytedance-semi-pin-code.json": "97ef6a9df1fc967decec0338d2eefefaa4c63e242b4306828aa6a5ca97601e0e",
+  "public/snippets/case-bytedance-semi-upload-list.json": "4fdfb08ed81efe5c93fdeafeb44423f08e948916d40107ebfedbfa5ad1bcb43e",
+  "public/snippets/case-bytedance-semi-carousel.json": "737480516f9d2bcb2713b07087d4faaf78d2444bb878a4b8b3a022ac2856130c",
+  "public/snippets/case-bytedance-semi-transfer.json": "7e3a880158f7307e451c03dda50c94e42b31f19a5e202979b108e5d277735531",
+  "public/snippets/case-bytedance-semi-highlight.json": "cc0e9ed2fd07edcdec55be46b732082f459f26418b93ac46d676cab5bedb0c91",
+  "public/snippets/case-bytedance-semi-dsm-tokens.json": "f86ac7f752315ecd89b031c5dbe75685546054e12b70f3107976edbec9a726f9",
+  "public/snippets/case-bytedance-semi-user-guide.json": "191b1256009175c248355bd6240913b67da52a1e1d360fb9e5823fe9ce966986"
 }
