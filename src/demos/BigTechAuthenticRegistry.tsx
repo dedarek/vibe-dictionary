@@ -10,6 +10,7 @@ const openaiBatch2 = demoPack(() => import('./authentic/OpenAIBatch2'))
 const aws = demoPack(() => import('./authentic/AWS'))
 const awsBatch2 = demoPack(() => import('./authentic/AWSBatch2'))
 const tencent = demoPack(() => import('./authentic/Tencent'))
+const tencentBatch2 = demoPack(() => import('./authentic/TencentBatch2'))
 const linear = demoPack(() => import('./authentic/LinearVercel'))
 
 const figma = demoPack(() => import('./authentic/Figma'))
@@ -170,6 +171,16 @@ const demos = {
   'case-aws-ecs-task-revisions': awsBatch2(m => m.AwsTaskDefinition),
   'case-aws-ebs-modify-volume': awsBatch2(m => m.AwsVolumeSize),
   'case-aws-autoscaling-group-size': awsBatch2(m => m.AwsGroupCapacity),
+  'case-tencent-wechat-moments-thread': tencentBatch2(m => m.TencentMoments),
+  'case-tencent-wechat-chat-text-size': tencentBatch2(m => m.TencentChatTextSize),
+  'case-tencent-wechat-pay-bills': tencentBatch2(m => m.TencentPayBills),
+  'case-tencent-weui-photo-uploader': tencentBatch2(m => m.TencentWeuiUploader),
+  'case-tencent-wechat-favorites-search': tencentBatch2(m => m.TencentFavorites),
+  'case-tencent-tdesign-region-cascader': tencentBatch2(m => m.TencentRegionCascader),
+  'case-tencent-tdesign-member-transfer': tencentBatch2(m => m.TencentMemberTransfer),
+  'case-tencent-tdesign-color-panel': tencentBatch2(m => m.TencentColorPanel),
+  'case-tencent-tdesign-image-viewer': tencentBatch2(m => m.TencentImageViewer),
+  'case-tencent-tdesign-project-calendar': tencentBatch2(m => m.TencentMonthCalendar),
 } satisfies Record<CaseSlug, DemoEntry>
 
 export const BIGTECH_AUTHENTIC_DEMO_MAP: Record<string, DemoEntry> = demos

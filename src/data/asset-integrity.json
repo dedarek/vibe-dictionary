@@ -485,5 +485,15 @@
   "public/snippets/case-aws-step-functions-execution.json": "ef82c15dcc24b483856c528de1ecff4ec7d9e55c84ef244e5e525916714e1066",
   "public/snippets/case-aws-ecs-task-revisions.json": "5ce4c1e25e757c59e17074514f88e875738bf30ff757c0f55938a64ff4cbdf81",
   "public/snippets/case-aws-ebs-modify-volume.json": "bcfdb4b297d69d5c89bbbaeeb2bd352a6019d150dea2c437396871caa9fc83cf",
-  "public/snippets/case-aws-autoscaling-group-size.json": "201cb35c462994ec648703929a3ad684bf9c2e86c885a6067d8b3a8ae68ee4bd"
+  "public/snippets/case-aws-autoscaling-group-size.json": "201cb35c462994ec648703929a3ad684bf9c2e86c885a6067d8b3a8ae68ee4bd",
+  "public/snippets/case-tencent-wechat-moments-thread.json": "9455fa11ce304f63c766047615cc360b9b409384513f32b6116c0d1f2cb2025c",
+  "public/snippets/case-tencent-wechat-chat-text-size.json": "0f3beaf123e0633eeeb3bdbba4f5639481159b2050d4f65010d836165a7c44f9",
+  "public/snippets/case-tencent-wechat-pay-bills.json": "6a717dfabc74e67db29922c2dccc08abcb9b94d8544d29d0d521d331dd5e7aeb",
+  "public/snippets/case-tencent-weui-photo-uploader.json": "72953fc39c75b3e1a5ff09ff2967b9ab8c03546ab3c1a4f78fbca158e88828b8",
+  "public/snippets/case-tencent-wechat-favorites-search.json": "c6189784fd2b86fe01cc684d56f68ea8ff73c5857a60f0adb49b09aae8c3c16c",
+  "public/snippets/case-tencent-tdesign-region-cascader.json": "f37ebf305a8513de6a0a92036a67368ff15d22e1b338c0abf22192167424ad52",
+  "public/snippets/case-tencent-tdesign-member-transfer.json": "ec56594a3ac0c21ce3ce80353336b667926f7bac9bbfe60ce9c69202f17093a8",
+  "public/snippets/case-tencent-tdesign-color-panel.json": "5b9114e3c1a62758da178f0ee98c815587d25d967a5d7e49b20c2ebcdb57faf0",
+  "public/snippets/case-tencent-tdesign-image-viewer.json": "e16f95fe832d5d998d7a309ddb7b2451c22095a83f2ef5efea43daf68f94607a",
+  "public/snippets/case-tencent-tdesign-project-calendar.json": "50199e8413ee803257e95bf38e1cd082333616e1d4c180756c812f14582c69f6"
 }

@@ -8624,6 +8624,176 @@
         "ec2"
       ],
       "vibePrompt": "Build a group size editor with minimum, desired and maximum capacities. Validate the ordered limits, discard canceled drafts and update the capacity meter only when the changes are committed."
+    },
+    {
+      "id": 541,
+      "slug": "case-tencent-wechat-moments-thread",
+      "name": "WeChat Moments Post",
+      "description": "朋友圈三图动态保留作者、点赞名单和评论区。",
+      "category": "big-tech-authentic",
+      "interactionHint": "打开动态操作，点赞并发表一条评论，再取消赞。",
+      "brands": [
+        "tencent"
+      ],
+      "tags": [
+        "wechat",
+        "moments",
+        "comments"
+      ],
+      "vibePrompt": "Recreate a WeChat Moments photo post with a compact action menu. Toggle your name in the likes and append comments below the local photo strip."
+    },
+    {
+      "id": 542,
+      "slug": "case-tencent-wechat-chat-text-size",
+      "name": "WeChat Chat Text Size",
+      "description": "拖动字号滑杆，在两侧聊天气泡中实时预览文字大小。",
+      "category": "big-tech-authentic",
+      "interactionHint": "调大字号后点完成，再次调整并取消，核对上次保存的字号。",
+      "brands": [
+        "tencent"
+      ],
+      "tags": [
+        "wechat",
+        "accessibility",
+        "typography"
+      ],
+      "vibePrompt": "Recreate the WeChat text size settings with stepped sizing, incoming and outgoing chat bubbles, and distinct save and cancel behavior."
+    },
+    {
+      "id": 543,
+      "slug": "case-tencent-wechat-pay-bills",
+      "name": "WeChat Pay Bill Details",
+      "description": "从按交易类型筛选的账单进入单笔收支详情。",
+      "category": "big-tech-authentic",
+      "interactionHint": "筛选转账收入，打开林舟的账单并核对收款账户，再返回列表。",
+      "brands": [
+        "tencent"
+      ],
+      "tags": [
+        "wechat-pay",
+        "bills",
+        "receipt"
+      ],
+      "vibePrompt": "Filter a local WeChat Pay ledger by transaction type and inspect the signed amount, counterparty, date and funding account for each entry."
+    },
+    {
+      "id": 544,
+      "slug": "case-tencent-weui-photo-uploader",
+      "name": "WeUI Photo Uploader & Gallery",
+      "description": "WeUI 方形加号格与照片缩略图并排，预览支持逐张移除。",
+      "category": "big-tech-authentic",
+      "interactionHint": "选择本地图片，在预览中移除一张，核对剩余数量。",
+      "brands": [
+        "tencent"
+      ],
+      "tags": [
+        "weui",
+        "uploader",
+        "gallery"
+      ],
+      "vibePrompt": "Recreate the WeUI multi-image uploader with a six-image limit, local file selection and a dark gallery for inspecting and removing individual images."
+    },
+    {
+      "id": 545,
+      "slug": "case-tencent-wechat-favorites-search",
+      "name": "WeChat Favorites Search",
+      "description": "搜索文字与类型筛选共同缩小收藏列表，返回时保留筛选。",
+      "category": "big-tech-authentic",
+      "interactionHint": "选择图片，搜索河岸，打开收藏后返回，再试一个无结果的关键词。",
+      "brands": [
+        "tencent"
+      ],
+      "tags": [
+        "wechat",
+        "favorites",
+        "search"
+      ],
+      "vibePrompt": "Build WeChat Favorites with photo, note and link entries. Combine a type filter with text search and retain both when returning from entry details."
+    },
+    {
+      "id": 546,
+      "slug": "case-tencent-tdesign-region-cascader",
+      "name": "TDesign Region Cascader",
+      "description": "三级菜单逐列展开省、市、区，选到末级时更新完整地址。",
+      "category": "big-tech-authentic",
+      "interactionHint": "逐级选择浙江省、杭州市和西湖区，再打开选择器核对路径。",
+      "brands": [
+        "tencent"
+      ],
+      "tags": [
+        "tdesign",
+        "cascader",
+        "address"
+      ],
+      "vibePrompt": "Build a TDesign three-column cascader. Browse province and city branches, commit a full path at a district leaf and discard unfinished navigation on Escape."
+    },
+    {
+      "id": 547,
+      "slug": "case-tencent-tdesign-member-transfer",
+      "name": "TDesign Member Transfer",
+      "description": "双列复选列表用方向按钮批量调整项目成员。",
+      "category": "big-tech-authentic",
+      "interactionHint": "选中两名待选成员并加入项目，再将其中一人移回。",
+      "brands": [
+        "tencent"
+      ],
+      "tags": [
+        "tdesign",
+        "transfer",
+        "membership"
+      ],
+      "vibePrompt": "Build a TDesign transfer panel with independent left and right selections. Move only checked people in the requested direction and recompute both counts."
+    },
+    {
+      "id": 548,
+      "slug": "case-tencent-tdesign-color-panel",
+      "name": "TDesign Color Picker Panel",
+      "description": "在二维色板中调整饱和度与明度，色相条、预设色和 HEX 值联动。",
+      "category": "big-tech-authentic",
+      "interactionHint": "选择预设色，拖动色板或输入明度，再调节色相并核对 HEX 值。",
+      "brands": [
+        "tencent"
+      ],
+      "tags": [
+        "tdesign",
+        "color-picker",
+        "hsv"
+      ],
+      "vibePrompt": "Build a TDesign HSV picker with a pointer-driven saturation and value plane, accessible numeric alternatives, a hue gradient and synchronized HEX output."
+    },
+    {
+      "id": 549,
+      "slug": "case-tencent-tdesign-image-viewer",
+      "name": "TDesign Image Viewer",
+      "description": "深色预览区配缩略图、翻页、缩放和旋转工具。",
+      "category": "big-tech-authentic",
+      "interactionHint": "切到第二张图片，放大并旋转，点百分比恢复，再选另一张缩略图。",
+      "brands": [
+        "tencent"
+      ],
+      "tags": [
+        "tdesign",
+        "image-viewer",
+        "zoom"
+      ],
+      "vibePrompt": "Build a TDesign image viewer for a local illustration series. Page through thumbnail selections, zoom and rotate the active image, and restore its original transform."
+    },
+    {
+      "id": 550,
+      "slug": "case-tencent-tdesign-project-calendar",
+      "name": "TDesign Project Calendar",
+      "description": "月视图以蓝点标记日程，选中日期后展示当天安排。",
+      "category": "big-tech-authentic",
+      "interactionHint": "选 12 月 11 日查看印刷打样，切到次年一月查看 5 日的安排。",
+      "brands": [
+        "tencent"
+      ],
+      "tags": [
+        "tdesign",
+        "calendar",
+        "agenda"
+      ],
+      "vibePrompt": "Build a TDesign month panel with Monday-first alignment, selectable day cells and event markers. Navigate across year boundaries and display the selected day agenda."
     }
   ]
 }
